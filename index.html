@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Die Schatztruhe AR</title>
+<meta name="claude:search" content="Ein spielerisches Augmented-Reality-Rätsel: Eine alte Schatztruhe erscheint im Raum, man sucht drei leuchtende Zeichen an ihren Seiten, stellt das Würfelschloss ein und stemmt den schweren Deckel hoch, bis Münzen herausspringen. Läuft als WebXR-AR auf Android, mit Kamera auf dem Handy, mit eigenem Foto als Hintergrund oder als 3D-Szene. Escape-Room-Minispiel, Schatzsuche, Puzzle-Box.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful two-minute treasure hunt
+   IDEA an old oak chest with a tumbler lock that turns up in your own room
+   PICTURE the live 3D chest, full screen, on camera feed, photo or a warm lantern-lit ground
+   COLOUR terracotta lantern glow, dark oak, gold, cream text
+   TYPE Pirata One + Nunito
+   LAYOUT full-bleed stage; slim top bar with rune slots; one instruction card at the bottom */
+:root{color-scheme:dark;--gold:#f2b632;--ink:#f7e9cc;--panel:#2b130ce8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#260c07;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 64%,#d27a3f 0%,#9a3f1f 36%,#4a1b10 70%,#1f0a05 100%);background-size:cover;background-position:center}
+#stage.live{background:#000}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#hud.play{display:flex}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brand{font-family:'Pirata One',serif;font-size:28px;line-height:1;text-shadow:0 2px 0 #0008;margin:2px 0 8px}
+.tools{display:flex;gap:6px;pointer-events:auto}
+.tools button{min-height:36px;font-size:14px;padding:0 12px;border-radius:10px}
+#slots{display:flex;gap:6px}
+.slot{width:48px;height:62px;border-radius:10px;background:var(--panel);border:1.5px solid #f2b63244;display:grid;place-items:center;align-content:center;gap:2px;color:#f7e9cc66;font:800 20px Nunito}
+.slot img{width:32px;height:32px;display:block}
+.slot b{color:var(--gold);font-size:14px;line-height:1;letter-spacing:1px}
+.slot.on{border-color:var(--gold);box-shadow:0 0 14px #f2b63266}
+.slot.new{animation:pop .55s ease-out}
+.card{align-self:center;width:100%;max-width:540px;background:var(--panel);border:1px solid #f2b63238;border-radius:16px;padding:14px 18px 16px;pointer-events:auto;box-shadow:0 10px 30px #0006}
+.card h2{font:400 26px/1.1 'Pirata One',serif;margin:0 0 4px;color:var(--gold)}
+.card p{margin:0}
+#hint{margin-top:8px;color:#ffd98a;font-weight:700;font-size:15px;display:none}
+#meter{height:10px;border-radius:5px;background:#0006;margin-top:12px;overflow:hidden;display:none}
+#meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a1c,#ffe9a8)}
+#again{margin-top:12px;width:100%}
+#start{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,transparent 30%,#1f0a05d9 72%,#1f0a05 100%)}
+#start[hidden]{display:none}
+.panel{width:100%;max-width:520px}
+.panel h1{font:400 clamp(48px,12vw,78px)/.95 'Pirata One',serif;margin:0;color:#ffe1a0;text-shadow:0 3px 0 #0009}
+.panel p{margin:10px 0 18px;max-width:44ch}
+.btns{display:grid;gap:10px}
+button,.file{font:800 17px Nunito,system-ui,sans-serif;min-height:52px;border-radius:14px;border:0;cursor:pointer;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .08s}
+.primary{background:var(--gold);color:#2b130c;box-shadow:0 4px 0 #a06b12}
+.ghost{background:#ffffff12;color:var(--ink);border:1.5px solid #f7e9cc4d}
+.ghost:hover{background:#ffffff22}
+.primary:hover{background:#ffc94f}
+button:focus-visible,.file:focus-within{outline:3px solid #fff;outline-offset:2px}
+button:active,.file:active{transform:translateY(2px)}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#note{font-size:14px;color:#f7e9ccbb;margin:12px 0 0;min-height:1em}
+[hidden]{display:none!important}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media(max-width:400px){.brand{font-size:22px}.slot{width:42px;height:56px}.slot img{width:26px;height:26px}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.slot.new{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"><video id="cam" playsinline muted></video><canvas id="gl"></canvas></div>
+
+<div id="hud">
+  <div class="top">
+    <div>
+      <div class="brand">Schatztruhe</div>
+      <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="mute" type="button">Ton an</button></div>
+    </div>
+    <div id="slots" aria-label="Gefundene Zeichen"></div>
+  </div>
+  <div class="card" id="card" aria-live="polite">
+    <h2 id="cardH">Drei Zeichen suchen</h2>
+    <p id="cardP"></p>
+    <div id="hint"></div>
+    <div id="meter"><i></i></div>
+    <button class="primary" id="again" type="button" hidden>Neue Truhe</button>
+  </div>
+</div>
+
+<div id="start">
+  <div class="panel">
+    <h1>Die Schatztruhe</h1>
+    <p>Eine alte Truhe ist aufgetaucht. Finde die drei Zeichen an ihren Seiten, knack das Würfelschloss und stemm den schweren Deckel hoch.</p>
+    <div class="btns">
+      <button class="primary" id="bXR" type="button" hidden>In AR spielen</button>
+      <button class="primary" id="b3D" type="button">Ohne Kamera spielen</button>
+      <div class="row">
+        <button class="ghost" id="bCam" type="button">Mit Kamera</button>
+        <label class="file ghost"><input type="file" id="fPhoto" accept="image/*">Foto als Boden</label>
+      </div>
+    </div>
+    <p id="note"></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PI=Math.PI,rnd=Math.random,V=THREE.Vector3;
+const now=()=>performance.now()/1000;
+const SYM=['sun','moon','star','anchor'];
+const SYM_DE=['Sonne','Mond','Stern','Anker'];
+const SIDE_DE=['linke Seite','Rückseite','rechte Seite'];
+const TREASURE=['den Kompass der Kapitänin','eine Krone aus Meergold','drei Rubine, groß wie Kirschen','die Karte zur nächsten Insel','ein singendes Muschelhorn','den Schlüssel zu einer zweiten Truhe'];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const framed=(()=>{try{return self!==top}catch(e){return true}})();
+
+/* ---------- drawing helpers ---------- */
+function makeSym(name,col,px){
+  const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');const s=px/2*.92;
+  x.translate(px/2,px/2);x.fillStyle=x.strokeStyle=col;x.lineCap=x.lineJoin='round';
+  if(name==='sun'){x.beginPath();x.arc(0,0,s*.4,0,PI*2);x.fill();x.lineWidth=s*.13;for(let i=0;i<8;i++){const a=i*PI/4;x.beginPath();x.moveTo(Math.cos(a)*s*.6,Math.sin(a)*s*.6);x.lineTo(Math.cos(a)*s*.9,Math.sin(a)*s*.9);x.stroke()}}
+  else if(name==='moon'){x.beginPath();x.arc(0,0,s*.84,0,PI*2);x.fill();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(s*.4,-s*.2,s*.68,0,PI*2);x.fill()}
+  else if(name==='star'){x.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.4:s*.94,a=-PI/2+i*PI/5;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}
+  else{x.lineWidth=s*.14;x.beginPath();x.arc(0,-s*.68,s*.15,0,PI*2);x.stroke();x.beginPath();x.moveTo(0,-s*.52);x.lineTo(0,s*.84);x.moveTo(-s*.38,-s*.28);x.lineTo(s*.38,-s*.28);x.stroke();x.beginPath();x.arc(0,s*.2,s*.62,PI*.12,PI*.88);x.stroke();
+    for(const d of[-1,1]){const ex=d*Math.cos(PI*.12)*s*.62,ey=s*.2+Math.sin(PI*.12)*s*.62;x.beginPath();x.moveTo(ex+d*s*.14,ey-s*.02);x.lineTo(ex-d*s*.02,ey-s*.26);x.lineTo(ex-d*s*.1,ey+s*.08);x.closePath();x.fill()}}
+  return c}
+function runeCanvas(sym,dots){
+  const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d');
+  x.shadowColor='#ffae2a';x.shadowBlur=24;x.drawImage(makeSym(SYM[sym],'#ffd877',200),28,12);
+  x.fillStyle='#ffd877';for(let k=0;k<dots;k++){x.beginPath();x.arc(128+(k-(dots-1)/2)*48,276,16,0,PI*2);x.fill()}
+  return c}
+function woodCanvas(){
+  const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
+  for(let p=0;p<4;p++){const y=p*64;x.fillStyle=`hsl(${22+rnd()*5},${46+rnd()*8}%,${27+rnd()*8}%)`;x.fillRect(0,y,512,64);
+    for(let i=0;i<26;i++){x.strokeStyle=`rgba(40,16,5,${.08+rnd()*.16})`;x.lineWidth=.6+rnd()*1.6;x.beginPath();const yy=y+rnd()*64;x.moveTo(0,yy);for(let xx=0;xx<=512;xx+=32)x.lineTo(xx,yy+Math.sin(xx*.02+i)*2.5+(rnd()-.5)*1.4);x.stroke()}
+    if(rnd()<.6){x.fillStyle='rgba(35,14,4,.4)';x.beginPath();x.ellipse(60+rnd()*390,y+20+rnd()*24,14,5,0,0,PI*2);x.fill()}
+    x.fillStyle='rgba(18,7,2,.8)';x.fillRect(0,y,512,3);x.fillStyle='rgba(255,220,170,.12)';x.fillRect(0,y+3,512,2)}
+  return c}
+function radialCanvas(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,225,150,1)');g.addColorStop(.35,'rgba(255,180,70,.45)');g.addColorStop(1,'rgba(255,150,40,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return c}
+const tex=c=>{const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+const symURL=SYM.map(n=>makeSym(n,'#f2b632',96).toDataURL());
+
+/* ---------- renderer & scene ---------- */
+const canvas=$('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.setClearColor(0,0);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,.01,50);
+{ // warm environment for metal reflections
+  const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#fff4dc');g.addColorStop(.45,'#e0925a');g.addColorStop(1,'#2a120a');x.fillStyle=g;x.fillRect(0,0,4,128);
+  const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(5,32,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.BackSide})));
+  const lamp=new THREE.Mesh(new THREE.PlaneGeometry(3,1.5),new THREE.MeshBasicMaterial({color:0xffffff}));lamp.position.set(1.5,3,2);lamp.lookAt(0,0,0);es.add(lamp);
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(es,.02).texture;pm.dispose();
+}
+scene.add(new THREE.HemisphereLight(0xffe9c8,0x40200f,.55));
+const sun=new THREE.DirectionalLight(0xfff0d6,1.25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+{const sc=sun.shadow.camera;sc.left=sc.bottom=-.7;sc.right=sc.top=.7;sc.near=.1;sc.far=4}
+sun.shadow.bias=-.0008;scene.add(sun,sun.target);
+
+/* ---------- the chest ---------- */
+const chest=new THREE.Group();scene.add(chest);
+const rig=new THREE.Group();chest.add(rig);
+const W=.44,D=.30,H=.22,T=.022;
+const mWood=new THREE.MeshStandardMaterial({map:tex(woodCanvas()),roughness:.72});
+const mInner=new THREE.MeshStandardMaterial({color:0x2a1208,roughness:.95});
+const mIron=new THREE.MeshStandardMaterial({color:0x17120f,metalness:.35,roughness:.55});
+const mGold=new THREE.MeshStandardMaterial({color:0xe2a53a,metalness:.9,roughness:.28});
+const box=(w,h,d,m,x,y,z,p=rig)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+box(W,T,D,mWood,0,T/2,0);
+box(W,H,T,mWood,0,H/2,D/2-T/2);box(W,H,T,mWood,0,H/2,-D/2+T/2);
+box(T,H,D-2*T,mWood,-W/2+T/2,H/2,0);box(T,H,D-2*T,mWood,W/2-T/2,H/2,0);
+box(W-2*T,.004,D-2*T,mInner,0,T+.002,0);
+const strap=(y,h)=>{const e=.006;box(W+e,h,e,mIron,0,y,D/2+e/2);box(W+e,h,e,mIron,0,y,-D/2-e/2);box(e,h,D+e,mIron,-W/2-e/2,y,0);box(e,h,D+e,mIron,W/2+e/2,y,0)};
+strap(.035,.026);strap(H-.022,.026);
+for(const sx of[-1,1])for(const sz of[-1,1])box(.034,H+.006,.034,mIron,sx*(W/2-.013),H/2,sz*(D/2-.013));
+
+// lid hinges at the back top edge
+const lidPivot=new THREE.Group();lidPivot.position.set(0,H,-D/2);rig.add(lidPivot);
+const lid=new THREE.Group();lid.position.z=D/2;lidPivot.add(lid);
+const half=(r,len,open=false)=>{const g=new THREE.CylinderGeometry(r,r,len,40,1,open,0,PI);g.rotateZ(PI/2);return g};
+const dome=new THREE.Mesh(half(D/2,W),new THREE.MeshStandardMaterial({map:mWood.map,roughness:.72,side:THREE.DoubleSide}));dome.scale.y=.72;dome.castShadow=dome.receiveShadow=true;lid.add(dome);
+box(W,.01,D,mInner,0,.005,0,lid);
+for(const x of[-W/2+.013,0,W/2-.013]){const b=new THREE.Mesh(half(D/2+.005,.028,true),new THREE.MeshStandardMaterial({color:0x17120f,metalness:.35,roughness:.55,side:THREE.DoubleSide}));b.position.x=x;b.scale.y=.72;b.castShadow=true;lid.add(b)}
+box(W+.006,.018,.006,mIron,0,.009,D/2+.003,lid);
+box(.05,.042,.008,mGold,0,-.017,D/2+.008,lid);
+
+// lock plate with three tumblers
+const plateY=H-.1;
+box(.2,.11,.01,mGold,0,plateY,D/2+.005);
+const dialMat=new THREE.MeshStandardMaterial({color:0x5a3a1c,metalness:.7,roughness:.35,emissive:0});
+const decalM=SYM.map(n=>new THREE.MeshBasicMaterial({map:tex(makeSym(n,'#ffe2a0',128)),transparent:true}));
+const dials=[0,1,2].map(r=>{
+  const g=new THREE.Group();g.position.set((r-1)*.058,plateY-.008,D/2+.032);rig.add(g);
+  const b=new THREE.Mesh(new THREE.BoxGeometry(.046,.044,.044),dialMat);b.castShadow=true;g.add(b);
+  SYM.forEach((n,i)=>{const th=i*PI/2,p=new THREE.Mesh(new THREE.PlaneGeometry(.034,.034),decalM[i]);p.position.set(0,.0225*Math.sin(th),.0225*Math.cos(th));p.rotation.x=-th;g.add(p)});
+  g.traverse(o=>o.userData.dial=r);
+  for(let k=0;k<=r;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(.0042,10,8),mIron);s.position.set((r-1)*.058+(k-r/2)*.011,plateY+.032,D/2+.011);rig.add(s)}
+  return g});
+
+// glowing side runes: left, back, right
+const SIDES=[{n:new V(-1,0,0),p:[-W/2-.0075,.118,0],ry:-PI/2},{n:new V(0,0,-1),p:[0,.118,-D/2-.0075],ry:PI},{n:new V(1,0,0),p:[W/2+.0075,.118,0],ry:PI/2}];
+const runes=SIDES.map((s,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.1,.125),new THREE.MeshBasicMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.15}));m.position.set(...s.p);m.rotation.y=s.ry;rig.add(m);return{...s,side:i,mesh:m,ring:0,sym:0,found:false,look:0,t:0}});
+
+// treasure inside
+const dm=new THREE.Object3D();
+const coinG=new THREE.CylinderGeometry(.016,.016,.004,20);
+const pile=new THREE.InstancedMesh(coinG,mGold,70);
+for(let i=0;i<70;i++){const a=rnd()*PI*2,r=Math.sqrt(rnd());dm.position.set(Math.cos(a)*r*(W/2-T-.02),T+rnd()*(.03+.15*(1-r*r)),Math.sin(a)*r*(D/2-T-.02));dm.rotation.set((rnd()-.5)*.8,rnd()*3,(rnd()-.5)*.8);dm.updateMatrix();pile.setMatrixAt(i,dm.matrix)}
+rig.add(pile);
+const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.026),new THREE.MeshStandardMaterial({color:0xd0103a,emissive:0x600010,metalness:.2,roughness:.1}));gem.position.set(.04,T+.19,.02);rig.add(gem);
+const glowL=new THREE.PointLight(0xffc04a,0,1.4,2);glowL.position.set(0,H+.03,.02);rig.add(glowL);
+const glowS=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(radialCanvas()),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));glowS.position.set(0,H+.06,0);glowS.scale.set(.46,.46,1);rig.add(glowS);
+
+// coin burst
+const NB=46,burst=new THREE.InstancedMesh(coinG,mGold,NB);burst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);burst.castShadow=true;rig.add(burst);
+const B=Array.from({length:NB},()=>({p:new V(),v:new V(),r:new V(),w:new V(),on:false,d:0}));
+function hideBurst(){B.forEach(b=>b.on=false);dm.scale.setScalar(0);dm.position.set(0,-1,0);dm.updateMatrix();for(let i=0;i<NB;i++)burst.setMatrixAt(i,dm.matrix);burst.instanceMatrix.needsUpdate=true;dm.scale.setScalar(1)}
+function fireBurst(){B.forEach(b=>{b.on=true;b.d=rnd()*.3;b.p.set((rnd()-.5)*.2,H-.02,(rnd()-.5)*.1);const a=rnd()*PI*2,s=.2+rnd()*.5;b.v.set(Math.cos(a)*s,1.2+rnd()*1.1,Math.sin(a)*s*.6+.35);b.r.set(rnd()*6,rnd()*6,rnd()*6);b.w.set(rnd()*14-7,rnd()*14-7,rnd()*14-7)})}
+
+// ground shadow, AR reticle, dust
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMaterial({opacity:.4}));ground.rotation.x=-PI/2;ground.receiveShadow=true;chest.add(ground);
+const reticle=new THREE.Mesh(new THREE.RingGeometry(.13,.16,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xf2b632}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
+const dustP=new Float32Array(240*3);for(let i=0;i<240;i++){dustP[i*3]=(rnd()-.5)*2.4;dustP[i*3+1]=rnd()*1.2;dustP[i*3+2]=(rnd()-.5)*2}
+const dustG=new THREE.BufferGeometry();dustG.setAttribute('position',new THREE.BufferAttribute(dustP,3));
+const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:0xffd9a0,size:.006,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
+
+/* ---------- sound & haptics ---------- */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,d,type,v,f2){const a=ac();if(!a||muted)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d)}
+function noise(d,v,f){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d|0,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(rnd()*2-1)*(1-i/ch.length);const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=f;const g=a.createGain();g.gain.value=v;s.connect(fl).connect(g).connect(a.destination);s.start()}
+const sfx={
+  click(){tone(1100,.04,'square',.05);setTimeout(()=>tone(700,.05,'square',.04),35)},
+  chime(){[784,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,.5,'sine',.12),i*90))},
+  clunk(){noise(.18,.35,500);tone(140,.25,'sine',.35,55)},
+  creak(){tone(55+rnd()*25,.28,'sawtooth',.035,80+rnd()*30)},
+  thump(){noise(.1,.25,300);tone(90,.15,'sine',.25,50)},
+  open(){noise(.4,.2,2500);[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,.6,'triangle',.1),i*80))}};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- game state ---------- */
+const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:''};
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const move=()=>G.mode==='xr'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Finger';
+
+function renderSlots(fresh){
+  $('slots').innerHTML=[0,1,2].map(i=>{const r=G.found[i];return r?`<div class="slot on${fresh&&i===G.found.length-1?' new':''}"><img alt="${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}" src="${symURL[r.sym]}"><b>${'•'.repeat(r.ring+1)}</b></div>`:'<div class="slot">?</div>'}).join('')}
+function setCard(){
+  const P={place:['Platz suchen','Richte die Kamera auf den Boden oder einen Tisch. Tippe, sobald der goldene Ring liegt.'],
+    seek:['Drei Zeichen suchen',move()+'. An drei Seiten glimmen Zeichen, aber nur, wenn du direkt draufschaust.'],
+    lock:['Das Schloss einstellen','Tippe auf die Würfel am Schloss, bis jeder das richtige Zeichen zeigt. Achte auf die Punkte.'],
+    lift:['Klick! Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
+    opening:['Der Deckel gibt nach!',''],
+    won:['Der Schatz ist dein!',`Du hast ${G.treasure} gefunden. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
+  $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');
+  $('meter').style.display=G.phase==='lift'?'block':'none';$('again').hidden=G.phase!=='won';
+}
+function hint(t){const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'}
+function progress(){G.prog=now();G.hint=0;hint('')}
+
+function dealRunes(){
+  G.sol=shuffle([0,1,2,3]).slice(0,3);
+  const rings=shuffle([0,1,2]);
+  runes.forEach((r,i)=>{r.ring=rings[i];r.sym=G.sol[rings[i]];r.found=false;r.look=0;r.t=0;const m=r.mesh.material;if(m.map)m.map.dispose();m.map=tex(runeCanvas(r.sym,r.ring+1));m.needsUpdate=true})}
+function newGame(){
+  dealRunes();
+  do{G.dials=[0,1,2].map(()=>rnd()*4|0)}while(G.dials.some((d,i)=>d===G.sol[i]));
+  G.ang=G.dials.map(d=>d*PI/2);dials.forEach((g,i)=>g.rotation.x=G.ang[i]);
+  Object.assign(G,{found:[],unlocked:false,lift:0,opened:false,openT:0,holding:false,t0:now(),lastWig:now()});
+  lidPivot.rotation.x=0;dialMat.emissive.setHex(0);glowL.intensity=0;glowS.material.opacity=0;hideBurst();
+  G.phase=G.mode==='xr'&&!G.placed?'place':'seek';
+  renderSlots(false);setCard();progress();
+}
+function found(r){
+  r.found=true;G.found.push(r);sfx.chime();buzz(30);renderSlots(true);progress();
+  if(G.found.length===3&&!G.unlocked){G.phase='lock';setCard()}}
+function turnDial(i){
+  if(G.unlocked||G.phase==='place'||G.phase==='idle')return;
+  G.dials[i]=(G.dials[i]+1)%4;G.ang[i]+=PI/2;sfx.click();buzz(12);progress();
+  if(G.dials.every((d,k)=>d===G.sol[k])){G.unlocked=true;setTimeout(unlock,380)}}
+function unlock(){G.phase='lift';sfx.clunk();buzz([30,40,60]);G.wig=1;dialMat.emissive.setHex(0x7a5200);setCard();progress()}
+function openChest(){
+  G.opened=true;G.phase='opening';G.openT=0;G.holding=false;G.time=now()-G.t0;G.treasure=TREASURE[rnd()*TREASURE.length|0];
+  sfx.open();buzz([60,30,120]);fireBurst();setCard();
+  setTimeout(()=>{if(G.opened){G.phase='won';setCard()}},1600)}
+
+function hints(t){
+  const idle=t-G.prog;
+  if(G.phase==='seek'&&idle>20&&G.hint<1){G.hint=1;const miss=runes.filter(r=>!r.found).map(r=>SIDE_DE[r.side]);hint(`Tipp: Schau dir auch die ${miss.join(' und die ')} an, genau von vorn.`)}
+  if(G.phase==='lock'&&idle>18&&G.hint<1){G.hint=1;hint('Tipp: Ein Punkt gehört zum linken Würfel, zwei zur Mitte, drei nach rechts.')}
+  if(G.phase==='lock'&&idle>45&&G.hint<2){G.hint=2;hint(`Tipp: Der linke Würfel braucht ${['die','den','den','den'][G.sol[0]]} ${SYM_DE[G.sol[0]]}.`)}
+  if(G.phase==='lift'&&idle>6&&G.lift<.3&&G.hint<1){G.hint=1;hint('Nicht nur tippen: Finger auf der Truhe liegen lassen.')}
+}
+
+/* ---------- picking ---------- */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),tmpM=new THREE.Matrix4();
+function pick(){ray.camera=camera;return ray.intersectObject(rig,true).find(h=>h.object.isMesh&&h.object.visible)}
+function pickScreen(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return pick()}
+
+let pd=null;
+canvas.addEventListener('pointerdown',e=>{
+  if(!G.mode||G.mode==='xr')return;ac();try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+  pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false};
+  if(G.phase==='lift'&&pickScreen(e)){G.holding=true;pd.hold=true}});
+canvas.addEventListener('pointermove',e=>{
+  if(!pd)return;const dx=e.clientX-pd.lx;pd.lx=e.clientX;
+  if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>8)pd.moved=true;
+  if(!pd.hold&&pd.moved){G.userYaw+=dx*.009;G.spin=dx*.009}});
+const up=e=>{if(!pd)return;
+  if(pd.hold)G.holding=false;
+  else if(!pd.moved&&now()-pd.t<.5){G.spin=0;const h=pickScreen(e);if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)}
+  pd=null};
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',e=>{if(pd&&pd.hold)G.holding=false;pd=null});
+
+/* ---------- WebXR ---------- */
+let hitSrc=null;
+const ctrl=renderer.xr.getController(0);scene.add(ctrl);
+function xrPick(){tmpM.identity().extractRotation(ctrl.matrixWorld);ray.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);return pick()}
+ctrl.addEventListener('selectstart',()=>{if(G.mode==='xr'&&G.phase==='lift'&&xrPick())G.holding=true});
+ctrl.addEventListener('selectend',()=>{G.holding=false});
+ctrl.addEventListener('select',()=>{
+  if(G.mode!=='xr')return;
+  if(!G.placed){if(!reticle.visible)return;
+    chest.position.setFromMatrixPosition(reticle.matrix);
+    const cp=new V().setFromMatrixPosition(renderer.xr.getCamera(camera).matrixWorld);
+    G.baseYaw=Math.atan2(cp.x-chest.position.x,cp.z-chest.position.z);G.userYaw=0;
+    chest.visible=true;reticle.visible=false;G.placed=true;G.phase='seek';G.t0=now();sfx.thump();buzz(40);G.wig=1;setCard();progress();return}
+  const h=xrPick();if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)});
+$('card').addEventListener('beforexrselect',e=>e.preventDefault());
+document.querySelector('.tools').addEventListener('beforexrselect',e=>e.preventDefault());
+
+/* ---------- modes ---------- */
+let stream=null;
+function note(t){$('note').textContent=t}
+function enterPlay(){G.userYaw=.35;G.spin=0;$('start').hidden=true;$('hud').classList.add('play');resize();newGame()}
+function toStart(){
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  window.removeEventListener('deviceorientation',onOri);
+  $('cam').style.display='none';const st=$('stage');st.className='';st.style.backgroundImage='';
+  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false});
+  chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
+  lidPivot.rotation.x=0;glowL.intensity=0;glowS.material.opacity=0;hideBurst();
+  $('hud').classList.remove('play');$('start').hidden=false;resize()}
+
+async function startXR(){
+  ac();
+  try{
+    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:$('hud')}});
+    renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
+    G.mode='xr';G.placed=false;chest.visible=false;dust.visible=false;enterPlay();
+    s.addEventListener('end',()=>{hitSrc=null;renderer.xr.enabled=false;toStart()});
+    const vs=await s.requestReferenceSpace('viewer');hitSrc=await s.requestHitTestSource({space:vs});
+  }catch(e){note('AR konnte nicht starten. Probier „Mit Kamera“ oder „Ohne Kamera“.')}}
+
+async function startCam(){
+  ac();
+  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')await DeviceOrientationEvent.requestPermission()}catch(e){}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    const v=$('cam');v.srcObject=st;stream=st;await v.play();v.style.display='block';
+  }catch(e){note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder nimm ein Foto als Boden.':'Kein Kamerazugriff. Erlaube die Kamera oder spiel ohne.');if(stream)toStart();return}
+  G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
+  camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
+  window.addEventListener('deviceorientation',onOri);enterPlay()}
+function placeCam(f){f.y=0;if(f.lengthSq()<.01)f.set(0,0,-1);f.normalize();chest.position.copy(f).multiplyScalar(.95);chest.position.y=-.38;G.baseYaw=Math.atan2(-f.x,-f.z)}
+const eul=new THREE.Euler(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),zee=new V(0,0,1),d2r=THREE.MathUtils.degToRad;
+function onOri(e){
+  if(e.alpha==null||G.mode!=='cam')return;
+  eul.set(d2r(e.beta),d2r(e.alpha),-d2r(e.gamma),'YXZ');camera.quaternion.setFromEuler(eul).multiply(q1);
+  const so=d2r((screen.orientation&&screen.orientation.angle)||window.orientation||0);camera.quaternion.multiply(q0.setFromAxisAngle(zee,-so));
+  if(!G.gyro){G.gyro=true;placeCam(new V(0,0,-1).applyQuaternion(camera.quaternion))}}
+
+function start3D(url){
+  ac();G.mode='3d';chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=!url;
+  if(url){const st=$('stage');st.style.backgroundImage=`url("${url}")`;st.classList.add('photo')}
+  enterPlay()}
+
+$('b3D').onclick=()=>start3D();
+$('bCam').onclick=startCam;
+$('bXR').onclick=startXR;
+$('fPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)start3D(URL.createObjectURL(f));e.target.value=''};
+$('again').onclick=()=>{ac();newGame()};
+$('quit').onclick=()=>{const s=renderer.xr.getSession&&renderer.xr.getSession();if(s)s.end();else toStart()};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Ton aus':'Ton an'};
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('bCam').hidden=true;
+if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(ok&&!framed){$('bXR').hidden=false;$('b3D').className='ghost'}}).catch(()=>{})}
+if(framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera oder mit Foto.');
+
+/* ---------- loop ---------- */
+function resize(){
+  if(renderer.xr.isPresenting)return;
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();dealRunes();
+if(location.hash==='#debug')window.__dbg={G,turnDial};
+
+let camTy=.0;
+function frame3D(dt){
+  const hf=2*Math.atan(Math.tan(d2r(camera.fov/2))*camera.aspect);
+  const dist=Math.max(1.05,.38/Math.tan(hf/2));
+  const ty=G.mode?(camera.aspect<.8?.06:.1):(camera.aspect<.8?-.16:-.04);
+  camTy+=(ty-camTy)*Math.min(1,dt*3);
+  camera.position.set(0,dist*.42,dist);camera.lookAt(0,camTy,0)}
+
+const cw=new V();
+function look(dt,t){
+  const cam=renderer.xr.isPresenting?renderer.xr.getCamera(camera):camera;
+  cw.setFromMatrixPosition(cam.matrixWorld);chest.worldToLocal(cw);cw.y=0;cw.normalize();
+  const active=G.phase==='seek'||G.phase==='lock'||G.phase==='lift';
+  for(const r of runes){
+    const d=cw.dot(r.n),f=Math.max(0,(d-.5)/.5);r.look+=(f-r.look)*Math.min(1,dt*6);
+    if(active&&!r.found){if(d>.8){r.t+=dt;if(r.t>.45)found(r)}else r.t=0}
+    r.mesh.material.opacity=r.found?.8+.2*Math.sin(t*3+r.side):.14+.86*r.look*r.look}}
+
+let last=0;
+renderer.setAnimationLoop((ms,frame)=>{
+  const t=ms/1000,dt=Math.min(.05,last?t-last:.016);last=t;
+  if(G.mode==='xr'&&frame&&hitSrc&&!G.placed){const hs=frame.getHitTestResults(hitSrc);if(hs.length){const p=hs[0].getPose(renderer.xr.getReferenceSpace());reticle.visible=true;reticle.matrix.fromArray(p.transform.matrix)}else reticle.visible=false}
+  if(G.mode!=='xr'&&G.mode!=='cam')frame3D(dt);
+  if(!G.mode)G.userYaw+=dt*.3;
+  if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}
+  chest.rotation.y=G.baseYaw+G.userYaw;
+  dials.forEach((g,i)=>{g.rotation.x+=(G.ang[i]-g.rotation.x)*Math.min(1,dt*14)});
+  // attention wiggle
+  if(G.phase==='seek'&&t>0&&now()-G.lastWig>7&&G.found.length===0){G.lastWig=now();G.wig=1;sfx.thump()}
+  G.wig=Math.max(0,G.wig-dt*1.6);rig.rotation.z=Math.sin(t*32)*.035*G.wig;rig.position.y=Math.abs(Math.sin(t*16))*.012*G.wig;
+  // heavy lid
+  if(G.phase==='lift'){
+    G.lift=G.holding?Math.min(1,G.lift+dt*.5):Math.max(0,G.lift-dt*.7);
+    if(G.holding){G.creakT-=dt;if(G.creakT<=0){G.creakT=.26;sfx.creak();buzz(15)}if(G.prog<now()-1)G.prog=now()-1}
+    lidPivot.rotation.x=-G.lift*.26+(G.holding?Math.sin(t*38)*.012:0);
+    glowL.intensity=G.lift*.6;$('meter').firstChild.style.width=(G.lift*100)+'%';
+    if(G.lift>=1)openChest()}
+  if(G.opened){
+    G.openT+=dt;const k=Math.min(1,G.openT/.9),e=1+2.70158*(k-1)**3+1.70158*(k-1)**2;
+    lidPivot.rotation.x=-.26+(-1.95+.26)*e;glowL.intensity=Math.min(2.4,G.openT*3);glowS.material.opacity=Math.min(.7,G.openT);
+    gem.rotation.y+=dt*1.5;
+    B.forEach((b,i)=>{if(!b.on)return;
+      if(b.d>0){b.d-=dt;return}
+      b.v.y-=4.2*dt;b.p.addScaledVector(b.v,dt);b.r.addScaledVector(b.w,dt);
+      const inside=Math.abs(b.p.x)<W/2&&Math.abs(b.p.z)<D/2,fl=inside?.17:.004;
+      if(b.p.y<fl&&b.v.y<0){b.p.y=fl;b.v.y*=-.32;b.v.x*=.7;b.v.z*=.7;b.w.multiplyScalar(.5);if(Math.abs(b.v.y)<.15){b.v.set(0,0,0);b.w.set(0,0,0);b.r.x=b.r.z=0}}
+      dm.position.copy(b.p);dm.rotation.set(b.r.x,b.r.y,b.r.z);dm.updateMatrix();burst.setMatrixAt(i,dm.matrix)});
+    burst.instanceMatrix.needsUpdate=true}
+  look(dt,t);hints(now());
+  if(dust.visible)dust.rotation.y+=dt*.03;
+  sun.target.position.copy(chest.position);sun.position.copy(chest.position).add(new V(.8,1.6,1.1));
+  renderer.render(scene,camera);
+});
+}
+</script>
+</body>
+</html>
