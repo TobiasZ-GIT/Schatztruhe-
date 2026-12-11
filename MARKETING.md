@@ -7,7 +7,7 @@ Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen B
 | Datei | Wofür |
 |---|---|
 | `index.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
-| `studio.html` | Kampagnen-Baukasten: einstellen, live im Handy prüfen, Link, QR-Code oder JSON weitergeben, Demo-Funnel ansehen. |
+| `studio.html` | Kampagnen-Baukasten: Vorlage wählen, einstellen, live im Handy prüfen, Link, QR-Code oder JSON weitergeben, Demo-Funnel ansehen. |
 | `marken.html` | Verkaufsseite unter dem Produktnamen Admersive, mobil zuerst: Vorlagen-Galerie (Schatztruhe verfügbar, weitere in Arbeit), individuelle Konzepte, spielbare Demo. Kontaktknöpfe erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
 | `campaigns/*.json` | Eine Datei pro Kampagne. Aufruf mit `index.html?c=ID`. |
 | `assets/` | Schriften (lokal), Screenshots und das Vorschaubild für Social Media. |
@@ -39,7 +39,7 @@ Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen B
 
 ## Eine Kampagne einrichten
 
-1. **Einstellen:** `studio.html` öffnen und eine Vorlage wählen.
+1. **Einstellen:** `studio.html` öffnen und zuerst die Vorlage wählen (heute die Schatztruhe; `studio.html?vorlage=schatztruhe` springt direkt hinein). Danach unter „Beispiel“ eine Beispielmarke laden oder neutral beginnen.
    - Marke, Truhe, Texte, Gutschein, Verlosung, Rechtliches und Teilen ausfüllen.
    - Der Baukasten prüft die Farben mit denselben Regeln wie das Spiel und stempelt jede Prüfung: „passt“, „ersetzt“ (das Spiel weicht auf Schwarz aus), „nur Fläche“ (Zweitfarbe zu hell für Text) oder „zu wenig“. Fehlen Pflichtangaben, steht dort „fehlt“.
 2. **Abstimmen:** „Weitergeben“ erzeugt einen Link mit allen Einstellungen und einen QR-Code.

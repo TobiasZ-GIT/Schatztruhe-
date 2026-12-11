@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Admersive · Immersive Ad Experiences</title>
 <meta name="description" content="Admersive baut Augmented-Reality-Erlebnisse für Marken, im Browser und ohne App. Fertige Vorlagen wie die Schatztruhe oder ein individuelles Konzept.">
-<meta name="claude:search" content="Die Verkaufsseite von Admersive, Immersive Ad Experiences: Augmented-Reality-Erlebnisse für Marken im Browser. Mobil zuerst im Risodruck-Look, gegliedert in klar getrennte, nummerierte Bänder: Vorlagen (die Schatztruhe als erste, weitere in Arbeit), individuelle Konzepte, die Schatztruhe im Detail, Wirkung und Einsatz, Messung und Datenschutz, Pakete und Fragen. Mit Icon-Leiste am unteren Rand, Vollbild-Menü und spielbarer Demo.">
+<meta name="claude:search" content="Die Verkaufsseite von Admersive, Immersive Ad Experiences: Augmented-Reality-Erlebnisse für Marken im Browser. Mobil zuerst im Risodruck-Look, gegliedert in klar getrennte Bänder: Vorlagen (die Schatztruhe als erste, weitere in Arbeit), individuelle Konzepte, die Schatztruhe im Detail, Wirkung und Einsatz, Messung und Datenschutz, Pakete und Fragen. Mit Icon-Leiste am unteren Rand, Vollbild-Menü und spielbarer Demo.">
 <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1b20" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Admersive: Werbung, die im Raum steht">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <style>
 /* VOICE occasion: a calm, confident product site for brand and agency people, read mostly on a phone
-   IDEA a riso zine in clear chapters: each section is one full-width printed band with a big outlined number
+   IDEA a riso zine in clear chapters: each section is one full-width printed band with a small label
    PICTURE on phones the demo is one tap away; on desktop the live frame and a QR
    COLOUR house inks: bands alternate paper, grey and ink; pink for one accent per band, yellow once for the closing call
    TYPE Archivo condensed for headlines and numbers, Archivo for text, Courier Prime for labels, Gochi Hand notes
@@ -58,10 +58,7 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 :root[data-theme=dark] :is(.band,.t)::after{filter:invert(1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.band,.t)::after{filter:invert(1)}}
 .kopf{display:grid;gap:14px;margin-bottom:30px}
-.marke{display:flex;align-items:flex-end;gap:12px}
-.nr{font:850 72px/.78 var(--font);font-stretch:62%;color:transparent;-webkit-text-stroke:var(--strich) var(--ink);letter-spacing:0}
-.b-tinte .nr{-webkit-text-stroke-color:var(--paper)}
-.kicker{font:700 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding-bottom:4px;border-bottom:var(--strich) solid var(--spot-1)}
+.kicker{justify-self:start;font:700 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding-bottom:5px;border-bottom:var(--strich) solid var(--spot-1)}
 .kopf p{font-size:17px;max-width:50ch}
 .b-papier .kopf p,.b-grau .kopf p{color:var(--ink-soft)}
 
@@ -110,7 +107,6 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 #menu nav{flex:1;overflow:auto;padding:8px var(--rand) 0}
 #menu ol{list-style:none;margin:0;padding:0}
 #menu li a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--linie);text-decoration:none;font:850 clamp(30px,9vw,46px)/1 var(--font);font-stretch:72%}
-#menu li a span{font:700 13px/1 var(--mono);color:var(--ink-soft);width:22px;flex:none}
 #menu li a .i{margin-left:auto;color:var(--spot-2);width:26px;height:26px}
 .menufuss{padding:16px var(--rand) calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;border-top:var(--strich) solid var(--ink)}
 
@@ -332,13 +328,13 @@ footer a{color:var(--ink)}
 <dialog id="menu" aria-label="Menü">
   <div class="menukopf"><span class="mark"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</span><button class="rund" id="zu" type="button" aria-label="Menü schließen"><svg class="i"><use href="#i-close"/></svg></button></div>
   <nav aria-label="Menü"><ol>
-    <li><a href="#vorlagen"><span>01</span>Vorlagen<svg class="i"><use href="#i-vorlagen"/></svg></a></li>
-    <li><a href="#konzept"><span>02</span>Individuell<svg class="i"><use href="#i-stift"/></svg></a></li>
-    <li><a href="#schatztruhe"><span>03</span>Schatztruhe<svg class="i"><use href="#i-geschenk"/></svg></a></li>
-    <li><a href="#wirkung"><span>04</span>Wirkung<svg class="i"><use href="#i-tippen"/></svg></a></li>
-    <li><a href="#sicher"><span>05</span>Messung, Daten<svg class="i"><use href="#i-schild"/></svg></a></li>
-    <li><a href="#pakete"><span>06</span>Pakete<svg class="i"><use href="#i-paket"/></svg></a></li>
-    <li><a href="#faq"><span>07</span>Fragen<svg class="i"><use href="#i-frage"/></svg></a></li>
+    <li><a href="#vorlagen">Vorlagen<svg class="i"><use href="#i-vorlagen"/></svg></a></li>
+    <li><a href="#konzept">Individuell<svg class="i"><use href="#i-stift"/></svg></a></li>
+    <li><a href="#schatztruhe">Schatztruhe<svg class="i"><use href="#i-geschenk"/></svg></a></li>
+    <li><a href="#wirkung">Wirkung<svg class="i"><use href="#i-tippen"/></svg></a></li>
+    <li><a href="#sicher">Messung, Daten<svg class="i"><use href="#i-schild"/></svg></a></li>
+    <li><a href="#pakete">Pakete<svg class="i"><use href="#i-paket"/></svg></a></li>
+    <li><a href="#faq">Fragen<svg class="i"><use href="#i-frage"/></svg></a></li>
   </ol></nav>
   <div class="menufuss">
     <a class="btn haupt" href="index.html"><svg class="i"><use href="#i-play"/></svg>Schatztruhe spielen</a>
@@ -368,7 +364,7 @@ footer a{color:var(--ink)}
 
 <section class="band b-grau" id="vorlagen" data-titel="Vorlagen"><div class="wrap">
   <div class="kopf">
-    <div class="marke"><span class="nr">01</span><span class="kicker">Vorlagen</span></div>
+    <span class="kicker">Vorlagen</span>
     <h2>Fertige Erlebnisse, in Ihrem Branding.</h2>
     <p>Jede Vorlage ist ein erprobtes AR-Spiel mit Gewinn und Messung. Sie bringen Logo, Farben und Texte, der Baukasten macht daraus Ihre Kampagne.</p>
   </div>
@@ -405,7 +401,7 @@ footer a{color:var(--ink)}
 
 <section class="band b-tinte" id="konzept" data-titel="Individuell"><div class="wrap">
   <div class="kopf">
-    <div class="marke"><span class="nr">02</span><span class="kicker">Individuell</span></div>
+    <span class="kicker">Individuell</span>
     <h2>Ihr Konzept. Ihr Objekt. Ihre Mechanik.</h2>
     <p class="soft">Wenn Ihre Marke eine eigene Geschichte braucht, entwickeln wir das Erlebnis mit Ihnen von der Idee an. Auf derselben Technik: im Browser, ohne App, messbar.</p>
   </div>
@@ -432,7 +428,7 @@ footer a{color:var(--ink)}
 
 <section class="band b-papier" id="schatztruhe" data-titel="Schatztruhe"><div class="wrap">
   <div class="kopf">
-    <div class="marke"><span class="nr">03</span><span class="kicker">Vorlage 01 · Schatztruhe</span></div>
+    <span class="kicker">Vorlage · Schatztruhe</span>
     <h2>So spielt Ihre Kundschaft.</h2>
   </div>
   <div class="wisch story" id="storyWisch">
@@ -473,12 +469,12 @@ footer a{color:var(--ink)}
       <tr><td>Mehrsprachig</td><td><span class="tag next">Ausbaustufe</span></td></tr>
     </tbody></table></div></details>
   </div>
-  <div class="cta" style="margin-top:24px"><a class="btn tinte" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Im Baukasten gestalten</a></div>
+  <div class="cta" style="margin-top:24px"><a class="btn tinte" href="studio.html?vorlage=schatztruhe"><svg class="i"><use href="#i-regler"/></svg>Im Baukasten gestalten</a></div>
 </div></section>
 
 <section class="band b-grau" id="wirkung" data-titel="Wirkung"><div class="wrap">
   <div class="kopf">
-    <div class="marke"><span class="nr">04</span><span class="kicker">Wirkung</span></div>
+    <span class="kicker">Wirkung</span>
     <h2>Wer sich etwas erspielt, erinnert sich an die Marke.</h2>
   </div>
   <ul class="liste drei">
@@ -500,7 +496,7 @@ footer a{color:var(--ink)}
 
 <section class="band b-papier" id="sicher" data-titel="Messung, Daten"><div class="wrap">
   <div class="kopf">
-    <div class="marke"><span class="nr">05</span><span class="kicker">Messung und Datenschutz</span></div>
+    <span class="kicker">Messung und Datenschutz</span>
     <h2>Messbar. Und sauber.</h2>
   </div>
   <div class="zwei">
@@ -535,7 +531,7 @@ footer a{color:var(--ink)}
 
 <section class="band b-grau" id="pakete" data-titel="Pakete"><div class="wrap">
   <div class="kopf">
-    <div class="marke"><span class="nr">06</span><span class="kicker">Pakete</span></div>
+    <span class="kicker">Pakete</span>
     <h2>Drei Wege zu Ihrer Kampagne.</h2>
   </div>
   <div class="wisch" id="paketeWisch">
@@ -548,7 +544,7 @@ footer a{color:var(--ink)}
 
 <section class="band b-papier" id="faq" data-titel="Fragen"><div class="wrap">
   <div class="kopf">
-    <div class="marke"><span class="nr">07</span><span class="kicker">Fragen</span></div>
+    <span class="kicker">Fragen</span>
     <h2>Häufige Fragen.</h2>
   </div>
   <div class="faq">
@@ -621,7 +617,7 @@ new IntersectionObserver(([e])=>dock.classList.toggle('weg',e.isIntersecting||e.
 // where am I: section number and name in the top bar, current tab in the ticket
 const wo=$('wo'),ziele=[...document.querySelectorAll('.dock a[href^="#"],.bar ul a')];
 const setze=sec=>{const id=sec&&sec.dataset.titel?'#'+sec.id:'';
-  wo.innerHTML=id?`<b>${sec.querySelector('.nr').textContent}</b> · ${sec.dataset.titel}`:'';
+  wo.textContent=id?sec.dataset.titel:'';
   ziele.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setze(e.target)}),{rootMargin:'-30% 0px -65% 0px'});
 document.querySelectorAll('main .band').forEach(s=>spy.observe(s));

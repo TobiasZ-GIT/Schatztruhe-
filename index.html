@@ -51,7 +51,7 @@ a{color:inherit}
 
 /* logo: image, wordmark or the neutral placeholder stamp */
 .logo{display:inline-flex;align-items:center;min-height:36px;max-width:min(52vw,220px);font:850 22px/1 var(--display);font-stretch:var(--display-stretch);color:var(--ink)}
-.logo img{display:block;max-height:40px;max-width:100%;object-fit:contain}
+.logo img{display:block;height:40px;width:auto;max-width:min(52vw,220px);object-fit:contain;object-position:left center}
 .logo.ph{border:var(--strich) solid var(--spot-2);border-radius:3px;padding:6px 12px;font:760 14px/1 var(--font);color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);min-height:0}
 #start>.logo,#outro>.logo,#hud .logo{background:var(--paper);padding:6px 10px}
 #start>.logo.ph,#outro>.logo.ph,#hud .logo.ph{padding:6px 12px}
@@ -302,15 +302,18 @@ const DEF={id:'neutral',demo:true,
   ar:{engine:'8thwall'},
   analytics:{dataLayer:true,endpoint:''}};
 const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
-// deep merge that only accepts known keys with the same type as the default (config may come from a link)
+// deep merge that only accepts known keys with the same type as the default (config may come from a link);
+// texts are capped at 600 characters, an uploaded logo (data URL) may be longer but is never cut: cut, it would decode as a sliver
+const MAXLOGO=600000;
 function merge(a,b){const o={...a};if(!isObj(b))return o;for(const k of Object.keys(a)){if(!(k in b))continue;const v=b[k];
-  if(isObj(a[k]))o[k]=merge(a[k],v);else if(typeof v===typeof a[k])o[k]=typeof v==='string'?v.slice(0,600):v}return o}
+  if(isObj(a[k]))o[k]=merge(a[k],v);else if(typeof v===typeof a[k])o[k]=typeof v!=='string'?v:k==='logo'&&v.startsWith('data:')?(v.length<=MAXLOGO?v:''):v.slice(0,600)}return o}
 let CFG=merge(DEF,{});
 const HEX=/^#[0-9a-f]{6}$/i,col=(v,d)=>HEX.test(v||'')?v:d;
 function safeURL(u,img){u=String(u||'').trim();if(!u)return'';
   if(/^https:\/\//i.test(u)||(!img&&/^(http:\/\/|mailto:)/i.test(u)))return u;
   if(img&&/^data:image\/(png|jpe?g|webp|gif);base64,[\w+/=]+$/i.test(u))return u;
-  if(/^(\.\/)?[\w-]+(\/[\w.-]+)*$/.test(u)&&!u.includes('..'))return u;return''}
+  // relative paths; an image may also be a bare file name like logo.png, a link may not (www.marke.de is no path)
+  if((img?/^(\.\/)?[\w.-]+(\/[\w.-]+)*$/:/^(\.\/)?[\w-]+(\/[\w.-]+)*$/).test(u)&&!u.includes('..'))return u;return''}
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};

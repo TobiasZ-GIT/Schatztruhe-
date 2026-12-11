@@ -13,8 +13,8 @@ In der Truhe wartet ein Gutschein. Danach folgen die Teilnahme an einer Verlosun
 | Seite | Wofür |
 |---|---|
 | `index.html` | Das Spiel. `?c=ID` lädt `campaigns/ID.json`. |
-| `studio.html` | Kampagnen-Baukasten mit Live-Vorschau, Link, QR-Code und JSON |
-| `marken.html` | Verkaufsseite von Admersive (Immersive Ad Experiences), mobil zuerst in sieben nummerierten Abschnitten: Vorlagen, individuelle Konzepte, die Schatztruhe als erste Vorlage |
+| `studio.html` | Kampagnen-Baukasten: erst Vorlage wählen, dann Live-Vorschau, Link, QR-Code und JSON |
+| `marken.html` | Verkaufsseite von Admersive (Immersive Ad Experiences), mobil zuerst in sieben klar getrennten Abschnitten: Vorlagen, individuelle Konzepte, die Schatztruhe als erste Vorlage |
 | `vertrieb/` | Verkaufsunterlagen zum Drucken: One-Pager, Verkaufsleitfaden, Angebotsvorlage |
 
 **Spielmodi:**

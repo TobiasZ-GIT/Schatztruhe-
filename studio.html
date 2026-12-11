@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baukasten · Schatztruhe</title>
+<title>Baukasten · Admersive</title>
 <meta name="theme-color" content="#eeede7">
-<meta name="claude:search" content="Ein Kampagnen-Baukasten für das AR-Gewinnspiel Schatztruhe: Links stellt man Marke, Logo, Farben, Schrift, Holz und Metall der Truhe, Texte, Sofort-Gutschein, Verlosung, Rechtstexte und Teilen ein, rechts zeigt ein Handy die Kampagne live. Dazu Vorlagen fiktiver Beispielmarken, Kontrastprüfung, Vorschau-Link mit QR-Code, JSON-Export und ein Funnel der Demo-Spiele in diesem Browser. Ähnlich einem White-Label-Editor oder Theme-Konfigurator.">
+<meta name="claude:search" content="Der Kampagnen-Baukasten von Admersive: Zuerst wählt man eine Vorlage (heute die Schatztruhe, weitere in Arbeit, oder ein eigenes Konzept), dann stellt man links Marke, Logo, Farben, Schrift, Holz und Metall der Truhe, Texte, Sofort-Gutschein, Verlosung, Rechtstexte und Teilen ein, rechts zeigt ein Handy die Kampagne live. Dazu Vorlagen fiktiver Beispielmarken, Kontrastprüfung, Vorschau-Link mit QR-Code, JSON-Export und ein Funnel der Demo-Spiele in diesem Browser. Ähnlich einem White-Label-Editor oder Theme-Konfigurator.">
 <style>
 /* VOICE work: a brand manager's configurator, calm and exact
    IDEA a riso print desk: settings sheet on the left, the live proof on a halftone board in the middle, hand-off sheets on the right
@@ -115,6 +115,41 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
 .fr .p{text-align:right;color:var(--ink-soft);font:13px var(--mono);font-variant-numeric:tabular-nums}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,180%);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:3px;font-weight:650;box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-1);transition:transform .2s,visibility .2s;visibility:hidden;z-index:5}
 .toast.on{transform:translate(-50%,0);visibility:visible}
+/* template choice: shown before the builder opens */
+.wahl{position:fixed;inset:0;z-index:30;background:var(--paper-sunk);overflow:auto;display:grid;justify-items:center;align-content:start;padding:max(22px,5vh) max(18px,4vw) 48px}
+.wahlIn{width:min(100%,1040px);display:grid;gap:16px}
+.wahl .mark b{font:850 24px/1 var(--font);font-stretch:72%}
+.wahl .mark span{font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding-top:5px}
+.wahl h2{font:850 clamp(38px,6.4vw,66px)/.92 var(--font);font-stretch:74%;letter-spacing:-.01em;margin:14px 0 0;max-width:13ch}
+.wahlIn>p{color:var(--ink-soft);font-size:17px;margin:0;max-width:48ch}
+.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:12px}
+.karte{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);position:relative;isolation:isolate;text-decoration:none;font:15px/1.45 var(--font)}
+.karte::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:2}
+button.karte,a.karte{cursor:pointer}
+.karte:focus-visible{outline:3px solid var(--spot-2);outline-offset:3px}
+.karte.frei{box-shadow:calc(var(--versatz)*2) calc(var(--versatz)*2) 0 0 var(--spot-2);transition:transform .08s,box-shadow .08s}
+.karte.frei:active{transform:translate(3px,3px);box-shadow:1px 1px 0 0 var(--spot-2)}
+.karte .bild{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:var(--strich) solid var(--ink);background:var(--paper-sunk)}
+.karte .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.karte .raster{position:absolute;inset:0;background-image:radial-gradient(var(--ink-soft) 1.3px,transparent 1.7px);background-size:9px 9px;opacity:.5}
+.karte .raster+i{position:absolute;inset:0;display:grid;place-items:center;font:normal 850 130px/1 var(--font);font-stretch:62%;color:var(--paper);-webkit-text-stroke:var(--strich) var(--ink)}
+.karte .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.karte .txt b{font:850 30px/1 var(--font);font-stretch:74%;letter-spacing:-.01em}
+.karte .txt>span:not(.tag){color:var(--ink-soft);font-size:14px}
+.karte .los{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;font-weight:740}
+.karte.frei .los span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--spot-1);color:var(--on-spot-1);border-radius:3px}
+.karte.zu{opacity:.8}
+.karte.pink{background:var(--spot-1);color:var(--on-spot-1)}
+.karte.pink .bild{background:var(--spot-1);border-color:var(--on-spot-1)}
+.karte.pink .raster{background-image:radial-gradient(var(--on-spot-1) 1.3px,transparent 1.7px);opacity:.22}
+.karte.pink .raster+i{color:var(--spot-1);-webkit-text-stroke-color:var(--on-spot-1);font-size:110px}
+.karte.pink .txt>span:not(.tag){color:inherit}
+.karte .tag{align-self:flex-start;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 7px 4px;border:var(--fein) solid currentColor;border-radius:2px}
+.karte .tag.yes{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.karte .tag.next{color:var(--spot-2)}
+.wahl .zurueck{justify-self:start;margin-top:8px;font-weight:650;font-size:15px;padding:10px 0}
+.vorlageTag{display:inline-block;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px 3px;border:var(--fein) solid var(--spot-2);color:var(--spot-2);border-radius:2px;margin-left:8px;vertical-align:4px}
+body.waehlt{overflow:hidden}
 [hidden]{display:none!important}
 @media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding-top:14px}}
 @media(max-width:720px){.chips{gap:5px}.chips button{padding:0 8px;font-size:12.5px}.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:relative;order:-1;min-height:0}.phone{width:min(100%,300px)}.form{border-right:0;border-top:var(--strich) solid var(--ink);min-height:0}}
@@ -122,11 +157,34 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
 </style>
 </head>
 <body>
+<div id="wahl" class="wahl" role="dialog" aria-modal="true" aria-labelledby="wahlT" hidden>
+  <div class="wahlIn">
+    <div class="mark"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="0" y="0" width="22" height="22" fill="var(--spot-2)"/><rect class="ov" x="11" y="6" width="22" height="22" fill="var(--spot-1)"/></svg><b>Admersive</b><span>Baukasten</span></div>
+    <h2 id="wahlT" tabindex="-1" style="outline:0">Welche Vorlage soll es werden?</h2>
+    <p>Wählen Sie ein Erlebnis. Marke, Texte und Gewinne stellen Sie danach ein.</p>
+    <div class="karten">
+      <button type="button" class="karte frei" data-vorlage="schatztruhe">
+        <span class="bild"><img src="assets/shots/roestwerk-play.webp" alt="" width="780" height="1688"></span>
+        <span class="txt"><span class="tag yes">Verfügbar</span><b>Die Schatztruhe</b><span>Zeichen finden, Schloss einstellen, Deckel heben. Mit Gutschein, Verlosung und Foto zum Teilen.</span><span class="los"><span>Schatztruhe wählen</span></span></span>
+      </button>
+      <div class="karte zu" aria-disabled="true">
+        <span class="bild" aria-hidden="true"><span class="raster"></span><i>02</i></span>
+        <span class="txt"><span class="tag next">In Arbeit</span><b>Die nächste Vorlage</b><span>Eine neue Spielmechanik entsteht gerade. Weitere folgen.</span></span>
+      </div>
+      <a class="karte pink" href="marken.html#konzept">
+        <span class="bild" aria-hidden="true"><span class="raster"></span><i>?</i></span>
+        <span class="txt"><span class="tag">Individuell</span><b>Eigenes Konzept</b><span>Keine Vorlage passt? Dann entwickeln wir ein Erlebnis nur für Ihre Marke.</span><span class="los">Mehr dazu →</span></span>
+      </a>
+    </div>
+    <a class="zurueck" href="marken.html">← Zurück zur Übersicht</a>
+  </div>
+</div>
 <header>
   <div class="mark"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="0" y="0" width="22" height="22" fill="var(--spot-2)"/><rect class="ov" x="11" y="6" width="22" height="22" fill="var(--spot-1)"/></svg>
-    <div><h1>Baukasten Schatztruhe</h1><p>Marke einstellen, live prüfen, als Link oder Datei weitergeben.</p></div></div>
+    <div><h1>Baukasten<span class="vorlageTag">Vorlage Schatztruhe</span></h1><p>Marke einstellen, live prüfen, als Link oder Datei weitergeben.</p></div></div>
   <div class="bar">
-    <label for="preset" class="l">Vorlage</label>
+    <button type="button" id="wechseln">Vorlage wechseln</button>
+    <label for="preset" class="l">Beispiel</label>
     <select id="preset" style="width:auto">
       <option value="neutral">Neutral (Platzhalter)</option>
       <option value="roestwerk">Röstwerk Kaffee (fiktiv)</option>
@@ -146,7 +204,7 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
     <div class="f"><span class="l">Logo</span>
       <div class="logoRow"><label class="btn" for="logoFile">Datei wählen<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden></label><img id="logoPrev" alt="" hidden><button type="button" id="logoClear" hidden>Entfernen</button></div>
       <input type="url" id="brand.logo" placeholder="oder https://… (PNG mit transparentem Grund)" aria-label="Logo-Adresse">
-      <small>Eine Datei wirkt in Vorschau und JSON. Für den Teilen-Link eine Logo-Adresse nutzen.</small></div>
+      <small>Eine Datei wirkt in Vorschau und JSON. Für den Teilen-Link eine Logo-Adresse nutzen.</small><small id="logoNote" class="hint" style="color:var(--fehler)" hidden></small></div>
     <div class="f"><label for="brand.url">Website</label><input type="url" id="brand.url" placeholder="https://"></div>
     <div class="cols">
       <div class="f"><span class="l">Hauptfarbe</span><div class="colr"><input type="color" data-for="brand.color" aria-label="Hauptfarbe wählen"><input type="text" id="brand.color" maxlength="7" aria-label="Hauptfarbe als Hex-Wert"></div></div>
@@ -306,7 +364,16 @@ document.querySelectorAll('input[type=color]').forEach(c=>c.addEventListener('in
 // logo upload: scaled down to keep the campaign light
 $('logoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,480/i.width,200/i.height),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
   cfg.brand.logo=c.toDataURL('image/png');cfg.brand.placeholder=false;$('brand.logo').value='';$('logoPrev').src=cfg.brand.logo;$('logoPrev').hidden=$('logoClear').hidden=false;push()};i.src=r.result};r.readAsDataURL(f);e.target.value=''};
-$('logoClear').onclick=()=>{cfg.brand.logo='';$('brand.logo').value='';$('logoPrev').hidden=$('logoClear').hidden=true;push()};
+// a logo address only reaches the 3D plate if its server allows it (CORS); otherwise the plate shows the brand name
+let logoTest=0;
+function pruefeLogo(u){const n=$('logoNote'),id=++logoTest;n.hidden=true;if(!/^https?:/i.test(u||''))return;
+  const i=new Image();i.crossOrigin='anonymous';
+  i.onload=()=>{if(id===logoTest)n.hidden=true};
+  i.onerror=()=>{if(id!==logoTest)return;const j=new Image();j.onload=()=>{n.textContent='Der Server dieses Logos erlaubt keine Einbindung in 3D. Auf der Truhe steht dann der Markenname. Besser: Datei hochladen.';n.hidden=false};
+    j.onerror=()=>{n.textContent='Unter dieser Adresse wurde kein Bild gefunden.';n.hidden=false};j.src=u};
+  i.src=u}
+$('brand.logo').addEventListener('change',e=>pruefeLogo(e.target.value.trim()));
+$('logoClear').onclick=()=>{$('logoNote').hidden=true;cfg.brand.logo='';$('brand.logo').value='';$('logoPrev').hidden=$('logoClear').hidden=true;push()};
 
 /* hand-off: link, QR, JSON */
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -329,6 +396,14 @@ $('preset').onchange=e=>preset(e.target.value);
 const fit=()=>{const w=$('screen').clientWidth;pv.style.transform=`scale(${w/390})`};
 const ro=new ResizeObserver(fit);ro.observe($('screen'));
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ready)return;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pv.contentWindow.postMessage({type:'truhe-goto',screen:b.dataset.go},location.origin)});
+
+/* template choice before the builder; ?vorlage=schatztruhe skips it */
+const wahl=$('wahl');
+function zeigeWahl(){wahl.hidden=false;document.body.classList.add('waehlt');setTimeout(()=>$('wahlT').focus(),30)}
+function waehle(v){wahl.hidden=true;document.body.classList.remove('waehlt');const u=new URL(location.href);u.searchParams.set('vorlage',v);history.replaceState(null,'',u)}
+wahl.querySelectorAll('[data-vorlage]').forEach(b=>b.onclick=()=>waehle(b.dataset.vorlage));
+$('wechseln').onclick=zeigeWahl;
+if(new URLSearchParams(location.search).get('vorlage')!=='schatztruhe')zeigeWahl();
 
 /* funnel from the demo counters in this browser */
 const STEPS=[['view','Aufrufe'],['start','Spielstarts'],['opened','Truhe offen'],['reward_view','Gewinn gesehen'],['lead','Teilnahmen'],['share','Geteilt']];
