@@ -37,6 +37,7 @@ body{background:#260c07;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-se
 .card{align-self:center;width:100%;max-width:540px;background:var(--panel);border:1px solid #f2b63238;border-radius:16px;padding:14px 18px 16px;pointer-events:auto;box-shadow:0 10px 30px #0006}
 .card h2{font:400 26px/1.1 'Pirata One',serif;margin:0 0 4px;color:var(--gold)}
 .card p{margin:0}
+#diag{position:fixed;left:max(16px,env(safe-area-inset-left));top:120px;background:#000b;color:#9f9;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:8px;white-space:pre;pointer-events:none;display:none}
 #hint{margin-top:8px;color:#ffd98a;font-weight:700;font-size:15px;display:none}
 #meter{height:10px;border-radius:5px;background:#0006;margin-top:12px;overflow:hidden;display:none}
 #meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a1c,#ffe9a8)}
@@ -73,6 +74,7 @@ button:active,.file:active{transform:translateY(2px)}
     <div id="slots" aria-label="Gefundene Zeichen"></div>
     <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="moveB" type="button" hidden>Verschieben</button><button class="ghost" id="mute" type="button">Ton an</button></div>
   </div>
+  <div id="diag"></div>
   <div class="card" id="card" aria-live="polite">
     <h2 id="cardH">Drei Zeichen suchen</h2>
     <p id="cardP"></p>
@@ -95,7 +97,7 @@ button:active,.file:active{transform:translateY(2px)}
       </div>
     </div>
     <p id="note"></p>
-    <p class="ver">Version 3 · robuste Bodenerkennung</p>
+    <p class="ver">Version 4 · ruhige Truhe + Diagnose</p>
   </div>
 </div>
 
@@ -222,6 +224,7 @@ function fireBurst(){B.forEach(b=>{b.on=true;b.d=rnd()*.3;b.p.set((rnd()-.5)*.2,
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMaterial({opacity:.5}));ground.rotation.x=-PI/2;ground.receiveShadow=true;chest.add(ground);
 {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(W+.22,D+.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));blob.rotation.x=-PI/2;blob.position.y=.001;chest.add(blob)}
+const ghost=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W,H+.1,D).translate(0,(H+.1)/2,0)),new THREE.LineBasicMaterial({color:0xf2b632,transparent:true,opacity:.85}));ghost.visible=false;scene.add(ghost);
 const reticle=new THREE.Mesh(new THREE.RingGeometry(.13,.16,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xf2b632}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
 const dustP=new Float32Array(240*3);for(let i=0;i<240;i++){dustP[i*3]=(rnd()-.5)*2.4;dustP[i*3+1]=rnd()*1.2;dustP[i*3+2]=(rnd()-.5)*2}
 const dustG=new THREE.BufferGeometry();dustG.setAttribute('position',new THREE.BufferAttribute(dustP,3));
@@ -284,7 +287,7 @@ function turnDial(i){
   if(G.unlocked||G.moving||G.phase==='place'||G.phase==='idle')return;
   G.dials[i]=(G.dials[i]+1)%4;G.ang[i]+=PI/2;sfx.click();buzz(12);progress();
   if(G.dials.every((d,k)=>d===G.sol[k])){G.unlocked=true;setTimeout(unlock,380)}}
-function unlock(){G.phase='lift';sfx.clunk();buzz([30,40,60]);G.wig=1;dialMat.emissive.setHex(0x7a5200);setCard();progress()}
+function unlock(){G.phase='lift';sfx.clunk();buzz([30,40,60]);dialMat.emissive.setHex(0x7a5200);setCard();progress()}
 function openChest(){
   G.opened=true;G.phase='opening';G.openT=0;G.holding=false;G.time=now()-G.t0;G.treasure=TREASURE[rnd()*TREASURE.length|0];
   sfx.open();buzz([60,30,120]);fireBurst();setCard();
@@ -330,7 +333,7 @@ function toggleMove(){
   if(!G.mode||G.phase==='place')return;
   if(!G.moving){G.moving=true;G.holding=false;G.prevPos.copy(chest.position);setCard();return}
   if(G.mode==='xr'){if(hasCand){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false;setMeter(0)}
-  G.moving=false;sfx.thump();G.wig=.6;setCard();progress()}
+  G.moving=false;sfx.thump();G.appear=0;setCard();progress()}
 
 /* ---------- WebXR: robust floor placement ---------- */
 /*FLOOR*/
@@ -364,10 +367,10 @@ function xrFrame(frame,dt){
   const cp=vp.transform.position,t=now(),lost=!!vp.emulatedPosition;
   camRef=Math.max(cp.y,camRef-dt*.05); // phone height, falls slowly when crouching
   // 1. sample the floor with every ray (first result per ray = nearest surface)
-  let center=null,cPose=null,tilt=false;
+  let center=null,cPose=null,tilt=false,nh=0;
   hitSrcs.forEach((src,i)=>{const h=frame.getHitTestResults(src)[0];if(!h)return;const p=h.getPose(ref);if(!p)return;
     if(p.transform.matrix[5]<.95){if(i===0)tilt=true;return}
-    if(!lost)Floor.add(p.transform.matrix[13]);if(i===0){center=h;cPose=p}});
+    if(!lost)Floor.add(p.transform.matrix[13]);nh++;if(i===0){center=h;cPose=p}});lastHits=nh;
   Floor.decay(Math.pow(.5,dt/30));
   const fy=lost?Floor.y:Floor.solve(camRef,t);
   // 2. tracking lost: hide the chest instead of letting it slide
@@ -392,12 +395,12 @@ function placing(dt,t,cp,center,cPose,tilt,fy){
     if(!hasCand){candS.copy(cand);hasCand=true}
     const jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-dt*10));
     dwell=jump<.06?dwell+dt:Math.max(0,dwell-dt*2);
-    chest.position.copy(candS);faceViewer(cp);chest.visible=true;
+    chest.visible=false;ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
     msg=dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
     setMeter(Math.min(1,dwell/DWELL));
-    if(dwell>=DWELL||G.drop){drop(center,cPose,false);return}}
+    if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);drop(center,cPose,false);return}}
   else{
-    hasCand=false;dwell=0;chest.visible=false;setMeter(0);
+    hasCand=false;dwell=0;chest.visible=false;ghost.visible=false;setMeter(0);
     if(G.drop&&cPose&&!tilt){ // escape hatch: second tap forces placement on a horizontal surface
       if(t-forceT<2.5){const q=cPose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(cp);drop(center,cPose,true);return}
       forceT=t}
@@ -410,17 +413,17 @@ function drop(hit,pose,forced){
   const tok=++G.anchorTok,q=pose.transform.position;
   anchorOff.set(chest.position.x-q.x,chest.position.y-q.y,chest.position.z-q.z);
   if(hit&&hit.createAnchor)hit.createAnchor().then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{});
-  G.moving=false;G.placed=true;chest.visible=true;reticle.visible=false;sfx.thump();buzz(40);G.wig=1;
+  G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
   if(G.phase==='place'){G.phase='seek';G.t0=now()}
   setCard();progress()}
 
 // After placement: follow the anchor (it moves with ARCore's refined floor), smoothed.
 // Small jitter is ignored, big jumps (relocalisation) are taken at once.
 function holdInPlace(frame,ref,dt,fy){
-  reticle.visible=false;chest.visible=true;
+  reticle.visible=false;ghost.visible=false;chest.visible=true;
   if(anchor&&frame.trackedAnchors&&frame.trackedAnchors.has(anchor)){
     const ap=frame.getPose(anchor.anchorSpace,ref);if(!ap)return;const q=ap.transform.position;
-    tgt.set(q.x,q.y,q.z).add(anchorOff);const d=tgt.distanceTo(chest.position);
+    tgt.set(q.x,q.y,q.z).add(anchorOff);const d=tgt.distanceTo(chest.position);lastAnchorErr=d;
     if(d>.25)chest.position.copy(tgt);else if(d>.004)chest.position.lerp(tgt,1-Math.exp(-dt*8))}
   else if(!anchor&&fy!=null&&Floor.stable&&!G.forced){const e=fy-chest.position.y;if(Math.abs(e)<.08)chest.position.y+=e*(1-Math.exp(-dt*2))}}
 const ctrl=renderer.xr.getController(0);scene.add(ctrl);
@@ -434,6 +437,19 @@ ctrl.addEventListener('select',()=>{
 $('card').addEventListener('beforexrselect',e=>e.preventDefault());
 document.querySelector('.tools').addEventListener('beforexrselect',e=>e.preventDefault());
 
+
+// Diagnose (#diag): live readings so a test on a real phone gives numbers, not impressions
+let lastHits=0,lastAnchorErr=null;
+function diag(){
+  const L=[`Modus      ${G.mode||'-'}   Phase ${G.phase}${G.moving?' (platzieren)':''}`,`FPS        ${fps.toFixed(0)}`];
+  if(G.mode==='xr'){
+    L.push(`Tracking   ${lostT>0?'VERLOREN':'ok'}`,`Strahlen   ${lastHits}/${hitSrcs.length} treffen waagerecht`,
+      `Boden      ${Floor.y==null?'noch unbekannt':(camRef-Floor.y).toFixed(2)+' m unter Handy'}${Floor.stable?' stabil':''}`,
+      `Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`,`Features   ${G.feat||'-'}`,
+      `Anker      ${!G.placed?'-':anchor?'aktiv':(G.feat||'').includes('anchors')?'wird erstellt':'nicht unterstützt'}`,
+      `Truhe-Anker ${lastAnchorErr==null?'-':(lastAnchorErr*1000).toFixed(0)+' mm'}`)}
+  $('diag').textContent=L.join('\n')}
+
 /* ---------- modes ---------- */
 let stream=null;
 function note(t){$('note').textContent=t}
@@ -441,6 +457,7 @@ function enterPlay(){G.userYaw=.35;G.spin=0;$('start').hidden=true;$('hud').clas
 function toStart(){
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   window.removeEventListener('deviceorientation',onOri);
+  ghost.visible=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   $('cam').style.display='none';const st=$('stage');st.className='';st.style.backgroundImage='';
   if(anchor){try{anchor.delete()}catch(e){}anchor=null}Floor.reset();hasCand=false;dwell=0;
   Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false});
@@ -453,6 +470,9 @@ async function startXR(){
   try{
     const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors'],domOverlay:{root:$('hud')}});
     renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
+    G.feat=s.enabledFeatures?[...s.enabledFeatures].join(', '):'unbekannt';
+    // lighter shadows in AR: phones must hold 60 fps or the chest seems to lag behind the camera image
+    renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
     G.mode='xr';G.placed=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
     s.addEventListener('end',()=>{hitSrcs.forEach(h=>{try{h.cancel()}catch(e){}});hitSrcs=[];renderer.xr.enabled=false;toStart()});
     // five rays (centre + a cross) sample the floor five times faster than one
@@ -521,18 +541,19 @@ function look(dt,t){
     if(active&&!G.moving&&!r.found){if(d>.8){r.t+=dt;if(r.t>.45)found(r)}else r.t=0}
     r.mesh.material.opacity=r.found?.8+.2*Math.sin(t*3+r.side):.14+.86*r.look*r.look}}
 
-let last=0;
+let last=0,fps=60,diagT=0;const DIAG=location.hash==='#diag';if(DIAG)$('diag').style.display='block';
 renderer.setAnimationLoop((ms,frame)=>{
-  const t=ms/1000,dt=Math.min(.05,last?t-last:.016);last=t;
+  const t=ms/1000,raw=last?t-last:.016,dt=Math.min(.05,raw);last=t;fps=fps*.95+(raw>0?1/raw:60)*.05;
   if(G.mode==='xr'&&frame)xrFrame(frame,dt);
   if(G.mode!=='xr'&&G.mode!=='cam')frame3D(dt);
   if(!G.mode)G.userYaw+=dt*.3;
   if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}
   chest.rotation.y=G.baseYaw+G.userYaw;
   dials.forEach((g,i)=>{g.rotation.x+=(G.ang[i]-g.rotation.x)*Math.min(1,dt*14)});
-  // attention wiggle
-  if(G.phase==='seek'&&t>0&&now()-G.lastWig>7&&G.found.length===0){G.lastWig=now();G.wig=1;sfx.thump()}
-  G.wig=Math.max(0,G.wig-dt*1.6);rig.rotation.z=Math.sin(t*32)*.035*G.wig;rig.position.y=Math.abs(Math.sin(t*16))*.012*G.wig;
+  // attention: only the lid rattles. The chest body never moves by itself (in AR that would look like a tracking error)
+  if(G.phase==='seek'&&!G.moving&&now()-G.lastWig>7&&G.found.length===0){G.lastWig=now();G.wig=1;sfx.creak();setTimeout(sfx.creak,150)}
+  G.wig=Math.max(0,G.wig-dt*1.6);if((G.phase==='seek'||G.phase==='lock')&&!G.opened)lidPivot.rotation.x=-Math.abs(Math.sin(t*26))*.07*G.wig;
+  G.appear=Math.min(1,(G.appear??1)+dt/.3);rig.scale.setScalar(.82+.18*(1-(1-G.appear)**3));
   // heavy lid
   if(G.phase==='lift'&&!G.moving){
     G.lift=G.holding?Math.min(1,G.lift+dt*.5):Math.max(0,G.lift-dt*.7);
@@ -554,6 +575,7 @@ renderer.setAnimationLoop((ms,frame)=>{
   look(dt,t);hints(now());
   if(dust.visible)dust.rotation.y+=dt*.03;
   sun.target.position.copy(chest.position);sun.position.copy(chest.position).add(new V(.8,1.6,1.1));
+  if(DIAG&&(diagT-=dt)<=0){diagT=.25;diag()}
   renderer.render(scene,camera);
 });
 }

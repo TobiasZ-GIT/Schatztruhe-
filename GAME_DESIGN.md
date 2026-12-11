@@ -65,6 +65,12 @@ Auf echten Geräten ist das noch ungetestet.
 
 **Grenzen, die kein Code löst:** ARCore braucht Licht und Struktur. Auf einfarbigen Fliesen, glänzendem Boden oder im Dunkeln dauert die Erkennung länger.
 
+**Version 4:**
+- Die Truhe bewegt sich nie mehr von selbst. Das Aufmerksamkeits-Wackeln rüttelt jetzt nur den Deckel, denn ein hüpfender Körper sah in AR aus wie ein Tracking-Fehler.
+- Beim Platzieren folgt nur ein goldener Umriss dem Blick. Die Truhe erscheint erst beim Abstellen.
+- Leichtere Schatten in AR, damit die Bildrate stabil bleibt.
+- Diagnose-Anzeige mit `#diag`: Bildrate, Tracking-Status, Bodenmessung, Anker-Status und Abweichung.
+
 **Verschieben:** Funktioniert jederzeit über den Button, ohne dass der Spielstand verloren geht. In AR wird das gleiche System wie beim ersten Abstellen genutzt.
 
 **Kamera-Modus (iPhone):** Ohne AR-Tracking gibt es keine Bodenerkennung. Der Boden wird geschätzt (Handy ca. 1,30 m hoch) und die Truhe lässt sich per Finger verschieben. Beim Herumgehen bleibt sie aber nicht verankert. Das ist eine technische Grenze von Safari.
