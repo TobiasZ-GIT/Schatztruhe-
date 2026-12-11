@@ -8,7 +8,7 @@ Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen B
 |---|---|
 | `index.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
 | `studio.html` | Kampagnen-Baukasten: einstellen, live im Handy prüfen, Link, QR-Code oder JSON weitergeben, Demo-Funnel ansehen. |
-| `marken.html` | Pitch-Seite für Marken und Agenturen, mit spielbarer Live-Demo. |
+| `marken.html` | Verkaufsseite unter dem Produktnamen Admersive, mobil zuerst: Vorlagen-Galerie (Schatztruhe verfügbar, weitere in Arbeit), individuelle Konzepte, spielbare Demo. Kontaktknöpfe erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
 | `campaigns/*.json` | Eine Datei pro Kampagne. Aufruf mit `index.html?c=ID`. |
 | `assets/` | Schriften (lokal), Screenshots und das Vorschaubild für Social Media. |
 | `external/` | three.js, AR-Engine und QR-Code-Bibliothek, jeweils mit Lizenztext. |
