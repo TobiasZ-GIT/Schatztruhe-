@@ -21,11 +21,11 @@
   },
   "copy": {
     "title": "Bereit für den Start?",
-    "intro": "Drei Zeichen, ein Schloss, eine Truhe. Wer sie öffnet, läuft mit einem Rabatt nach Hause.",
-    "winTitle": "Ziel erreicht!",
-    "winText": "Starke Zeit. Dein Gewinn:",
-    "outroTitle": "Danke fürs Mitlaufen.",
-    "outroText": "Wir sehen uns an der Startlinie.",
+    "intro": "An der Truhe sind drei Zeichen versteckt. Finde sie und stell das Schloss ein. In der Truhe liegt ein Rabatt auf Laufschuhe.",
+    "winTitle": "Die Truhe ist offen!",
+    "winText": "Darin lag dein Rabatt:",
+    "outroTitle": "Danke fürs Mitspielen.",
+    "outroText": "Bis zum nächsten Lauf.",
     "ctaText": "Zum Shop"
   },
   "reward": {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Die Schatztruhe AR</title>
-<meta name="claude:search" content="Ein Augmented-Reality-Gewinnspiel als White-Label-Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, knackt das Würfelschloss und öffnet den Deckel. Darin wartet ein Sofort-Gutschein mit Code, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen, ein Foto mit Markenrahmen zum Teilen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
+<title>Die Schatztruhe</title>
+<meta name="claude:search" content="Ein AR-Werbespiel als Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, stellt das Würfelschloss ein und öffnet den Deckel. Darin liegt ein Gutschein mit Code, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen, ein Foto mit Markenrahmen zum Teilen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
 <meta name="theme-color" content="#eeede7">
 <style>
 /* VOICE occasion: a two-minute brand moment that ends with a prize; friendly, clear, never loud
@@ -55,6 +55,7 @@ a{color:inherit}
 .logo.ph{border:var(--strich) solid var(--spot-2);border-radius:3px;padding:6px 12px;font:760 14px/1 var(--font);color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);min-height:0}
 #start>.logo,#outro>.logo,#hud .logo{background:var(--paper);padding:6px 10px}
 #start>.logo.ph,#outro>.logo.ph,#hud .logo.ph{padding:6px 12px}
+.logo .fake{flex:none;margin-left:10px;border:var(--strich) solid var(--spot-2);border-radius:3px;padding:4px 8px;font:760 14px/1 var(--font);font-stretch:100%;color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);white-space:nowrap}
 
 /* in-game HUD */
 #hud{position:fixed;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -100,7 +101,7 @@ button:disabled{background:var(--paper-sunk);color:var(--ink-soft);box-shadow:no
 .screen>.logo{align-self:flex-start}
 .screen>.panel{width:100%;max-width:520px;align-self:center;background:var(--paper);padding:22px 22px 18px}
 .screen h1{position:relative;isolation:isolate;font:850 clamp(40px,12vw,62px)/.92 var(--display);font-stretch:var(--display-stretch);letter-spacing:-.01em;margin:0;color:var(--ink)}
-.screen h1::before{content:attr(data-text);position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
+.screen h1::before{content:attr(data-text);content:attr(data-text) / "";position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
 [data-hand="0"] .screen h1::before{content:none}
 .screen .lead{margin:12px 0 16px;max-width:44ch;color:var(--ink)}
 .prize{display:grid;gap:2px;padding:12px 16px 14px;margin:0 0 18px;background:var(--spot-3);color:var(--on-spot-3)}
@@ -169,7 +170,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
   <div class="top">
     <div class="logo" data-logo></div>
     <div id="slots" aria-label="Gefundene Zeichen"></div>
-    <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="moveB" type="button" hidden>Verschieben</button><button class="ghost" id="mute" type="button">Ton an</button></div>
+    <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="moveB" type="button" hidden>Verschieben</button><button class="ghost" id="mute" type="button" aria-pressed="true">Ton</button></div>
   </div>
   <div id="diag"></div>
   <div class="card grain" id="card" aria-live="polite">
@@ -193,16 +194,16 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <div class="btns">
       <button class="primary" id="b8w" type="button">In AR spielen</button>
       <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
-      <span class="hand" id="handNote"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>geht auch ohne Kamera</span>
+      <span class="hand" id="handNote"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>klappt auch am Laptop</span>
       <div class="row">
-        <button class="ghost" id="bXR" type="button" hidden>ARCore (Android)</button>
-        <button class="ghost" id="bCam" type="button" hidden>Mit Kamera</button>
-        <label class="file ghost" id="photoL"><input type="file" id="fPhoto" accept="image/*">Foto als Boden</label>
+        <button class="ghost" id="bXR" type="button" hidden>Mit ARCore spielen</button>
+        <button class="ghost" id="bCam" type="button" hidden>Mit Kamera spielen</button>
+        <label class="file ghost" id="photoL"><input type="file" id="fPhoto" accept="image/*">Foto wählen</label>
       </div>
     </div>
-    <p id="note"></p>
+    <p id="note" role="status"></p>
     <p class="legal" id="legal"></p>
-    <p class="ver">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 9</span></p>
+    <p class="ver">Admersive · Immersive Ad Experience<br>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 9</span></p>
   </div>
 </section>
 
@@ -212,7 +213,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <h1 id="outroH" data-text="Danke fürs Mitspielen.">Danke fürs Mitspielen.</h1>
     <p class="lead" id="outroP"></p>
     <div class="btns">
-      <a class="primary btn" id="outroCta" target="_blank" rel="noopener">Zur Marke</a>
+      <a class="primary btn" id="outroCta" target="_blank" rel="noopener">Zu Musterfirma</a>
       <button class="ghost" id="outroAgain" type="button">Zurück zum Start</button>
     </div>
     <p class="legal" id="legal2"></p>
@@ -222,18 +223,18 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
 <div class="sheet" id="win" hidden><div class="in grain">
   <div class="sh"><h2 id="winH">Die Truhe ist offen!</h2><button class="peek" id="peekB" type="button">Truhe ansehen</button></div>
   <p id="winP"></p>
-  <div class="ticket" id="ticket"><div class="tp"><div class="tk">Dein Sofort-Gewinn</div><div class="tt" id="rwT"></div><div class="ts" id="rwS"></div></div><div class="code" id="codeRow"><span id="rwCode"></span><button type="button" id="copyB">Kopieren</button></div></div>
+  <div class="ticket" id="ticket"><div class="tp"><div class="tk">Dein Gutschein</div><div class="tt" id="rwT"></div><div class="ts" id="rwS"></div></div><div class="code" id="codeRow"><span id="rwCode"></span><button type="button" id="copyB">Kopieren</button></div></div>
   <div class="btns">
-    <button class="primary" id="enterB" type="button">Am Gewinnspiel teilnehmen</button>
+    <button class="primary" id="enterB" type="button">An Verlosung teilnehmen</button>
     <a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Code einlösen</a>
-    <div class="row"><button class="ghost" id="snapB" type="button">Foto mit Truhe</button><button class="ghost" id="shareB" type="button">Teilen</button></div>
-    <div class="row"><button class="link" id="againB" type="button">Nochmal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
+    <div class="row"><button class="ghost" id="snapB" type="button">Foto mit Truhe</button><button class="ghost" id="shareB" type="button">Link teilen</button></div>
+    <div class="row"><button class="link" id="againB" type="button">Noch mal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
   </div>
 </div></div>
 
 <div class="sheet" id="form" hidden><div class="in grain">
   <form id="entry" novalidate>
-    <h2>Am Gewinnspiel teilnehmen</h2>
+    <h2>An der Verlosung teilnehmen</h2>
     <p id="formP"></p>
     <label for="fName">Vorname</label><input type="text" id="fName" autocomplete="given-name" maxlength="60" required>
     <label for="fMail">E-Mail-Adresse</label><input type="email" id="fMail" autocomplete="email" maxlength="120" required>
@@ -251,21 +252,21 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
   <h2 id="thxH">Du bist dabei.</h2>
   <p id="thxP"></p>
   <div class="btns">
-    <div class="row"><button class="primary" id="snapB2" type="button">Foto mit Truhe</button><button class="ghost" id="shareB2" type="button">Teilen</button></div>
-    <a class="ghost btn" id="ctaB2" target="_blank" rel="noopener">Zur Marke</a>
-    <div class="row"><button class="link" id="againB2" type="button">Nochmal spielen</button><button class="link" id="endB2" type="button">Beenden</button></div>
+    <div class="row"><button class="primary" id="snapB2" type="button">Foto mit Truhe</button><button class="ghost" id="shareB2" type="button">Link teilen</button></div>
+    <a class="ghost btn" id="ctaB2" target="_blank" rel="noopener">Zu Musterfirma</a>
+    <div class="row"><button class="link" id="againB2" type="button">Noch mal spielen</button><button class="link" id="endB2" type="button">Beenden</button></div>
   </div>
 </div></div>
 
 <div class="sheet" id="photo" hidden><div class="in grain">
   <img id="shot" alt="Foto mit der geöffneten Truhe">
-  <div class="row"><button class="primary" id="shotShare" type="button">Teilen</button><a class="ghost btn" id="shotSave" download="schatztruhe.jpg">Speichern</a></div>
+  <div class="row"><button class="primary" id="shotShare" type="button">Foto teilen</button><a class="ghost btn" id="shotSave" download="schatztruhe.jpg">Speichern</a></div>
   <div class="btns"><button class="link" id="shotClose" type="button">Schließen</button></div>
 </div></div>
 
 <div class="sheet" id="exit" hidden><div class="in grain">
   <h2>Spiel beenden?</h2>
-  <p>Kamera und AR werden ausgeschaltet. Dein Fortschritt in dieser Runde geht verloren.</p>
+  <p id="exitP">Dein Fortschritt in dieser Runde geht verloren.</p>
   <div class="row"><button class="ghost" id="exitNo" type="button">Weiterspielen</button><button class="primary" id="exitYes" type="button">Beenden</button></div>
 </div></div>
 
@@ -292,9 +293,9 @@ const PREVIEW=new URLSearchParams(location.search).has('preview');
 /* ---------- campaign config: everything a brand changes lives here ---------- */
 const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
 const DEF={id:'neutral',demo:true,
-  brand:{name:'Ihre Marke',placeholder:true,logo:'',url:'',color:'#ff48b0',color2:'#3255a4',bg:'#eeede7',ink:'#1f1d1b',font:'Archivo',display:'Archivo',hand:1},
+  brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#ff48b0',color2:'#3255a4',bg:'#eeede7',ink:'#1f1d1b',font:'Archivo',display:'Archivo',hand:1},
   chest:{wood:'eiche',metal:'gold',emblem:true},
-  copy:{title:'Die Schatztruhe',intro:'An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zur Marke'},
+  copy:{title:'Die Schatztruhe',intro:'An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
   reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'TRUHE10',ctaText:'Code einlösen',ctaUrl:''},
   draw:{enabled:true,prize:'ein Wochenende für zwei',text:'Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.',end:'2027-06-30',minAge:18,newsletter:true,newsletterText:'Ja, {brand} darf mir per E-Mail Angebote und Neuigkeiten schicken. Abmeldung jederzeit möglich.',endpoint:''},
   legal:{organizer:'',terms:'',privacy:'',imprint:''},
@@ -473,9 +474,9 @@ function setCard(){
   let P={place:['Platz auf dem Boden suchen',G.mode==='8w'?'Halte das Handy auf Brusthöhe und zeig auf eine freie Stelle am Boden. Halte kurz still oder tippe, dann steht die Truhe dort fest.':'Zeig auf den Fußboden und schwenk das Handy langsam hin und her. Sobald der Boden sicher erkannt ist, stellt sich die Truhe von selbst ab.'],
     seek:['Drei Zeichen suchen',move()+'. An drei Seiten glimmen Zeichen, aber nur, wenn du direkt draufschaust.'],
     lock:['Das Schloss einstellen','Tippe auf die Würfel am Schloss, bis jeder das richtige Zeichen zeigt. Achte auf die Punkte.'],
-    lift:['Klick! Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
-    opening:['Der Deckel gibt nach!',''],
-    won:[CFG.copy.winTitle,`Die Truhe ist offen. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
+    lift:['Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
+    opening:['Der Deckel geht auf.',''],
+    won:[fill(CFG.copy.winTitle),`Die Truhe ist offen. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
   if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'||G.mode==='8w'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
@@ -623,7 +624,7 @@ function placing(dt,t,cp,center,cPose,tilt,fy,sure){
     else if(q.y>fy+.06)msg='Das ist nicht der Boden, sondern höher (Tisch, Sofa?). Zeig auf den Fußboden.';
     else if(d<.6)msg='Zu nah. Zeig etwas weiter vor dich auf den Boden.';
     else if(d>3.2)msg='Zu weit weg. Zeig näher vor dich auf den Boden.';
-    else if(!Floor.stable)msg='Boden wird vermessen … gleich geschafft.';
+    else if(!Floor.stable)msg='Boden wird vermessen … fast fertig.';
     else{ok=true;cand.set(q.x,fy,q.z)}
     reticle.visible=true;reticle.matrix.fromArray(cPose.transform.matrix);if(ok)reticle.matrix.elements[13]=fy;
     reticle.material.color.setHex(ok?0xf2b632:0x8a807a)}
@@ -640,7 +641,7 @@ function placing(dt,t,cp,center,cPose,tilt,fy,sure){
     if(G.drop&&cPose&&!tilt){ // escape hatch: second tap forces placement on a horizontal surface
       if(t-forceT<2.5){const q=cPose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(cp);drop(center,cPose,true);return}
       forceT=t}
-    if(t-forceT<2.5)msg='Kein sicherer Boden. Nochmal tippen, um die Truhe trotzdem hier abzustellen.'}
+    if(t-forceT<2.5)msg='Kein sicherer Boden. Noch mal tippen, um die Truhe trotzdem hier abzustellen.'}
   G.drop=false;setStatus(msg);manualUI()}
 
 function drop(hit,pose,forced){
@@ -739,7 +740,7 @@ async function start8w(){
   for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&typeof E.requestPermission==='function')asks.push(E.requestPermission().catch(()=>'denied'));
   note('AR-Engine wird geladen (ca. 6 MB, nur beim ersten Mal) …');$('b8w').disabled=true;
   let X;
-  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('b8w').disabled=false;$('bCam').hidden=false;note('Die AR-Engine konnte nicht geladen werden. Prüf die Verbindung oder spiel „Mit Kamera“ bzw. ohne Kamera.');return}
+  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('b8w').disabled=false;$('bCam').hidden=false;note('Die AR-Engine konnte nicht geladen werden. Prüf die Verbindung. Du kannst auch mit Kamera oder ohne Kamera spielen.');return}
   $('b8w').disabled=false;note('');
   const cv=document.createElement('canvas');cv.id='xr8';$('stage').appendChild(cv);sizeXR(cv);$('stage').classList.add('live');
   renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
@@ -754,7 +755,7 @@ async function start8w(){
       c8.position.set(0,CAM_H8,0);X.XrController.updateCameraProjectionMatrix({origin:c8.position,facing:c8.quaternion});
       scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
     onUpdate:()=>{tick(performance.now()/1000,null)},
-    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);setTimeout(toStart,0);$('bCam').hidden=false;note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Spiel „Mit Kamera“ oder ohne Kamera.':'Die AR-Engine ist abgestürzt ('+m.slice(0,80)+'). Versuch es nochmal oder spiel ohne Kamera.')},
+    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);setTimeout(toStart,0);$('bCam').hidden=false;note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Spiel mit Kamera oder ohne Kamera.':'AR ist ausgefallen. Lade die Seite neu oder spiel ohne Kamera.')},
     onCameraStatusChange:st=>{const status=st.status;if(status==='failed'){console.warn('XR8 camera',JSON.stringify(st));}if(status==='failed'){note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen.');setTimeout(toStart,0)}},
     listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
   X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
@@ -821,7 +822,7 @@ async function startXR(){
     // five rays (centre + a cross) sample the floor five times faster than one
     const vs=await s.requestReferenceSpace('viewer');
     for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
-  }catch(e){note('AR konnte nicht starten. Probier „Mit Kamera“ oder „Ohne Kamera“.')}}
+  }catch(e){note('AR konnte nicht starten. Spiel ohne Kamera oder wähl ein Foto als Boden.')}}
 
 async function startCam(){
   ac();
@@ -856,7 +857,7 @@ $('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.fl
 $('lowerB').onclick=()=>{G.manualY-=.05};
 $('higherB').onclick=()=>{G.manualY+=.05};
 $('moveB').onclick=()=>{ac();toggleMove()};
-$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Ton aus':'Ton an'};
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(!muted))};
 
 /* ---------- loop ---------- */
 function resize(){
@@ -932,8 +933,10 @@ function tick(t,frame){
 const STAT='truhe-stats:';
 function track(ev,props={}){
   const data={event:'truhe_'+ev,campaign:CFG.id,...props};
-  try{if(CFG.analytics.dataLayer)(window.dataLayer=window.dataLayer||[]).push(data)}catch(e){}
-  const ep=safeURL(CFG.analytics.endpoint);if(/^https:/.test(ep)){try{navigator.sendBeacon(ep,JSON.stringify({...data,t:Date.now()}))}catch(e){}}
+  // demo mode sends nothing out; the local counter and the studio message below still run
+  if(!CFG.demo){
+    try{if(CFG.analytics.dataLayer)(window.dataLayer=window.dataLayer||[]).push(data)}catch(e){}
+    const ep=safeURL(CFG.analytics.endpoint);if(/^https:/.test(ep)){try{navigator.sendBeacon(ep,JSON.stringify({...data,t:Date.now()}))}catch(e){}}}
   if(CFG.demo){try{const k=STAT+CFG.id,o=JSON.parse(localStorage.getItem(k)||'{}');o[ev]=(o[ev]||0)+1;localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
   if(framed){try{parent.postMessage({type:'truhe-event',ev,props},location.origin)}catch(e){}}}
 
@@ -942,7 +945,8 @@ function renderLogo(el){
   const b=CFG.brand,u=safeURL(b.logo,true);el.textContent='';el.className='logo';
   if(u){const i=new Image();i.alt=b.name;i.src=u;el.append(i)}
   else if(b.placeholder){el.classList.add('ph');el.append('Ihr Logo')}
-  else el.textContent=b.name}
+  else el.textContent=b.name;
+  if(CFG.demo&&!b.placeholder){const f=document.createElement('span');f.className='fake';f.textContent='fiktive Marke';el.append(f)}}
 function loadLogo(){
   const u=safeURL(CFG.brand.logo,true);if(u===logoFor)return;logoFor=u;logoImg=null;drawEmblem();if(!u)return;
   const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{if(logoFor===u){logoImg=i;drawEmblem()}};i.src=u}
@@ -981,7 +985,7 @@ function updateModes(){
   const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),e=CFG.ar.engine,live=!framed;
   const w8=live&&gum&&e==='8thwall',xr=live&&xrOK&&(e==='8thwall'||e==='webxr'),cam=live&&gum&&e==='none';
   $('b8w').hidden=!w8;$('bXR').hidden=!xr;$('bCam').hidden=!cam;
-  $('bXR').className=e==='webxr'?'primary':'ghost';$('bXR').textContent=e==='webxr'?'In AR spielen':'ARCore (Android)';
+  $('bXR').className=e==='webxr'?'primary':'ghost';$('bXR').textContent=e==='webxr'?'In AR spielen':'Mit ARCore spielen';
   $('b3D').className=w8||(xr&&e==='webxr')?'ghost':'primary'}
 
 function applyCfg(){
@@ -998,13 +1002,15 @@ function applyCfg(){
   for(const k in vars)st.setProperty(k,vars[k]);
   R.dataset.theme=dark?'dark':'light';R.dataset.hand=String(Math.max(0,Math.min(2,Math.round(+b.hand||0))));
   document.querySelector('meta[name=theme-color]').content=paper;
-  document.title=`${CFG.copy.title} · ${b.name}`;
+  const title=fill(CFG.copy.title);
+  document.title=`${title} · ${b.name}`;
   document.querySelectorAll('[data-logo]').forEach(renderLogo);
-  $('title').textContent=CFG.copy.title;$('title').dataset.text=CFG.copy.title;$('intro').textContent=fill(CFG.copy.intro);
-  const r=CFG.reward,d=CFG.draw,pb=$('prizeBox');
+  $('title').textContent=title;$('title').dataset.text=title;$('intro').textContent=fill(CFG.copy.intro);
+  const r=CFG.reward,d=CFG.draw,pb=$('prizeBox'),pk=pb.querySelector('.pk');
   pb.hidden=!d.enabled&&!r.enabled;
-  if(d.enabled){pb.querySelector('.pk').textContent=drawOpen()?'Zu gewinnen':'Gewinnspiel beendet';$('prizeT').textContent=d.prize.charAt(0).toUpperCase()+d.prize.slice(1);$('prizeS').textContent=r.enabled?`Sofort für alle, die die Truhe öffnen: ${r.title}`:''}
-  else if(r.enabled){pb.querySelector('.pk').textContent='In der Truhe wartet';$('prizeT').textContent=r.title;$('prizeS').textContent=r.text}
+  if(d.enabled&&drawOpen()){pk.textContent='Zu gewinnen';$('prizeT').textContent=d.prize.charAt(0).toUpperCase()+d.prize.slice(1);$('prizeS').textContent=r.enabled?`Sofort für alle, die die Truhe öffnen: ${fill(r.title)}`:''}
+  else if(r.enabled){pk.textContent='In der Truhe liegt';$('prizeT').textContent=fill(r.title);$('prizeS').textContent=d.enabled?'Die Verlosung ist vorbei. Der Gutschein in der Truhe gilt weiter.':fill(r.text)}
+  else{pk.textContent='';$('prizeT').textContent='Die Verlosung ist vorbei.';$('prizeS').textContent=''}
   const L=CFG.legal,legal=[];
   if(d.enabled){if(endDate())legal.push(`Teilnahme bis ${endText()}`);if(d.minAge)legal.push(`ab ${d.minAge} Jahren`);legal.push('Teilnahme kostenlos')}
   if(L.organizer)legal.push(`Veranstalter: ${L.organizer}`);
@@ -1012,8 +1018,9 @@ function applyCfg(){
   if(safeURL(L.privacy))legal.push({t:'Datenschutz',url:L.privacy});
   if(safeURL(L.imprint))legal.push({t:'Impressum',url:L.imprint});
   linkLine($('legal'),legal);linkLine($('legal2'),legal.filter(p=>typeof p==='string'?p.startsWith('Veranstalter'):p.t!=='Teilnahmebedingungen'));
-  $('outroH').textContent=CFG.copy.outroTitle;$('outroH').dataset.text=CFG.copy.outroTitle;
-  const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=CFG.copy.ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=CFG.copy.ctaText;
+  const outroTitle=fill(CFG.copy.outroTitle),ctaText=fill(CFG.copy.ctaText);
+  $('outroH').textContent=outroTitle;$('outroH').dataset.text=outroTitle;
+  const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=ctaText;
   if(!PREVIEW&&framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera oder mit Foto.');
   if(PREVIEW)note('');
   updateModes();restyleChest();loadLogo();
@@ -1025,9 +1032,9 @@ function showSheet(id){SHEETS.forEach(k=>{$(k).hidden=k!==id});document.body.cla
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 function showWin(){
   const r=CFG.reward,d=CFG.draw;
-  $('winH').textContent=CFG.copy.winTitle;$('winP').textContent=`${fill(CFG.copy.winText)}`+(r.enabled?'':` (${fmt(G.time)})`);
-  $('ticket').hidden=!r.enabled;$('rwT').textContent=r.title;$('rwS').textContent=r.text;$('codeRow').hidden=!r.code;$('rwCode').textContent=r.code;
-  const ctaU=safeURL(r.ctaUrl);$('ctaB').hidden=!r.enabled||!ctaU;$('ctaB').href=ctaU||'#';$('ctaB').textContent=r.ctaText;
+  $('winH').textContent=fill(CFG.copy.winTitle);$('winP').textContent=r.enabled?fill(CFG.copy.winText):`Deine Zeit: ${fmt(G.time)}.`;
+  $('ticket').hidden=!r.enabled;$('rwT').textContent=fill(r.title);$('rwS').textContent=fill(r.text);$('codeRow').hidden=!r.code;$('rwCode').textContent=r.code;
+  const ctaU=safeURL(r.ctaUrl);$('ctaB').hidden=!r.enabled||!ctaU;$('ctaB').href=ctaU||'#';$('ctaB').textContent=fill(r.ctaText);
   $('enterB').hidden=!drawOpen()||G.entered;
   $('snapB').hidden=G.mode==='xr';
   showSheet('win');track('reward_view')}
@@ -1042,7 +1049,9 @@ function openForm(){
   $('demoNote').textContent=CFG.demo?'Demo-Modus: Es werden keine Daten gesendet.':'Kein Empfänger eingestellt: Es werden keine Daten gesendet.';
   $('fErr').textContent='';showSheet('form');track('form_open');setTimeout(()=>{try{$('fName').focus({preventScroll:true})}catch(e){}},350)}
 function showThanks(){
-  $('thxP').textContent=`Wir drücken dir die Daumen. Wer gewinnt, bekommt nach dem ${endText()} eine E-Mail.`+(CFG.reward.enabled&&CFG.reward.code?` Dein Code ${CFG.reward.code} gilt schon jetzt.`:'');
+  const live=!CFG.demo&&/^https:/.test(safeURL(CFG.draw.endpoint)),code=CFG.reward.enabled&&CFG.reward.code?` Dein Code ${CFG.reward.code} gilt schon jetzt.`:'';
+  $('thxH').textContent=live?'Du bist dabei.':CFG.demo?'Demo: Deine Teilnahme wurde nicht gesendet.':'Deine Teilnahme wurde nicht gesendet.';
+  $('thxP').textContent=((live?`Wir drücken dir die Daumen. Wer gewinnt, bekommt ${endDate()?`nach dem ${endText()}`:'nach Teilnahmeschluss'} eine E-Mail.`:CFG.demo?'':'Für diese Kampagne ist kein Empfänger eingestellt.')+code).trim();
   $('snapB2').hidden=G.mode==='xr';showSheet('thanks')}
 $('entry').addEventListener('submit',async e=>{
   e.preventDefault();const n=$('fName').value.trim(),m=$('fMail').value.trim(),er=$('fErr'),d=CFG.draw;
@@ -1060,7 +1069,7 @@ $('entry').addEventListener('submit',async e=>{
   if(!CFG.demo&&/^https:/.test(ep)){
     btn.disabled=true;btn.textContent='Wird gesendet …';
     try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(r.status)}
-    catch(_){btn.disabled=false;btn.textContent='Teilnehmen';return bad('Das Senden hat nicht geklappt. Bitte versuch es gleich noch einmal.')}
+    catch(_){btn.disabled=false;btn.textContent='Teilnehmen';return bad('Das Senden ging nicht. Versuch es noch einmal.')}
     btn.disabled=false;btn.textContent='Teilnehmen'}
   G.entered=true;$('entry').reset();track('lead',{newsletter:nl});showThanks()});
 
@@ -1094,7 +1103,7 @@ async function snap(){
     const blob=await new Promise(r=>out.toBlob(r,'image/jpeg',.9));if(!blob)throw new Error('blob');
     if(G.shotURL)URL.revokeObjectURL(G.shotURL);G.shot=blob;G.shotURL=URL.createObjectURL(blob);$('shot').src=$('shotSave').href=G.shotURL;
     showSheet('photo');track('photo',{mode:G.mode})}
-  catch(e){console.warn(e);toast('Das Foto hat leider nicht geklappt.')}}
+  catch(e){console.warn(e);toast('Das Foto ging nicht. Versuch es noch einmal.')}}
 const shareText=()=>fill(CFG.share.text)+(CFG.share.hashtag?' '+CFG.share.hashtag:'');
 async function shareShot(){
   const f=new File([G.shot],'schatztruhe.jpg',{type:'image/jpeg'});
@@ -1130,7 +1139,8 @@ function goto(s){ // used by the campaign studio preview
   G.phase='won';G.wonCode=CFG.reward.enabled?CFG.reward.code:'';setCard();
   if(s==='win')showWin();else if(s==='form')openForm();else if(s==='thanks')showThanks()}
 
-$('quit').onclick=()=>{if(inRound())showSheet('exit');else quitGame()};
+$('quit').onclick=()=>{if(!inRound())return quitGame();
+  $('exitP').textContent=(G.mode==='xr'||G.mode==='8w'?'Kamera und AR werden ausgeschaltet. ':G.mode==='cam'?'Die Kamera wird ausgeschaltet. ':'')+'Dein Fortschritt in dieser Runde geht verloren.';showSheet('exit')};
 $('exitNo').onclick=()=>showSheet(null);
 $('exitYes').onclick=quitGame;
 $('endB').onclick=$('endB2').onclick=quitGame;

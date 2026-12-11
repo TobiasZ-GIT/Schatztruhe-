@@ -3,59 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One-Pager · Schatztruhe AR</title>
-<meta name="claude:search" content="Ein druckfertiger A4-One-Pager für das AR-Gewinnspiel Schatztruhe: Idee, Ablauf in vier Schritten, Nutzen für Marken, Datenschutz, Pakete, QR-Code zur Live-Demo und ein ausfüllbarer Kontaktblock. Gestaltet wie ein Risodruck mit Pink, Blau und Gelb auf Papier. Ähnlich einem Produktblatt oder Sales Sheet zum Mitgeben.">
+<title>One-Pager · Admersive</title>
+<meta name="claude:search" content="Ein druckfertiger A4-One-Pager von Admersive für das AR-Werbespiel mit der Vorlage Die Schatztruhe: Idee, Ablauf in vier Schritten, Nutzen für Marken, Datenschutz, Pakete, QR-Code zur Live-Demo und ein ausfüllbarer Kontaktblock. Gestaltet wie ein Risodruck mit Pink, Blau und Gelb auf Papier. Ähnlich einem Produktblatt oder Sales Sheet zum Mitgeben.">
 <link rel="stylesheet" href="vertrieb.css">
 </head>
 <body>
 <header class="bar">
   <a class="mark" href="index.html"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Verkaufsunterlagen</a>
   <nav aria-label="Unterlagen"><a href="onepager.html" aria-current="page">One-Pager</a><a href="leitfaden.html">Verkaufsleitfaden</a><a href="angebot.html">Angebot</a></nav>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="drucken" type="button">Drucken oder als PDF</button></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="drucken" type="button">Drucken</button></div>
   <p class="tip" id="druckTipp" hidden>Erscheint kein Druckdialog, blockiert diese Ansicht das Drucken. Dann die Seite auf GitHub Pages öffnen (Ordner vertrieb) und dort drucken: A4, Ränder „Keine“, Hintergrundgrafiken an.</p>
 </header>
 <main class="desk">
 <article class="sheet" aria-label="One-Pager, Seite 1">
-  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Schatztruhe AR</span><span>AR-Gewinnspiel für Marken · Vorlage 1 von Immersive Ad Experience (Arbeitstitel)</span></div>
+  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Admersive</span><span>AR-Werbespiel für Marken · Vorlage: Die Schatztruhe</span></div>
   <div class="grid" style="align-items:start">
     <div class="w4" style="display:flex;flex-direction:column;gap:4mm">
-      <p class="eyebrow">Für Marken und Agenturen</p>
-      <h1>Das Gewinnspiel, das im Wohnzimmer steht.</h1>
-      <p class="lead">Eine Schatztruhe in Augmented Reality, in Ihrem Branding, direkt im Browser. Ihre Kundschaft stellt sie auf den eigenen Fußboden und öffnet sie mit drei versteckten Zeichen.</p>
+      <h1>Werbung, die im Raum steht.</h1>
+      <p class="lead">Wir bauen AR-Werbespiele für Marken. Ihre Kundschaft stellt die Schatztruhe mit Ihrem Logo auf den eigenen Fußboden, findet drei Zeichen, öffnet sie und bekommt Ihren Gutschein.</p>
+      <h2 class="sr">Ablauf</h2>
       <ol class="grid steps" style="grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:2.5mm">
-        <li class="t"><span class="num">01</span><h3>Truhe abstellen</h3></li>
-        <li class="t"><span class="num">02</span><h3>Drei Zeichen finden</h3></li>
-        <li class="t"><span class="num">03</span><h3>Schloss einstellen</h3></li>
-        <li class="t tinte"><span class="num" style="color:#9db3ee">04</span><h3>Deckel öffnen: Gutschein</h3></li>
+        <li class="t"><h3><span class="num">1</span> Truhe abstellen</h3></li>
+        <li class="t"><h3><span class="num">2</span> Drei Zeichen finden</h3></li>
+        <li class="t"><h3><span class="num">3</span> Schloss einstellen</h3></li>
+        <li class="t tinte"><h3><span class="num">4</span> Deckel öffnen: Gutschein</h3></li>
       </ol>
     </div>
-    <figure class="w2" style="margin:0;display:flex;flex-direction:column;align-items:center;gap:3mm">
-      <img class="shot" style="width:37mm;box-shadow:0 0 0 1px var(--ink),4px 4px 0 1px var(--blue)" src="../assets/shots/roestwerk-start.webp" width="780" height="1688" alt="Startbildschirm der fiktiven Beispielmarke Röstwerk Kaffee mit Truhe, Preis und Spielknöpfen">
-      <figcaption class="klein soft" style="text-align:center">Beispielmarke Röstwerk Kaffee (fiktiv)</figcaption>
+    <figure class="w2" style="margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:3mm">
+      <img class="shot" style="width:30mm;box-shadow:0 0 0 1px var(--ink),4px 4px 0 1px var(--blue)" src="../assets/shots/roestwerk-start.webp" width="780" height="1688" alt="Startbildschirm der fiktiven Beispielmarke Röstwerk Kaffee mit Truhe, Preis und Spielknöpfen">
+      <figcaption class="klein soft">Beispielmarke Röstwerk Kaffee (fiktiv)</figcaption>
     </figure>
   </div>
 
-  <section aria-label="Nutzen" class="grid">
+  <section aria-labelledby="nutzen" class="grid">
+    <h2 class="sr" id="nutzen">Nutzen</h2>
     <div class="t w2"><h3>Aktive Markenzeit statt Klick</h3><p class="soft">Drei Rätselschritte an einem Objekt mit Ihrem Logo.</p></div>
     <div class="t tinte w2"><h3>Leads mit Einwilligung</h3><p class="soft">Teilnahmen gehen direkt an Ihr System, mit Einwilligungstext.</p></div>
-    <div class="t w2"><h3>Messbar ohne Cookies</h3><p class="soft">Jeder Schritt als Ereignis, im Tag Manager oder bei Ihnen.</p></div>
-    <div class="t w2"><h3>Verdiente Belohnung</h3><p class="soft">Der Gutschein im besten Moment, mit Knopf in Ihren Shop.</p></div>
-    <div class="t pink versatz w2"><h3>Reichweite inklusive</h3><p>Foto der offenen Truhe mit Logo und Hashtag, mit einem Tipp geteilt.</p></div>
-    <div class="t w2"><h3>Niemand fällt heraus</h3><p class="soft">AR auf iPhone und Android, sonst dieselbe Truhe in 3D.</p></div>
+    <div class="t w2"><h3>Jeder Schritt gemessen</h3><p class="soft">Als Ereignis im Tag Manager oder bei Ihnen. Das Spiel selbst setzt keine Cookies.</p></div>
+    <div class="t w2"><h3>Gutschein in der Truhe</h3><p class="soft">In der offenen Truhe liegt der Gutschein, mit Knopf in Ihren Shop.</p></div>
+    <div class="t pink versatz w2"><h3>Foto zum Teilen</h3><p>Foto der offenen Truhe mit Logo und Hashtag, mit einem Tipp geteilt.</p></div>
+    <div class="t w2"><h3>iPhone und Android</h3><p class="soft">AR auf iPhone (Safari) und Android (Chrome). Ohne AR läuft dieselbe Truhe in 3D.</p></div>
   </section>
 
   <section class="grid" aria-label="Datenschutz und Pakete">
-    <div class="t papier w3"><h2 style="font-size:22px">Datenschutz mitgedacht</h2>
-      <ul class="checks">
-        <li><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1.5 7.5 6 12 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Keine Drittanbieter beim Laden: alles liegt auf Ihrem Server.</span></li>
-        <li><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1.5 7.5 6 12 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Das Kamerabild bleibt auf dem Handy.</span></li>
-        <li><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1.5 7.5 6 12 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Teilnahmen nur an Ihren Empfänger, mit Nachweis.</span></li>
-        <li><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1.5 7.5 6 12 14.5 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Newsletter getrennt, freiwillig, nie vorangekreuzt.</span></li>
+    <div class="t papier w3"><h2 style="font-size:22px">Datenschutz und Hosting</h2>
+      <ul class="liste">
+        <li>Keine Drittanbieter beim Laden.</li>
+        <li>Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer Domain.</li>
+        <li>Das Kamerabild bleibt auf dem Handy.</li>
+        <li>Teilnahmen nur an Ihren Empfänger, mit Nachweis.</li>
+        <li>Newsletter getrennt, freiwillig, nie vorangekreuzt.</li>
       </ul></div>
     <div class="t papier w3"><h2 style="font-size:22px">Drei Pakete</h2>
-      <p><b>Start:</b> <span class="soft">Branding, Sofort-Gutschein, Verlosung, Foto, Hosting.</span></p>
-      <p><b>Kampagne:</b> <span class="soft">dazu CRM-Anbindung, Tag Manager, Report, eigene Domain, Gerätetest.</span></p>
-      <p><b>Individuell:</b> <span class="soft">eigenes 3D-Objekt, Sofortgewinn mit Kontingent, Code von der Packung.</span></p>
+      <p><b>Start:</b> <span class="soft">Die Schatztruhe in Ihrem Branding, Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code. Wir hosten die Kampagne.</span></p>
+      <p><b>Kampagne:</b> <span class="soft">Alles aus Start, dazu Anbindung an Ihr CRM oder einen Formular-Dienst, Tag Manager und Funnel-Report, eigene Domain, Gerätetest.</span></p>
+      <p><b>Individuell:</b> <span class="soft">Eigenes Konzept mit eigenem Objekt und eigener Mechanik, Konzept und Prototyp, Messung wie in den anderen Paketen.</span></p>
     </div>
   </section>
 
@@ -63,20 +65,20 @@
     <div class="t gelb w4" style="flex-direction:row;gap:5mm;align-items:center">
       <svg class="qr" viewBox="-3 -3 39 39" shape-rendering="crispEdges" role="img" aria-label="QR-Code zur Live-Demo"><rect x="-3" y="-3" width="39" height="39" fill="#fff"/><path fill="#1f1d1b" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM31 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM4 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM29 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM19 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM28 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM31 32h1v1h-1z"/></svg>
       <div style="display:flex;flex-direction:column;gap:2mm">
-        <h2>Probieren Sie es gleich aus.</h2>
-        <p>Code mit dem Handy scannen. Läuft im Browser, ohne App.</p>
+        <h2>Spielen Sie die Demo auf Ihrem Handy.</h2>
+        <p>Code scannen. Läuft im Browser, ohne App.</p>
         <p class="mono klein">tobiasz-git.github.io/Schatztruhe-/</p>
       </div>
     </div>
     <div class="t papier w2" style="gap:1.2mm">
       <h3>Ihr Kontakt</h3>
-      <p class="feld" contenteditable="plaintext-only" data-store="name" data-leer="Name eintragen" aria-label="Name"></p>
-      <p class="feld soft" contenteditable="plaintext-only" data-store="firma" data-leer="Funktion, Firma" aria-label="Funktion und Firma"></p>
-      <p class="feld mono" contenteditable="plaintext-only" data-store="mail" data-leer="E-Mail" aria-label="E-Mail"></p>
-      <p class="feld mono" contenteditable="plaintext-only" data-store="tel" data-leer="Telefon" aria-label="Telefon"></p>
+      <p class="feld" role="textbox" contenteditable="plaintext-only" data-store="name" data-leer="Name eintragen" aria-label="Name"></p>
+      <p class="feld soft" role="textbox" contenteditable="plaintext-only" data-store="firma" data-leer="Funktion, Firma" aria-label="Funktion und Firma"></p>
+      <p class="feld mono" role="textbox" contenteditable="plaintext-only" data-store="mail" data-leer="E-Mail" aria-label="E-Mail"></p>
+      <p class="feld mono" role="textbox" contenteditable="plaintext-only" data-store="tel" data-leer="Telefon" aria-label="Telefon"></p>
     </div>
   </section>
-  <div class="fuss"><span>Röstwerk Kaffee ist eine erfundene Beispielmarke. Keine Rechtsberatung: Rechtstexte liefert die Marke.</span><span>Schatztruhe AR · 2026</span></div>
+  <div class="fuss"><span>Röstwerk Kaffee ist eine erfundene Beispielmarke. Keine Rechtsberatung: Rechtstexte liefert die Marke.</span><span>Admersive · Immersive Ad Experience · 2026</span></div>
 </article>
 </main>
 <script src="vertrieb.js"></script>

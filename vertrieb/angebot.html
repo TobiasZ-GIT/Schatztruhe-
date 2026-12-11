@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Angebot · Schatztruhe AR</title>
-<meta name="claude:search" content="Eine ausfüllbare Angebotsvorlage für das AR-Gewinnspiel Schatztruhe auf zwei A4-Seiten: Empfänger, Angebotsnummer und Datum, Auswahl aus drei Paketen mit eigenen Preisen, Zusatzpositionen, automatische Summe mit Umsatzsteuer, Leistungsumfang, Mitwirkung der Marke und Unterschrift. Gestaltet wie ein Risodruck, druckbar als PDF. Ähnlich einer Angebots- oder Rechnungsvorlage.">
+<title>Angebot · Admersive</title>
+<meta name="claude:search" content="Eine ausfüllbare Angebotsvorlage von Admersive für das AR-Werbespiel mit der Vorlage Die Schatztruhe, auf zwei A4-Seiten: Empfänger, Angebotsnummer und Datum, Auswahl aus drei Paketen mit eigenen Preisen, Zusatzpositionen, automatische Summe mit Umsatzsteuer, Leistungsumfang, Mitwirkung der Marke und Unterschrift. Gestaltet wie ein Risodruck, druckbar als PDF. Ähnlich einer Angebots- oder Rechnungsvorlage.">
 <link rel="stylesheet" href="vertrieb.css">
 <style>
 .in{font:inherit;color:inherit;border:0;border-bottom:1px dashed var(--soft);background:transparent;padding:2px 3px;min-height:28px;width:100%;border-radius:0}
@@ -18,7 +18,7 @@
 .pakete{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
 .paket{cursor:pointer;position:relative}
 .paket input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
-.paket .wahl{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.paket .wahl{font:700 12px/1 var(--mono);color:var(--soft)}
 .paket.an{background:var(--pink);box-shadow:4px 4px 0 0 var(--blue)}
 .paket.an .wahl{color:var(--ink)}
 .paket.an .soft{color:var(--ink)}
@@ -44,26 +44,26 @@
 <header class="bar">
   <a class="mark" href="index.html"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Verkaufsunterlagen</a>
   <nav aria-label="Unterlagen"><a href="onepager.html">One-Pager</a><a href="leitfaden.html">Verkaufsleitfaden</a><a href="angebot.html" aria-current="page">Angebot</a></nav>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="drucken" type="button">Drucken oder als PDF</button></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="drucken" type="button">Drucken</button></div>
   <p class="tip" id="druckTipp" hidden>Erscheint kein Druckdialog, blockiert diese Ansicht das Drucken. Dann die Seite auf GitHub Pages öffnen (Ordner vertrieb) und dort drucken: A4, Ränder „Keine“, Hintergrundgrafiken an.</p>
 </header>
 <main class="desk">
 <article class="sheet" aria-label="Angebot, Seite 1">
-  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Schatztruhe AR</span><span>Angebot · Seite 1 von 2</span></div>
+  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Admersive</span><span>Angebot · Seite 1 von 2</span></div>
   <div class="adr">
     <div>
       <p class="klein soft">An</p>
-      <p class="feld" contenteditable="plaintext-only" data-store="a-kunde" data-leer="Firma" aria-label="Firma des Kunden"></p>
-      <p class="feld" contenteditable="plaintext-only" data-store="a-person" data-leer="Ansprechperson" aria-label="Ansprechperson"></p>
-      <p class="feld" contenteditable="plaintext-only" data-store="a-strasse" data-leer="Straße und Hausnummer" aria-label="Straße"></p>
-      <p class="feld" contenteditable="plaintext-only" data-store="a-ort" data-leer="PLZ und Ort" aria-label="PLZ und Ort"></p>
+      <p class="feld" role="textbox" contenteditable="plaintext-only" data-store="a-kunde" data-leer="Firma" aria-label="Firma des Kunden"></p>
+      <p class="feld" role="textbox" contenteditable="plaintext-only" data-store="a-person" data-leer="Ansprechperson" aria-label="Ansprechperson"></p>
+      <p class="feld" role="textbox" contenteditable="plaintext-only" data-store="a-strasse" data-leer="Straße und Hausnummer" aria-label="Straße"></p>
+      <p class="feld" role="textbox" contenteditable="plaintext-only" data-store="a-ort" data-leer="PLZ und Ort" aria-label="PLZ und Ort"></p>
     </div>
     <div>
       <p class="klein soft">Von</p>
-      <p class="feld" contenteditable="plaintext-only" data-store="name" data-leer="Ihr Name" aria-label="Ihr Name"></p>
-      <p class="feld" contenteditable="plaintext-only" data-store="firma" data-leer="Funktion, Firma" aria-label="Funktion und Firma"></p>
-      <p class="feld mono" contenteditable="plaintext-only" data-store="mail" data-leer="E-Mail" aria-label="E-Mail"></p>
-      <p class="feld mono" contenteditable="plaintext-only" data-store="tel" data-leer="Telefon" aria-label="Telefon"></p>
+      <p class="feld" role="textbox" contenteditable="plaintext-only" data-store="name" data-leer="Ihr Name" aria-label="Ihr Name"></p>
+      <p class="feld" role="textbox" contenteditable="plaintext-only" data-store="firma" data-leer="Funktion, Firma" aria-label="Funktion und Firma"></p>
+      <p class="feld mono" role="textbox" contenteditable="plaintext-only" data-store="mail" data-leer="E-Mail" aria-label="E-Mail"></p>
+      <p class="feld mono" role="textbox" contenteditable="plaintext-only" data-store="tel" data-leer="Telefon" aria-label="Telefon"></p>
     </div>
   </div>
   <div class="meta">
@@ -72,16 +72,15 @@
     <label>Gültig bis<input class="in" type="date" required id="gueltig" data-keep="a-gueltig"></label>
   </div>
   <div style="display:flex;flex-direction:column;gap:2.5mm">
-    <p class="eyebrow">Angebot</p>
-    <h1 style="font-size:40px">AR-Gewinnspiel <span class="feld" style="display:inline-block;min-width:40mm;text-shadow:none" contenteditable="plaintext-only" data-store="a-titel" data-leer="Name der Aktion" aria-label="Name der Aktion"></span></h1>
-    <p class="feld soft" style="font-size:13.5px;line-height:1.45" contenteditable="plaintext-only" data-multi="1" data-store="a-text" data-leer="Einleitung" aria-label="Einleitung">Vielen Dank für das Gespräch. Wie besprochen bieten wir Ihnen die Schatztruhe als AR-Gewinnspiel in Ihrem Branding an: im Browser, ohne App, mit Gutschein und Verlosung.</p>
+    <h1 style="font-size:40px">AR-Werbespiel <span class="feld" style="display:inline-block;min-width:40mm;text-shadow:none" role="textbox" contenteditable="plaintext-only" data-store="a-titel" data-leer="Name der Aktion" aria-label="Name der Aktion"></span></h1>
+    <p class="feld soft" style="font-size:13.5px;line-height:1.45" role="textbox" aria-multiline="true" contenteditable="plaintext-only" data-multi="1" data-store="a-text" data-leer="Einleitung" aria-label="Einleitung">Vielen Dank für das Gespräch. Wie besprochen bauen wir Ihnen die Schatztruhe als AR-Werbespiel in Ihrem Branding: im Browser, ohne App, mit Gutschein und Verlosung.</p>
   </div>
 
   <fieldset class="pakete" style="border:0;padding:0;margin:0">
     <legend class="klein soft" style="padding:0;margin-bottom:2mm">Paket wählen</legend>
-    <label class="t papier paket"><input type="radio" name="paket" value="Start" data-keep="p-start"><span class="wahl">Paket</span><h3>Start</h3><p class="soft">Branding im Baukasten, Sofort-Gutschein und Verlosung, Foto zum Teilen, Hosting als Link und QR-Code.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-start" placeholder="0,00" aria-label="Preis Start in Euro"> €</span></label>
-    <label class="t papier paket"><input type="radio" name="paket" value="Kampagne" data-keep="p-kampagne"><span class="wahl">Paket</span><h3>Kampagne</h3><p class="soft">Alles aus Start, dazu CRM- oder Formular-Anbindung, Tag Manager und Funnel-Report, eigene Domain, Gerätetest.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-kampagne" placeholder="0,00" aria-label="Preis Kampagne in Euro"> €</span></label>
-    <label class="t papier paket"><input type="radio" name="paket" value="Individuell" data-keep="p-individuell"><span class="wahl">Paket</span><h3>Individuell</h3><p class="soft">Eigenes 3D-Objekt und Rätsel, Sofortgewinn mit Kontingent, Code von der Verpackung, Mehrsprachigkeit.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-individuell" placeholder="0,00" aria-label="Preis Individuell in Euro"> €</span></label>
+    <label class="t papier paket"><input type="radio" name="paket" value="Start" data-keep="p-start"><span class="wahl">Paket</span><h3>Start</h3><p class="soft">Die Schatztruhe in Ihrem Branding, Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code. Wir hosten die Kampagne.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-start" placeholder="0,00" aria-label="Preis Start in Euro"> €</span></label>
+    <label class="t papier paket"><input type="radio" name="paket" value="Kampagne" data-keep="p-kampagne"><span class="wahl">Paket</span><h3>Kampagne</h3><p class="soft">Alles aus Start, dazu Anbindung an Ihr CRM oder einen Formular-Dienst, Tag Manager und Funnel-Report, eigene Domain, Gerätetest.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-kampagne" placeholder="0,00" aria-label="Preis Kampagne in Euro"> €</span></label>
+    <label class="t papier paket"><input type="radio" name="paket" value="Individuell" data-keep="p-individuell"><span class="wahl">Paket</span><h3>Individuell</h3><p class="soft">Eigenes Konzept mit eigenem Objekt und eigener Mechanik, Konzept und Prototyp, Messung wie in den anderen Paketen.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-individuell" placeholder="0,00" aria-label="Preis Individuell in Euro"> €</span></label>
   </fieldset>
 
   <section aria-label="Positionen" style="display:flex;flex-direction:column;gap:2mm">
@@ -90,26 +89,26 @@
       <tbody id="zeilen"></tbody>
     </table>
     <button class="btn papier noprint" id="neu" type="button" style="align-self:flex-start;min-height:36px">Position hinzufügen</button>
+    <p class="klein soft">Ausbaustufen, nach Absprache als Zusatzposition: Sofortgewinn mit Kontingent, Code von der Verpackung, eigenes 3D-Objekt in der Schatztruhe, Mehrsprachigkeit.</p>
     <div class="summe" aria-live="polite">
       <span>Summe netto</span><span id="netto">0,00 €</span>
       <span>Umsatzsteuer <select id="ust" data-keep="a-ust" aria-label="Steuersatz"><option value="19">19 %</option><option value="7">7 %</option><option value="0">0 %</option></select></span><span id="steuer">0,00 €</span>
       <span class="ges">Gesamt</span><span class="ges" id="brutto">0,00 €</span>
     </div>
   </section>
-  <div class="fuss"><span>Alle Preise in Euro.</span><span>Schatztruhe AR · Angebot</span></div>
+  <div class="fuss"><span>Alle Preise in Euro.</span><span>Admersive · Angebot</span></div>
 </article>
 
 <article class="sheet" aria-label="Angebot, Seite 2">
-  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Schatztruhe AR</span><span>Angebot · Seite 2 von 2</span></div>
-  <p class="eyebrow">Leistungsumfang</p>
+  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Admersive</span><span>Angebot · Seite 2 von 2</span></div>
   <h2>So entsteht Ihre Kampagne</h2>
   <ol class="grid" style="list-style:none;padding:0;gap:2.5mm">
-    <li class="t w2"><span class="num">01</span><h3>Briefing</h3><p class="soft">Ziel, Gewinne, Zeitraum, Zielgruppe.</p></li>
-    <li class="t w2"><span class="num">02</span><h3>Branding</h3><p class="soft">Im Baukasten, live auf dem Handy abgestimmt.</p></li>
-    <li class="t w2"><span class="num">03</span><h3>Recht und Daten</h3><p class="soft">Rechtstexte verlinken, Empfänger anbinden.</p></li>
-    <li class="t w2"><span class="num">04</span><h3>Gerätetest</h3><p class="soft">Auf iPhones und Android-Geräten Ihrer Zielgruppe.</p></li>
-    <li class="t w2"><span class="num">05</span><h3>Live</h3><p class="soft">QR-Codes, Links, Kampagnen-Material.</p></li>
-    <li class="t w2"><span class="num">06</span><h3>Auswertung</h3><p class="soft">Funnel und Teilnahmen, je Quelle.</p></li>
+    <li class="t w2"><span class="num">1</span><h3>Briefing</h3><p class="soft">Ziel, Gewinne, Zeitraum, Zielgruppe.</p></li>
+    <li class="t w2"><span class="num">2</span><h3>Branding</h3><p class="soft">Wir setzen Ihr Branding um und stimmen es mit Ihnen auf dem Handy ab.</p></li>
+    <li class="t w2"><span class="num">3</span><h3>Recht und Daten</h3><p class="soft">Rechtstexte verlinken, Empfänger anbinden.</p></li>
+    <li class="t w2"><span class="num">4</span><h3>Gerätetest</h3><p class="soft">Auf iPhones und Android-Geräten Ihrer Zielgruppe.</p></li>
+    <li class="t w2"><span class="num">5</span><h3>Live</h3><p class="soft">QR-Codes, Links, Kampagnen-Material.</p></li>
+    <li class="t w2"><span class="num">6</span><h3>Auswertung</h3><p class="soft">Funnel und Teilnahmen, je Quelle.</p></li>
   </ol>
   <div class="meta" style="grid-template-columns:repeat(2,minmax(0,1fr))">
     <label>Kampagne läuft ab<input class="in" type="date" required data-keep="a-von"></label>
@@ -134,14 +133,13 @@
   </div>
   <section style="display:flex;flex-direction:column;gap:1.5mm">
     <h3>Zahlungsbedingungen und Hinweise</h3>
-    <p class="feld" style="font-size:13px" contenteditable="plaintext-only" data-multi="1" data-store="a-zahlung" data-leer="Zahlungsbedingungen, Laufzeit des Hostings, Nutzungsrechte" aria-label="Zahlungsbedingungen und Hinweise"></p>
+    <p class="feld" style="font-size:13px" role="textbox" aria-multiline="true" contenteditable="plaintext-only" data-multi="1" data-store="a-zahlung" data-leer="Zahlungsbedingungen, Laufzeit des Hostings, Nutzungsrechte" aria-label="Zahlungsbedingungen und Hinweise"></p>
   </section>
-  <p class="hand">Wir freuen uns auf Ihre Truhe.</p>
   <div class="unterschrift">
     <div>Ort, Datum</div>
     <div>Auftrag erteilt: Unterschrift, Stempel</div>
   </div>
-  <div class="fuss"><span>Dieses Angebot ist freibleibend bis zum genannten Datum.</span><span>Schatztruhe AR · Angebot</span></div>
+  <div class="fuss"><span>Dieses Angebot ist freibleibend bis zum genannten Datum.</span><span>Admersive · Angebot</span></div>
 </article>
 </main>
 <script src="vertrieb.js"></script>

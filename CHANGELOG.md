@@ -1,0 +1,96 @@
+# Changelog
+
+Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
+
+## Version 10 (11. Dezember 2026): einheitliches Narrativ
+
+- **Narrativ:** Admersive ist die Firma, Immersive Ad Experience das Produkt (Singular, kein Arbeitstitel), die Schatztruhe die erste Vorlage. Ein Claim: „Werbung, die im Raum steht.“ Admersive baut die Kampagnen als Dienstleister, kein Self-Service.
+- **Unslop** von Marken-Seite, Vertriebsunterlagen, Spiel, Baukasten und Dokumenten: keine Kicker, keine Versalien mit Sperrung, keine Deko-Nummern, Icons nur mit Funktion, keine unbelegten Wirkungsbehauptungen. Ein Label je Absicht („Demo spielen“, „Konzept anfragen“, „Code einlösen“).
+- **Marken-Seite** statt Pitch-Seite. Pakete Start, Kampagne, Individuell einheitlich, Ausbaustufen getrennt.
+- **Baukasten** als internes Werkzeug: nicht verlinkt, `noindex`.
+- **Spiel:** Im Demo-Modus gehen keine Ereignisse mehr nach außen, nur ein lokaler Zähler. Platzhalter `{brand}`, `{prize}` und `{end}` gelten in allen Texten.
+- **Geräte:** AR mit der 8th-Wall-Engine ist auf dem iPhone getestet und funktioniert.
+- **Dokumente:** Rollen getrennt (README Einstieg, MARKETING Betrieb und Vertrieb, GAME_DESIGN aktueller Stand, DESIGN Regelwerk). Lizenz-Zielkonflikt und offener Netzwerk-Prüfpunkt der Engine in MARKETING.md. Dieses Changelog neu.
+- **Test:** `tests/copy.test.mjs` prüft Benennung, Ton und Slop-Muster.
+
+## Version 9: Risodruck
+
+Alle Oberflächen außer der Truhe selbst bekamen eine eigene Gestaltung nach dem Vorbild des Risodrucks: Papier, zwei Druckfarben mit leichtem Versatz, Korn, eine handschriftliche Notiz je Bildschirm.
+
+- **Spiel:** Bögen statt halbtransparenter Karten, Gewinnschein mit Perforation, Fotostreifen statt Rahmen, ruhigere Texte („Die Truhe ist offen!“ statt „Geschafft!“).
+- **Marken:** Zweitfarbe (`brand.color2`) und Druckbild (`brand.hand`, 0 bis 2). Das Spiel berechnet daraus alle Farben, prüft jede Textpaarung auf Kontrast und weicht bei zu schwachen Farben auf Schwarz aus. Der Lichtkegel (`bg2`) entfiel.
+- **Marken-Seite:** Kachelraster mit gemischten Breiten (in Version 10 durch Bänder ersetzt).
+- **Baukasten:** Hausfarben, Felder für Zweitfarbe und Druckbild, Kontrastprüfung mit Stempeln.
+- **Schriften:** Archivo, Gochi Hand für Notizen, Courier Prime für Codes. Alle lokal und frei lizenziert.
+
+### Was mit Version 9 rausflog
+
+Diese Muster steckten in Version 8 und machten sie austauschbar:
+
+| Muster | Ersatz |
+| --- | --- |
+| Graphit mit Gold (`#121418` + `#e8b14c`) | `paper` mit `spot-1` / `spot-2` |
+| Fraunces + Inter | Archivo, dazu Gochi Hand und Courier Prime |
+| Abgerundete, halbtransparente Karten mit weichem Schatten | Bögen mit geraden Kanten, deckend, mit Korn |
+| Ticket-Kerben am Gewinn | Gewinnschein mit Perforation und Stempel |
+| Hero mit Verlauf, Icon-Kreise auf gleich großen Kacheln, Preisstufe mit „Beliebt“-Etikett | gedruckte Karten in gemischten Breiten |
+| Parolen („Spielen. Gewinnen. Teilen.“, „Geschafft!“, „Jetzt einlösen“) | kurze, konkrete Sätze |
+| Symbole ohne Wort, Emoji, Glow, Verläufe | entfernt |
+
+### Texte vorher und nachher
+
+| Version 8 | Version 9 |
+| --- | --- |
+| Finde die drei Zeichen, knack das Schloss und öffne die Truhe. Darin wartet dein Gewinn. | An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel. |
+| Geschafft! | Die Truhe ist offen! |
+| Die Truhe ist offen. Das hier gehört dir: | Darin lag dein Gewinn: |
+| Jetzt einlösen | Code einlösen |
+| Zur Website | Zu {brand} |
+| Danke fürs Spielen! / Schön, dass du dabei warst. | Danke fürs Mitspielen. / Schön, dass du die Truhe geöffnet hast. |
+| Ich habe die Schatztruhe von {brand} geknackt! | Ich habe die Schatztruhe von {brand} geöffnet. |
+| Teilen geht in diesem Browser leider nicht. | Teilen geht in diesem Browser nicht. |
+
+## Version 8: Marketing-Produkt
+
+Das Spiel wurde zur White-Label-Vorlage für Marken-Gewinnspiele.
+
+- Kampagnen-Konfiguration, neutrales Platzhalter-Branding, Marken-Truhe (Holz, Metall, Logo-Plakette).
+- Nach dem Öffnen: Gutschein, Verlosung mit Einwilligungen, Foto im Markenrahmen, Teilen, Abschluss-Bildschirm.
+- Ereignisse für den Funnel.
+- Baukasten und Marken-Seite.
+- **Beenden:** fragt mitten in der Runde nach, stoppt Kamera, AR-Engine und WebXR-Sitzung zentral, zeigt einen Abschluss-Bildschirm und hält die Render-Schleife an. Fehler aus der Engine führen verzögert zum Startbildschirm statt mitten in ihrem Callback.
+
+## Version 7: 8th-Wall-Engine für alle Handys
+
+- **Warum:** Auf dem Testhandy meldete ARCore auch bei gutem Licht 0 Flächen, selbst das offizielle WebXR-Beispiel zeigte keinen Ring. Auf dem iPhone gibt es im Browser kein ARKit. Die 8th-Wall-Engine (Niantic Spatial) ist seit 2026 kostenlos als Binärdatei verfügbar und bringt eigenes SLAM mit, das nur Kamerabild und Bewegungssensoren nutzt.
+- **Platzierung:** Boden ist die Ebene y = 0, das Handy startet 1,35 m darüber. Blickstrahl geschnitten mit der Ebene, gültig 0,5 bis 4 m. Goldener Umriss, Abstellen nach 1,1 s Stillhalten oder Tippen. Ohne normales Tracking wird nicht abgestellt.
+- **Rückfälle:** „Mit Kamera“, wenn die Engine nicht lädt. WebXR bleibt als „ARCore (Android)“.
+- **Lizenz:** Engine unverändert in `external/xr/` mit Lizenztext, Namensnennung auf dem Startbildschirm und in der README.
+
+## Version 6: Boden selbst einstellen
+
+- **Befund:** Bei gutem Licht meldete ARCore 0 Flächen, auch die offizielle Testseite der WebXR-Arbeitsgruppe zeigte keinen Ring. Die Bewegungserkennung funktionierte.
+- **Neu:** Findet ARCore nach 6 s keinen Boden, erscheint „Boden selbst einstellen“. Man stellt einen goldenen Umriss mit „Tiefer“ und „Höher“ (je 5 cm) auf den Boden und tippt. Die Truhe bekommt einen freien WebXR-Anker. Findet ARCore den Boden später, wechselt das Spiel zurück.
+
+## Version 5: Ebenenerkennung
+
+- **Befund aus der Diagnose:** Tracking ok, Anker aktiv, Abweichung 0 mm. Der Boden lag aber nur 0,99 m unter dem Handy, kein Strahl traf auf dem Teppich eine Fläche, der Raum war dunkel.
+- **Neu:** Mit `plane-detection` gilt die tiefste große waagerechte Fläche (ab 1 m²) als Boden. Couchtische und Sofas fallen raus. Ohne große Fläche kein automatisches Abstellen.
+- Diagnose zeigt Anzahl der Ebenen, Größe der Boden-Ebene und Lichtschätzung.
+
+## Version 4: ruhige Truhe
+
+- Die Truhe bewegt sich nie mehr von selbst. Das Aufmerksamkeits-Wackeln rüttelt nur den Deckel, weil ein hüpfender Körper in AR wie ein Tracking-Fehler aussah.
+- Beim Platzieren folgt nur ein goldener Umriss dem Blick.
+- Leichtere Schatten in AR für stabile Bildrate.
+- Diagnose-Anzeige mit `#diag`.
+
+## Version 3: Platzierung auf dem Fußboden
+
+- **Problem in Version 2:** Als Boden galt der einzelne tiefste Messpunkt. Ein Ausreißer reichte, um den echten Boden abzulehnen. Die Truhe übernahm jede verrauschte Höhe und lief dem Blick nach.
+- **Neu (WebXR):** 5 Messstrahlen, Höhen-Histogramm mit 2-cm-Schritten, Boden mindestens 85 cm unter dem Handy, Stabilitätsprüfung (0,35 s, 1,5 cm, 0,6 bis 3,2 m), selbstständiges Abstellen nach 1,1 s, feste Höhe, WebXR-Anker mit Glättung, Ausblenden bei Tracking-Verlust, Doppeltipp als Notausgang.
+- **Simulation** (±8 mm Rauschen, 3 % Ausreißer, Tisch im Bild): abgestellt nach 1,1 bis 1,5 s, Höhenfehler 1 mm, Tische abgelehnt.
+
+## Version 2
+
+Erste AR-Platzierung über WebXR mit einem Messstrahl.

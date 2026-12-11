@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admersive · Immersive Ad Experiences</title>
-<meta name="description" content="Admersive baut Augmented-Reality-Erlebnisse für Marken, im Browser und ohne App. Fertige Vorlagen wie die Schatztruhe oder ein individuelles Konzept.">
-<meta name="claude:search" content="Die Verkaufsseite von Admersive, Immersive Ad Experiences: Augmented-Reality-Erlebnisse für Marken im Browser. Mobil zuerst im Risodruck-Look, gegliedert in klar getrennte Bänder: Vorlagen (die Schatztruhe als erste, weitere in Arbeit), individuelle Konzepte, die Schatztruhe im Detail, Wirkung und Einsatz, Messung und Datenschutz, Pakete und Fragen. Mit Icon-Leiste am unteren Rand, Vollbild-Menü und spielbarer Demo.">
+<title>Admersive · Immersive Ad Experience</title>
+<meta name="description" content="Admersive baut AR-Werbespiele für Marken. Ihre Kundschaft stellt das Spiel mit Ihrem Logo im eigenen Raum auf, löst es und bekommt einen Gutschein. Die Schatztruhe als erste Vorlage oder ein individuelles Konzept.">
+<meta name="claude:search" content="Die Marken-Seite von Admersive: AR-Werbespiele für Marken, gebaut von Admersive. Mobil zuerst im Risodruck-Look, gegliedert in klar getrennte Bänder: Vorlagen (die Schatztruhe als erste, weitere in Arbeit), individuelle Konzepte, die Schatztruhe im Detail, Wirkung und Einsatz, Messung und Datenschutz, Pakete und Fragen. Mit Navigationsleiste am unteren Rand, Vollbild-Menü und spielbarer Demo.">
 <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1b20" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Admersive: Werbung, die im Raum steht">
-<meta property="og:description" content="Augmented-Reality-Erlebnisse für Marken, im Browser und ohne App. Fertige Vorlagen wie die Schatztruhe oder ein individuelles Konzept.">
+<meta property="og:description" content="AR-Werbespiele für Marken: Ihre Kundschaft stellt das Spiel im eigenen Raum auf, löst es und bekommt einen Gutschein. Die Schatztruhe als erste Vorlage oder ein individuelles Konzept.">
 <meta property="og:image" content="assets/og-marken.jpg">
 <meta property="og:type" content="website">
 <style>
 /* VOICE occasion: a calm, confident product site for brand and agency people, read mostly on a phone
-   IDEA a riso zine in clear chapters: each section is one full-width printed band with a small label
+   IDEA a riso zine in clear chapters: each section is one full-width printed band
    PICTURE on phones the demo is one tap away; on desktop the live frame and a QR
    COLOUR house inks: bands alternate paper, grey and ink; pink for one accent per band, yellow once for the closing call
-   TYPE Archivo condensed for headlines and numbers, Archivo for text, Courier Prime for labels, Gochi Hand notes
+   TYPE Archivo condensed for headlines and numbers, Archivo for text, Courier Prime for codes and prices, Gochi Hand notes
    LAYOUT one column, few boxes, content sits directly on the band; details fold away */
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
@@ -37,15 +37,13 @@ a{color:inherit}
 p{margin:0}
 h1,h2,h3{margin:0;font-family:var(--font);font-weight:850;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(52px,14vw,100px);line-height:.88;font-stretch:72%;max-width:10ch;position:relative;isolation:isolate}
-h1::before{content:attr(data-text);position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
+h1::before{content:attr(data-text) / "";position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
 h2{font-size:clamp(36px,9.4vw,58px);line-height:.92;font-stretch:76%;max-width:15ch}
 h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--rand)}
 .soft{color:var(--ink-soft)}
 .versatz{box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ico{width:44px;height:44px;display:grid;place-items:center;flex:none;border:var(--strich) solid currentColor;border-radius:50% 46% 52% 44%/48% 52% 46% 54%;transform:rotate(-4deg)}
-.ico .i{width:24px;height:24px}
 
 /* bands: one per section, full width, alternating ink */
 .band{position:relative;isolation:isolate;padding:56px 0 64px;border-top:var(--strich) solid var(--ink);scroll-margin-top:58px}
@@ -58,7 +56,6 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 :root[data-theme=dark] :is(.band,.t)::after{filter:invert(1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.band,.t)::after{filter:invert(1)}}
 .kopf{display:grid;gap:14px;margin-bottom:30px}
-.kicker{justify-self:start;font:700 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding-bottom:5px;border-bottom:var(--strich) solid var(--spot-1)}
 .kopf p{font-size:17px;max-width:50ch}
 .b-papier .kopf p,.b-grau .kopf p{color:var(--ink-soft)}
 
@@ -72,15 +69,17 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .btn.haupt:active{box-shadow:1px 1px 0 0 var(--spot-2)}
 .btn.klein{min-height:44px;padding:0 14px;font-size:15px}
 :is(a,button,summary):focus-visible{outline:3px solid var(--spot-2);outline-offset:3px}
+.b-tinte :focus-visible{outline-color:var(--paper)}
+.pink :focus-visible{outline-color:var(--on-spot-1)}
+.b-gelb :focus-visible{outline-color:var(--on-spot-3)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .cta .btn{flex:1 1 auto}
 .stempel{align-self:flex-start;justify-self:start;display:inline-flex;border:var(--strich) solid currentColor;border-radius:3px;padding:4px 10px;font:760 14px/1.2 var(--font);font-stretch:85%;transform:rotate(-3deg)}
-.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font:760 13px/1.2 var(--font);font-stretch:85%;padding:3px 8px;border-radius:3px;white-space:nowrap;border:var(--strich) solid}
-.tag .i{width:14px;height:14px;stroke-width:2.6}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;font:760 13px/1.2 var(--font);font-stretch:85%;padding:3px 8px;border-radius:3px;white-space:nowrap;border:var(--strich) solid}
 .tag.yes{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .tag.next{border-color:var(--spot-2);color:var(--spot-2)}
 .hand{display:inline-block;font:400 21px/1.1 var(--hand);color:var(--spot-2);transform:rotate(-3deg);transform-origin:left bottom}
-.b-tinte .hand{color:var(--spot-1)}
+.b-tinte .hand{color:inherit}
 
 /* top bar */
 .bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--strich) solid var(--ink);padding-top:env(safe-area-inset-top)}
@@ -88,8 +87,7 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .mark{display:flex;align-items:center;gap:9px;font:850 25px/1 var(--font);font-stretch:72%;text-decoration:none;white-space:nowrap}
 .mark svg{flex:none}
 .mark .ov{mix-blend-mode:var(--mix)}
-.wo{margin-right:auto;font:700 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:4px}
-.wo b{color:var(--ink);font-weight:700}
+.bar .mark{margin-right:auto}
 .bar ul{display:none;gap:20px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:620}
 .bar ul a{text-decoration:none;padding:8px 0}
 .bar ul a:hover,.bar ul a[aria-current]{text-decoration:underline;text-decoration-color:var(--spot-1);text-decoration-thickness:var(--strich);text-underline-offset:6px}
@@ -107,7 +105,6 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 #menu nav{flex:1;overflow:auto;padding:8px var(--rand) 0}
 #menu ol{list-style:none;margin:0;padding:0}
 #menu li a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--linie);text-decoration:none;font:850 clamp(30px,9vw,46px)/1 var(--font);font-stretch:72%}
-#menu li a .i{margin-left:auto;color:var(--spot-2);width:26px;height:26px}
 .menufuss{padding:16px var(--rand) calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;border-top:var(--strich) solid var(--ink)}
 
 /* bottom ticket */
@@ -127,8 +124,6 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .hero .lead{font-size:18px;line-height:1.45;max-width:44ch}
 .poster{display:block;position:relative;text-decoration:none;color:var(--ink);background:var(--paper);box-shadow:0 0 0 var(--strich) var(--ink),4px 4px 0 var(--strich) var(--spot-2)}
 .poster img{width:100%;aspect-ratio:4/3.2;object-fit:cover;object-position:50% 40%}
-.poster .play{position:absolute;right:16px;top:16px;width:68px;height:68px;display:grid;place-items:center;background:var(--spot-1);color:var(--on-spot-1);box-shadow:3px 3px 0 0 var(--spot-2);transform:rotate(-4deg)}
-.poster .play .i{width:34px;height:34px;margin-left:4px}
 .poster .unter{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-top:var(--strich) solid var(--ink);font-weight:760;font-size:17px}
 .poster .unter small{display:block;font-weight:500;font-size:14px;color:var(--ink-soft)}
 .frame{width:min(100%,290px);aspect-ratio:390/844;box-shadow:0 0 0 var(--strich) var(--ink),5px 5px 0 var(--strich) var(--spot-2);position:relative;overflow:hidden;background:var(--paper-sunk);justify-self:center}
@@ -150,29 +145,24 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .pink{background:var(--spot-1);color:var(--on-spot-1)}
 .vorlage .bild{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:var(--strich) solid var(--ink);background:var(--paper-sunk)}
 .vorlage .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-.vorlage .nr2{position:absolute;left:12px;top:12px;font:700 13px/1 var(--mono);background:var(--paper);color:var(--ink);padding:5px 7px;z-index:3;box-shadow:inset 0 0 0 1px var(--ink)}
+.vorlage .fiktiv{position:absolute;left:12px;top:14px;z-index:3;background:var(--paper);color:var(--spot-2)}
 .vorlage .text{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .vorlage .text .cta{margin-top:auto;padding-top:8px}
 .vorlage h3{font-size:30px;font-stretch:74%}
 .vorlage .text p{font-size:15px}
 .raster{position:absolute;inset:0;background-image:radial-gradient(var(--ink-soft) 1.3px,transparent 1.7px);background-size:9px 9px;opacity:.5}
-.raster+b{position:absolute;inset:0;display:grid;place-items:center;font:850 140px/1 var(--font);font-stretch:62%;color:var(--paper);-webkit-text-stroke:var(--strich) var(--ink);z-index:1}
 .vorlage.pink .bild{background:var(--spot-1);border-color:var(--on-spot-1)}
 .vorlage.pink .raster{background-image:radial-gradient(var(--on-spot-1) 1.3px,transparent 1.7px);opacity:.22}
-.vorlage.pink .raster+b{color:var(--spot-1);-webkit-text-stroke-color:var(--on-spot-1);font-size:120px}
 
 /* lists that sit directly on the band */
 .liste{list-style:none;margin:0;padding:0;display:grid}
-.liste li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--linie);align-items:start}
+.liste li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-top:1px solid var(--linie);align-items:start}
 .liste li:last-child{border-bottom:1px solid var(--linie)}
-.liste .ico{grid-row:span 2}
 .liste b{font-size:18px;font-stretch:88%;line-height:1.2;padding-top:2px}
-.liste span:not(.ico){font-size:15px}
-.b-tinte .liste .ico{color:var(--spot-1)}
-.b-papier .liste .ico,.b-grau .liste .ico{color:var(--spot-2)}
+.liste span{font-size:15px}
 .schritte{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;counter-reset:s}
 .schritte li{display:grid;gap:4px;counter-increment:s;border-top:var(--strich) solid currentColor;padding-top:10px}
-.schritte li::before{content:counter(s,decimal-leading-zero);font:850 30px/1 var(--font);font-stretch:70%;color:var(--spot-1)}
+.schritte li::before{content:counter(s);font:850 30px/1 var(--font);font-stretch:70%;color:inherit}
 .schritte b{font-size:17px}
 .schritte span{font-size:14px;line-height:1.4}
 .unten{margin-top:34px;display:grid;gap:16px;justify-items:start}
@@ -204,9 +194,7 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .mech td:first-child{font-weight:720;padding-right:12px}
 .mech td:last-child{text-align:right;padding-left:12px}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
-.chips li{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:var(--strich) solid var(--ink);border-radius:3px;font-weight:680;font-size:15px;background:var(--paper)}
-.chips .i{width:20px;height:20px;color:var(--spot-2)}
+.einsatz{font-size:17px;max-width:60ch}
 .src{font-size:13px;color:var(--ink-soft);margin-top:18px;max-width:70ch}
 
 .zwei{display:grid;gap:44px}
@@ -218,17 +206,13 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .flow b{font-size:16px}
 .flow code{font:13px/1.3 var(--mono);color:var(--ink-soft);text-align:right;overflow-wrap:anywhere}
 .checks{list-style:none;padding:0;margin:0;display:grid}
-.checks li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--linie);font-weight:650;font-size:16px}
-.checks .i{color:var(--spot-2);stroke-width:3;margin-top:-1px}
+.checks li{padding:11px 0;border-top:1px solid var(--linie);font-weight:650;font-size:16px}
 .klein{font-size:13px;color:var(--ink-soft);margin-top:14px}
 
 .plan{padding:22px;gap:12px;height:100%}
-.plan .label{font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .plan h3{font-size:32px;font-stretch:74%}
-.plan ul{margin:0;padding:0;list-style:none;font-size:15px;display:grid;gap:8px}
-.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
-.plan li .i{width:20px;height:20px;stroke-width:2.6;color:var(--spot-2)}
-.plan.pink li .i{color:inherit}
+.plan ul{margin:0;padding:0;list-style:none;font-size:15px;display:grid}
+.plan li{padding:7px 0;border-top:1px solid var(--linie)}
 .plan .price{font:700 15px/1.2 var(--mono);margin-top:auto;padding-top:12px;border-top:1px dashed currentColor}
 
 .faq{border-top:var(--strich) solid var(--ink)}
@@ -243,7 +227,6 @@ footer .wrap{display:grid;gap:24px}
 footer a{color:var(--ink)}
 .lexikon{padding:22px;gap:6px;max-width:400px}
 .lexikon .wort{font:850 46px/.9 var(--font);font-stretch:72%;letter-spacing:-.01em}
-.lexikon .laut{font:400 14px/1.3 var(--mono)}
 .lexikon p:last-child{font-size:15px;margin-top:6px}
 [hidden]{display:none!important}
 
@@ -257,8 +240,7 @@ footer a{color:var(--ink)}
   .wisch{grid-auto-columns:46%}.story{grid-auto-columns:32%}.shots{grid-auto-columns:28%}
   .schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
   .liste.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
-  .liste.drei li{grid-template-columns:minmax(0,1fr);border-bottom:0}
-  .liste.drei .ico{grid-row:auto;margin-bottom:6px}
+  .liste.drei li{border-bottom:0}
   .liste.vier{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
   .zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
   .closing .cta{flex-direction:row}
@@ -268,14 +250,12 @@ footer a{color:var(--ink)}
 @media(min-width:1000px){
   body{padding-bottom:0}
   .bar ul{display:flex}.dock,.bar .rund{display:none}
-  .wo{display:none}.bar .mark{margin-right:auto}
   .band{scroll-margin-top:66px}
   .wisch{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
   .story,.shots{grid-template-columns:repeat(4,minmax(0,1fr))}
   .punkte{display:none}
   .liste.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
-  .liste.vier li{grid-template-columns:minmax(0,1fr);border-bottom:0}
-  .liste.vier .ico{grid-row:auto;margin-bottom:6px}
+  .liste.vier li{border-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.dock,.punkte i,summary .i{transition:none}#menu[open]{animation:none}}
 </style>
@@ -287,39 +267,12 @@ footer a{color:var(--ink)}
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.2 5.4l13.4 13.2M18.6 5.1L5.5 18.8"/></symbol>
   <symbol id="i-vorlagen" viewBox="0 0 24 24"><rect x="3.5" y="7.2" width="12.5" height="13.3" rx="1"/><path d="M8 3.8h11.4c.6 0 1.1.5 1.1 1.1v11.8"/></symbol>
   <symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20.2l1.1-4.6L16.2 4.4a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5L8.5 19z"/><path d="M14 6.6l3.4 3.4"/></symbol>
-  <symbol id="i-objekt" viewBox="0 0 24 24"><path d="M12 2.8l8.2 4.6v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M3.9 7.5L12 12l8.1-4.5M12 12v9"/></symbol>
-  <symbol id="i-wuerfel" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.2"/><path d="M8.8 8.8h.1M15.2 8.8h.1M12 12h.1M8.8 15.2h.1M15.2 15.2h.1" stroke-width="2.8"/></symbol>
-  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11.1a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.9" r="2.4"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3.8V20h16.2"/><path d="M8 15.2l3.4-4 3.1 2.6 5-6.3"/></symbol>
-  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.6c0 4.6-3.2 8-7.5 9.6-4.3-1.6-7.5-5-7.5-9.6V5.8z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.3h16v10.6h-9l-4.6 3.9v-3.9H4z"/><path d="M8 9.4h8M8 12.3h4.8"/></symbol>
-  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M4 12.2h15M13.5 6.6l5.7 5.6-5.7 5.5"/></symbol>
-  <symbol id="i-runter" viewBox="0 0 24 24"><path d="M12 4v15M6.5 13.5l5.5 5.7 5.5-5.7"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12.2h15"/></symbol>
-  <symbol id="i-handy" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2"/><path d="M10.5 18h3"/></symbol>
-  <symbol id="i-geschenk" viewBox="0 0 24 24"><rect x="3.8" y="8.5" width="16.4" height="4" rx=".6"/><path d="M5.5 12.5v8h13v-8M12 8.5v12M12 8.5C10 4 6.5 4.5 7.5 7c.6 1.3 4.5 1.5 4.5 1.5s3.9-.2 4.5-1.5c1-2.5-2.5-3-4.5 1.5"/></symbol>
-  <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M3.5 8.1c0-.8.7-1.5 1.5-1.5h2.6l1.6-2.4h5.6l1.6 2.4H19c.8 0 1.5.7 1.5 1.5v10c0 .8-.7 1.5-1.5 1.5H5c-.8 0-1.5-.7-1.5-1.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
-  <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.8" y="5.5" width="16.4" height="14.7" rx="1.5"/><path d="M3.8 10.1h16.4M8.5 3.3v4M15.5 3.3v4"/></symbol>
-  <symbol id="i-stern" viewBox="0 0 24 24"><path d="M12 3.2l2.3 5.5 5.8.5-4.4 3.8 1.4 5.8-5.1-3.1-5.1 3.1 1.4-5.8-4.4-3.8 5.8-.5z"/></symbol>
-  <symbol id="i-tuete" viewBox="0 0 24 24"><path d="M5.4 8.2h13.2l-1 12.3H6.4z"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7"/></symbol>
-  <symbol id="i-plakat" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M8 15v5.4M16 15v5.4M6 20.4h4M14 20.4h4"/></symbol>
-  <symbol id="i-leute" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.6c.6-3.4 2.7-5.3 5.5-5.3s4.9 1.9 5.5 5.3M15.6 5.3a3 3 0 0 1 0 5.4M17.4 14.5c1.6.6 2.7 2.3 3.1 5"/></symbol>
-  <symbol id="i-post" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.6l8 6.2 8-6.2"/></symbol>
-  <symbol id="i-regler" viewBox="0 0 24 24"><path d="M4 7.2h9M17.2 7.2H20M4 16.8h3M11.2 16.8H20"/><circle cx="15.1" cy="7.2" r="2.1"/><circle cx="9.1" cy="16.8" r="2.1"/></symbol>
-  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M4.5 12.8l4.6 4.6L19.8 6.4"/></symbol>
-  <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol>
-  <symbol id="i-tippen" viewBox="0 0 24 24"><path d="M9 11.2V5.6a1.5 1.5 0 0 1 3 0v4.6l5.1 1a2 2 0 0 1 1.6 2.3l-.9 4.6a3 3 0 0 1-2.9 2.5h-3.6a3 3 0 0 1-2.4-1.2l-3.5-4.4a1.5 1.5 0 0 1 2.3-1.9L9 14.6"/></symbol>
-  <symbol id="i-teilen" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.3 10.8l6.9-3.6M8.3 13.2l6.9 3.6"/></symbol>
-  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 1.8-1 1.3-2-.6-1.2.2-2.5 1.6-2.5h2.2a3.4 3.4 0 0 0 3.4-3.6C20.2 7.6 16.6 3.5 12 3.5z"/><path d="M8 11h.1M11 7.6h.1M15.5 8.5h.1" stroke-width="2.8"/></symbol>
-  <symbol id="i-frage" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.7v.4M12 16.9v.1"/></symbol>
   <symbol id="i-paket" viewBox="0 0 24 24"><path d="M3.5 12.3V4.5c0-.6.4-1 1-1h7.8l8.3 8.3c.6.6.6 1.4 0 2l-6.8 6.8c-.6.6-1.4.6-2 0z"/><circle cx="8" cy="8" r="1.5"/></symbol>
-  <symbol id="i-weg" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></symbol>
-  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/></symbol>
 </svg>
 
 <header class="bar"><div class="wrap">
   <a class="mark" href="#top" aria-label="Admersive, zum Anfang"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
-  <span class="wo" id="wo" aria-hidden="true"></span>
   <ul aria-label="Abschnitte"><li><a href="#vorlagen">Vorlagen</a></li><li><a href="#konzept">Individuell</a></li><li><a href="#schatztruhe">Schatztruhe</a></li><li><a href="#wirkung">Wirkung</a></li><li><a href="#sicher">Daten</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
   <a class="btn haupt nur-gross" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
   <button class="rund" id="auf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
@@ -328,71 +281,67 @@ footer a{color:var(--ink)}
 <dialog id="menu" aria-label="Menü">
   <div class="menukopf"><span class="mark"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</span><button class="rund" id="zu" type="button" aria-label="Menü schließen"><svg class="i"><use href="#i-close"/></svg></button></div>
   <nav aria-label="Menü"><ol>
-    <li><a href="#vorlagen">Vorlagen<svg class="i"><use href="#i-vorlagen"/></svg></a></li>
-    <li><a href="#konzept">Individuell<svg class="i"><use href="#i-stift"/></svg></a></li>
-    <li><a href="#schatztruhe">Schatztruhe<svg class="i"><use href="#i-geschenk"/></svg></a></li>
-    <li><a href="#wirkung">Wirkung<svg class="i"><use href="#i-tippen"/></svg></a></li>
-    <li><a href="#sicher">Messung, Daten<svg class="i"><use href="#i-schild"/></svg></a></li>
-    <li><a href="#pakete">Pakete<svg class="i"><use href="#i-paket"/></svg></a></li>
-    <li><a href="#faq">Fragen<svg class="i"><use href="#i-frage"/></svg></a></li>
+    <li><a href="#vorlagen">Vorlagen</a></li>
+    <li><a href="#konzept">Individuell</a></li>
+    <li><a href="#schatztruhe">Schatztruhe</a></li>
+    <li><a href="#wirkung">Wirkung</a></li>
+    <li><a href="#sicher">Daten</a></li>
+    <li><a href="#pakete">Pakete</a></li>
+    <li><a href="#faq">Fragen</a></li>
   </ol></nav>
   <div class="menufuss">
-    <a class="btn haupt" href="index.html"><svg class="i"><use href="#i-play"/></svg>Schatztruhe spielen</a>
-    <a class="btn papier" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Zum Baukasten</a>
+    <a class="btn haupt" href="index.html"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
   </div>
 </dialog>
 
 <main>
 <section class="band b-papier hero" id="top"><div class="wrap">
   <div class="text">
-    <span class="stempel" style="color:var(--spot-2)">Immersive Ad Experiences</span>
     <h1 data-text="Werbung, die im Raum steht.">Werbung, die im Raum steht.</h1>
-    <p class="lead">Admersive bringt Ihre Marke als Augmented Reality zu Ihrer Kundschaft nach Hause. Im Browser, ohne App, in Ihrem Branding.</p>
+    <p class="lead">Admersive baut AR-Werbespiele für Marken. Ihre Kundschaft stellt ein Spiel mit Ihrem Logo im eigenen Raum auf, löst es und bekommt einen Gutschein. Im Browser, ohne App.</p>
     <div class="cta" id="heroCta">
       <a class="btn haupt" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
-      <a class="btn papier" href="#konzept"><svg class="i"><use href="#i-stift"/></svg>Eigenes Konzept</a>
+      <a class="btn papier" href="#konzept">Konzept ansehen</a>
     </div>
-    <div class="qr nur-gross"><canvas id="qr" width="84" height="84" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen und die Schatztruhe in echtem AR auf den eigenen Boden stellen.</p></div>
+    <div class="qr nur-gross"><canvas id="qr" width="84" height="84" role="img" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen und die Schatztruhe in echtem AR auf den eigenen Boden stellen.</p></div>
   </div>
   <a class="poster nur-klein" href="index.html">
     <img src="assets/shots/neutral-play.webp" alt="Die Schatztruhe steht im Raum, bereit zum Spielen" width="780" height="1688">
-    <span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
-    <span class="unter"><span>Jetzt hier spielen<small>Die Schatztruhe, echtes AR im Browser</small></span><svg class="i"><use href="#i-pfeil"/></svg></span>
+    <span class="unter"><span>Demo spielen<small>Die Schatztruhe auf Ihrem Handy</small></span></span>
   </a>
   <div class="frame nur-gross" id="scr"><iframe id="live" title="Spielbare Demo der Schatztruhe" data-src="index.html?preview=1&amp;c=neutral"></iframe></div>
 </div></section>
 
 <section class="band b-grau" id="vorlagen" data-titel="Vorlagen"><div class="wrap">
   <div class="kopf">
-    <span class="kicker">Vorlagen</span>
-    <h2>Fertige Erlebnisse, in Ihrem Branding.</h2>
-    <p>Jede Vorlage ist ein erprobtes AR-Spiel mit Gewinn und Messung. Sie bringen Logo, Farben und Texte, der Baukasten macht daraus Ihre Kampagne.</p>
+    <h2>Eine Vorlage, in Ihrem Branding.</h2>
+    <p>Die Schatztruhe ist unsere erste Vorlage: ein AR-Werbespiel mit Gutschein, Verlosung und Messung. Weitere sind in Arbeit. Sie liefern Logo, Farben und Texte, wir bauen daraus Ihre Kampagne.</p>
   </div>
   <div class="wisch" id="vorlagenWisch">
     <article class="t vorlage versatz">
-      <div class="bild"><span class="nr2">Vorlage 01</span><img src="assets/shots/roestwerk-play.webp" alt="Die Schatztruhe im Branding einer Kaffeemarke steht im Raum" loading="lazy" width="780" height="1688"></div>
+      <div class="bild"><span class="stempel fiktiv">fiktive Marke</span><img src="assets/shots/roestwerk-play.webp" alt="Die Schatztruhe im Branding der erfundenen Kaffeemarke Röstwerk steht im Raum" loading="lazy" width="780" height="1688"></div>
       <div class="text">
-        <span class="tag yes"><svg class="i"><use href="#i-haken"/></svg>Verfügbar</span>
+        <span class="tag yes">Verfügbar</span>
         <h3>Die Schatztruhe</h3>
-        <p>Zeichen finden, Schloss einstellen, Deckel heben: Darin liegt Ihr Gutschein, danach folgt die Verlosung.</p>
-        <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Spielen</a><a class="btn papier klein" href="#schatztruhe">Details</a></div>
+        <p>Zeichen finden, Schloss einstellen, Deckel heben: Darin liegt der Gutschein, danach folgt die Verlosung.</p>
+        <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a><a class="btn papier klein" href="#schatztruhe">Details ansehen</a></div>
       </div>
     </article>
     <article class="t vorlage">
-      <div class="bild" aria-hidden="true"><span class="nr2">Vorlage 02</span><span class="raster"></span><b>02</b></div>
+      <div class="bild" aria-hidden="true"><span class="raster"></span></div>
       <div class="text">
-        <span class="tag next"><svg class="i"><use href="#i-uhr"/></svg>In Arbeit</span>
+        <span class="tag next">In Arbeit</span>
         <h3>Die nächste Vorlage</h3>
-        <p>Eine neue Spielmechanik für den Raum entsteht gerade. Wir zeigen sie, sobald sie auf echten Handys besteht. Weitere folgen.</p>
+        <p>Eine neue Spielmechanik für den Raum entsteht gerade. Wir zeigen sie, sobald sie auf echten Handys besteht.</p>
       </div>
     </article>
     <article class="t vorlage pink">
-      <div class="bild" aria-hidden="true"><span class="nr2">Ihre Vorlage</span><span class="raster"></span><b>?</b></div>
+      <div class="bild" aria-hidden="true"><span class="raster"></span></div>
       <div class="text">
-        <span class="tag" style="border-color:currentColor">individuell</span>
+        <span class="tag" style="border-color:currentColor">Individuell</span>
         <h3>Ihre Idee</h3>
-        <p>Keine Vorlage passt? Dann entwickeln wir ein Erlebnis nur für Ihre Marke.</p>
-        <div class="cta"><a class="btn tinte klein" href="#konzept"><svg class="i"><use href="#i-stift"/></svg>Zum Konzept</a></div>
+        <p>Keine Vorlage passt? Dann entwickeln wir ein AR-Werbespiel nur für Ihre Marke.</p>
+        <div class="cta"><a class="btn tinte klein" href="#konzept">Konzept ansehen</a></div>
       </div>
     </article>
   </div>
@@ -401,15 +350,14 @@ footer a{color:var(--ink)}
 
 <section class="band b-tinte" id="konzept" data-titel="Individuell"><div class="wrap">
   <div class="kopf">
-    <span class="kicker">Individuell</span>
-    <h2>Ihr Konzept. Ihr Objekt. Ihre Mechanik.</h2>
-    <p class="soft">Wenn Ihre Marke eine eigene Geschichte braucht, entwickeln wir das Erlebnis mit Ihnen von der Idee an. Auf derselben Technik: im Browser, ohne App, messbar.</p>
+    <h2>Ein Spiel, das es nur für Ihre Marke gibt.</h2>
+    <p class="soft">Wenn Ihre Marke eine eigene Geschichte braucht, entwickeln wir das AR-Werbespiel mit Ihnen von der Idee an. Technik und Messung bleiben dieselben wie bei der Schatztruhe.</p>
   </div>
   <ul class="liste vier">
-    <li><span class="ico"><svg class="i"><use href="#i-objekt"/></svg></span><b>Eigenes Objekt</b><span class="soft">Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen in 3D.</span></li>
-    <li><span class="ico"><svg class="i"><use href="#i-wuerfel"/></svg></span><b>Eigene Mechanik</b><span class="soft">Suchen, sammeln, bauen, öffnen: Das Spiel folgt Ihrer Botschaft.</span></li>
-    <li><span class="ico"><svg class="i"><use href="#i-ort"/></svg></span><b>Eigener Ort</b><span class="soft">Verpackung, Schaufenster, Messestand oder Wohnzimmer.</span></li>
-    <li><span class="ico"><svg class="i"><use href="#i-chart"/></svg></span><b>Eigenes Ziel</b><span class="soft">Leads, Abverkauf, Reichweite oder Launch.</span></li>
+    <li><b>Eigenes Objekt</b><span class="soft">Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen in 3D.</span></li>
+    <li><b>Eigene Mechanik</b><span class="soft">Was die Spielenden tun, folgt Ihrer Botschaft, etwa Teile finden und zusammensetzen.</span></li>
+    <li><b>Eigener Ort</b><span class="soft">Verpackung, Schaufenster, Messestand oder Wohnzimmer.</span></li>
+    <li><b>Eigenes Ziel</b><span class="soft">Spiel und Messung richten sich nach Ihrem Ziel, zum Beispiel Teilnahmen an einer Verlosung oder eingelöste Gutscheine.</span></li>
   </ul>
   <ol class="schritte">
     <li><b>Briefing</b><span class="soft">Ziel, Zielgruppe, Ort, Zeitraum.</span></li>
@@ -420,29 +368,28 @@ footer a{color:var(--ink)}
   <div class="unten">
     <span class="hand">Am Anfang reicht ein Satz.</span>
     <div class="cta">
-      <a class="btn haupt" data-kontakt hidden><svg class="i"><use href="#i-chat"/></svg>Konzept besprechen</a>
-      <a class="btn papier" href="#pakete"><svg class="i"><use href="#i-paket"/></svg>Pakete ansehen</a>
+      <a class="btn haupt" data-kontakt hidden>Konzept anfragen</a>
+      <a class="btn papier" href="#pakete">Pakete ansehen</a>
     </div>
   </div>
 </div></section>
 
 <section class="band b-papier" id="schatztruhe" data-titel="Schatztruhe"><div class="wrap">
   <div class="kopf">
-    <span class="kicker">Vorlage · Schatztruhe</span>
     <h2>So spielt Ihre Kundschaft.</h2>
   </div>
   <div class="wisch story" id="storyWisch">
-    <figure><img src="assets/shots/roestwerk-start.webp" alt="Startbildschirm mit Truhe, Preis und Spielknöpfen" loading="lazy" width="780" height="1688"><figcaption><b><span>1</span>Code scannen</b>Von Packung, Plakat oder Post. Startet sofort im Browser.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-play.webp" alt="Die Truhe steht im Raum, oben drei leere Felder für Zeichen" loading="lazy" width="780" height="1688"><figcaption><b><span>2</span>Truhe abstellen</b>Auf den Boden zeigen, kurz stillhalten. Die Truhe steht.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-win.webp" alt="Offene Truhe mit Gewinnschein und Code" loading="lazy" width="780" height="1688"><figcaption><b><span>3</span>Rätsel lösen</b>Zeichen finden, Schloss einstellen, Deckel heben.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-form.webp" alt="Teilnahmeformular mit Name, E-Mail und Einwilligungen" loading="lazy" width="780" height="1688"><figcaption><b><span>4</span>Gewinnen</b>Code kopieren, an der Verlosung teilnehmen, Foto teilen.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-start.webp" alt="Startbildschirm mit Truhe, Preis und Spielknöpfen" loading="lazy" width="780" height="1688"><figcaption><b><span>1</span>Code scannen</b>Von Packung, Plakat oder Post. Das Spiel startet sofort.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-play.webp" alt="Die Truhe steht im Raum, oben drei leere Felder für Zeichen" loading="lazy" width="780" height="1688"><figcaption><b><span>2</span>Truhe abstellen</b>Auf den Boden zeigen, kurz stillhalten. Dann die drei Zeichen an der Truhe suchen.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-win.webp" alt="Gewinnschein mit Gutschein und Code, nachdem die Truhe offen ist" loading="lazy" width="780" height="1688"><figcaption><b><span>3</span>Truhe öffnen</b>Schloss einstellen, Deckel heben. Darin liegt der Gutschein.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-form.webp" alt="Teilnahmeformular mit Name, E-Mail und Einwilligungen" loading="lazy" width="780" height="1688"><figcaption><b><span>4</span>Teilnehmen</b>An der Verlosung teilnehmen, danach ein Foto mit der Truhe teilen.</figcaption></figure>
   </div>
   <div class="punkte" data-fuer="storyWisch" aria-hidden="true"></div>
 
   <h3 class="zwischen">Ihre Marke, nicht unsere.</h3>
-  <p class="notiz">Ein paar Felder im Baukasten genügen. Röstwerk, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
+  <p class="notiz">Wir setzen die Truhe in Ihren Farben um. Röstwerk, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
   <div class="wisch shots" id="shotsWisch">
-    <figure><img src="assets/shots/neutral-start.webp" alt="Neutrale Vorlage in den Hausfarben mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><figcaption><b>Neutral</b>Hausfarben, Eiche, Gold</figcaption></figure>
+    <figure><img src="assets/shots/neutral-start.webp" alt="Neutrale Beispielmarke in den Hausfarben mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><figcaption><b>Neutral</b>Hausfarben, Eiche, Gold</figcaption></figure>
     <figure><img src="assets/shots/roestwerk-start.webp" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><figcaption><b>Röstwerk Kaffee</b>Orange, Waldgrün</figcaption></figure>
     <figure><img src="assets/shots/sprintwerk-start.webp" alt="Sportmarke auf dunklem Papier in Orange und Aqua" loading="lazy" width="780" height="1688"><figcaption><b>Sprintwerk</b>Nachtdruck, Zine-Stufe</figcaption></figure>
     <figure><img src="assets/shots/lunea-start.webp" alt="Kosmetikmarke in Ton und Braun mit weißer Truhe" loading="lazy" width="780" height="1688"><figcaption><b>Lunea</b>Ruhig, weiß lackiert</figcaption></figure>
@@ -450,59 +397,49 @@ footer a{color:var(--ink)}
   <div class="punkte" data-fuer="shotsWisch" aria-hidden="true"></div>
 
   <div class="mehr">
-    <details><summary>Was Sie einstellen können<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><ul class="conf">
-      <li><b>Logo und Farben</b>Logo als Bild oder Schriftzug, Haupt- und Zweitfarbe, Papierton. Der Baukasten prüft den Kontrast.</li>
+    <details><summary>Was wir für Sie anpassen<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><ul class="conf">
+      <li><b>Logo und Farben</b>Logo als Bild oder Schriftzug, Haupt- und Zweitfarbe, Papierton. Wir prüfen den Kontrast.</li>
       <li><b>Druckbild</b>Ruhig, Druck oder Zine: wie viel Korn, Versatz und Handschrift Ihre Kampagne zeigt.</li>
       <li><b>Die Truhe selbst</b>Eiche, Nachtschwarz, Birke oder weiß lackiert; Beschläge in Gold, Silber, Kupfer, Schwarz oder Markenfarbe.</li>
       <li><b>Logo-Plakette</b>Ihr Logo als Metallschild auf dem Deckel, sichtbar in jedem Foto.</li>
       <li><b>Texte</b>Titel, Einleitung, Gewinn- und Abschlusstexte, Beschriftung der Knöpfe.</li>
       <li><b>Gutschein, Verlosung, Teilen</b>Code und Shop-Link; Hauptpreis, Teilnahmeschluss, Mindestalter; Hashtag und Teilen-Text.</li>
     </ul></div></details>
-    <details><summary>Was drin ist, was als Nächstes kommt<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><table class="mech"><tbody>
-      <tr><td>Sofort-Gutschein mit Shop-Link</td><td><span class="tag yes">Enthalten</span></td></tr>
+    <details><summary>Enthalten und Ausbaustufen<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><table class="mech"><tbody>
+      <tr><td>Gutschein mit Shop-Link</td><td><span class="tag yes">Enthalten</span></td></tr>
       <tr><td>Verlosung mit Einwilligungen</td><td><span class="tag yes">Enthalten</span></td></tr>
       <tr><td>Foto zum Teilen</td><td><span class="tag yes">Enthalten</span></td></tr>
       <tr><td>Messung jedes Schritts</td><td><span class="tag yes">Enthalten</span></td></tr>
-      <tr><td>Sofortgewinn mit Kontingenten</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+      <tr><td>Sofortgewinn mit Kontingent</td><td><span class="tag next">Ausbaustufe</span></td></tr>
       <tr><td>Code von der Verpackung</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-      <tr><td>Eigenes 3D-Objekt</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-      <tr><td>Mehrsprachig</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-    </tbody></table></div></details>
+      <tr><td>Eigenes 3D-Objekt in der Schatztruhe</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+      <tr><td>Mehrsprachigkeit</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+    </tbody></table><p class="klein">Ausbaustufen sind in keinem Paket enthalten. Wir bauen sie nach Absprache.</p></div></details>
   </div>
-  <div class="cta" style="margin-top:24px"><a class="btn tinte" href="studio.html?vorlage=schatztruhe"><svg class="i"><use href="#i-regler"/></svg>Im Baukasten gestalten</a></div>
 </div></section>
 
 <section class="band b-grau" id="wirkung" data-titel="Wirkung"><div class="wrap">
   <div class="kopf">
-    <span class="kicker">Wirkung</span>
-    <h2>Wer sich etwas erspielt, erinnert sich an die Marke.</h2>
+    <h2>Warum ein Spiel statt einer Anzeige.</h2>
   </div>
   <ul class="liste drei">
-    <li><span class="ico"><svg class="i"><use href="#i-tippen"/></svg></span><b>Aktiv statt durchgeklickt</b><span class="soft">Wer etwas selbst geschafft hat, schätzt das Ergebnis höher.</span></li>
-    <li><span class="ico"><svg class="i"><use href="#i-objekt"/></svg></span><b>Ihre Marke im eigenen Raum</b><span class="soft">Ihr Logo steht auf dem echten Boden. Man schaut genau hin.</span></li>
-    <li><span class="ico"><svg class="i"><use href="#i-teilen"/></svg></span><b>Belohnen und teilen</b><span class="soft">Gutschein im richtigen Moment, Foto mit Logo zum Teilen.</span></li>
+    <li><b>Aktiv statt durchgeklickt</b><span class="soft">Was man selbst geschafft hat, ist einem mehr wert.</span></li>
+    <li><b>Ihre Marke im eigenen Raum</b><span class="soft">Ihr Logo steht auf dem echten Boden der Kundschaft.</span></li>
+    <li><b>Belohnen und teilen</b><span class="soft">Gutschein, wenn der Deckel aufgeht, Foto mit Logo zum Teilen.</span></li>
   </ul>
-  <h3 class="zwischen" style="margin-top:40px">Passt zu</h3>
-  <ul class="chips">
-    <li><svg class="i"><use href="#i-kalender"/></svg>Saison-Aktion</li>
-    <li><svg class="i"><use href="#i-stern"/></svg>Produktlaunch</li>
-    <li><svg class="i"><use href="#i-tuete"/></svg>Verpackung und POS</li>
-    <li><svg class="i"><use href="#i-plakat"/></svg>Plakat</li>
-    <li><svg class="i"><use href="#i-leute"/></svg>Messe und Event</li>
-    <li><svg class="i"><use href="#i-post"/></svg>Newsletter und Social</li>
-  </ul>
-  <p class="src">Hintergrund: der „IKEA-Effekt“, Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012. Eigene Zahlen messen Sie mit den eingebauten Ereignissen.</p>
+  <h3 class="zwischen" style="margin-top:40px">Wo das Spiel eingesetzt wird</h3>
+  <p class="einsatz">Bei Saison-Aktionen und Produktlaunches, auf Verpackung, Plakat oder am POS, auf Messen und Events, im Newsletter und in Social Media.</p>
+  <p class="src">Quelle zum ersten Punkt: der IKEA-Effekt (Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012). Die Studie zeigt, dass Menschen selbst Geschaffenes höher bewerten. Über Markenerinnerung sagt sie nichts. Wie Ihre Kampagne wirkt, messen Sie mit den eingebauten Ereignissen.</p>
 </div></section>
 
-<section class="band b-papier" id="sicher" data-titel="Messung, Daten"><div class="wrap">
+<section class="band b-papier" id="sicher" data-titel="Daten"><div class="wrap">
   <div class="kopf">
-    <span class="kicker">Messung und Datenschutz</span>
-    <h2>Messbar. Und sauber.</h2>
+    <h2>Messung und Datenschutz.</h2>
   </div>
   <div class="zwei">
     <div>
-      <h3>Jeder Schritt zählt</h3>
-      <p>Als Ereignis ohne Cookie, an Ihren Tag Manager oder einen eigenen Empfänger. Beispiel Schatztruhe:</p>
+      <h3>Was gemessen wird</h3>
+      <p>Jeder Schritt geht als Ereignis ohne Cookie an Ihren Tag Manager oder einen eigenen Empfänger. Beispiel Schatztruhe:</p>
       <ol class="flow">
         <li><b>Aufruf</b><code>truhe_view</code></li>
         <li><b>Spielstart</b><code>truhe_start</code></li>
@@ -517,12 +454,12 @@ footer a{color:var(--ink)}
       <h3>Die Daten bleiben bei Ihnen</h3>
       <p>Für Kampagnen im deutschsprachigen Raum gebaut.</p>
       <ul class="checks">
-        <li><svg class="i"><use href="#i-haken"/></svg>Keine Drittanbieter beim Laden</li>
-        <li><svg class="i"><use href="#i-haken"/></svg>Das Kamerabild bleibt auf dem Handy</li>
-        <li><svg class="i"><use href="#i-haken"/></svg>Teilnahmen gehen nur an Ihr System</li>
-        <li><svg class="i"><use href="#i-haken"/></svg>Newsletter getrennt und freiwillig</li>
-        <li><svg class="i"><use href="#i-haken"/></svg>Der Baukasten warnt bei fehlenden Pflichtangaben</li>
-        <li><svg class="i"><use href="#i-haken"/></svg>Demo-Modus, der nichts sendet</li>
+        <li>Keine Drittanbieter beim Laden</li>
+        <li>Das Kamerabild bleibt auf dem Handy</li>
+        <li>Teilnahmen gehen nur an Ihr System</li>
+        <li>Newsletter getrennt und freiwillig</li>
+        <li>Pflichtangaben werden vor dem Start geprüft</li>
+        <li>Demo-Modus, der nichts sendet</li>
       </ul>
       <p class="klein">Keine Rechtsberatung. Teilnahmebedingungen und Datenschutzhinweise prüft Ihre Rechtsabteilung.</p>
     </div>
@@ -531,29 +468,29 @@ footer a{color:var(--ink)}
 
 <section class="band b-grau" id="pakete" data-titel="Pakete"><div class="wrap">
   <div class="kopf">
-    <span class="kicker">Pakete</span>
-    <h2>Drei Wege zu Ihrer Kampagne.</h2>
+    <h2>Pakete.</h2>
+    <p>Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer Domain.</p>
   </div>
   <div class="wisch" id="paketeWisch">
-    <div class="t plan"><span class="label">Vorlage</span><h3>Start</h3><p class="soft">Eine erste Aktion mit eigenem Look.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Vorlage im eigenen Branding</li><li><svg class="i"><use href="#i-haken"/></svg>Gutschein und Verlosung</li><li><svg class="i"><use href="#i-haken"/></svg>Link und QR-Code</li></ul><p class="price">Preis auf Anfrage</p></div>
-    <div class="t plan"><span class="label">Vorlage</span><h3>Kampagne</h3><p class="soft">Mit Lead-Ziel und Auswertung.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Alles aus Start</li><li><svg class="i"><use href="#i-haken"/></svg>Anbindung an Ihr CRM</li><li><svg class="i"><use href="#i-haken"/></svg>Funnel-Report, eigene Domain</li></ul><p class="price">Preis auf Anfrage</p></div>
-    <div class="t plan pink versatz"><span class="label">Konzept</span><h3>Individuell</h3><p>Ein Erlebnis nur für Ihre Marke.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Konzept und Prototyp</li><li><svg class="i"><use href="#i-haken"/></svg>Eigenes Objekt, eigene Mechanik</li><li><svg class="i"><use href="#i-haken"/></svg>Messung und Auswertung</li></ul><p class="price">Preis nach Briefing</p></div>
+    <div class="t plan"><h3>Start</h3><ul><li>Die Schatztruhe in Ihrem Branding</li><li>Gutschein und Verlosung</li><li>Foto zum Teilen</li><li>Link und QR-Code</li><li>Wir hosten die Kampagne</li></ul><p class="price">Preis auf Anfrage</p></div>
+    <div class="t plan"><h3>Kampagne</h3><ul><li>Alles aus Start</li><li>Anbindung an Ihr CRM oder einen Formular-Dienst</li><li>Tag Manager und Funnel-Report</li><li>Eigene Domain</li><li>Gerätetest</li></ul><p class="price">Preis auf Anfrage</p></div>
+    <div class="t plan pink versatz"><h3>Individuell</h3><ul><li>Eigenes Konzept mit eigenem Objekt und eigener Mechanik</li><li>Konzept und Prototyp</li><li>Messung wie in den anderen Paketen</li></ul><p class="price">Preis nach Briefing</p></div>
   </div>
   <div class="punkte" data-fuer="paketeWisch" aria-hidden="true"></div>
+  <p class="klein">Ausbaustufen, in keinem Paket enthalten, nach Absprache: Sofortgewinn mit Kontingent, Code von der Verpackung, eigenes 3D-Objekt in der Schatztruhe, Mehrsprachigkeit.</p>
 </div></section>
 
 <section class="band b-papier" id="faq" data-titel="Fragen"><div class="wrap">
   <div class="kopf">
-    <span class="kicker">Fragen</span>
     <h2>Häufige Fragen.</h2>
   </div>
   <div class="faq">
     <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein individuelles Konzept.</p></details>
-    <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Jedes Erlebnis ist eine Webseite. Link oder QR-Code öffnen, Kamera erlauben, spielen.</p></details>
-    <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf aktuellen iPhones (Safari) und Android-Handys (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dieselbe Szene in 3D oder auf einem eigenen Foto. Niemand fällt heraus.</p></details>
+    <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Jedes Spiel ist eine Webseite. Link oder QR-Code öffnen, Kamera erlauben, spielen.</p></details>
+    <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dieselbe Truhe in 3D oder auf einem eigenen Foto.</p></details>
     <details><summary>Was kostet ein individuelles Konzept?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das hängt von Objekt, Mechanik und Umfang ab. Nach dem Briefing erhalten Sie ein Angebot mit klaren Schritten.</p></details>
     <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Formular sendet jede Teilnahme als JSON an eine Adresse Ihrer Wahl: Ihr CRM, einen Formular-Dienst oder einen eigenen Server, mit den Zustimmungen samt Wortlaut und Zeitpunkt.</p></details>
-    <details><summary>Läuft die Kampagne unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Ja. Es sind statische Dateien, die auf jedem Webserver laufen, etwa unter aktion.ihre-marke.de.</p></details>
+    <details><summary>Läuft die Kampagne unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Mit dem Paket Kampagne ja, etwa unter aktion.ihre-marke.de. Sonst hosten wir die Kampagne für Sie.</p></details>
   </div>
 </div></section>
 
@@ -561,8 +498,7 @@ footer a{color:var(--ink)}
   <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
   <p style="font-size:18px;max-width:40ch">Fangen Sie mit der Schatztruhe an oder mit einem Satz zu Ihrer Idee.</p>
   <div class="cta">
-    <a class="btn haupt" data-kontakt hidden><svg class="i"><use href="#i-chat"/></svg>Gespräch vereinbaren</a>
-    <a class="btn tinte" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Zum Baukasten</a>
+    <a class="btn haupt" data-kontakt hidden>Konzept anfragen</a>
     <a class="btn papier" href="index.html"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
   </div>
 </div></section>
@@ -570,18 +506,17 @@ footer a{color:var(--ink)}
 
 <nav class="dock weg" id="dock" aria-label="Schnellnavigation">
   <a href="#vorlagen"><svg class="i"><use href="#i-vorlagen"/></svg><span>Vorlagen</span></a>
-  <a href="#konzept"><svg class="i"><use href="#i-stift"/></svg><span>Konzept</span></a>
+  <a href="#konzept"><svg class="i"><use href="#i-stift"/></svg><span>Individuell</span></a>
   <a href="#pakete"><svg class="i"><use href="#i-paket"/></svg><span>Pakete</span></a>
-  <a class="los" href="index.html"><svg class="i"><use href="#i-play"/></svg><span>Spielen</span></a>
+  <a class="los" href="index.html" aria-label="Demo spielen"><svg class="i"><use href="#i-play"/></svg><span>Demo</span></a>
 </nav>
 
 <footer><div class="wrap">
   <div class="t pink lexikon">
     <div class="wort">Ad·mer·sive</div>
-    <p class="laut">[ˈæd.mɜː.sɪv] · Adjektiv, aus engl. ad und immersive</p>
-    <p>Werbung, in die man eintaucht, statt an ihr vorbeizuscrollen.</p>
+    <p>aus engl. ad und immersive: Werbung, die man spielt, statt an ihr vorbeizuscrollen.</p>
   </div>
-  <div><p>Admersive · Immersive Ad Experiences. Die Schatztruhe ist die erste Vorlage. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
+  <div><p>Admersive · Immersive Ad Experience. Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
   <p style="margin-top:10px">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte im Ordner <code>external</code> und <code>assets/fonts</code>.</p></div>
 </div></footer>
 
@@ -614,10 +549,9 @@ menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;men
 const dock=$('dock');
 new IntersectionObserver(([e])=>dock.classList.toggle('weg',e.isIntersecting||e.boundingClientRect.top>0)).observe($('heroCta'));
 
-// where am I: section number and name in the top bar, current tab in the ticket
-const wo=$('wo'),ziele=[...document.querySelectorAll('.dock a[href^="#"],.bar ul a')];
+// where am I: current section marked in the top bar and the ticket
+const ziele=[...document.querySelectorAll('.dock a[href^="#"],.bar ul a')];
 const setze=sec=>{const id=sec&&sec.dataset.titel?'#'+sec.id:'';
-  wo.textContent=id?sec.dataset.titel:'';
   ziele.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setze(e.target)}),{rootMargin:'-30% 0px -65% 0px'});
 document.querySelectorAll('main .band').forEach(s=>spy.observe(s));

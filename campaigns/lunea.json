@@ -25,7 +25,7 @@
     "winTitle": "Für dich.",
     "winText": "Die Truhe ist offen. Dein Geschenk:",
     "outroTitle": "Danke für deinen Besuch",
-    "outroText": "Schön, dass du da warst.",
+    "outroText": "Schön, dass du die Truhe geöffnet hast.",
     "ctaText": "Pflegelinie entdecken"
   },
   "reward": {
@@ -33,7 +33,7 @@
     "title": "Gratis Probierset",
     "text": "zu jeder Bestellung ab 30 €",
     "code": "LUNEA-SET",
-    "ctaText": "Gutschein einlösen",
+    "ctaText": "Code einlösen",
     "ctaUrl": ""
   },
   "draw": {

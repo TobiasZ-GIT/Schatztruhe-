@@ -9,7 +9,7 @@
     const v = read(el.dataset.store);
     if (v !== null) el.textContent = v;
     el.addEventListener('input', () => {
-      if (el.innerHTML !== el.textContent) el.textContent = el.textContent; // drop pasted markup
+      if (el.children.length) el.textContent = el.textContent; // drop pasted markup, plain text with & or < stays untouched
       write(el.dataset.store, el.textContent.trim());
       for (const o of document.querySelectorAll(`[data-store="${el.dataset.store}"]`)) if (o !== el) o.textContent = el.textContent;
     });

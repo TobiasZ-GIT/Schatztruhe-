@@ -1,35 +1,61 @@
-# Die Schatztruhe – AR-Gewinnspiel für Marken
+# Die Schatztruhe
 
-Ein kurzes AR-Rätsel im Browser als White-Label-Kampagne:
-1. Truhe auf den Boden stellen.
-2. Drei Zeichen finden.
-3. Würfelschloss einstellen.
-4. Deckel öffnen.
+Ein AR-Werbespiel im Browser für Marken. Man stellt eine Truhe mit dem Logo der Marke auf den Boden, findet drei Zeichen, stellt das Würfelschloss ein und stemmt den Deckel hoch. In der Truhe liegt ein Gutschein. Danach folgen eine Verlosung, ein Foto im Markenrahmen und ein Abschluss-Bildschirm.
 
-In der Truhe wartet ein Gutschein. Danach folgen die Teilnahme an einer Verlosung, ein Foto im Markenrahmen und ein Abschluss-Bildschirm. Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
+Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 
-**Seiten** (HTTPS ist Pflicht für Kamera und AR):
+## Namen
+
+- **Admersive** ist die Firma. Sie baut die Kampagnen für die Marken.
+- **Immersive Ad Experience** ist das Produkt: AR-Werbespiele aus Vorlagen oder als eigenes Konzept.
+- **Die Schatztruhe** ist die erste Vorlage. Kampagne = Vorlage + Marke.
+
+## Seiten
 
 | Seite | Wofür |
 |---|---|
 | `index.html` | Das Spiel. `?c=ID` lädt `campaigns/ID.json`. |
-| `studio.html` | Kampagnen-Baukasten: erst Vorlage wählen, dann Live-Vorschau, Link, QR-Code und JSON |
-| `marken.html` | Verkaufsseite von Admersive (Immersive Ad Experiences), mobil zuerst in sieben klar getrennten Abschnitten: Vorlagen, individuelle Konzepte, die Schatztruhe als erste Vorlage |
-| `vertrieb/` | Verkaufsunterlagen zum Drucken: One-Pager, Verkaufsleitfaden, Angebotsvorlage |
+| `studio.html` | Baukasten, **intern**. Admersive stellt damit Kampagnen ein. Nicht verlinkt, für Suchmaschinen gesperrt (`noindex`). |
+| `marken.html` | Marken-Seite von Admersive: Vorlagen, individuelle Konzepte, spielbare Demo, Pakete. |
+| `vertrieb/` | Vertriebsunterlagen zum Drucken: One-Pager, Leitfaden (intern), Angebotsvorlage. |
+| `campaigns/` | Eine JSON-Datei je Kampagne, dazu vier fiktive Beispielmarken. |
 
-**Spielmodi:**
+## Spielmodi
 
-| Gerät | Modus |
+| Knopf | Gerät | Was passiert |
+|---|---|---|
+| „In AR spielen“ | iPhone (Safari), Android (Chrome) | 8th-Wall-Engine, die Truhe steht auf dem Boden |
+| „ARCore (Android)“ | Android mit funktionierendem ARCore | WebXR |
+| „Mit Kamera“ | erscheint, wenn die Engine nicht lädt | Kamerabild und Gyroskop, Boden geschätzt |
+| „Foto als Boden“ | überall | eigenes Foto als Hintergrund |
+| „Ohne Kamera spielen“ | überall | 3D-Szene, Truhe mit dem Finger drehen |
+
+## Lokal starten
+
+```sh
+python -m http.server 8000
+```
+
+Dann `http://localhost:8000/index.html` öffnen. Am Rechner reicht das. Auf dem Handy brauchen Kamera und AR **HTTPS**, also die Seiten über einen HTTPS-Server oder einen Tunnel aufrufen.
+
+## Test
+
+```sh
+node --test tests/
+```
+
+`tests/copy.test.mjs` prüft Benennung und Ton (verbotene Wörter, alte Produktnamen, „Jetzt“ in Knöpfen, Versalien, Kicker), dass der Baukasten nicht verlinkt und `noindex` ist, den Claim und die Kampagnen-JSONs.
+
+## Weitere Dokumente
+
+| Datei | Inhalt |
 |---|---|
-| iPhone (Safari) + Android (Chrome) | „In AR spielen“: 8th-Wall-Engine, Truhe steht auf dem Boden |
-| Android mit funktionierendem ARCore | „ARCore (Android)“: WebXR |
-| überall | „Ohne Kamera spielen“ (3D) oder „Foto als Boden“ |
+| [MARKETING.md](MARKETING.md) | Positionierung, Pakete, Einrichtung, Datenformat, Ereignisse, Recht, Lizenz, Vertrieb |
+| [GAME_DESIGN.md](GAME_DESIGN.md) | Spielidee, Rätsel, Modi, kritische Selbstprüfung |
+| [DESIGN.md](DESIGN.md) | Gestaltungsregeln: Risodruck, Farben, Schrift, Text und Ton |
+| [CHANGELOG.md](CHANGELOG.md) | Versionsgeschichte |
 
-Einrichtung, Datenformat, Ereignisse, Rechts-Checkliste und Vertrieb stehen in [MARKETING.md](MARKETING.md), Spielkonzept und Technik in [GAME_DESIGN.md](GAME_DESIGN.md), die Gestaltung (Risodruck, Farben, Schrift, Text und Ton) in [DESIGN.md](DESIGN.md).
-
-Die Schatztruhe ist die erste Vorlage für ein geplantes Produkt mit dem Arbeitstitel *Immersive Ad Experience*: ein Baukasten für mehrere AR-Werbespiele.
-
-**Vor dem ersten bezahlten Einsatz:** Die Lizenz der AR-Engine schränkt kommerzielle Nutzung ein (siehe MARKETING.md, Abschnitt „Lizenz“).
+**Vor dem ersten bezahlten Auftrag:** Die Lizenz der AR-Engine schränkt kommerzielle Nutzung ein. Details in MARKETING.md, Abschnitt „Lizenz“.
 
 ## Drittsoftware
 
@@ -44,5 +70,3 @@ Die Schatztruhe ist die erste Vorlage für ein geplantes Produkt mit dem Arbeits
 **qrcode-generator** (`external/qrcode/`): MIT-Lizenz, © 2009 Kazuhiko Arase.
 
 **Schriften** (`assets/fonts/`): Archivo, Gochi Hand und Courier Prime für die Oberfläche, dazu Inter, Fraunces, Montserrat, Nunito und Pirata One als wählbare Markenschriften. SIL Open Font License 1.1, Lizenztexte liegen bei. Alle Schriften werden lokal geladen, nicht von Google Fonts.
-
-Konzept und kritische Bewertung: [GAME_DESIGN.md](GAME_DESIGN.md).

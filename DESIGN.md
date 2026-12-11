@@ -1,27 +1,15 @@
 # Designsprache: Risodruck
 
-Immersive Ad Experience (Arbeitstitel) ist ein Baukasten für AR-Werbespiele. Die Schatztruhe ist die erste Vorlage, weitere folgen. Alles sieht aus wie ein Risodruck: zwei, drei Druckfarben auf Recyclingpapier, die sich überlagern, nicht ganz passgenau liegen und sichtbares Korn haben. Dazu kommt eine kräftige Grotesk und hier und da eine handschriftliche Notiz. Das gilt für die Spieloberflächen, die Marken-Seite, den Baukasten und die Dokumente. 3D-Szenen, Effekte und Ton der Vorlagen gehören nicht dazu.
+Admersive baut AR-Werbespiele für Marken. Das Produkt heißt Immersive Ad Experience, die erste Vorlage ist die Schatztruhe, weitere sind in Arbeit. Alles sieht aus wie ein Risodruck: zwei, drei Druckfarben auf Recyclingpapier, die sich überlagern, nicht ganz passgenau liegen und sichtbares Korn haben. Dazu kommt eine kräftige Grotesk und hier und da eine handschriftliche Notiz. Das gilt für die Spieloberflächen, die Marken-Seite, den Baukasten, die Vertriebsunterlagen und die Dokumente. 3D-Szenen, Effekte und Ton der Vorlagen gehören nicht dazu.
 
 Leitgedanke: **gedruckt, nicht gerendert.** Was nach Software-Vorlage aussieht, fliegt raus. Was nach Werkstatt, Papier und Menschenhand aussieht, bleibt.
 
-## Produkt und Vorlagen
+## Admersive und Vorlagen
 
-- **Produktflächen** (Marken-Seite, Baukasten, Dokumente) drucken immer mit den Hausfarben: `spot-1` Pink, `spot-2` Blau, `spot-3` Gelb. Das ist die Marke des Produkts.
+- **Flächen von Admersive** (Marken-Seite, Baukasten, Vertriebsunterlagen, Dokumente) drucken immer mit den Hausfarben: `spot-1` Pink, `spot-2` Blau, `spot-3` Gelb.
 - **Vorlagen** (die Spieloberflächen, etwa die Schatztruhe) drucken mit den Farben der Kundenmarke. Ohne Kampagne nehmen sie die Hausfarben.
 - Jede Vorlage nutzt Bogen, Knopf, Eingabefeld, Gewinnschein, Meldung, Fotostreifen und Kleingedrucktes unverändert. Sie bringt höchstens ein eigenes HUD-Element mit, bei der Schatztruhe die Zeichenleiste.
-- Jede Vorlage hat einen eigenen Namen in Plakatschrift („Die Schatztruhe“). Der Produktname erscheint in der Vorlage nur im Kleingedruckten.
-
-## Was rausfliegt
-
-Diese Muster stecken in der Version 8 und machen sie austauschbar:
-
-- **Graphit mit Gold** (`#121418` + `#e8b14c`): die Standardfarbe für „edel“. Wird ersetzt durch `paper` + `spot-1` / `spot-2`.
-- **Fraunces + Inter**: die häufigste Schriftpaarung generierter Seiten. Wird ersetzt durch Archivo (schmal und normal) mit Gochi Hand für Notizen und Courier Prime für Codes.
-- **Abgerundete, halbtransparente Karten mit weichem Schatten.** Wird ersetzt durch Bögen mit geraden Kanten (`radius-0`), deckend und mit Korn.
-- **Der Ticket-Kerben-Effekt** am Gewinn wird zum Gewinnschein mit Perforation und Stempel.
-- **SaaS-Details der Marken-Seite**: Hero mit Verlauf, Icon-Kreise auf gleich großen Kacheln, Preisstufe mit hervorgehobener Mitte und „Beliebt“-Etikett. Die Kacheln bleiben, aber als gedruckte Karten in gemischten Breiten (siehe Kachel).
-- **Parolen**: „Spielen. Gewinnen. Teilen.“, „Geschafft!“, „Jetzt einlösen“. Werden ersetzt durch kurze, konkrete Sätze (siehe „Text und Ton“).
-- **Symbole ohne Wort, Emoji, Glow, Verläufe.**
+- Jede Vorlage hat einen eigenen Namen in Plakatschrift („Die Schatztruhe“). Admersive und der Produktname erscheinen in der Vorlage nur im Kleingedruckten.
 
 ## Grundsätze
 
@@ -43,15 +31,11 @@ Diese Muster stecken in der Version 8 und machen sie austauschbar:
 
 ### Marken füllen die Trommeln
 
-Eine Kampagne liefert eine Hauptfarbe und optional eine Zweitfarbe:
-
 | Kampagne (`brand.*`) | ersetzt | Regel |
 | --- | --- | --- |
 | `color` (Hauptfarbe) | `spot-1` | `on-spot-1` wird aus Schwarz und Weiß berechnet, je nachdem, was mehr Kontrast gibt |
-| `color2` (Zweitfarbe, im Baukasten unter Marke) | `spot-2` | erreicht sie keine 4.5:1 auf `paper`, wird sie nur für Kanten und Stempel benutzt, Links und Notizen fallen dann auf `ink` zurück |
-| `paper` (neu, optional) | `paper` | nur helle oder sehr dunkle Töne, dazu das passende Thema |
-
-`spot-3` bleibt bei allen Marken Gelb, außer die Marke liefert ausdrücklich eine dritte Farbe.
+| `color2` (Zweitfarbe) | `spot-2` | erreicht sie keine 4.5:1 auf `paper`, wird sie nur für Kanten und Stempel benutzt, Links und Notizen fallen dann auf `ink` zurück |
+| `bg` (Papier, optional) | `paper` | nur helle oder sehr dunkle Töne. Dunkles Papier schaltet auf Nachtdruck. |
 
 ## Schrift
 
@@ -71,7 +55,7 @@ Eine Kampagne liefert eine Hauptfarbe und optional eine Zweitfarbe:
 
 ### Handschrift-Stufe
 
-Nicht jede Marke will Zine. Jede Kampagne wählt eine Stufe, gesetzt als `data-hand` auf `<html>`:
+Nicht jede Marke will Zine. Jede Kampagne wählt eine Stufe (`brand.hand`), gesetzt als `data-hand` auf `<html>`:
 
 | Stufe | für | was passiert |
 | --- | --- | --- |
@@ -79,13 +63,13 @@ Nicht jede Marke will Zine. Jede Kampagne wählt eine Stufe, gesetzt als `data-h
 | 1, Druck (Standard) | die meisten Marken | alles wie in diesem Leitfaden |
 | 2, Zine | Jugendmarken, Events, Streetwear | Versatz `misreg-stark` (4px), stärkeres Korn |
 
-Die Lunea-Vorlage läuft auf Stufe 0, Sprintwerk auf Stufe 2, Röstwerk und die neutrale Vorlage auf Stufe 1.
+Die Beispielmarke Lunea läuft auf Stufe 0, Sprintwerk auf Stufe 2, Röstwerk Kaffee und Neutral auf Stufe 1.
 
 ## Formen, Kanten, Abstände
 
 - Papier ist geschnitten: Bögen, Scheine, Bilder mit `radius-0`. Bedienelemente mit `radius-s`. Rund sind nur Stempel und Rasterpunkte (`radius-rund`).
 - Linien sind `strich` (2px) in `ink`, Perforationen gestrichelt.
-- Abstände kommen aus `space-1` bis `space-16`. Bogen-Innenabstand `space-6` am Handy, `space-8` ab 700px. Abschnitte der Marken-Seite `space-12` / `space-16`.
+- Abstände kommen aus `space-1` bis `space-16`. Bogen-Innenabstand `space-6` am Handy, `space-8` ab 700px. Bänder der Marken-Seite `space-12` / `space-16`.
 - Fokus: Ring 3px in `focus` mit 2px Abstand, auf jeder Fläche mindestens 5:1.
 
 ## Bewegung
@@ -96,8 +80,9 @@ Die Lunea-Vorlage läuft auf Stufe 0, Sprintwerk auf Stufe 2, Röstwerk und die 
 
 ## Zeichen und Bilder
 
-- Die drei Spielzeichen Sonne, Mond und Stern sind gefüllte Flächen, keine Linien-Icons. Sie stehen in `on-spot-3` auf `spot-3`.
-- Weitere Zeichen nur, wo ein Wort nicht reicht, und immer mit Wort daneben. Keine Icon-Bibliothek, kein Emoji.
+- Die Schatztruhe hat vier Spielzeichen: Sonne, Mond, Stern und Anker. Je Runde kommen drei davon vor. Sie sind gefüllte Flächen, keine Linien-Icons, und stehen in `on-spot-3` auf `spot-3`.
+- *Offen:* Der Anker wird im Spiel noch als Linie gezeichnet und muss als Fläche nachgezogen werden.
+- Icons nur, wo sie eine Funktion tragen: Play im Demo-Knopf, Plus/Minus an Aufklappern, Menü-Symbol. Keine Icons in Listen, Chips, Kacheln und Nebenknöpfen, keine Häkchen-Listen, keine Icon-Kreise. Keine Icon-Bibliothek, kein Emoji.
 - Screenshots auf der Marken-Seite stehen im Duoton (`spot-2` in den Tiefen, `spot-1` in den Lichtern) oder unbearbeitet mit dünnem Rand. Nie im Handy-Rahmen-Mockup.
 - Fiktive Marken in Beispielen tragen einen Stempel „fiktive Marke“.
 
@@ -105,41 +90,69 @@ Die Lunea-Vorlage läuft auf Stufe 0, Sprintwerk auf Stufe 2, Röstwerk und die 
 
 Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem leisen Augenzwinkern. Es muss auch unter dem Logo einer Bank funktionieren. Das Spielerische steckt in der Gestaltung, der Text bleibt ruhig.
 
-- Spielerinnen und Spieler werden geduzt. Marken auf der Marken-Seite und im Baukasten werden gesiezt.
+- Spielende werden geduzt. Marken werden gesiezt. Admersive spricht als „wir“.
 - Sätze statt Parolen. Kein Ausrufezeichen, außer einem einzigen Mal, wenn der Deckel aufgeht.
-- Keine Lautmalerei („Klack“, „Wow“) und keine Umgangssprache („aufkriegen“). Höchstens ein Wortspiel je Kampagne, und das liefert die Marke.
-- Knöpfe: Verb zuerst, höchstens drei Wörter, ohne „Jetzt“.
+- Keine Lautmalerei („Klack“, „Wow“, „Klick!“) und keine Umgangssprache („aufkriegen“). Höchstens ein Wortspiel je Kampagne, und das liefert die Marke.
+- Knöpfe nennen die Handlung mit Verb, höchstens drei Wörter, ohne „Jetzt“.
+- Ein Label je Absicht: Demo öffnen heißt „Demo spielen“, Kontakt heißt „Konzept anfragen“, der Gutschein-Knopf heißt „Code einlösen“.
 - Zahlen als Ziffern, Daten ausgeschrieben („30. Juni 2027“).
 - Ehrlich über Grenzen: „Ohne AR-Tracking wird der Boden geschätzt.“ statt Versprechen.
-- Verboten: Erlebnis, immersiv (außer im Produktnamen), magisch, nahtlos, next level, ganz einfach, revolutionär, „Tauche ein“, Dreiklänge mit Punkt.
+- „im Browser, ohne App“ höchstens einmal je Fläche.
+- Verboten: Erlebnis, immersiv und eintauchen (außer im Produktnamen und in der Worterklärung von Admersive), magisch, nahtlos, next level, ganz einfach, revolutionär, erprobt, „Niemand fällt heraus“, „Tauche ein“, Dreiklänge mit Punkt („Ihr X. Ihr Y. Ihr Z.“), Parolen („Messbar. Und sauber.“), unbelegte Wirkung („erinnert sich an die Marke“, „im besten Moment“).
+- Belege statt Behauptungen: eine Zahl nur, wenn sie aus einer echten Kampagne stammt, sonst weglassen. Keine erfundenen Kennzahlen, keine Kundenlogos ohne Kunden.
+- IKEA-Effekt nur so: „Was man selbst geschafft hat, ist einem mehr wert.“ (Norton, Mochon & Ariely, 2012). Keine Aussage über Markenerinnerung.
+- Worterklärung: „Ad·mer·sive, aus engl. ad und immersive: Werbung, die man spielt, statt an ihr vorbeizuscrollen.“
+- Claim, einziger und überall gleich: „Werbung, die im Raum steht.“
 
-| vorher (Version 8) | nachher |
+### Namen
+
+| Ebene | Name | Regel |
+| --- | --- | --- |
+| Firma | Admersive | spricht als „wir“, siezt Marken |
+| Produkt | Immersive Ad Experience | Singular, höchstens einmal je Fläche. Im Fließtext „AR-Werbespiel“ |
+| Vorlage | Die Schatztruhe | erste und bisher einzige Vorlage |
+| Kampagne | Vorlage + Marke | |
+| Beispielmarke | Neutral, Röstwerk Kaffee, Sprintwerk, Lunea | fiktiv, nie „Vorlage“ nennen |
+| Werkzeuge | Baukasten (intern), Marken-Seite, Vertriebsunterlagen | |
+
+### Glossar
+
+| so | nicht so |
 | --- | --- |
-| Finde die drei Zeichen, knack das Schloss und öffne die Truhe. Darin wartet dein Gewinn. | An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel. |
-| Geschafft! | Die Truhe ist offen! |
-| Die Truhe ist offen. Das hier gehört dir: | Darin lag dein Gewinn: |
-| Jetzt einlösen | Code einlösen |
-| Zur Website | Zu {brand} |
-| Danke fürs Spielen! / Schön, dass du dabei warst. | Danke fürs Mitspielen. / Schön, dass du die Truhe geöffnet hast. |
-| Ich habe die Schatztruhe von {brand} geknackt! | Ich habe die Schatztruhe von {brand} geöffnet. |
-| Teilen geht in diesem Browser leider nicht. | Teilen geht in diesem Browser nicht. |
+| Admersive | Schatztruhe AR als Marke, Immersive Ad Experiences (Plural), Arbeitstitel |
+| AR-Werbespiel, Spiel | Erlebnis, Experience (außer im Produktnamen) |
+| Marken-Seite | Pitch-Seite, Verkaufsseite, „Für Marken“ als Seitenname |
+| Beispielmarke | Vorlage „Neutral“, Lunea-Vorlage, Preset |
+| Gutschein | Sofort-Gewinn, Sofort-Gutschein |
+| Verlosung (im Spiel) | Gewinnspiel als Knopftext |
+| Sofortgewinn mit Kontingent | ohne den Zusatz „Ausbaustufe“ |
 
-Auf der Marken-Seite gilt dasselbe in Sie-Form: Belege statt Behauptungen: eine Zahl nur, wenn sie aus einer echten Kampagne stammt, sonst weglassen. Keine erfundenen Kennzahlen, keine Kundenlogos ohne Kunden.
+### Beispiele
+
+| so | nicht so |
+| --- | --- |
+| An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel. | Finde die drei Zeichen, knack das Schloss und öffne die Truhe. Darin wartet dein Gewinn. |
+| Die Truhe ist offen! | Geschafft! |
+| Code einlösen | Jetzt einlösen |
+| Zu {brand} | Zur Website |
+| Ich habe die Schatztruhe von {brand} geöffnet. | Ich habe die Schatztruhe von {brand} geknackt! |
 
 ## Je Fläche
 
 - **Spiel**: Kamerabild randlos, darüber nur Zeichenleiste, Werkzeug-Chips und ein Bogen unten. Start, Gewinn, Formular und Abschluss sind Bögen. Der Hauptknopf ist immer unten, mit dem Daumen erreichbar.
-- **Marken-Seite**: ein Kachelraster auf `paper-sunk` (siehe Kachel), sechs Spalten ab 640px, am Handy einspaltig. Jede Reihe mischt Breiten (4 + 2, 3 + 3, 2 + 4). Drei gleich breite Kacheln gibt es nur bei den Paketen, und auch dort ohne hervorgehobene Mitte. Höchstens eine farbige Kachel je Reihe. Das Spiel läuft live in der ersten großen Kachel. Echte Screenshots stehen im Duoton.
-- **Baukasten**: Werkbank-Optik. Links Formular-Bögen mit `etikett` und `tr-feld`, rechts das Handy mit der Vorschau. Zahlen im Funnel stehen in `zahl`. Kontrastwarnungen sind Stempel, keine roten Banner.
-- **Dokumente** (README, MARKETING.md): kurze Absätze, Tabellen statt Aufzählungen, wo verglichen wird, keine Emoji-Überschriften.
+- **Marken-Seite**: Bänder über die volle Breite, im Wechsel auf `paper`, `paper-sunk` und `ink`, am Ende ein gelbes Band. Je Band eine laute Sache. Keine Kicker über den Überschriften, Icons nur mit Funktion. Bei den Paketen keine hervorgehobene Mitte. Das Spiel läuft live als Demo in einem eingebetteten Rahmen. Echte Screenshots stehen im Duoton.
+- **Baukasten**: internes Werkzeug von Admersive, nicht verlinkt und `noindex`. Werkbank-Optik: links Formular-Bögen mit `etikett` und `tr-feld`, rechts das Handy mit der Vorschau. Zahlen im Funnel stehen in `zahl`. Kontrastwarnungen sind Stempel, keine roten Banner.
+- **Dokumente** (README, MARKETING.md und die anderen): kurze Absätze, Tabellen, wo verglichen wird, keine Emoji-Überschriften, keine Füllsätze.
 
 ## Nicht machen
 
 - Weiche Schatten, Glas, Blur, Transparenzkarten.
-- Verläufe jeder Art. Wo ein Übergang nötig ist, nimm ein Halbtonraster.
+- Verläufe jeder Art, auch im Hero. Wo ein Übergang nötig ist, nimm ein Halbtonraster.
 - Schwarze harte Schatten mit dicken Rändern und Gelb (Neo-Brutalismus-Vorlage).
-- Creme mit Serife und Rostrot, Navy mit Bernstein, Lila-Blau-Verläufe.
+- Creme mit Serife und Rostrot, Navy mit Bernstein, Graphit mit Gold, Lila-Blau-Verläufe.
+- Fraunces mit Inter als Hausschrift.
+- Abgerundete, halbtransparente Karten, Ticket-Kerben.
 - Gesperrte Versalien, Augenbrauen-Zeilen, Deko-Nummern, Akzentstreifen am Kartenrand.
 - Alles zentriert. Text steht linksbündig, auch im Gewinnschein und auf der Marken-Seite.
 - Mehr als eine Notiz, mehr als ein Stempel, mehr als eine gelbe Fläche je Bildschirm.
-- Kacheln mit Icon im Kreis, Kachelreihen in gleicher Breite und Farbe, ausgedachte Kennzahlen in Kacheln.
+- Icons im Kreis, Reihen gleich großer Kacheln, Preisstufe mit „Beliebt“-Etikett, ausgedachte Kennzahlen.

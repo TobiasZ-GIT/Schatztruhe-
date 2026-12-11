@@ -42,14 +42,16 @@ p,h1,h2,h3,ul,ol{margin:0}
 .passer{width:12px;height:12px;color:var(--soft)}
 
 h1{font-size:43px;line-height:.92;font-weight:850;font-stretch:75%;letter-spacing:-.01em;text-wrap:balance;text-shadow:3px 2px 0 var(--pink)}
-h2{font-size:28px;line-height:.98;font-weight:850;font-stretch:78%;text-wrap:balance;text-shadow:2px 1px 0 var(--pink)}
+h2{font-size:28px;line-height:.98;font-weight:850;font-stretch:78%;text-wrap:balance}
 h3{font-size:17px;line-height:1.1;font-weight:800;font-stretch:88%}
-.eyebrow{font-size:12px;font-weight:700;color:var(--blue)}
 .lead{font-size:15.5px;line-height:1.45;color:var(--soft);max-width:62ch}
 .soft{color:var(--soft)}
 .klein{font-size:12px;line-height:1.4}
 .mono{font-family:var(--mono)}
 .num{font:700 15px var(--mono);color:var(--blue)}
+.t.tinte .num{color:var(--paper)}
+.t.pink .num{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hand{font:400 21px/1.05 var(--hand);color:var(--blue);transform:rotate(-3deg);transform-origin:left bottom}
 
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3mm}
@@ -63,14 +65,11 @@ h3{font-size:17px;line-height:1.1;font-weight:800;font-stretch:88%}
 .versatz{box-shadow:calc(var(--v)*2) calc(var(--v)*2) 0 0 var(--blue)}
 .w1{grid-column:span 1}.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w6{grid-column:span 6}
 .shot{display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--ink)}
-.stempel{align-self:flex-start;display:inline-block;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px 3px;border:1.5px solid currentColor;border-radius:2px;transform:rotate(-2deg);color:var(--blue)}
+.stempel{align-self:flex-start;display:inline-block;font:700 12px/1 var(--mono);padding:4px 6px 3px;border:1.5px solid currentColor;border-radius:2px;transform:rotate(-2deg);color:var(--blue)}
 .liste{padding-left:1.1em;display:grid;gap:1.2mm;font-size:13px}
-.checks{list-style:none;padding:0;display:grid;gap:1.4mm;font-size:12.5px;line-height:1.38}
-.checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
-.checks svg{width:16px;height:14px;margin-top:2px;color:var(--blue)}
 .qr{display:block;width:30mm;height:30mm}
 .feld{border-bottom:1px dashed var(--soft);min-height:1.5em;padding:1px 2px}
-.feld:empty::before{content:attr(data-leer);color:#8d877e}
+.feld:empty::before{content:attr(data-leer);content:attr(data-leer) / "";color:var(--soft)}
 
 /* phones and narrow panes: the sheet becomes a page that flows */
 @media screen and (max-width:820px){

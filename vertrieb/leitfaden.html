@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verkaufsleitfaden · Schatztruhe AR</title>
-<meta name="claude:search" content="Ein interner Verkaufsleitfaden für das AR-Gewinnspiel Schatztruhe auf zwei A4-Seiten: Vorbereitung in fünf Minuten, Gesprächsablauf, Fragen an die Marke, Einwände und Antworten, was man nicht versprechen sollte und was nach dem Termin passiert. Gestaltet wie ein Risodruck. Ähnlich einem Sales Playbook oder Gesprächsleitfaden.">
+<title>Verkaufsleitfaden · Admersive</title>
+<meta name="claude:search" content="Ein interner Verkaufsleitfaden von Admersive für das AR-Werbespiel mit der Vorlage Die Schatztruhe, auf zwei A4-Seiten: Vorbereitung in fünf Minuten, Gesprächsablauf, Fragen an die Marke, Einwände und Antworten, was man nicht versprechen sollte und was nach dem Termin passiert. Gestaltet wie ein Risodruck. Ähnlich einem Sales Playbook oder Gesprächsleitfaden.">
 <link rel="stylesheet" href="vertrieb.css">
 <style>
 .kast{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:2px;margin-top:3px;flex:none}
@@ -22,21 +22,20 @@
 <header class="bar">
   <a class="mark" href="index.html"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Verkaufsunterlagen</a>
   <nav aria-label="Unterlagen"><a href="onepager.html">One-Pager</a><a href="leitfaden.html" aria-current="page">Verkaufsleitfaden</a><a href="angebot.html">Angebot</a></nav>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="drucken" type="button">Drucken oder als PDF</button></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="drucken" type="button">Drucken</button></div>
   <p class="tip" id="druckTipp" hidden>Erscheint kein Druckdialog, blockiert diese Ansicht das Drucken. Dann die Seite auf GitHub Pages öffnen (Ordner vertrieb) und dort drucken: A4, Ränder „Keine“, Hintergrundgrafiken an.</p>
 </header>
 <main class="desk">
 <article class="sheet" aria-label="Verkaufsleitfaden, Seite 1">
-  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Schatztruhe AR</span><span>Intern · Verkaufsleitfaden · Seite 1 von 2</span></div>
-  <p class="eyebrow">Vor dem Termin</p>
-  <h1>Die beste Präsentation ist die eigene Marke im eigenen Raum.</h1>
+  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Admersive</span><span>Intern · Verkaufsleitfaden · Seite 1 von 2</span></div>
+  <h1>Im Termin steht die Truhe mit der Marke des Kunden im Raum.</h1>
   <p class="lead">Fünf Minuten vor dem Termin die Truhe im Baukasten auf die Marke einstellen. Im Termin den QR-Code zeigen: Der Kunde stellt seine eigene Truhe auf den Boden des Konferenzraums.</p>
 
   <div class="grid" style="align-items:stretch">
     <section class="t papier w4" aria-label="Checkliste Vorbereitung">
       <h2 style="font-size:22px">Vorbereitung in fünf Minuten</h2>
       <ol class="todo">
-        <li><span class="kast" aria-hidden="true"></span><span>Baukasten öffnen (<span class="mono">studio.html</span>), Vorlage „Neutral“ wählen.</span></li>
+        <li><span class="kast" aria-hidden="true"></span><span>Baukasten öffnen (<span class="mono">studio.html</span>), Vorlage Schatztruhe, Beispielmarke „Neutral“ wählen.</span></li>
         <li><span class="kast" aria-hidden="true"></span><span>Markenname, Logo-Adresse (PNG mit transparentem Grund), Haupt- und Zweitfarbe eintragen.</span></li>
         <li><span class="kast" aria-hidden="true"></span><span>Druckbild wählen: ruhig für Premium-Marken, Zine für junge Marken, sonst Druck.</span></li>
         <li><span class="kast" aria-hidden="true"></span><span>Gutschein und Hauptpreis so formulieren, wie die Marke spricht.</span></li>
@@ -47,7 +46,7 @@
     </section>
     <section class="t w2" aria-label="Satz für die Präsentation" style="justify-content:space-between">
       <span class="stempel">Ein Satz</span>
-      <h2 style="font-size:24px">„Das Gewinnspiel, das im Wohnzimmer Ihrer Kundschaft steht.“</h2>
+      <h2 style="font-size:24px">„Werbung, die im Raum steht.“</h2>
       <p class="soft">Mehr Einleitung braucht es nicht. Danach zeigen.</p>
       <p class="hand">zeigen, nicht erzählen</p>
     </section>
@@ -56,43 +55,42 @@
   <section aria-label="Gesprächsablauf" style="display:flex;flex-direction:column;gap:3mm">
     <h2>Gesprächsablauf</h2>
     <ol class="schritte">
-      <li class="t"><span class="num">01</span><h3>Einstieg</h3><p class="soft">Der eine Satz. Fragen, welche Aktion gerade geplant ist.</p></li>
-      <li class="t pink versatz"><span class="num" style="color:var(--ink)">02</span><h3>Zeigen</h3><p>QR-Code reichen. Der Kunde spielt selbst, bis der Deckel offen ist.</p></li>
-      <li class="t"><span class="num">03</span><h3>Nutzen</h3><p class="soft">Aktive Markenzeit, Leads mit Einwilligung, Messung je Schritt.</p></li>
-      <li class="t"><span class="num">04</span><h3>Fragen</h3><p class="soft">Einwände ernst nehmen, Antworten auf Seite 2.</p></li>
-      <li class="t"><span class="num">05</span><h3>Nächster Schritt</h3><p class="soft">Briefing-Termin festmachen, nicht nur „wir melden uns“.</p></li>
+      <li class="t"><span class="num">1</span><h3>Einstieg</h3><p class="soft">Der eine Satz. Fragen, welche Aktion gerade geplant ist.</p></li>
+      <li class="t pink versatz"><span class="num">2</span><h3>Zeigen</h3><p>QR-Code reichen. Der Kunde spielt selbst, bis der Deckel offen ist.</p></li>
+      <li class="t"><span class="num">3</span><h3>Nutzen</h3><p class="soft">Aktive Markenzeit, Leads mit Einwilligung, Messung je Schritt.</p></li>
+      <li class="t"><span class="num">4</span><h3>Fragen</h3><p class="soft">Einwände ernst nehmen, Antworten auf Seite 2.</p></li>
+      <li class="t"><span class="num">5</span><h3>Nächster Schritt</h3><p class="soft">Briefing-Termin festmachen, nicht nur „wir melden uns“.</p></li>
     </ol>
   </section>
 
   <section class="t tinte" aria-label="Fragen an die Marke">
-    <h2 style="font-size:22px;text-shadow:2px 1px 0 var(--pink)">Fragen an die Marke</h2>
+    <h2 style="font-size:22px">Fragen an die Marke</h2>
     <div class="grid" style="gap:2mm 6mm">
       <p class="w3"><b>Ziel:</b> <span class="soft">Leads, Abverkauf oder Reichweite?</span></p>
       <p class="w3"><b>Kanal:</b> <span class="soft">Packung, Plakat, Event, Newsletter?</span></p>
       <p class="w3"><b>Zeitraum:</b> <span class="soft">Start, Teilnahmeschluss, Saison?</span></p>
-      <p class="w3"><b>Gewinne:</b> <span class="soft">Sofort-Gutschein, Hauptpreis, Kontingente?</span></p>
+      <p class="w3"><b>Gewinne:</b> <span class="soft">Gutschein, Hauptpreis, Kontingente?</span></p>
       <p class="w3"><b>Daten:</b> <span class="soft">Wohin gehen Teilnahmen, gibt es ein CRM?</span></p>
       <p class="w3"><b>Recht:</b> <span class="soft">Wer liefert Teilnahmebedingungen und Datenschutz?</span></p>
     </div>
   </section>
-  <div class="fuss"><span>Nur für den internen Gebrauch.</span><span>Schatztruhe AR · Verkaufsleitfaden</span></div>
+  <div class="fuss"><span>Nur für den internen Gebrauch.</span><span>Admersive · Verkaufsleitfaden</span></div>
 </article>
 
 <article class="sheet" aria-label="Verkaufsleitfaden, Seite 2">
-  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Schatztruhe AR</span><span>Intern · Verkaufsleitfaden · Seite 2 von 2</span></div>
-  <p class="eyebrow">Im Gespräch</p>
-  <h1>Einwände und Antworten</h1>
+  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Admersive</span><span>Intern · Verkaufsleitfaden · Seite 2 von 2</span></div>
+  <h2>Einwände und Antworten</h2>
   <table class="tab">
     <thead><tr><th>Einwand</th><th>Antwort</th></tr></thead>
     <tbody>
       <tr><td>„AR ist doch Spielerei.“</td><td>Jeder Schritt wird gemessen, vom Aufruf bis zur Teilnahme. Sie sehen, ob es wirkt.</td></tr>
-      <tr><td>„Unsere Kundschaft hat ältere Handys.“</td><td>Ohne AR läuft dieselbe Truhe als 3D-Szene oder auf einem eigenen Foto. Niemand fällt heraus.</td></tr>
+      <tr><td>„Unsere Kundschaft hat ältere Handys.“</td><td>AR läuft auf iPhone (Safari) und Android (Chrome). Ohne AR läuft dieselbe Truhe in 3D oder auf einem eigenen Foto.</td></tr>
       <tr><td>„Datenschutz?“</td><td>Keine Drittanbieter, das Kamerabild bleibt auf dem Gerät, Teilnahmen gehen nur an Ihr System, mit Einwilligungsnachweis.</td></tr>
-      <tr><td>„Zu aufwendig.“</td><td>Das Branding dauert Minuten im Baukasten. Es braucht keine App und keinen App-Store.</td></tr>
-      <tr><td>„Passt eine Truhe zu uns?“</td><td>Vier Holzarten, fünf Metalle, Ihre Farben, Ihre Schrift, Ihr Logo auf dem Deckel. Als Ausbaustufe auch Ihr eigenes 3D-Objekt.</td></tr>
+      <tr><td>„Zu aufwendig.“</td><td>Wir bauen die Kampagne. Von Ihnen brauchen wir Logo, Farben, Texte und den Gewinn. Es braucht keine App und keinen App-Store.</td></tr>
+      <tr><td>„Passt eine Truhe zu uns?“</td><td>Vier Holzarten, fünf Metalle, Ihre Farben, Ihre Schrift, Ihr Logo auf dem Deckel. Nach Absprache auch ein eigenes 3D-Objekt in der Truhe, ein ganz eigenes Spiel im Paket Individuell.</td></tr>
       <tr><td>„Gibt es Erfolgszahlen?“</td><td>Noch keine eigenen. Dafür misst die Kampagne jeden Schritt, Sie bekommen Ihre eigenen Zahlen ab dem ersten Tag.</td></tr>
-      <tr><td>„Läuft das unter unserer Domain?“</td><td>Ja. Es sind statische Dateien, sie laufen auf jedem Webserver mit HTTPS, etwa unter aktion.marke.de.</td></tr>
-      <tr><td>„Was kostet das?“</td><td>Drei Pakete: Start, Kampagne, Individuell. Der Preis richtet sich nach dem Umfang und steht im Angebot.</td></tr>
+      <tr><td>„Läuft das unter unserer Domain?“</td><td>Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer Domain, etwa aktion.marke.de.</td></tr>
+      <tr><td>„Was kostet das?“</td><td>Drei Pakete: Start, Kampagne, Individuell. Den Preis nennen wir im Angebot, bei Individuell nach dem Briefing.</td></tr>
     </tbody>
   </table>
 
@@ -101,8 +99,8 @@
       <h2 style="font-size:22px">Nicht versprechen</h2>
       <ul class="liste">
         <li>Keine Benchmark- oder Branchenzahlen nennen.</li>
-        <li>AR ist auf echten iPhones noch nicht getestet: vor dem ersten Kunden auf mehreren Geräten prüfen.</li>
-        <li>Bisher nur Deutsch, Mehrsprachigkeit ist eine Ausbaustufe.</li>
+        <li>AR ist auf iPhone (Safari) und Android (Chrome) getestet, aber nicht auf jedem Gerät: Geräte der Zielgruppe vor dem Livegang prüfen.</li>
+        <li>Bisher nur Deutsch, Mehrsprachigkeit ist eine Ausbaustufe nach Absprache.</li>
         <li>Kein Admin-Bereich: Ausgewertet wird im eigenen Tag Manager oder Empfänger.</li>
         <li>Sofortgewinn mit Kontingent und Einmal-Codes brauchen einen Server.</li>
         <li>Die Ziehung der Gewinner läuft außerhalb des Spiels.</li>
@@ -120,7 +118,7 @@
       <p class="hand" style="margin-top:auto">am selben Tag schicken</p>
     </section>
   </div>
-  <div class="fuss"><span>Nur für den internen Gebrauch. Keine Rechtsberatung.</span><span>Schatztruhe AR · Verkaufsleitfaden</span></div>
+  <div class="fuss"><span>Nur für den internen Gebrauch. Keine Rechtsberatung.</span><span>Admersive · Verkaufsleitfaden</span></div>
 </article>
 </main>
 <script src="vertrieb.js"></script>

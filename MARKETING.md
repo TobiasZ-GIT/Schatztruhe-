@@ -1,21 +1,14 @@
-# Schatztruhe AR als Marketing-Produkt
+# Immersive Ad Experience: Marketing und Betrieb
 
-Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen Branding einsetzen. Dieses Dokument beschreibt Positionierung, Einrichtung, Datenfluss, Recht und Vertrieb.
+Admersive baut AR-Werbespiele für Marken. Die Kundschaft stellt ein Spiel mit dem Logo der Marke im eigenen Raum auf, löst es und bekommt einen Gutschein. Jeder Schritt wird gemessen.
 
-## Auf einen Blick
-
-| Datei | Wofür |
-|---|---|
-| `index.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
-| `studio.html` | Kampagnen-Baukasten: Vorlage wählen, einstellen, live im Handy prüfen, Link, QR-Code oder JSON weitergeben, Demo-Funnel ansehen. |
-| `marken.html` | Verkaufsseite unter dem Produktnamen Admersive, mobil zuerst: Vorlagen-Galerie (Schatztruhe verfügbar, weitere in Arbeit), individuelle Konzepte, spielbare Demo. Kontaktknöpfe erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
-| `campaigns/*.json` | Eine Datei pro Kampagne. Aufruf mit `index.html?c=ID`. |
-| `assets/` | Schriften (lokal), Screenshots und das Vorschaubild für Social Media. |
-| `external/` | three.js, AR-Engine und QR-Code-Bibliothek, jeweils mit Lizenztext. |
+Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Einrichtung, Datenformat, Ereignisse, Recht, Lizenz, Vertrieb und Grenzen. Die erste und bisher einzige Vorlage ist die Schatztruhe.
 
 ## Positionierung
 
-**Satz für die Präsentation:** Das Gewinnspiel, das im Wohnzimmer Ihrer Kundschaft steht.
+**Claim** (einziger, überall gleich): Werbung, die im Raum steht.
+
+**Geschäftsmodell:** Admersive ist Dienstleister. Wir bauen die Kampagne für die Marke, aus einer Vorlage oder als eigenes Konzept. Die Marke liefert Logo, Farben, Texte und Gewinn. Es gibt keinen Self-Service: Der Baukasten ist unser internes Werkzeug.
 
 **Zielkunden:**
 - Marketing-Teams von Konsumgütermarken, etwa Lebensmittel, Getränke, Kosmetik und Sport.
@@ -23,33 +16,59 @@ Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen B
 - Event- und Messeveranstalter.
 - Agenturen, die Aktivierungs-Kampagnen verkaufen.
 
-**Nutzen für die Marke:**
-1. **Aktive Markenzeit statt Klick:** Die Spielenden lösen drei Rätselschritte an einem Objekt mit dem Logo der Marke.
-2. **Verdiente Belohnung:** Der Gutschein erscheint im Moment der größten Freude, mit Button in den Shop. Hintergrund ist der IKEA-Effekt (Norton, Mochon & Ariely, 2012).
-3. **Leads mit sauberer Einwilligung:**
-   - Teilnahmen gehen direkt an das System der Marke.
-   - Der Wortlaut der Einwilligung wird mitgeschickt.
-4. **Eingebaute Reichweite:** Ein Foto im Markenrahmen mit Hashtag, mit einem Tipp geteilt.
-5. **Messbar ohne Cookies:** Jeder Schritt wird als Ereignis gemeldet.
-6. **Niemand fällt heraus:**
-   - AR auf iPhone und Android.
-   - Sonst dieselbe Truhe als 3D-Szene oder auf einem eigenen Foto.
+**Was die Marke bekommt:**
 
-**Wichtig für Präsentationen:** Es gibt noch keine eigenen Erfolgszahlen. Bitte keine Benchmark-Zahlen versprechen. Stattdessen den eingebauten Funnel anbieten, damit die Marke ihre eigenen Zahlen bekommt.
+| Punkt | Was das Spiel tut |
+|---|---|
+| Spielzeit am Logo | Die Spielenden lösen drei Rätselschritte an einer Truhe mit dem Logo der Marke. |
+| Gutschein als Belohnung | Der Gutschein liegt in der Truhe, die man selbst geöffnet hat, mit dem Knopf „Code einlösen“ zum Shop. Hintergrund ist der IKEA-Effekt: Was man selbst geschafft hat, ist einem mehr wert (Norton, Mochon & Ariely, 2012). Eine Aussage über Markenerinnerung folgt daraus nicht. |
+| Teilnahmen mit Einwilligung | Teilnahmen gehen direkt an das System der Marke. Der Wortlaut der Einwilligung wird mitgeschickt. |
+| Foto zum Teilen | Foto im Markenrahmen mit Hashtag, mit einem Tipp geteilt. |
+| Messung | Jeder Schritt wird als Ereignis gemeldet. Das Spiel selbst setzt keine Cookies. Ein angebundener Tag Manager kann welche setzen, das liegt dann bei der Marke. |
+| Geräte | AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dieselbe Truhe in 3D oder auf einem eigenen Foto. |
 
-## Eine Kampagne einrichten
+**Keine Erfolgszahlen:** Es gibt noch keine Zahlen aus echten Kampagnen. Keine Benchmark-Zahlen versprechen. Stattdessen den eingebauten Funnel anbieten, damit die Marke ihre eigenen Zahlen bekommt.
 
-1. **Einstellen:** `studio.html` öffnen und zuerst die Vorlage wählen (heute die Schatztruhe; `studio.html?vorlage=schatztruhe` springt direkt hinein). Danach unter „Beispiel“ eine Beispielmarke laden oder neutral beginnen.
+## Pakete
+
+| Paket | Inhalt | Preis |
+|---|---|---|
+| **Start** | Die Schatztruhe in Ihrem Branding, Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code. Wir hosten die Kampagne. | auf Anfrage |
+| **Kampagne** | Alles aus Start, dazu Anbindung an Ihr CRM oder einen Formular-Dienst, Tag Manager und Funnel-Report, eigene Domain, Gerätetest. | auf Anfrage |
+| **Individuell** | Eigenes Konzept mit eigenem Objekt und eigener Mechanik, Konzept und Prototyp, Messung wie in den anderen Paketen. | nach Briefing |
+
+Hosting: Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer Domain.
+
+**Ausbaustufen** sind in keinem Paket enthalten und nur nach Absprache möglich:
+- Sofortgewinn mit Kontingent
+- Code von der Verpackung
+- eigenes 3D-Objekt in der Schatztruhe
+- Mehrsprachigkeit
+
+## Dateien
+
+| Datei | Wofür |
+|---|---|
+| `index.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
+| `studio.html` | Baukasten, intern. Vorlage wählen, einstellen, live im Handy prüfen, Link, QR-Code oder JSON erzeugen, Demo-Funnel ansehen. Nicht verlinkt, `noindex`. |
+| `marken.html` | Marken-Seite von Admersive: Vorlagen (Schatztruhe verfügbar, weitere in Arbeit), individuelle Konzepte, spielbare Demo, Pakete. Kontaktknöpfe erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
+| `campaigns/*.json` | Eine Datei je Kampagne. Aufruf mit `index.html?c=ID`. Dazu die Beispielmarken Neutral, Röstwerk Kaffee, Sprintwerk und Lunea (alle fiktiv). |
+| `vertrieb/` | Vertriebsunterlagen, siehe „Vertrieb“. |
+| `assets/` | Schriften (lokal), Screenshots und das Vorschaubild für Social Media. |
+| `external/` | three.js, AR-Engine und QR-Code-Bibliothek, jeweils mit Lizenztext. |
+
+## Eine Kampagne einrichten (interner Ablauf)
+
+1. **Briefing:** Die Marke liefert Logo (Datei oder https-Adresse), Farben, Texte, Gewinn und Gutschein-Code, dazu Veranstalter, Teilnahmeschluss und die Links zu Teilnahmebedingungen, Datenschutz und Impressum.
+2. **Einstellen:** `studio.html` öffnen und die Vorlage wählen (`studio.html?vorlage=schatztruhe` springt direkt hinein). Unter „Beispiel“ eine Beispielmarke laden oder neutral beginnen.
    - Marke, Truhe, Texte, Gutschein, Verlosung, Rechtliches und Teilen ausfüllen.
    - Der Baukasten prüft die Farben mit denselben Regeln wie das Spiel und stempelt jede Prüfung: „passt“, „ersetzt“ (das Spiel weicht auf Schwarz aus), „nur Fläche“ (Zweitfarbe zu hell für Text) oder „zu wenig“. Fehlen Pflichtangaben, steht dort „fehlt“.
-2. **Abstimmen:** „Weitergeben“ erzeugt einen Link mit allen Einstellungen und einen QR-Code.
-   - Damit kann das Team der Marke die Kampagne sofort auf dem eigenen Handy in AR testen.
-   - Ein hochgeladenes Logo passt nicht in den Link. Dafür eine Logo-Adresse eintragen oder die JSON-Datei nutzen.
-3. **Live schalten:**
-   - „JSON speichern“, die Datei als `campaigns/ID.json` ablegen und den Demo-Modus darin ausschalten (`"demo": false`).
+3. **Abstimmen:** „Weitergeben“ erzeugt einen Link mit allen Einstellungen und einen QR-Code. Damit testet das Team der Marke die Kampagne auf dem eigenen Handy in AR. Ein hochgeladenes Logo passt nicht in den Link. Dafür eine Logo-Adresse eintragen oder die JSON-Datei nutzen.
+4. **Live schalten:**
+   - „JSON speichern“, die Datei als `campaigns/ID.json` ablegen und den Demo-Modus ausschalten (`"demo": false`).
    - Den Empfänger für Teilnahmen eintragen.
    - Aufruf: `index.html?c=ID&utm_source=packung`. Die Quelle taucht in den Ereignissen auf, so lassen sich Packung, Plakat und Newsletter vergleichen.
-4. **Domain:** Alles sind statische Dateien. Sie laufen auf jedem Webserver, etwa `aktion.marke.de`. HTTPS ist Pflicht für Kamera und AR.
+5. **Hosting:** Alles sind statische Dateien. Wir hosten sie. Im Paket Kampagne läuft sie unter der Domain der Marke, etwa `aktion.marke.de`. HTTPS ist Pflicht für Kamera und AR.
 
 ## Einstellungen (Auszug)
 
@@ -57,14 +76,16 @@ Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen B
 |---|---|---|
 | `brand` | `name`, `logo`, `url`, `color`, `color2`, `bg`, `ink`, `font`, `display`, `hand`, `placeholder` | Markenname, Logo (https-Adresse oder Datei), Website. `color` ist die Hauptfarbe (Knöpfe, Flächen), `color2` die Zweitfarbe (Versatz, Links, Markierungen), `bg` das Papier, `ink` die Schrift. Dunkles Papier schaltet auf Nachtdruck. `font`/`display`: Archivo, Inter, Fraunces, Montserrat, Nunito, Pirata One (nur Überschriften). `hand`: Druckbild 0 ruhig, 1 Druck, 2 Zine. `placeholder: true` zeigt „Ihr Logo“. |
 | `chest` | `wood` (eiche, nacht, hell, weiss), `metal` (gold, silber, kupfer, schwarz, marke), `emblem` | Holz und Beschläge der Truhe, Logo-Plakette auf dem Deckel |
-| `copy` | `title`, `intro`, `winTitle`, `winText`, `outroTitle`, `outroText`, `ctaText` | Alle Texte. Platzhalter: `{brand}`, `{prize}`, `{end}` |
-| `reward` | `enabled`, `title`, `text`, `code`, `ctaText`, `ctaUrl` | Sofort-Gutschein in der Truhe |
+| `copy` | `title`, `intro`, `winTitle`, `winText`, `outroTitle`, `outroText`, `ctaText` | Texte von Start, Gewinn und Abschluss |
+| `reward` | `enabled`, `title`, `text`, `code`, `ctaText`, `ctaUrl` | Gutschein in der Truhe. Der Knopf heißt standardmäßig „Code einlösen“. |
 | `draw` | `enabled`, `prize`, `text`, `end` (JJJJ-MM-TT), `minAge`, `newsletter`, `newsletterText`, `endpoint` | Verlosung mit Formular. Nach dem Teilnahmeschluss schließt das Formular von selbst. |
 | `legal` | `organizer`, `terms`, `privacy`, `imprint` | Veranstalter und Links zu den Rechtstexten |
 | `share` | `text`, `hashtag`, `url` | Teilen-Text, Hashtag im Foto, geteilter Link |
-| `ar` | `engine` (8thwall, webxr, none) | AR-Technik, siehe Lizenz unten |
+| `ar` | `engine` (8thwall, webxr, none) | AR-Technik, siehe „Lizenz“ |
 | `analytics` | `dataLayer`, `endpoint` | Ereignisse an den Google Tag Manager und/oder per `sendBeacon` an einen eigenen Empfänger |
-| — | `id`, `demo` | Kampagnen-ID. Im Demo-Modus wird nichts gesendet und nur im eigenen Browser gezählt. |
+| (oberste Ebene) | `id`, `demo` | Kampagnen-ID. Im Demo-Modus sendet das Spiel keine Ereignisse nach außen und zählt nur im eigenen Browser. |
+
+**Platzhalter** `{brand}`, `{prize}` und `{end}` gelten in allen Texten: Markenname, Preis der Verlosung und Teilnahmeschluss als ausgeschriebenes Datum.
 
 Konfigurationen aus Links werden geprüft:
 - Nur bekannte Schlüssel mit dem richtigen Typ werden übernommen.
@@ -74,7 +95,7 @@ Konfigurationen aus Links werden geprüft:
 
 ## Teilnahmen empfangen
 
-Das Formular sendet pro Teilnahme ein `POST` mit `Content-Type: text/plain`. Der Inhalt ist JSON, so entsteht keine CORS-Vorabanfrage:
+Das Formular sendet je Teilnahme ein `POST` mit `Content-Type: text/plain`. Der Inhalt ist JSON, so entsteht keine CORS-Vorabanfrage:
 
 ```json
 {
@@ -94,15 +115,13 @@ Das Formular sendet pro Teilnahme ein `POST` mit `Content-Type: text/plain`. Der
 }
 ```
 
-Der Empfänger muss mit `Access-Control-Allow-Origin` antworten, sonst meldet das Formular einen Fehler, obwohl die Daten angekommen sind. Geeignet sind:
-- ein eigener kleiner Server,
-- ein Formular-Dienst mit CORS,
-- ein Google Apps Script,
-- der Webhook eines CRM.
+Der Empfänger muss mit `Access-Control-Allow-Origin` antworten, sonst meldet das Formular einen Fehler, obwohl die Daten angekommen sind. Geeignet sind ein eigener kleiner Server, ein Formular-Dienst mit CORS, ein Google Apps Script oder der Webhook eines CRM.
 
-Wer gewinnt, wird außerhalb des Spiels gezogen, aus den gesammelten Teilnahmen.
+Wer gewinnt, wird außerhalb des Spiels aus den gesammelten Teilnahmen gezogen.
 
 ## Ereignisse
+
+Jedes Ereignis trägt `campaign`. Im Demo-Modus geht nichts nach außen, es zählt nur ein lokaler Zähler im Browser.
 
 | Ereignis | Wann |
 |---|---|
@@ -111,77 +130,79 @@ Wer gewinnt, wird außerhalb des Spiels gezogen, aus den gesammelten Teilnahmen.
 | `truhe_placed` | Truhe steht auf dem Boden |
 | `truhe_rune`, `truhe_unlocked` | Zeichen gefunden, Schloss offen |
 | `truhe_opened` | Truhe offen (`seconds` Spielzeit) |
-| `truhe_reward_view`, `truhe_code_copy`, `truhe_cta` | Gutschein gesehen, Code kopiert, Shop-Button |
+| `truhe_reward_view`, `truhe_code_copy`, `truhe_cta` | Gutschein gesehen, Code kopiert, Shop-Knopf (`where`: reward, thanks, outro) |
 | `truhe_form_open`, `truhe_lead` | Formular geöffnet, Teilnahme abgeschickt (`newsletter` ja/nein) |
-| `truhe_photo`, `truhe_share` | Foto erstellt, geteilt (`kind`: photo, link, copy, download) |
-| `truhe_quit`, `truhe_outro`, `truhe_replay` | Beendet (mit Phase), Abschluss-Bildschirm, neue Runde |
+| `truhe_photo`, `truhe_photo_save` | Foto erstellt, Foto gespeichert |
+| `truhe_share` | geteilt (`kind`: photo, link, copy, download) |
+| `truhe_quit`, `truhe_outro` | Beendet (mit Phase), Abschluss-Bildschirm |
+| `truhe_replay`, `truhe_restart` | Neue Runde nach dem Öffnen, Neustart vom Abschluss-Bildschirm |
 
 ## Recht und Datenschutz (Deutschland, keine Rechtsberatung)
 
-- [ ] **Teilnahmebedingungen.** Sie enthalten:
-  - Veranstalter und Zeitraum,
-  - wer teilnehmen darf (Alter, Wohnsitz, Ausschluss von Mitarbeitenden),
-  - die Preise,
-  - wie gewonnen wird und wie man benachrichtigt wird,
-  - Barauszahlung, Rechtsweg.
-- [ ] **Datenschutzhinweise nach Art. 13 DSGVO:**
-  - Zweck und Rechtsgrundlage,
-  - Empfänger,
-  - Speicherdauer,
-  - Rechte der Betroffenen.
+- [ ] **Teilnahmebedingungen.** Sie enthalten Veranstalter und Zeitraum, wer teilnehmen darf (Alter, Wohnsitz, Ausschluss von Mitarbeitenden), die Preise, wie gewonnen und benachrichtigt wird, Barauszahlung und Rechtsweg.
+- [ ] **Datenschutzhinweise nach Art. 13 DSGVO:** Zweck und Rechtsgrundlage, Empfänger, Speicherdauer, Rechte der Betroffenen.
 - [ ] **Impressum** nach § 5 DDG.
 - [ ] **Kopplungsverbot:** Der Newsletter ist getrennt, freiwillig und nie vorangekreuzt. Das Spiel macht das schon so.
 - [ ] **Double-Opt-in** für den Newsletter im E-Mail-System der Marke. Die Checkbox allein reicht nicht.
-- [ ] **Mindestalter und Teilnahmeschluss** gesetzt. Gewinnspiele ohne Kaufzwang: „Teilnahme kostenlos“ steht im Spiel.
-- [ ] **Speichern im Browser** (§ 25 TDDDG): Der Demo-Zähler nutzt `localStorage` nur im Demo-Modus. Live-Kampagnen speichern nichts im Browser.
-- [ ] **Gutschein-Codes** stehen in der Konfiguration und sind damit öffentlich lesbar.
-  - Das ist in Ordnung für allgemeine Codes (gleicher Code für alle).
-  - Einmal-Codes brauchen einen Server (Ausbaustufe).
-- [ ] **Keine Drittanbieter beim Laden:** Schriften, three.js und AR-Engine liegen auf dem eigenen Server. Das Kamerabild wird nur im Browser verarbeitet.
+- [ ] **Mindestalter und Teilnahmeschluss** gesetzt. Bei Gewinnspielen ohne Kaufzwang steht „Teilnahme kostenlos“ im Spiel.
+- [ ] **Speichern im Browser** (§ 25 TDDDG): Der Demo-Zähler nutzt `localStorage` nur im Demo-Modus. Live-Kampagnen speichern nichts im Browser. Das Spiel setzt keine Cookies. Ein angebundener Tag Manager kann Cookies setzen und braucht dann die Einwilligungslösung der Marke.
+- [ ] **Gutschein-Codes** stehen in der Konfiguration und sind damit öffentlich lesbar. Das ist in Ordnung für allgemeine Codes (gleicher Code für alle). Einmal-Codes brauchen einen Server (Ausbaustufe).
+- [ ] **Laden ohne Drittanbieter (offener Prüfpunkt):** Schriften, three.js und AR-Engine liegen auf dem eigenen Server. Die Engine-Dateien in `external/xr/` enthalten aber Adressen von `cdn.8thwall.com` und `nianticspatial.com`. Ob sie zur Laufzeit aufgerufen werden, ist ungeprüft. Vor dem ersten Auftrag im Netzwerk-Tab der Browser-Entwicklertools eine AR-Runde mitschneiden. Erst danach gilt auch die Aussage, dass das Kamerabild das Gerät nicht verlässt.
 
 ## Lizenz: vor dem ersten bezahlten Auftrag klären
 
-Die AR-Engine (8th Wall, Niantic Spatial) ist kostenlos, aber ihr Lizenzvertrag schränkt kommerzielle Nutzung ein. Abschnitt 1.2 verbietet den Einsatz in einem Produkt oder Dienst, der **(1) gegen Entgelt angeboten wird und (2) dessen Wert ganz oder im Wesentlichen aus der Funktion der Software stammt**. Außerdem verbietet er, damit ein „im Wesentlichen ähnliches“ oder konkurrierendes Produkt anzubieten.
+Die AR-Engine (8th Wall, Niantic Spatial) ist kostenlos, ihr Lizenzvertrag (`external/xr/LICENSE`) schränkt aber kommerzielle Nutzung ein:
 
-Ein AR-Gewinnspiel, das an Marken verkauft wird, kann darunter fallen.
+| Stelle | Inhalt |
+|---|---|
+| Abschnitt 1.1 | Die Lizenz ist widerruflich (*revocable*). |
+| Abschnitt 1.2 | Kein Einsatz in einem Produkt oder Dienst, der (1) gegen Entgelt angeboten wird und (2) dessen Wert ganz oder im Wesentlichen aus der Funktion der Software stammt. |
+| Abschnitt 1.2 (iv) | Die Software darf nicht genutzt werden, um ein „im Wesentlichen ähnliches“ (*substantially similar*) oder konkurrierendes Produkt anzubieten. |
+| Abschnitt 7.2 | Beide Seiten können mit 5 Tagen Frist kündigen, Niantic Spatial bei einem Verstoß gegen 1.2 sofort. Danach muss die Engine entfernt werden. |
+
+Ein AR-Werbespiel, das an Marken verkauft wird, kann darunter fallen.
+
+**Der Zielkonflikt:** Der Ausweg ohne Engine (`webxr` oder `none`) bedeutet **kein AR auf iPhones**. Mit `webxr` gibt es AR nur auf Android, mit `none` nur Kamera, 3D und Foto. Genau das iPhone-AR ist aber mit der 8th-Wall-Engine getestet und Teil des Angebots. Das muss vor dem ersten bezahlten Auftrag geklärt sein.
 
 **Empfehlung, bevor Geld fließt:**
 1. Schriftliche Freigabe von Niantic Spatial einholen oder anwaltlich prüfen lassen.
-2. Bis dahin bezahlte Kampagnen mit `"ar": {"engine": "webxr"}` fahren (WebXR auf Android, sonst 3D) oder mit `"none"` (Kamera, 3D und Foto, ganz ohne die Engine). Der Baukasten bietet beides unter „Technik“ an.
+2. Bis dahin bezahlte Kampagnen mit `"ar": {"engine": "webxr"}` fahren (WebXR auf Android, sonst 3D) oder mit `"none"` (Kamera, 3D und Foto, ganz ohne die Engine). Der Baukasten bietet beides unter „Technik“ an. Den Kunden dann sagen, dass iPhones kein AR bekommen.
 3. Alternativ eine kommerziell lizenzierte Web-AR-Engine einbinden. Das ist kostenpflichtig.
 
-Die Namensnennung, die die Lizenz verlangt, steht im Spiel, auf der Pitch-Seite und in der README.
+Die Namensnennung, die die Lizenz verlangt, steht im Spiel, auf der Marken-Seite und in der README.
 
-## Verkaufen
+## Vertrieb
 
-**Unterlagen** liegen in `vertrieb/`, alle im Druckbild der Marke und druckbar auf A4:
-- `onepager.html`: ein Blatt zum Mitgeben, mit QR-Code zur Demo und ausfüllbarem Kontakt.
-- `leitfaden.html`: intern, Vorbereitung, Gesprächsablauf, Einwände, was man nicht verspricht.
-- `angebot.html`: Angebotsvorlage mit Paketwahl, eigenen Preisen, Zusatzpositionen und automatischer Summe.
+**Unterlagen** liegen in `vertrieb/`, alle im Druckbild von Admersive und druckbar auf A4:
 
-Eingetragene Werte bleiben im eigenen Browser gespeichert. Ein Pitch-Deck gibt es zusätzlich als Präsentation.
+| Datei | Wofür |
+|---|---|
+| `onepager.html` | Ein Blatt zum Mitgeben, mit QR-Code zur Demo und ausfüllbarem Kontakt. |
+| `leitfaden.html` | Intern: Vorbereitung, Gesprächsablauf, Einwände, was man nicht verspricht. |
+| `angebot.html` | Angebotsvorlage mit Paketwahl, eigenen Preisen, Zusatzpositionen und automatischer Summe. |
 
-**Die beste Präsentation ist die eigene Marke im eigenen Raum.** Fünf Minuten vor dem Termin im Baukasten Logo und Farben der Marke eintragen. Im Termin den QR-Code zeigen, und der Kunde stellt seine eigene Truhe auf den Konferenzraumboden.
+Eingetragene Werte bleiben im eigenen Browser gespeichert. Ein Pitch-Deck gibt es zusätzlich als Präsentation außerhalb des Repos.
+
+**Vorführung mit der Marke des Gegenübers:** Vor dem Termin intern im Baukasten Logo und Farben der Marke eintragen. Im Termin den QR-Code zeigen, und die Marke stellt ihre eigene Truhe auf den Boden des Besprechungsraums. Den Baukasten selbst nicht vorführen und nicht weitergeben.
 
 **Einwände und Antworten:**
 
 | Einwand | Antwort |
 |---|---|
-| „AR ist doch Spielerei.“ | Jeder Schritt wird gemessen, von Aufruf bis Teilnahme. Sie sehen, ob es wirkt. |
-| „Unsere Kundschaft hat ältere Handys.“ | Ohne AR läuft dieselbe Truhe als 3D-Szene. Niemand fällt heraus. |
-| „Datenschutz?“ | Keine Drittanbieter, das Kamerabild bleibt auf dem Gerät, Teilnahmen gehen nur an Ihr System, mit Einwilligungsnachweis. |
-| „Zu aufwendig.“ | Das Branding dauert Minuten im Baukasten. Es braucht keine App und keinen App-Store. |
-| „Passt die Truhe zu uns?“ | Vier Holzarten, fünf Metalle, Ihre Farben und Ihr Logo auf dem Deckel. Als Ausbaustufe auch Ihr eigenes 3D-Objekt. |
-
-**Pakete** (Vorschlag, Preise legen Sie fest):
-- **Start:** Branding, Gutschein und Verlosung.
-- **Kampagne:** dazu CRM-Anbindung, Tag Manager, Report, eigene Domain und Gerätetest.
-- **Individuell:** eigenes 3D-Objekt, Sofortgewinn mit Kontingent, Code von der Verpackung, Mehrsprachigkeit.
+| „AR ist doch Spielerei.“ | Jeder Schritt wird gemessen, vom Aufruf bis zur Teilnahme. Sie sehen, wie weit Ihre Kundschaft kommt. |
+| „Unsere Kundschaft hat ältere Handys.“ | Ohne AR läuft dieselbe Truhe als 3D-Szene oder auf einem eigenen Foto. Gutschein und Verlosung sind in jedem Modus gleich. |
+| „Datenschutz?“ | Das Spiel setzt keine Cookies. Teilnahmen gehen nur an Ihr System, mit Einwilligungsnachweis. (Aussagen zum Kamerabild erst nach dem Prüfpunkt unter „Recht und Datenschutz“.) |
+| „Zu aufwendig.“ | Wir bauen die Kampagne, Sie liefern Logo, Farben, Texte und Gewinn. Es braucht keine App und keinen App-Store. |
+| „Passt die Truhe zu uns?“ | Vier Holzarten, fünf Metalle, Ihre Farben und Ihr Logo auf dem Deckel. Ein eigenes 3D-Objekt ist eine Ausbaustufe. |
 
 ## Ehrliche Grenzen und nächste Schritte
 
-- **Geräte:** AR ist auf echten iPhones noch nicht getestet, auf Android nur mit den bekannten Problemen der ARCore-Flächenerkennung. Vor dem ersten Kunden auf mehreren Geräten testen.
-- **Sprache:** Bisher nur Deutsch.
-- **Auswertung:** Kein Admin-Bereich. Ausgewertet wird im eigenen Tag Manager oder Empfänger.
-- **Sofortgewinn mit Quote und Einmal-Codes:** brauchen einen Server.
-- **Ziehung:** Wer gewinnt, wird außerhalb des Spiels ermittelt.
+| Thema | Stand |
+|---|---|
+| Geräte | AR mit der 8th-Wall-Engine ist auf dem iPhone (Safari) getestet und funktioniert, Android (Chrome) läuft ebenfalls. Vor jeder Kampagne auf den Zielgeräten dieser Kampagne testen. Die WebXR-Flächenerkennung (ARCore) hat auf manchen Android-Geräten bekannte Probleme. |
+| Lizenz | Kommerzielle Nutzung der Engine ungeklärt, siehe „Lizenz“. |
+| Netzwerk | Laufzeit-Aufrufe der Engine an Niantic-Server ungeprüft, siehe „Recht und Datenschutz“. |
+| Sprache | Bisher nur Deutsch. |
+| Auswertung | Kein Admin-Bereich. Ausgewertet wird im Tag Manager oder beim eigenen Empfänger. |
+| Sofortgewinn mit Kontingent, Einmal-Codes | brauchen einen Server (Ausbaustufe). |
+| Ziehung | Wer gewinnt, wird außerhalb des Spiels ermittelt. |
