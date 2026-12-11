@@ -143,37 +143,13 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .t{position:relative;isolation:isolate;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
 .t::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:2}
 .pink{background:var(--spot-1);color:var(--on-spot-1)}
-.vorlage .bild{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:var(--strich) solid var(--ink);background:var(--paper-sunk)}
-.vorlage .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-.vorlage .fiktiv{position:absolute;left:12px;top:14px;z-index:3;background:var(--paper);color:var(--spot-2)}
-.vorlage .text{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.vorlage .text .cta{margin-top:auto;padding-top:8px}
-.vorlage h3{font-size:30px;font-stretch:74%}
-.vorlage .text p{font-size:15px}
-.raster{position:absolute;inset:0;background-image:radial-gradient(var(--ink-soft) 1.3px,transparent 1.7px);background-size:9px 9px;opacity:.5}
-.vorlage.pink .bild{background:var(--spot-1);border-color:var(--on-spot-1)}
-.vorlage.pink .raster{background-image:radial-gradient(var(--on-spot-1) 1.3px,transparent 1.7px);opacity:.22}
-
-/* lists that sit directly on the band */
 .liste{list-style:none;margin:0;padding:0;display:grid}
 .liste li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-top:1px solid var(--linie);align-items:start}
 .liste li:last-child{border-bottom:1px solid var(--linie)}
 .liste b{font-size:18px;font-stretch:88%;line-height:1.2;padding-top:2px}
 .liste span{font-size:15px}
-.schritte{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;counter-reset:s}
-.schritte li{display:grid;gap:4px;counter-increment:s;border-top:var(--strich) solid currentColor;padding-top:10px}
-.schritte li::before{content:counter(s);font:850 30px/1 var(--font);font-stretch:70%;color:inherit}
-.schritte b{font-size:17px}
-.schritte span{font-size:14px;line-height:1.4}
-.unten{margin-top:34px;display:grid;gap:16px;justify-items:start}
-.unten .cta{width:100%}
-
-.story{grid-auto-columns:62%}
-.story figure,.shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
-.story img,.shots img{box-shadow:0 0 0 1px var(--ink-soft);background:var(--paper)}
-.story figcaption{font-size:14px;line-height:1.4;color:var(--ink-soft)}
-.story figcaption b{display:flex;align-items:baseline;gap:8px;font-size:18px;font-stretch:88%;color:var(--ink);margin-bottom:2px}
-.story figcaption b span{font:700 13px/1 var(--mono);color:var(--paper);background:var(--ink);padding:3px 5px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.shots img{box-shadow:0 0 0 1px var(--ink-soft);background:var(--paper)}
 .shots{grid-auto-columns:44%}
 .shots figcaption{font-size:13px;line-height:1.35;color:var(--ink-soft)}
 .shots b{display:block;font-size:15px;color:var(--ink)}
@@ -230,6 +206,57 @@ footer a{color:var(--ink)}
 .lexikon p:last-child{font-size:15px;margin-top:6px}
 [hidden]{display:none!important}
 
+/* step player: the phone shows the selected step */
+.spieler{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:16px;align-items:start}
+.handy{position:relative;aspect-ratio:390/844;background:var(--paper);overflow:hidden;box-shadow:0 0 0 var(--strich) var(--ink),5px 5px 0 var(--strich) var(--spot-2)}
+.handy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(14px);transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1)}
+.handy img.an{opacity:1;transform:none}
+.schrittwahl ol{list-style:none;margin:0;padding:0;border-top:var(--strich) solid var(--ink)}
+.schritt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;width:100%;padding:12px 0 14px;border:0;border-bottom:1px solid var(--linie);background:none;color:var(--ink-soft);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.schritt .nr{font:850 24px/1 var(--font);font-stretch:70%;grid-row:span 2}
+.schritt b{font-size:17px;line-height:1.15;font-stretch:88%}
+.schritt .was{display:none;grid-column:2;font-size:14px;line-height:1.4;color:var(--ink)}
+.schritt[aria-current]{color:var(--ink)}
+.schritt[aria-current] .was{display:block}
+.lauf{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--spot-1);transform:scaleX(0);transform-origin:left}
+.schritt[aria-current] .lauf{transform:scaleX(1)}
+.spieler.laeuft .schritt[aria-current] .lauf{animation:fuell 5s linear}
+.spieler.laeuft.halt .schritt[aria-current] .lauf{animation-play-state:paused}
+@keyframes fuell{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pause{margin-top:6px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15px var(--font);text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:5px;cursor:pointer}
+
+/* two ways: template or own game */
+.wege{display:grid;gap:22px}
+.pfad{padding:22px 20px 24px;gap:12px;border:var(--strich) solid var(--ink)}
+.pfad h3{font-size:30px;line-height:1;font-stretch:74%}
+.pfad>p{font-size:16px}
+.pfad.dunkel{background:var(--ink);color:var(--paper)}
+.pfad.dunkel :focus-visible{outline-color:var(--paper)}
+.pfad .cta{margin-top:auto;padding-top:6px}
+.fakten{margin:4px 0 0;display:grid}
+.fakten div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--linie)}
+.fakten dt{font-weight:760;font-size:14px;font-stretch:88%;padding-top:1px}
+.fakten dd{margin:0;font-size:15px;line-height:1.4}
+.zeitstrahl{list-style:none;margin:6px 0 0;padding:0 0 0 22px;display:grid;gap:14px;position:relative}
+.zeitstrahl::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:var(--strich);background:currentColor;transform-origin:top}
+.zeitstrahl li{position:relative;display:grid;gap:1px}
+.zeitstrahl li::before{content:'';position:absolute;left:-22px;top:5px;width:10px;height:10px;background:var(--spot-1)}
+.zeitstrahl b{font-size:16px}
+.zeitstrahl span{font-size:14px;opacity:.8}
+.idee{font-size:15px;line-height:1.45;padding-top:12px;border-top:1px dashed currentColor;display:grid;gap:2px}
+.pfad.dunkel .hand{color:var(--spot-1)}
+@media(prefers-reduced-motion:no-preference){
+  h1::before{animation:passer .32s cubic-bezier(.23,1,.32,1) .15s both}
+  .js .zeitstrahl::before{transform:scaleY(0);transition:transform .7s cubic-bezier(.23,1,.32,1)}
+  .js .zeitstrahl li{opacity:0;transform:translateY(6px);transition:opacity .2s ease-out,transform .2s ease-out}
+  .js .zeitstrahl.sichtbar::before{transform:none}
+  .js .zeitstrahl.sichtbar li{opacity:1;transform:none}
+  .js .zeitstrahl.sichtbar li:nth-child(2){transition-delay:.15s}
+  .js .zeitstrahl.sichtbar li:nth-child(3){transition-delay:.3s}
+  .js .zeitstrahl.sichtbar li:nth-child(4){transition-delay:.45s}
+}
+@keyframes passer{from{transform:translate(0,0);opacity:0}to{transform:translate(calc(var(--versatz)*2),var(--versatz));opacity:1}}
+
 @media(min-width:640px){
   body{font-size:17px}
   .nur-klein{display:none!important}.nur-gross{display:flex!important}
@@ -237,13 +264,21 @@ footer a{color:var(--ink)}
   .hero{padding:50px 0 70px}
   .hero .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:48px}
   .cta .btn{flex:0 0 auto}
-  .wisch{grid-auto-columns:46%}.story{grid-auto-columns:32%}.shots{grid-auto-columns:28%}
-  .schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wisch{grid-auto-columns:46%}.shots{grid-auto-columns:28%}
   .liste.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
   .liste.drei li{border-bottom:0}
-  .liste.vier{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
   .zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
   .closing .cta{flex-direction:row}
+  .spieler{grid-template-columns:260px minmax(0,1fr);gap:40px}
+  .schritt{padding:16px 0 18px;gap:4px 14px}
+  .schritt .nr{font-size:30px}
+  .schritt b{font-size:21px}
+  .schritt .was{font-size:16px;max-width:46ch}
+  .pfad{padding:28px 28px 30px}
+  .zeitstrahl{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:22px 0 0}
+  .zeitstrahl::before{left:0;right:0;top:4px;bottom:auto;width:auto;height:var(--strich);transform-origin:left}
+  .zeitstrahl li::before{left:0;top:-22px}
+  .zeitstrahl span{font-size:13px}
   footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}
   .mehr .innen .conf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
 }
@@ -252,12 +287,13 @@ footer a{color:var(--ink)}
   .bar ul{display:flex}.dock,.bar .rund{display:none}
   .band{scroll-margin-top:66px}
   .wisch{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
-  .story,.shots{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .shots{grid-template-columns:repeat(4,minmax(0,1fr))}
   .punkte{display:none}
-  .liste.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
-  .liste.vier li{border-bottom:0}
+  .wege{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .spieler{grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:center}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.dock,.punkte i,summary .i{transition:none}#menu[open]{animation:none}}
+@media(min-width:640px) and (prefers-reduced-motion:no-preference){.js .zeitstrahl::before{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.handy img{transition:none}.btn,.dock,.punkte i,summary .i{transition:none}#menu[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -266,14 +302,14 @@ footer a{color:var(--ink)}
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6.3h17M3.5 12.1h12.5M3.5 17.9h17"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.2 5.4l13.4 13.2M18.6 5.1L5.5 18.8"/></symbol>
   <symbol id="i-vorlagen" viewBox="0 0 24 24"><rect x="3.5" y="7.2" width="12.5" height="13.3" rx="1"/><path d="M8 3.8h11.4c.6 0 1.1.5 1.1 1.1v11.8"/></symbol>
-  <symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20.2l1.1-4.6L16.2 4.4a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5L8.5 19z"/><path d="M14 6.6l3.4 3.4"/></symbol>
+  <symbol id="i-ablauf" viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="1.6"/><circle cx="5.5" cy="12" r="1.6"/><circle cx="5.5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12.2h15"/></symbol>
   <symbol id="i-paket" viewBox="0 0 24 24"><path d="M3.5 12.3V4.5c0-.6.4-1 1-1h7.8l8.3 8.3c.6.6.6 1.4 0 2l-6.8 6.8c-.6.6-1.4.6-2 0z"/><circle cx="8" cy="8" r="1.5"/></symbol>
 </svg>
 
 <header class="bar"><div class="wrap">
   <a class="mark" href="#top" aria-label="Admersive, zum Anfang"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
-  <ul aria-label="Abschnitte"><li><a href="#vorlagen">Vorlagen</a></li><li><a href="#konzept">Individuell</a></li><li><a href="#schatztruhe">Schatztruhe</a></li><li><a href="#wirkung">Wirkung</a></li><li><a href="#sicher">Daten</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
+  <ul aria-label="Abschnitte"><li><a href="#ablauf">Ablauf</a></li><li><a href="#wege">Zwei Wege</a></li><li><a href="#wirkung">Wirkung</a></li><li><a href="#sicher">Daten</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
   <a class="btn haupt nur-gross" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
   <button class="rund" id="auf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
 </div></header>
@@ -281,9 +317,8 @@ footer a{color:var(--ink)}
 <dialog id="menu" aria-label="Menü">
   <div class="menukopf"><span class="mark"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</span><button class="rund" id="zu" type="button" aria-label="Menü schließen"><svg class="i"><use href="#i-close"/></svg></button></div>
   <nav aria-label="Menü"><ol>
-    <li><a href="#vorlagen">Vorlagen</a></li>
-    <li><a href="#konzept">Individuell</a></li>
-    <li><a href="#schatztruhe">Schatztruhe</a></li>
+    <li><a href="#ablauf">Ablauf</a></li>
+    <li><a href="#wege">Zwei Wege</a></li>
     <li><a href="#wirkung">Wirkung</a></li>
     <li><a href="#sicher">Daten</a></li>
     <li><a href="#pakete">Pakete</a></li>
@@ -301,7 +336,7 @@ footer a{color:var(--ink)}
     <p class="lead">Admersive baut AR-Werbespiele für Marken. Ihre Kundschaft stellt ein Spiel mit Ihrem Logo im eigenen Raum auf, löst es und bekommt einen Gutschein. Im Browser, ohne App.</p>
     <div class="cta" id="heroCta">
       <a class="btn haupt" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
-      <a class="btn papier" href="#konzept">Konzept ansehen</a>
+      <a class="btn papier" href="#ablauf">Ablauf ansehen</a>
     </div>
     <div class="qr nur-gross"><canvas id="qr" width="84" height="84" role="img" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen und die Schatztruhe in echtem AR auf den eigenen Boden stellen.</p></div>
   </div>
@@ -312,82 +347,69 @@ footer a{color:var(--ink)}
   <div class="frame nur-gross" id="scr"><iframe id="live" title="Spielbare Demo der Schatztruhe" data-src="index.html?preview=1&amp;c=neutral"></iframe></div>
 </div></section>
 
-<section class="band b-grau" id="vorlagen" data-titel="Vorlagen"><div class="wrap">
+<section class="band b-grau" id="ablauf" data-titel="Ablauf"><div class="wrap">
   <div class="kopf">
-    <h2>Eine Vorlage, in Ihrem Branding.</h2>
-    <p>Die Schatztruhe ist unsere erste Vorlage: ein AR-Werbespiel mit Gutschein, Verlosung und Messung. Weitere sind in Arbeit. Sie liefern Logo, Farben und Texte, wir bauen daraus Ihre Kampagne.</p>
+    <h2>So spielt Ihre Kundschaft.</h2>
+    <p>Vier Schritte, am Beispiel der Schatztruhe einer erfundenen Kaffeemarke.</p>
   </div>
-  <div class="wisch" id="vorlagenWisch">
-    <article class="t vorlage versatz">
-      <div class="bild"><span class="stempel fiktiv">fiktive Marke</span><img src="assets/shots/roestwerk-play.webp" alt="Die Schatztruhe im Branding der erfundenen Kaffeemarke Röstwerk steht im Raum" loading="lazy" width="780" height="1688"></div>
-      <div class="text">
-        <span class="tag yes">Verfügbar</span>
-        <h3>Die Schatztruhe</h3>
-        <p>Zeichen finden, Schloss einstellen, Deckel heben: Darin liegt der Gutschein, danach folgt die Verlosung.</p>
-        <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a><a class="btn papier klein" href="#schatztruhe">Details ansehen</a></div>
-      </div>
-    </article>
-    <article class="t vorlage">
-      <div class="bild" aria-hidden="true"><span class="raster"></span></div>
-      <div class="text">
-        <span class="tag next">In Arbeit</span>
-        <h3>Die nächste Vorlage</h3>
-        <p>Eine neue Spielmechanik für den Raum entsteht gerade. Wir zeigen sie, sobald sie auf echten Handys besteht.</p>
-      </div>
-    </article>
-    <article class="t vorlage pink">
-      <div class="bild" aria-hidden="true"><span class="raster"></span></div>
-      <div class="text">
-        <span class="tag" style="border-color:currentColor">Individuell</span>
-        <h3>Ihre Idee</h3>
-        <p>Keine Vorlage passt? Dann entwickeln wir ein AR-Werbespiel nur für Ihre Marke.</p>
-        <div class="cta"><a class="btn tinte klein" href="#konzept">Konzept ansehen</a></div>
-      </div>
-    </article>
-  </div>
-  <div class="punkte" data-fuer="vorlagenWisch" aria-hidden="true"></div>
-</div></section>
-
-<section class="band b-tinte" id="konzept" data-titel="Individuell"><div class="wrap">
-  <div class="kopf">
-    <h2>Ein Spiel, das es nur für Ihre Marke gibt.</h2>
-    <p class="soft">Wenn Ihre Marke eine eigene Geschichte braucht, entwickeln wir das AR-Werbespiel mit Ihnen von der Idee an. Technik und Messung bleiben dieselben wie bei der Schatztruhe.</p>
-  </div>
-  <ul class="liste vier">
-    <li><b>Eigenes Objekt</b><span class="soft">Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen in 3D.</span></li>
-    <li><b>Eigene Mechanik</b><span class="soft">Was die Spielenden tun, folgt Ihrer Botschaft, etwa Teile finden und zusammensetzen.</span></li>
-    <li><b>Eigener Ort</b><span class="soft">Verpackung, Schaufenster, Messestand oder Wohnzimmer.</span></li>
-    <li><b>Eigenes Ziel</b><span class="soft">Spiel und Messung richten sich nach Ihrem Ziel, zum Beispiel Teilnahmen an einer Verlosung oder eingelöste Gutscheine.</span></li>
-  </ul>
-  <ol class="schritte">
-    <li><b>Briefing</b><span class="soft">Ziel, Zielgruppe, Ort, Zeitraum.</span></li>
-    <li><b>Konzept</b><span class="soft">Idee und Skizze zum Abstimmen.</span></li>
-    <li><b>Prototyp</b><span class="soft">Auf dem Handy, in Ihrem Raum.</span></li>
-    <li><b>Kampagne</b><span class="soft">Live, mit Messung.</span></li>
-  </ol>
-  <div class="unten">
-    <span class="hand">Am Anfang reicht ein Satz.</span>
-    <div class="cta">
-      <a class="btn haupt" data-kontakt hidden>Konzept anfragen</a>
-      <a class="btn papier" href="#pakete">Pakete ansehen</a>
+  <div class="spieler" id="spieler">
+    <div class="handy">
+      <img class="an" src="assets/shots/roestwerk-start.webp" alt="Startbildschirm mit der Truhe, dem Gewinn und dem Knopf In AR spielen" width="780" height="1688">
+      <img src="assets/shots/roestwerk-play.webp" alt="Die Truhe steht im Raum, oben drei leere Felder für die Zeichen" width="780" height="1688" loading="lazy" aria-hidden="true">
+      <img src="assets/shots/roestwerk-win.webp" alt="Die Truhe ist offen, darin ein Gutschein mit Code" width="780" height="1688" loading="lazy" aria-hidden="true">
+      <img src="assets/shots/roestwerk-form.webp" alt="Formular zur Teilnahme an der Verlosung" width="780" height="1688" loading="lazy" aria-hidden="true">
+    </div>
+    <div class="schrittwahl">
+      <ol>
+        <li><button class="schritt" type="button" aria-current="step"><span class="nr">1</span><b>Code scannen</b><span class="was">Von Packung, Plakat oder Post. Das Spiel öffnet im Browser, ohne App.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">2</span><b>Truhe aufstellen</b><span class="was">Das Handy auf den Boden richten, schon steht die Truhe im Raum. An ihren Seiten sind drei Zeichen versteckt.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">3</span><b>Truhe öffnen</b><span class="was">Mit den Zeichen das Schloss einstellen und den Deckel heben. Darin liegt Ihr Gutschein.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">4</span><b>Teilnehmen und teilen</b><span class="was">An Ihrer Verlosung teilnehmen, danach ein Foto mit der Truhe teilen.</span><i class="lauf" aria-hidden="true"></i></button></li>
+      </ol>
+      <button class="pause" id="pause" type="button" hidden>Anhalten</button>
     </div>
   </div>
 </div></section>
 
-<section class="band b-papier" id="schatztruhe" data-titel="Schatztruhe"><div class="wrap">
+<section class="band b-papier" id="wege" data-titel="Zwei Wege"><div class="wrap">
   <div class="kopf">
-    <h2>So spielt Ihre Kundschaft.</h2>
+    <h2>Zwei Wege zu Ihrem Spiel.</h2>
+    <p>Mit der Vorlage sind Sie schnell live. Ein individuelles Spiel entwickeln wir von Grund auf für Ihre Marke.</p>
   </div>
-  <div class="wisch story" id="storyWisch">
-    <figure><img src="assets/shots/roestwerk-start.webp" alt="Startbildschirm mit Truhe, Preis und Spielknöpfen" loading="lazy" width="780" height="1688"><figcaption><b><span>1</span>Code scannen</b>Von Packung, Plakat oder Post. Das Spiel startet sofort.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-play.webp" alt="Die Truhe steht im Raum, oben drei leere Felder für Zeichen" loading="lazy" width="780" height="1688"><figcaption><b><span>2</span>Truhe abstellen</b>Auf den Boden zeigen, kurz stillhalten. Dann die drei Zeichen an der Truhe suchen.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-win.webp" alt="Gewinnschein mit Gutschein und Code, nachdem die Truhe offen ist" loading="lazy" width="780" height="1688"><figcaption><b><span>3</span>Truhe öffnen</b>Schloss einstellen, Deckel heben. Darin liegt der Gutschein.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-form.webp" alt="Teilnahmeformular mit Name, E-Mail und Einwilligungen" loading="lazy" width="780" height="1688"><figcaption><b><span>4</span>Teilnehmen</b>An der Verlosung teilnehmen, danach ein Foto mit der Truhe teilen.</figcaption></figure>
+  <div class="wege">
+    <article class="t pfad versatz">
+      <span class="tag yes">Vorlage</span>
+      <h3>Die Schatztruhe in Ihrem Branding</h3>
+      <p>Das fertige Spiel in Ihren Farben, mit Ihrem Logo auf dem Deckel.</p>
+      <dl class="fakten">
+        <div><dt>Sie liefern</dt><dd>Logo, Farben, Texte und den Gewinn</dd></div>
+        <div><dt>Wir</dt><dd>bauen, testen und hosten die Kampagne</dd></div>
+        <div><dt>Pakete</dt><dd>Start oder Kampagne</dd></div>
+      </dl>
+      <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a></div>
+    </article>
+    <article class="t pfad dunkel">
+      <span class="tag">Individuell</span>
+      <h3>Ein Spiel nur für Ihre Marke</h3>
+      <p>Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen steht im Raum, und die Spielidee passt zu Ihrer Botschaft.</p>
+      <dl class="fakten">
+        <div><dt>Sie liefern</dt><dd>Ziel und Zielgruppe. Eine Idee hilft, ist aber kein Muss.</dd></div>
+        <div><dt>Wir</dt><dd>entwickeln Objekt und Spielidee, bauen Prototyp und Kampagne</dd></div>
+        <div><dt>Paket</dt><dd>Individuell</dd></div>
+      </dl>
+      <ol class="zeitstrahl" id="zeitstrahl" aria-label="So entsteht Ihr Spiel">
+        <li><b>Briefing</b><span>Ziel, Zielgruppe, Zeitraum</span></li>
+        <li><b>Konzept</b><span>Idee und Skizze</span></li>
+        <li><b>Prototyp</b><span>Auf dem Handy testen</span></li>
+        <li><b>Live</b><span>Kampagne mit Messung</span></li>
+      </ol>
+      <p class="idee"><span class="hand">zum Beispiel</span>Eine Teemarke stellt ihre Dose in den Raum. Wer drei Teeblätter findet, öffnet den Deckel.</p>
+      <div class="cta"><a class="btn haupt klein" data-kontakt hidden>Konzept anfragen</a></div>
+    </article>
   </div>
-  <div class="punkte" data-fuer="storyWisch" aria-hidden="true"></div>
 
-  <h3 class="zwischen">Ihre Marke, nicht unsere.</h3>
-  <p class="notiz">Wir setzen die Truhe in Ihren Farben um. Röstwerk, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
+  <h3 class="zwischen">Die Schatztruhe in Ihren Farben.</h3>
+  <p class="notiz">Röstwerk, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
   <div class="wisch shots" id="shotsWisch">
     <figure><img src="assets/shots/neutral-start.webp" alt="Neutrale Beispielmarke in den Hausfarben mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><figcaption><b>Neutral</b>Hausfarben, Eiche, Gold</figcaption></figure>
     <figure><img src="assets/shots/roestwerk-start.webp" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><figcaption><b>Röstwerk Kaffee</b>Orange, Waldgrün</figcaption></figure>
@@ -496,7 +518,7 @@ footer a{color:var(--ink)}
 
 <section class="band b-gelb closing"><div class="wrap">
   <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
-  <p style="font-size:18px;max-width:40ch">Fangen Sie mit der Schatztruhe an oder mit einem Satz zu Ihrer Idee.</p>
+  <p style="font-size:18px;max-width:40ch">Spielen Sie die Demo auf Ihrem Handy, am besten im eigenen Raum.</p>
   <div class="cta">
     <a class="btn haupt" data-kontakt hidden>Konzept anfragen</a>
     <a class="btn papier" href="index.html"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
@@ -505,8 +527,8 @@ footer a{color:var(--ink)}
 </main>
 
 <nav class="dock weg" id="dock" aria-label="Schnellnavigation">
-  <a href="#vorlagen"><svg class="i"><use href="#i-vorlagen"/></svg><span>Vorlagen</span></a>
-  <a href="#konzept"><svg class="i"><use href="#i-stift"/></svg><span>Individuell</span></a>
+  <a href="#ablauf"><svg class="i"><use href="#i-ablauf"/></svg><span>Ablauf</span></a>
+  <a href="#wege"><svg class="i"><use href="#i-vorlagen"/></svg><span>Zwei Wege</span></a>
   <a href="#pakete"><svg class="i"><use href="#i-paket"/></svg><span>Pakete</span></a>
   <a class="los" href="index.html" aria-label="Demo spielen"><svg class="i"><use href="#i-play"/></svg><span>Demo</span></a>
 </nav>
@@ -561,6 +583,23 @@ document.querySelectorAll('.punkte').forEach(p=>{const row=$(p.dataset.fuer),kid
   p.innerHTML=kids.map(()=>'<i></i>').join('');const dots=[...p.children];
   const mark=()=>{const w=kids[0].getBoundingClientRect().width+14,end=row.scrollLeft>=row.scrollWidth-row.clientWidth-4,i=end?kids.length-1:Math.min(kids.length-1,Math.round(row.scrollLeft/w));dots.forEach((d,k)=>d.classList.toggle('an',k===i))};
   row.addEventListener('scroll',mark,{passive:true});mark()});
+
+// step player: the phone shows the chosen step; it moves on by itself only while in view
+const sp=$('spieler'),schritte=[...sp.querySelectorAll('.schritt')],bilder=[...sp.querySelectorAll('.handy img')],pause=$('pause');
+let jetzt=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const zeige=k=>{jetzt=k;
+  schritte.forEach((b,n)=>n===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  bilder.forEach((im,n)=>{im.classList.toggle('an',n===k);im.setAttribute('aria-hidden',String(n!==k))})};
+const stopp=()=>{auto=false;sp.classList.remove('laeuft','halt');pause.hidden=true};
+schritte.forEach((b,n)=>b.addEventListener('click',()=>{stopp();zeige(n)}));
+sp.addEventListener('animationend',e=>{if(e.animationName==='fuell')zeige((jetzt+1)%schritte.length)});
+if(auto){pause.hidden=false;
+  pause.onclick=()=>{const h=sp.classList.toggle('halt');pause.textContent=h?'Weiter':'Anhalten'};
+  new IntersectionObserver(([e])=>{if(auto)sp.classList.toggle('laeuft',e.isIntersecting)},{threshold:.5}).observe(sp)}
+
+// timeline draws once when it comes into view
+document.documentElement.classList.add('js');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sichtbar');o.unobserve(e.target)}}),{threshold:.5}).observe($('zeitstrahl'));
 }
 </script>
 </body>

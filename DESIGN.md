@@ -76,7 +76,9 @@ Die Beispielmarke Lunea läuft auf Stufe 0, Sprintwerk auf Stufe 2, Röstwerk Ka
 
 - Bewegung zeigt Druck: Ein gedrückter Knopf rutscht um den Versatz in Passer (80ms). Eine Meldung fährt in einem Schritt herein (120ms). Der Haken zeichnet sich (250ms).
 - Bögen kommen von unten herein, ohne Federn und ohne Überschwingen (200ms, ease-out).
-- Kein Schweben, kein Pulsieren, kein Parallax. Bei `prefers-reduced-motion` gibt es nur Ein- und Ausblenden.
+- Beim Laden rutscht die pinke Überschrift einmal in ihren Versatz, wie ein Bogen, der in Passer fällt (320ms).
+- Bewegung erklärt, sie schmückt nicht. Der Ablauf auf der Marken-Seite schaltet die vier Schritte selbst weiter, aber nur solange er sichtbar ist, mit Knopf zum Anhalten; ein Klick auf einen Schritt hält ihn an. Der Zeitstrahl beim individuellen Spiel zeichnet sich einmal. Kein allgemeines Einblenden beim Scrollen.
+- Kein Schweben, kein Pulsieren, kein Parallax. Bei `prefers-reduced-motion` gibt es nur Ein- und Ausblenden, und nichts schaltet selbst weiter.
 
 ## Zeichen und Bilder
 
@@ -140,7 +142,7 @@ Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem l
 ## Je Fläche
 
 - **Spiel**: Kamerabild randlos, darüber nur Zeichenleiste, Werkzeug-Chips und ein Bogen unten. Start, Gewinn, Formular und Abschluss sind Bögen. Der Hauptknopf ist immer unten, mit dem Daumen erreichbar.
-- **Marken-Seite**: Bänder über die volle Breite, im Wechsel auf `paper`, `paper-sunk` und `ink`, am Ende ein gelbes Band. Je Band eine laute Sache. Keine Kicker über den Überschriften, Icons nur mit Funktion. Bei den Paketen keine hervorgehobene Mitte. Das Spiel läuft live als Demo in einem eingebetteten Rahmen. Echte Screenshots stehen im Duoton.
+- **Marken-Seite**: Bänder über die volle Breite, im Wechsel auf `paper`, `paper-sunk` und `ink`, am Ende ein gelbes Band. Je Band eine laute Sache. Keine Kicker über den Überschriften, Icons nur mit Funktion. Bei den Paketen keine hervorgehobene Mitte. Reihenfolge: Start mit dem Spiel live im Rahmen, Ablauf in vier Schritten, zwei Wege (Vorlage oder individuell, gleich aufgebaut: Sie liefern, Wir, Paket), Wirkung, Daten, Pakete, Fragen. Screenshots sind echte Aufnahmen des Spiels.
 - **Baukasten**: internes Werkzeug von Admersive, nicht verlinkt und `noindex`. Werkbank-Optik: links Formular-Bögen mit `etikett` und `tr-feld`, rechts das Handy mit der Vorschau. Zahlen im Funnel stehen in `zahl`. Kontrastwarnungen sind Stempel, keine roten Banner.
 - **Dokumente** (README, MARKETING.md und die anderen): kurze Absätze, Tabellen, wo verglichen wird, keine Emoji-Überschriften, keine Füllsätze.
 

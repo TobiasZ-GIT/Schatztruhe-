@@ -59,3 +59,19 @@ test('ein Claim überall', () => {
 test('Kampagnen-JSON ist gültig', () => {
   for (const f of CAMPAIGNS) JSON.parse(read(f));
 });
+
+test('Sprungmarken der Marken-Seite führen zu einem Abschnitt', () => {
+  const html = read('marken.html');
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const tote = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]).filter((id) => !ids.has(id));
+  assert.deepEqual(tote, []);
+});
+
+test('Schritt-Player: ein Bild pro Schritt, Schritt 1 ist aktiv', () => {
+  const html = read('marken.html');
+  const spieler = html.slice(html.indexOf('id="spieler"'), html.indexOf('id="pause"'));
+  const bilder = spieler.match(/<img /g) || [];
+  const schritte = spieler.match(/class="schritt"/g) || [];
+  assert.equal(bilder.length, schritte.length);
+  assert.match(spieler, /<button class="schritt" type="button" aria-current="step"><span class="nr">1</);
+});

@@ -2,6 +2,14 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 11 (11. Dezember 2026): einfacher erklärt
+
+- **Marken-Seite neu sortiert:** Ablauf, dann zwei Wege. „Individuell“ stand vorher an drei Stellen mit drei Rahmungen; jetzt steht es einmal, gleich aufgebaut wie die Vorlage (Sie liefern, Wir, Paket). Die leere Karte „Die nächste Vorlage“ ist weg.
+- **Ablauf als Schritt-Player:** Handy mit echtem Screenshot neben vier Schritten. Schaltet sich weiter, solange er sichtbar ist, mit Knopf zum Anhalten, ohne Autoplay bei reduzierter Bewegung.
+- **Zeitstrahl** Briefing, Konzept, Prototyp, Live für das individuelle Spiel, mit einem Beispiel in einem Satz.
+- **Screenshots neu aufgenommen** mit den aktuellen Texten. Der Ton-Knopf im Spiel ist im Normalzustand ruhig und wird durchgestrichen, wenn der Ton aus ist.
+- **Schluss** ohne Verweis auf einen Kontakt, den es noch nicht gibt.
+
 ## Version 10 (11. Dezember 2026): einheitliches Narrativ
 
 - **Narrativ:** Admersive ist die Firma, Immersive Ad Experience das Produkt (Singular, kein Arbeitstitel), die Schatztruhe die erste Vorlage. Ein Claim: „Werbung, die im Raum steht.“ Admersive baut die Kampagnen als Dienstleister, kein Self-Service.
