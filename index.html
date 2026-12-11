@@ -37,7 +37,7 @@ body{background:#260c07;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-se
 .card{align-self:center;width:100%;max-width:540px;background:var(--panel);border:1px solid #f2b63238;border-radius:16px;padding:14px 18px 16px;pointer-events:auto;box-shadow:0 10px 30px #0006}
 .card h2{font:400 26px/1.1 'Pirata One',serif;margin:0 0 4px;color:var(--gold)}
 .card p{margin:0}
-#diag{position:fixed;left:max(16px,env(safe-area-inset-left));top:120px;background:#000b;color:#9f9;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:8px;white-space:pre;pointer-events:none;display:none}
+#diag{position:fixed;left:max(16px,env(safe-area-inset-left));top:42%;background:#000b;color:#9f9;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:8px;white-space:pre;pointer-events:none;display:none}
 #hint{margin-top:8px;color:#ffd98a;font-weight:700;font-size:15px;display:none}
 #meter{height:10px;border-radius:5px;background:#0006;margin-top:12px;overflow:hidden;display:none}
 #meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a1c,#ffe9a8)}
@@ -97,7 +97,7 @@ button:active,.file:active{transform:translateY(2px)}
       </div>
     </div>
     <p id="note"></p>
-    <p class="ver">Version 4 · ruhige Truhe + Diagnose</p>
+    <p class="ver">Version 5 · Boden-Ebenen + Licht</p>
   </div>
 </div>
 
@@ -344,8 +344,8 @@ function makeFloor(){return{bins:new Map(),y:null,hist:[],stable:false,
   reset(){this.bins.clear();this.hist.length=0;this.y=null;this.stable=false},
   add(y){const k=Math.round(y/.02);this.bins.set(k,(this.bins.get(k)||0)+1)},
   decay(f){for(const [k,v] of this.bins){const n=v*f;if(n<.2)this.bins.delete(k);else this.bins.set(k,n)}},
-  solve(camY,t){
-    let found=null;const ks=[...this.bins.keys()].sort((x,y)=>x-y);
+  solve(camY,t,planeY){
+    let found=planeY??null;const ks=planeY==null?[...this.bins.keys()].sort((x,y)=>x-y):[];
     for(const k of ks){let sw=0,sy=0;for(let j=k-1;j<=k+1;j++){const v=this.bins.get(j)||0;sw+=v;sy+=v*j*.02}
       if(sw<20)continue;const y=sy/sw;if(camY-y>=.85)found=y;break}
     this.y=found;
@@ -355,7 +355,7 @@ function makeFloor(){return{bins:new Map(),y:null,hist:[],stable:false,
     this.stable=t-this.hist[0][0]>.35&&hi-lo<.015;return found}}}
 /*END FLOOR*/
 const Floor=makeFloor();
-let hitSrcs=[],anchor=null,hasCand=false,dwell=0,lostT=0,forceT=-9,camRef=0;
+let hitSrcs=[],lightProbe=null,lux=null,bigPlane=null,nPlanes=0,anchor=null,hasCand=false,dwell=0,lostT=0,forceT=-9,camRef=0;
 const cand=new V(),candS=new V(),tgt=new V(),anchorOff=new V();
 function faceViewer(p){G.baseYaw=Math.atan2(p.x-chest.position.x,p.z-chest.position.z);G.userYaw=0}
 function setStatus(m){if(m!==G.floorMsg){G.floorMsg=m;hint(m)}}
@@ -372,13 +372,25 @@ function xrFrame(frame,dt){
     if(p.transform.matrix[5]<.95){if(i===0)tilt=true;return}
     if(!lost)Floor.add(p.transform.matrix[13]);nh++;if(i===0){center=h;cPose=p}});lastHits=nh;
   Floor.decay(Math.pow(.5,dt/30));
-  const fy=lost?Floor.y:Floor.solve(camRef,t);
+  if(lightProbe){try{const le=frame.getLightEstimate(lightProbe);if(le){const i=le.primaryLightIntensity;lux=(i.x+i.y+i.z)/3}}catch(e){}}
+  if(G.planesOn&&!lost)bigPlane=scanPlanes(frame,ref);
+  const fy=lost?Floor.y:Floor.solve(camRef,t,bigPlane?bigPlane.y:null);
   // 2. tracking lost: hide the chest instead of letting it slide
   if(lost){lostT+=dt;if(lostT>.25){chest.visible=false;reticle.visible=false;setMeter(0);setStatus('Tracking unterbrochen. Halte das Handy kurz ruhig und richte es auf den Boden.')}return}
   if(lostT>.25)setStatus('');lostT=0;
-  if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy);else holdInPlace(frame,ref,dt,fy)}
+  if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else holdInPlace(frame,ref,dt,fy)}
 
-function placing(dt,t,cp,center,cPose,tilt,fy){
+
+// ARCore plane detection (if the phone offers it): the floor is the lowest LARGE horizontal plane.
+// Coffee tables and sofas stay below ~1 m², a visible floor quickly grows beyond that.
+function polyArea(poly){let a=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];a+=p.x*q.z-q.x*p.z}return Math.abs(a)/2}
+function scanPlanes(frame,ref){
+  const ps=frame.detectedPlanes;if(!ps)return null;let best=null;nPlanes=0;
+  ps.forEach(pl=>{if(pl.orientation!=='horizontal')return;const pp=frame.getPose(pl.planeSpace,ref);if(!pp)return;nPlanes++;
+    const a=polyArea(pl.polygon),y=pp.transform.position.y;
+    if(a>=1&&camRef-y>=.5&&(!best||y<best.y-.05||(Math.abs(y-best.y)<=.05&&a>best.a)))best={y,a}});
+  return best}
+function placing(dt,t,cp,center,cPose,tilt,fy,sure){
   let msg,ok=false;
   if(!cPose){msg=tilt?'Das ist eine Wand oder Schräge. Zeig auf den Fußboden.':'Beweg das Handy langsam seitlich hin und her und zeig dabei auf den Fußboden.';reticle.visible=false}
   else{
@@ -394,9 +406,9 @@ function placing(dt,t,cp,center,cPose,tilt,fy){
   if(ok){
     if(!hasCand){candS.copy(cand);hasCand=true}
     const jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-dt*10));
-    dwell=jump<.06?dwell+dt:Math.max(0,dwell-dt*2);
+    dwell=!sure?0:jump<.06?dwell+dt:Math.max(0,dwell-dt*2);
     chest.visible=false;ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
-    msg=dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
+    msg=!sure?'Boden noch nicht sicher erkannt. Schwenk langsam über freien Boden (oder tippe, wenn der Umriss richtig steht).':dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
     setMeter(Math.min(1,dwell/DWELL));
     if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);drop(center,cPose,false);return}}
   else{
@@ -446,6 +458,8 @@ function diag(){
     L.push(`Tracking   ${lostT>0?'VERLOREN':'ok'}`,`Strahlen   ${lastHits}/${hitSrcs.length} treffen waagerecht`,
       `Boden      ${Floor.y==null?'noch unbekannt':(camRef-Floor.y).toFixed(2)+' m unter Handy'}${Floor.stable?' stabil':''}`,
       `Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`,`Features   ${G.feat||'-'}`,
+      `Ebenen     ${G.planesOn?nPlanes+' waagerecht, Boden-Ebene '+(bigPlane?bigPlane.a.toFixed(1)+' m²':'noch keine (≥1 m²)'):'nicht unterstützt'}`,
+      `Licht      ${lux==null?'unbekannt':lux.toFixed(2)}`,
       `Anker      ${!G.placed?'-':anchor?'aktiv':(G.feat||'').includes('anchors')?'wird erstellt':'nicht unterstützt'}`,
       `Truhe-Anker ${lastAnchorErr==null?'-':(lastAnchorErr*1000).toFixed(0)+' mm'}`)}
   $('diag').textContent=L.join('\n')}
@@ -468,9 +482,10 @@ function toStart(){
 async function startXR(){
   ac();
   try{
-    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors'],domOverlay:{root:$('hud')}});
+    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors','plane-detection','light-estimation'],domOverlay:{root:$('hud')}});
     renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
-    G.feat=s.enabledFeatures?[...s.enabledFeatures].join(', '):'unbekannt';
+    G.feat=s.enabledFeatures?[...s.enabledFeatures].join(', '):'unbekannt';G.planesOn=G.feat.includes('plane-detection');
+    lightProbe=null;lux=null;if(G.feat.includes('light-estimation')&&s.requestLightProbe)s.requestLightProbe().then(l=>{lightProbe=l}).catch(()=>{});
     // lighter shadows in AR: phones must hold 60 fps or the chest seems to lag behind the camera image
     renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
     G.mode='xr';G.placed=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
@@ -521,7 +536,7 @@ function resize(){
   if(renderer.xr.isPresenting)return;
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();dealRunes();
-if(location.hash==='#debug')window.__dbg={G,turnDial,chest,Floor,xrFrame,setSrcs:a=>{hitSrcs=a},anchor:()=>anchor};
+if(location.hash==='#debug')window.__dbg={G,turnDial,chest,Floor,xrFrame,setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
 
 let camTy=.0;
 function frame3D(dt){

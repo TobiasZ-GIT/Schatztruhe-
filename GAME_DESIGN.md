@@ -71,6 +71,14 @@ Auf echten Geräten ist das noch ungetestet.
 - Leichtere Schatten in AR, damit die Bildrate stabil bleibt.
 - Diagnose-Anzeige mit `#diag`: Bildrate, Tracking-Status, Bodenmessung, Anker-Status und Abweichung.
 
+**Version 5 (nach erstem Diagnose-Screenshot):**
+- **Befund:** Das Tracking war „ok“, der Anker aktiv und die Abweichung zwischen Truhe und Anker 0 mm. Der Code hielt die Truhe also exakt fest. Aber:
+  - Der „Boden“ lag nur 0,99 m unter dem Handy.
+  - Kein Strahl traf auf dem Teppich eine Fläche.
+  - Der Raum war dunkel.
+- **Neu:** Bietet das Handy die ARCore-Ebenenerkennung (`plane-detection`) an, gilt als Boden die tiefste *große* waagerechte Fläche (≥ 1 m²). Couchtische und Sofas bleiben darunter. Solange keine große Fläche erkannt ist, wird nicht automatisch abgestellt (Tippen geht weiterhin).
+- **Diagnose zeigt zusätzlich:** Anzahl der Ebenen, Größe der Boden-Ebene und die Lichtschätzung (`light-estimation`).
+
 **Verschieben:** Funktioniert jederzeit über den Button, ohne dass der Spielstand verloren geht. In AR wird das gleiche System wie beim ersten Abstellen genutzt.
 
 **Kamera-Modus (iPhone):** Ohne AR-Tracking gibt es keine Bodenerkennung. Der Boden wird geschätzt (Handy ca. 1,30 m hoch) und die Truhe lässt sich per Finger verschieben. Beim Herumgehen bleibt sie aber nicht verankert. Das ist eine technische Grenze von Safari.
