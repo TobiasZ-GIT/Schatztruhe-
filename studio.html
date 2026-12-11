@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kampagnen-Baukasten Schatztruhe</title>
+<meta name="claude:search" content="Ein Kampagnen-Baukasten für das AR-Gewinnspiel Schatztruhe: Links stellt man Marke, Logo, Farben, Schrift, Holz und Metall der Truhe, Texte, Sofort-Gutschein, Verlosung, Rechtstexte und Teilen ein, rechts zeigt ein Handy die Kampagne live. Dazu Vorlagen fiktiver Beispielmarken, Kontrastprüfung, Vorschau-Link mit QR-Code, JSON-Export und ein Funnel der Demo-Spiele in diesem Browser. Ähnlich einem White-Label-Editor oder Theme-Konfigurator.">
+<style>
+/* VOICE work: a brand manager's configurator, calm and exact
+   IDEA a print proof desk: settings on the left, the live phone proof in the middle, hand-off material on the right
+   PICTURE the live campaign running in a phone frame, updating with every change
+   COLOUR graphite ink on white, warm gold of the product as the one accent; dark theme is the same at night
+   TYPE Inter 800 for headings, Inter for everything else, self-hosted
+   LAYOUT laptop: form column | phone proof | link, QR and funnel; 720px: form beside phone, hand-off below; phone: proof first, then form */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(assets/fonts/inter-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--bg2:light-dark(#f4f3ef,#1b1e24);--ink:light-dark(#16181d,#f3f1ec);--muted:light-dark(#5b5f69,#a7abb4);--line:light-dark(#dedcd5,#2e333c);--gold:light-dark(#b07d1c,#e8b14c);--goldbg:light-dark(#fbf3e2,#2b2416);--bad:light-dark(#b42318,#ff7a6b);--good:light-dark(#1f7a3d,#6fd28e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px max(16px,3vw);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{background:var(--bg2)}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr) minmax(0,340px);gap:0;align-items:start}
+.form{border-right:1px solid var(--line);padding:8px max(16px,1.6vw) 40px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--muted);font-weight:400;font-size:20px}
+details[open] summary::after{content:'–'}
+.fields{display:grid;gap:12px;padding:0 0 18px}
+.f{display:grid;gap:4px}
+.f label,.f .l{font-weight:600;font-size:14px}
+.f small{color:var(--muted);font-size:13px}
+input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:16px}
+textarea{min-height:76px;resize:vertical;line-height:1.4}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.colr{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:4px 8px 4px 4px}
+.colr input[type=color]{width:38px;height:34px;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.colr input[type=text]{border:0;min-height:34px;padding:0;font:13px ui-monospace,Menlo,monospace}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+.note{font-size:13px;padding:8px 10px;border-radius:8px;background:var(--bg2);color:var(--muted)}
+.note.bad{color:var(--bad)}
+.note b{color:var(--ink)}
+.logoRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.logoRow img{max-height:36px;max-width:120px;border:1px solid var(--line);border-radius:6px;padding:3px;background:var(--bg2)}
+.stage{position:sticky;top:0;padding:20px max(16px,2vw) 28px;display:grid;justify-items:center;gap:12px;background:var(--bg2);min-height:calc(100vh - 70px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips button{min-height:36px;font-size:13px;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.phone{position:relative;width:min(100%,340px);aspect-ratio:390/844;border-radius:42px;background:#0b0b0d;padding:10px;box-shadow:0 0 0 1px #0003,0 24px 60px -20px #0006}
+.screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#000}
+.screen iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.side{padding:18px max(16px,1.6vw) 40px;display:grid;gap:22px;border-left:1px solid var(--line)}
+.side h2{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+.side p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.linkBox{display:flex;gap:6px}
+.linkBox input{flex:1;font:13px ui-monospace,Menlo,monospace;min-height:40px}
+.linkBox button{flex:none}
+#qr{display:block;width:180px;height:180px;margin:10px 0 6px;image-rendering:pixelated;background:#fff;border-radius:8px;padding:8px}
+.funnel{display:grid;gap:7px}
+.fr{display:grid;grid-template-columns:9em minmax(0,1fr) 3em 3.4em;gap:8px;align-items:center;font-size:14px}
+.fr .track{height:14px;border-radius:0 4px 4px 0;background:var(--line);overflow:hidden}
+.fr .track i{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0}
+.fr .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.fr .p{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;transition:transform .2s;z-index:5}
+.toast.on{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:relative;order:-1;min-height:0}.phone{width:min(100%,300px)}.form{border-right:0}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Kampagnen-Baukasten</h1><p>Die Schatztruhe in Ihrem Branding: einstellen, live prüfen, Link oder Datei weitergeben.</p></div>
+  <div class="bar">
+    <label for="preset" class="l" style="font-weight:600;font-size:14px">Vorlage</label>
+    <select id="preset" style="width:auto">
+      <option value="neutral">Neutral (Platzhalter)</option>
+      <option value="roestwerk">Röstwerk Kaffee (fiktiv)</option>
+      <option value="sprintwerk">Sprintwerk (fiktiv)</option>
+      <option value="lunea">Lunea Naturkosmetik (fiktiv)</option>
+    </select>
+    <label class="btn" for="loadJ">JSON laden<input type="file" id="loadJ" accept="application/json,.json" hidden></label>
+    <button id="saveJ" type="button" class="main">JSON speichern</button>
+    <a class="btn" href="marken.html">Für Marken</a>
+  </div>
+</header>
+
+<div class="wrap">
+<form class="form" id="form" autocomplete="off" onsubmit="return false">
+  <details open><summary>Marke</summary><div class="fields">
+    <div class="f"><label for="brand.name">Markenname</label><input type="text" id="brand.name" maxlength="60"></div>
+    <div class="f"><span class="l">Logo</span>
+      <div class="logoRow"><label class="btn" for="logoFile">Datei wählen<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden></label><img id="logoPrev" alt="" hidden><button type="button" id="logoClear" hidden>Entfernen</button></div>
+      <input type="url" id="brand.logo" placeholder="oder https://… (PNG mit transparentem Grund)" aria-label="Logo-Adresse">
+      <small>Eine Datei wirkt in Vorschau und JSON. Für den Teilen-Link eine Logo-Adresse nutzen.</small></div>
+    <div class="f"><label for="brand.url">Website</label><input type="url" id="brand.url" placeholder="https://"></div>
+    <div class="cols">
+      <div class="f"><span class="l">Markenfarbe</span><div class="colr"><input type="color" data-for="brand.color" aria-label="Markenfarbe wählen"><input type="text" id="brand.color" maxlength="7"></div></div>
+      <div class="f"><span class="l">Textfarbe</span><div class="colr"><input type="color" data-for="brand.ink" aria-label="Textfarbe wählen"><input type="text" id="brand.ink" maxlength="7"></div></div>
+      <div class="f"><span class="l">Hintergrund</span><div class="colr"><input type="color" data-for="brand.bg" aria-label="Hintergrund wählen"><input type="text" id="brand.bg" maxlength="7"></div></div>
+      <div class="f"><span class="l">Lichtkegel</span><div class="colr"><input type="color" data-for="brand.bg2" aria-label="Lichtkegel wählen"><input type="text" id="brand.bg2" maxlength="7"></div></div>
+    </div>
+    <div class="note" id="contrast"></div>
+    <div class="two">
+      <div class="f"><label for="brand.display">Überschriften</label><select id="brand.display"><option>Fraunces</option><option>Montserrat</option><option>Inter</option><option>Nunito</option><option>Pirata One</option></select></div>
+      <div class="f"><label for="brand.font">Fließtext</label><select id="brand.font"><option>Inter</option><option>Montserrat</option><option>Nunito</option></select></div>
+    </div>
+  </div></details>
+
+  <details open><summary>Truhe</summary><div class="fields">
+    <div class="two">
+      <div class="f"><label for="chest.wood">Holz</label><select id="chest.wood"><option value="eiche">Eiche</option><option value="nacht">Nachtschwarz</option><option value="hell">Birke hell</option><option value="weiss">Weiß lackiert</option></select></div>
+      <div class="f"><label for="chest.metal">Beschläge</label><select id="chest.metal"><option value="gold">Gold</option><option value="silber">Silber</option><option value="kupfer">Kupfer</option><option value="schwarz">Schwarz</option><option value="marke">Markenfarbe</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="chest.emblem">Logo-Plakette auf dem Deckel</label>
+  </div></details>
+
+  <details><summary>Texte</summary><div class="fields">
+    <div class="f"><label for="copy.title">Titel</label><input type="text" id="copy.title" maxlength="60"></div>
+    <div class="f"><label for="copy.intro">Einleitung</label><textarea id="copy.intro" maxlength="240"></textarea></div>
+    <div class="two"><div class="f"><label for="copy.winTitle">Gewinn-Überschrift</label><input type="text" id="copy.winTitle" maxlength="40"></div><div class="f"><label for="copy.winText">Gewinn-Zeile</label><input type="text" id="copy.winText" maxlength="90"></div></div>
+    <div class="two"><div class="f"><label for="copy.outroTitle">Abschluss-Überschrift</label><input type="text" id="copy.outroTitle" maxlength="40"></div><div class="f"><label for="copy.ctaText">Website-Button</label><input type="text" id="copy.ctaText" maxlength="30"></div></div>
+    <div class="f"><label for="copy.outroText">Abschluss-Text</label><input type="text" id="copy.outroText" maxlength="120"></div>
+    <small class="note">Platzhalter: {brand} wird zum Markennamen, {prize} zum Hauptpreis, {end} zum Teilnahmeschluss.</small>
+  </div></details>
+
+  <details><summary>Sofort-Gewinn</summary><div class="fields">
+    <label class="chk"><input type="checkbox" id="reward.enabled">Gutschein in der Truhe</label>
+    <div class="two"><div class="f"><label for="reward.title">Gewinn</label><input type="text" id="reward.title" maxlength="40"></div><div class="f"><label for="reward.code">Code</label><input type="text" id="reward.code" maxlength="24"></div></div>
+    <div class="f"><label for="reward.text">Bedingung</label><input type="text" id="reward.text" maxlength="80"></div>
+    <div class="two"><div class="f"><label for="reward.ctaText">Button</label><input type="text" id="reward.ctaText" maxlength="30"></div><div class="f"><label for="reward.ctaUrl">Button-Link</label><input type="url" id="reward.ctaUrl" placeholder="https://"></div></div>
+  </div></details>
+
+  <details><summary>Verlosung</summary><div class="fields">
+    <label class="chk"><input type="checkbox" id="draw.enabled">Teilnahme an einer Verlosung</label>
+    <div class="f"><label for="draw.prize">Hauptpreis</label><input type="text" id="draw.prize" maxlength="80"><small>Klein geschrieben, er steht mitten im Satz.</small></div>
+    <div class="f"><label for="draw.text">Text im Formular</label><textarea id="draw.text" maxlength="240"></textarea></div>
+    <div class="two"><div class="f"><label for="draw.end">Teilnahmeschluss</label><input type="date" id="draw.end"></div><div class="f"><label for="draw.minAge">Mindestalter</label><input type="number" id="draw.minAge" min="0" max="21"></div></div>
+    <label class="chk"><input type="checkbox" id="draw.newsletter">Newsletter-Opt-in anbieten (freiwillig, nie vorangekreuzt)</label>
+    <div class="f"><label for="draw.newsletterText">Opt-in-Text</label><textarea id="draw.newsletterText" maxlength="300"></textarea></div>
+    <div class="f"><label for="draw.endpoint">Empfänger der Teilnahmen</label><input type="url" id="draw.endpoint" placeholder="https://… (nimmt JSON per POST an)"><small>Zum Beispiel Ihr CRM, ein Formular-Dienst oder ein eigener Server. Gesendet wird erst, wenn der Demo-Modus aus ist.</small></div>
+  </div></details>
+
+  <details><summary>Rechtliches</summary><div class="fields">
+    <div class="f"><label for="legal.organizer">Veranstalter</label><input type="text" id="legal.organizer" maxlength="160" placeholder="Firma, Anschrift"></div>
+    <div class="f"><label for="legal.terms">Teilnahmebedingungen</label><input type="url" id="legal.terms" placeholder="https://"></div>
+    <div class="two"><div class="f"><label for="legal.privacy">Datenschutz</label><input type="url" id="legal.privacy" placeholder="https://"></div><div class="f"><label for="legal.imprint">Impressum</label><input type="url" id="legal.imprint" placeholder="https://"></div></div>
+    <div class="note" id="legalCheck"></div>
+  </div></details>
+
+  <details><summary>Teilen</summary><div class="fields">
+    <div class="f"><label for="share.text">Teilen-Text</label><input type="text" id="share.text" maxlength="120"></div>
+    <div class="two"><div class="f"><label for="share.hashtag">Hashtag</label><input type="text" id="share.hashtag" maxlength="40"></div><div class="f"><label for="share.url">Geteilter Link</label><input type="url" id="share.url" placeholder="leer = diese Kampagne"></div></div>
+  </div></details>
+
+  <details><summary>Technik</summary><div class="fields">
+    <div class="two"><div class="f"><label for="id">Kampagnen-ID</label><input type="text" id="id" maxlength="40" pattern="[a-z0-9-]+"></div>
+    <div class="f"><label for="ar.engine">AR-Technik</label><select id="ar.engine"><option value="8thwall">8th Wall (iPhone + Android)</option><option value="webxr">Nur WebXR (Android)</option><option value="none">Ohne AR (Kamera, 3D, Foto)</option></select></div></div>
+    <label class="chk"><input type="checkbox" id="demo">Demo-Modus (sendet nichts, zählt nur in diesem Browser)</label>
+    <label class="chk"><input type="checkbox" id="analytics.dataLayer">Ereignisse an den Tag Manager (dataLayer)</label>
+    <div class="f"><label for="analytics.endpoint">Eigener Analytics-Empfänger</label><input type="url" id="analytics.endpoint" placeholder="https://… (sendBeacon, ohne Cookies)"></div>
+  </div></details>
+</form>
+
+<section class="stage" aria-label="Live-Vorschau">
+  <div class="chips" id="chips">
+    <button type="button" data-go="start" aria-pressed="true">Start</button><button type="button" data-go="play" aria-pressed="false">Spiel</button><button type="button" data-go="win" aria-pressed="false">Gewinn</button><button type="button" data-go="form" aria-pressed="false">Formular</button><button type="button" data-go="thanks" aria-pressed="false">Danke</button><button type="button" data-go="outro" aria-pressed="false">Ende</button>
+  </div>
+  <div class="phone"><div class="screen" id="screen"><iframe id="pv" title="Vorschau der Kampagne" src="index.html?preview=1"></iframe></div></div>
+</section>
+
+<aside class="side">
+  <section>
+    <h2>Weitergeben</h2>
+    <p>Der Link enthält die ganze Einstellung. Für eine Live-Kampagne die JSON-Datei in den Ordner <code>campaigns</code> legen und mit <code>?c=ID</code> aufrufen.</p>
+    <div class="linkBox"><input type="text" id="link" readonly aria-label="Vorschau-Link"><button type="button" id="copyL">Kopieren</button></div>
+    <canvas id="qr" width="180" height="180" aria-label="QR-Code zum Vorschau-Link"></canvas>
+    <p id="qrNote">Mit dem Handy scannen und direkt in AR testen.</p>
+  </section>
+  <section>
+    <h2>Demo-Funnel</h2>
+    <p id="fnNote">Spiele in diesem Browser für die Kampagne „neutral“. Spielen Sie in der Vorschau, die Zahlen laufen mit.</p>
+    <div class="funnel" id="funnel"></div>
+    <p style="margin-top:10px"><button type="button" id="resetS">Zahlen zurücksetzen</button></p>
+  </section>
+</aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="external/qrcode/qrcode.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),pv=$('pv');
+let DEF=null,cfg=null,ready=false;
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+function merge(a,b){const o={...a};if(!isObj(b))return o;for(const k of Object.keys(a)){if(!(k in b))continue;o[k]=isObj(a[k])?merge(a[k],b[k]):(typeof b[k]===typeof a[k]?b[k]:a[k])}return o}
+function diff(a,b){const o={};for(const k of Object.keys(b)){if(isObj(b[k])){const d=diff(a[k]||{},b[k]);if(Object.keys(d).length)o[k]=d}else if(b[k]!==a[k])o[k]=b[k]}return o}
+const get=(o,p)=>p.split('.').reduce((v,k)=>v&&v[k],o);
+const set=(o,p,v)=>{const ks=p.split('.'),last=ks.pop();ks.reduce((x,k)=>x[k],o)[last]=v};
+const fields=[...document.querySelectorAll('#form [id]')].filter(e=>/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&e.id!=='logoFile');
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
+
+/* contrast, the check a brand team forgets until the print proof */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),HEX=/^#[0-9a-f]{6}$/i;
+const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function checks(){
+  const b=cfg.brand;if(![b.ink,b.bg,b.color].every(v=>HEX.test(v)))return;
+  const t=ratio(b.ink,b.bg),on=Math.max(ratio(b.color,'#16120a'),ratio(b.color,'#ffffff')),br=ratio(b.color,b.bg);
+  const c=$('contrast');c.textContent='';const add=(lbl,v,min)=>{const s=document.createElement('div');s.append(`${lbl}: `);const x=document.createElement('b');x.textContent=`${v.toFixed(1)} : 1`;s.append(x,v>=min?' ausreichend':` zu wenig (mind. ${min} : 1)`);c.append(s);return v>=min};
+  const ok=[add('Text auf Hintergrund',t,4.5),add('Schrift auf Markenfarbe',on,4.5),add('Markenfarbe auf Hintergrund',br,3)].every(Boolean);c.classList.toggle('bad',!ok);
+  const L=cfg.legal,miss=[];if(cfg.draw.enabled&&!L.terms)miss.push('Teilnahmebedingungen');if(!L.privacy)miss.push('Datenschutz');if(!L.imprint)miss.push('Impressum');if(cfg.draw.enabled&&!L.organizer)miss.push('Veranstalter');
+  const lc=$('legalCheck');lc.textContent=miss.length?`Vor dem Start nötig: ${miss.join(', ')}.`:'Alle Pflichtangaben sind eingetragen.';lc.classList.toggle('bad',!!miss.length)}
+
+function toForm(){
+  for(const e of fields){const v=get(cfg,e.id);if(e.type==='checkbox')e.checked=!!v;else e.value=v??''}
+  document.querySelectorAll('input[type=color]').forEach(c=>{const v=get(cfg,c.dataset.for);if(HEX.test(v))c.value=v});
+  const l=cfg.brand.logo;$('logoPrev').hidden=$('logoClear').hidden=!l;if(l)$('logoPrev').src=l;if(l.startsWith('data:'))$('brand.logo').value='';
+  checks()}
+let tm=0;
+function push(){clearTimeout(tm);tm=setTimeout(()=>{if(ready)pv.contentWindow.postMessage({type:'truhe-cfg',cfg},location.origin);checks();linkOut();funnel()},120)}
+function onField(e){
+  const el=e.target;if(!el.id||!fields.includes(el))return;
+  let v=el.type==='checkbox'?el.checked:el.type==='number'?Math.max(0,parseInt(el.value||'0',10)||0):el.value;
+  if(el.id==='id')v=String(v).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'kampagne';
+  if(el.id.startsWith('brand.')&&/color|ink|bg/.test(el.id)&&!HEX.test(v))return;
+  if(el.id==='brand.logo'&&!v&&cfg.brand.logo.startsWith('data:'))return;
+  set(cfg,el.id,v);
+  if(el.id==='brand.name'||el.id==='brand.logo')cfg.brand.placeholder=false;
+  const cp=document.querySelector(`input[type=color][data-for="${el.id}"]`);if(cp)cp.value=v;
+  if(el.id==='brand.logo'){$('logoPrev').hidden=$('logoClear').hidden=!v;if(v)$('logoPrev').src=v}
+  push()}
+$('form').addEventListener('input',onField);$('form').addEventListener('change',onField);
+document.querySelectorAll('input[type=color]').forEach(c=>c.addEventListener('input',()=>{const t=$(c.dataset.for);t.value=c.value;set(cfg,c.dataset.for,c.value);push()}));
+
+// logo upload: scaled down to keep the campaign light
+$('logoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,480/i.width,200/i.height),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  cfg.brand.logo=c.toDataURL('image/png');cfg.brand.placeholder=false;$('brand.logo').value='';$('logoPrev').src=cfg.brand.logo;$('logoPrev').hidden=$('logoClear').hidden=false;push()};i.src=r.result};r.readAsDataURL(f);e.target.value=''};
+$('logoClear').onclick=()=>{cfg.brand.logo='';$('brand.logo').value='';$('logoPrev').hidden=$('logoClear').hidden=true;push()};
+
+/* hand-off: link, QR, JSON */
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function linkOut(){
+  const d=diff(DEF,cfg);let note='Mit dem Handy scannen und direkt in AR testen.';
+  if(d.brand&&String(d.brand.logo||'').startsWith('data:')){delete d.brand.logo;note='Das hochgeladene Logo fehlt im Link: Logo-Adresse eintragen oder JSON nutzen.'}
+  const base=new URL('index.html',location.href).href,url=Object.keys(d).length?`${base}#cfg=${b64(JSON.stringify(d))}`:base;
+  $('link').value=url;
+  const c=$('qr'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,180,180);
+  try{const q=qrcode(0,'L');q.addData(url);q.make();const n=q.getModuleCount(),s=180/n;x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(Math.floor(k*s),Math.floor(r*s),Math.ceil(s),Math.ceil(s));c.hidden=false}
+  catch(e){c.hidden=true;note='Der Link ist zu lang für einen QR-Code. JSON speichern, in campaigns ablegen und mit ?c=ID verlinken.'}
+  $('qrNote').textContent=note}
+$('copyL').onclick=async()=>{try{await navigator.clipboard.writeText($('link').value);toast('Link kopiert')}catch(e){$('link').select();toast('Link markiert')}};
+$('saveJ').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));a.download=`${cfg.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(`${cfg.id}.json gespeichert`)};
+$('loadJ').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{cfg=merge(DEF,JSON.parse(t));toForm();push();toast('Kampagne geladen')}).catch(()=>toast('Die Datei ist kein gültiges JSON.'));e.target.value=''};
+async function preset(n){let o={};try{const r=await fetch(`campaigns/${n}.json`,{cache:'no-cache'});if(r.ok)o=await r.json()}catch(e){}cfg=merge(DEF,o);toForm();push()}
+$('preset').onchange=e=>preset(e.target.value);
+
+/* preview: phone scaling and screen chips */
+const fit=()=>{const w=$('screen').clientWidth;pv.style.transform=`scale(${w/390})`};
+const ro=new ResizeObserver(fit);ro.observe($('screen'));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ready)return;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pv.contentWindow.postMessage({type:'truhe-goto',screen:b.dataset.go},location.origin)});
+
+/* funnel from the demo counters in this browser */
+const STEPS=[['view','Aufrufe'],['start','Spielstarts'],['opened','Truhe offen'],['reward_view','Gewinn gesehen'],['lead','Teilnahmen'],['share','Geteilt']];
+function funnel(){
+  let o={};try{o=JSON.parse(localStorage.getItem('truhe-stats:'+cfg.id)||'{}')}catch(e){}
+  const top=Math.max(1,o.view||0,o.start||0);$('fnNote').textContent=`Spiele in diesem Browser für die Kampagne „${cfg.id}“ (nur im Demo-Modus gezählt). Spielen Sie in der Vorschau, die Zahlen laufen mit.`;
+  const f=$('funnel');f.textContent='';
+  for(const [k,l] of STEPS){const n=o[k]||0,row=document.createElement('div');row.className='fr';row.title=`${l}: ${n}`;
+    const a=document.createElement('span');a.textContent=l;const t=document.createElement('span');t.className='track';const i=document.createElement('i');i.style.width=`${Math.min(100,n/top*100)}%`;t.append(i);
+    const nn=document.createElement('span');nn.className='n';nn.textContent=n;const p=document.createElement('span');p.className='p';p.textContent=k==='view'?'':`${Math.round(n/top*100)} %`;row.append(a,t,nn,p);f.append(row)}}
+$('resetS').onclick=()=>{try{localStorage.removeItem('truhe-stats:'+cfg.id)}catch(e){}funnel()};
+addEventListener('storage',funnel);
+
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==pv.contentWindow||!isObj(e.data))return;
+  if(e.data.type==='truhe-ready'){const first=!DEF;DEF=e.data.def;ready=true;if(first){cfg=merge(DEF,{});preset($('preset').value)}else push()}
+  if(e.data.type==='truhe-event')setTimeout(funnel,50)});
+}
+</script>
+</body>
+</html>

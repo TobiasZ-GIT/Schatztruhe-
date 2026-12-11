@@ -1,0 +1,10 @@
+{
+  "id": "roestwerk",
+  "demo": true,
+  "brand": { "name": "Röstwerk Kaffee", "placeholder": false, "logo": "", "url": "", "color": "#c8963e", "bg": "#10251e", "bg2": "#27503f", "ink": "#f6efe2", "font": "Inter", "display": "Fraunces" },
+  "chest": { "wood": "eiche", "metal": "gold", "emblem": true },
+  "copy": { "title": "Die Röstwerk-Truhe", "intro": "In der Truhe liegt unsere neue Winterröstung, und vielleicht noch mehr. Knack das Schloss und finde es heraus.", "winTitle": "Frisch geröstet!", "winText": "Die Truhe ist offen. Dein Gutschein:", "outroTitle": "Danke und guten Kaffee!", "outroText": "Bis bald in der Rösterei.", "ctaText": "Zum Shop" },
+  "reward": { "enabled": true, "title": "Gratis Cappuccino", "text": "zu deiner nächsten Bestellung im Café", "code": "TRUHE-CAPPU", "ctaText": "Gutschein einlösen", "ctaUrl": "" },
+  "draw": { "enabled": true, "prize": "eine Siebträgermaschine", "text": "Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.", "end": "2027-03-31", "minAge": 18, "newsletter": true, "newsletterText": "Ja, {brand} darf mir per E-Mail Neuigkeiten zu Röstungen und Angeboten schicken. Abmeldung jederzeit möglich.", "endpoint": "" },
+  "share": { "text": "Ich habe die Truhe von {brand} geknackt!", "hashtag": "#RöstwerkTruhe", "url": "" }
+}

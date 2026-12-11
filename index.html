@@ -4,69 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Die Schatztruhe AR</title>
-<meta name="claude:search" content="Ein spielerisches Augmented-Reality-Rätsel: Man stellt eine alte Schatztruhe auf den echten Fußboden und kann sie jederzeit verschieben, sucht drei leuchtende Zeichen an ihren Seiten, stellt das Würfelschloss ein und stemmt den schweren Deckel hoch, bis Münzen herausspringen. Läuft als WebXR-AR mit Bodenerkennung auf Android, mit Kamera auf dem Handy, mit eigenem Foto als Hintergrund oder als 3D-Szene. Escape-Room-Minispiel, Schatzsuche, Puzzle-Box.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Ein Augmented-Reality-Gewinnspiel als White-Label-Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, knackt das Würfelschloss und öffnet den Deckel. Darin wartet ein Sofort-Gutschein mit Code, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen, ein Foto mit Markenrahmen zum Teilen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
+<meta name="theme-color" content="#121418">
 <style>
-/* VOICE occasion: a playful two-minute treasure hunt
-   IDEA an old oak chest with a tumbler lock that turns up in your own room
-   PICTURE the live 3D chest, full screen, on camera feed, photo or a warm lantern-lit ground
-   COLOUR terracotta lantern glow, dark oak, gold, cream text
-   TYPE Pirata One + Nunito
-   LAYOUT full-bleed stage; slim top bar with rune slots; one instruction card at the bottom */
-:root{color-scheme:dark;--gold:#f2b632;--ink:#f7e9cc;--panel:#2b130ce8}
+/* VOICE occasion: a two-minute brand moment that ends with a prize
+   IDEA a sealed treasure chest that carries the brand, opened by the player in their own room
+   PICTURE the live 3D chest, full screen, on camera feed, photo or a soft brand-coloured spotlight
+   COLOUR all from the campaign config: ground, ink, one brand colour; neutral default is graphite + warm gold
+   TYPE campaign display face (default Fraunces) + campaign text face (default Inter), all self-hosted
+   LAYOUT full-bleed stage; logo top left; one bottom card or bottom sheet at a time */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(assets/fonts/inter-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(assets/fonts/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:800;font-display:swap;src:url(assets/fonts/fraunces-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Pirata One';font-weight:400;font-display:swap;src:url(assets/fonts/pirata-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(assets/fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(assets/fonts/nunito-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#121418;--bg2:#343a46;--ink:#f5f2ea;--brand:#e8b14c;--on-brand:#1b1406;--font:Inter,system-ui,sans-serif;--display:Fraunces,Georgia,serif;
+  --panel:color-mix(in srgb,var(--bg) 90%,transparent);--line:color-mix(in srgb,var(--ink) 18%,transparent);--muted:color-mix(in srgb,var(--ink) 72%,transparent);--soft:color-mix(in srgb,var(--ink) 8%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#260c07;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-#stage{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 64%,#d27a3f 0%,#9a3f1f 36%,#4a1b10 70%,#1f0a05 100%);background-size:cover;background-position:center}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+a{color:inherit}
+#stage{position:fixed;inset:0;background:radial-gradient(120% 85% at 50% 40%,var(--bg2) 0%,var(--bg) 72%);background-size:cover;background-position:center}
 #stage.live{background:#000}
 #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#gl,#xr8{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+
+/* logo: image, wordmark or the neutral placeholder */
+.logo{display:inline-flex;align-items:center;min-height:36px;max-width:min(52vw,220px);font:800 20px/1 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.logo img{display:block;max-height:40px;max-width:100%;object-fit:contain}
+.logo.ph{border:1.5px dashed color-mix(in srgb,var(--ink) 55%,transparent);border-radius:10px;padding:8px 12px;font:600 13px/1 var(--font);color:var(--muted)}
+.logo.ph::before{content:'';width:16px;height:16px;border-radius:50%;background:var(--brand);margin-right:8px;flex:none}
+
+/* in-game HUD */
 #hud{position:fixed;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #hud.play{display:flex}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px}
-.brand{font-family:'Pirata One',serif;font-size:28px;line-height:1;text-shadow:0 2px 0 #0008}
+.top .logo{filter:drop-shadow(0 1px 2px #0008)}
 .tools{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;pointer-events:auto}
-.tools button{min-height:40px;font-size:14px;padding:0 14px;border-radius:10px;white-space:nowrap;background:#2b130cb3}
+.tools button{min-height:40px;font-size:14px;padding:0 14px;border-radius:10px;white-space:nowrap;background:var(--panel)}
 #slots{display:flex;gap:6px}
-.slot{width:48px;height:62px;border-radius:10px;background:var(--panel);border:1.5px solid #f2b63244;display:grid;place-items:center;align-content:center;gap:2px;color:#f7e9cc66;font:800 20px Nunito}
+.slot{width:48px;height:62px;border-radius:10px;background:var(--panel);border:1.5px solid var(--line);display:grid;place-items:center;align-content:center;gap:2px;color:var(--muted);font:800 20px var(--font)}
 .slot img{width:32px;height:32px;display:block}
-.slot b{color:var(--gold);font-size:14px;line-height:1;letter-spacing:1px}
-.slot.on{border-color:var(--gold);box-shadow:0 0 14px #f2b63266}
+.slot b{color:var(--brand);font-size:14px;line-height:1;letter-spacing:1px}
+.slot.on{border-color:var(--brand);box-shadow:0 0 14px color-mix(in srgb,var(--brand) 40%,transparent)}
 .slot.new{animation:pop .55s ease-out}
-.card{align-self:center;width:100%;max-width:540px;background:var(--panel);border:1px solid #f2b63238;border-radius:16px;padding:14px 18px 16px;pointer-events:auto;box-shadow:0 10px 30px #0006}
-.card h2{font:400 26px/1.1 'Pirata One',serif;margin:0 0 4px;color:var(--gold)}
-.card p{margin:0}
+.card{align-self:center;width:100%;max-width:540px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px 16px;pointer-events:auto;box-shadow:0 10px 30px #0005;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.card h2{font:800 23px/1.1 var(--display);letter-spacing:-.01em;margin:0 0 4px;color:var(--ink)}
+.card p{margin:0;color:var(--muted)}
+body.sheet #card{display:none}
 #diag{position:fixed;left:max(16px,env(safe-area-inset-left));top:42%;background:#000b;color:#9f9;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:8px;white-space:pre;pointer-events:none;display:none}
-#hint{margin-top:8px;color:#ffd98a;font-weight:700;font-size:15px;display:none}
-#meter{height:10px;border-radius:5px;background:#0006;margin-top:12px;overflow:hidden;display:none}
-#meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a1c,#ffe9a8)}
-#again{margin-top:12px;width:100%}
-#manualB{margin-top:12px;width:100%}
-#manualRow{margin-top:12px}
-#start{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,transparent 30%,#1f0a05d9 72%,#1f0a05 100%)}
-#start[hidden]{display:none}
-.panel{width:100%;max-width:520px}
-.panel h1{font:400 clamp(48px,12vw,78px)/.95 'Pirata One',serif;margin:0;color:#ffe1a0;text-shadow:0 3px 0 #0009}
-.panel p{margin:10px 0 18px;max-width:44ch}
-.btns{display:grid;gap:10px}
-button,.file{font:800 17px Nunito,system-ui,sans-serif;min-height:52px;border-radius:14px;border:0;cursor:pointer;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .08s}
-.primary{background:var(--gold);color:#2b130c;box-shadow:0 4px 0 #a06b12}
-.ghost{background:#ffffff12;color:var(--ink);border:1.5px solid #f7e9cc4d}
-.ghost:hover{background:#ffffff22}
-.primary:hover{background:#ffc94f}
-button:focus-visible,.file:focus-within{outline:3px solid #fff;outline-offset:2px}
-button:active,.file:active{transform:translateY(2px)}
+#hint{margin-top:8px;color:var(--brand);font-weight:800;font-size:15px;display:none}
+#meter{height:10px;border-radius:5px;background:var(--soft);margin-top:12px;overflow:hidden;display:none}
+#meter i{display:block;height:100%;width:0;background:var(--brand)}
+#again,#manualB,#manualRow{margin-top:12px;width:100%}
+
+/* buttons */
+button,.btn,.file{font:800 17px var(--font);min-height:52px;border-radius:14px;border:0;cursor:pointer;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,background .15s}
+.primary{background:var(--brand);color:var(--on-brand);box-shadow:0 3px 0 color-mix(in srgb,var(--brand) 60%,#000)}
+.primary:hover{background:color-mix(in srgb,var(--brand) 88%,#fff)}
+.ghost{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.ghost:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.link{background:none;color:var(--muted);min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,.btn:focus-visible,.file:focus-within,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:active,.btn:active,.file:active{transform:translateY(2px)}
+button:disabled{opacity:.55;cursor:default}
 .file input{position:absolute;width:1px;height:1px;opacity:0}
+.btns{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-#note{font-size:14px;color:#f7e9ccbb;margin:12px 0 0;min-height:1em}
-.ver{font-size:13px;color:#f7e9cc80;margin:6px 0 0}
-.ver a{color:inherit}
-#xr8{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+
+/* start + outro screens */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,transparent 34%,color-mix(in srgb,var(--bg) 88%,transparent) 66%,var(--bg) 100%);overflow-y:auto}
+.screen>.panel{width:100%;max-width:520px;align-self:center}
+.screen h1{font:800 clamp(36px,10vw,60px)/1.02 var(--display);letter-spacing:-.02em;margin:0;color:var(--ink)}
+.screen .lead{margin:10px 0 16px;max-width:44ch;color:var(--muted)}
+.prize{position:relative;display:grid;gap:2px;padding:12px 16px 13px;margin:0 0 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.prize::before,.prize::after{content:'';position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg)}
+.prize::before{left:-8px}.prize::after{right:-8px}
+.prize .pk{font-size:13px;color:var(--muted)}
+.prize b{font:800 19px/1.2 var(--display);color:var(--ink)}
+.prize .ps{font-size:14px;color:var(--brand);font-weight:600}
+#note{font-size:14px;color:var(--muted);margin:10px 0 0;min-height:1em}
+.legal,.ver{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.ver{opacity:.8}
+
+/* bottom sheets */
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;display:flex;justify-content:center;padding:0 max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));animation:up .35s cubic-bezier(.2,.9,.3,1.1)}
+.sheet>.in{width:100%;max-width:520px;background:var(--sheet,var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:0 -6px 40px #0006;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sheet h2{font:800 28px/1.08 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.peek{min-height:36px;font-size:13px;padding:0 12px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line);flex:none}
+.sheet p{margin:0 0 14px;color:var(--muted)}
+.sheet .btns{margin-top:4px}
+.ticket{position:relative;margin:0 0 14px;border-radius:16px;background:var(--brand);color:var(--on-brand);padding:14px 18px 16px;overflow:hidden}
+.ticket::before,.ticket::after{content:'';position:absolute;top:62px;width:20px;height:20px;border-radius:50%;background:var(--sheet,var(--bg))}
+.ticket::before{left:-10px}.ticket::after{right:-10px}
+.ticket .tk{font-size:13px;font-weight:600;opacity:.85}
+.ticket .tt{font:800 30px/1.05 var(--display);letter-spacing:-.02em;margin:6px 0 2px}
+.ticket .ts{font-size:15px;opacity:.9}
+.code{display:flex;align-items:center;gap:8px;margin-top:12px;padding:6px 6px 6px 14px;border:2px dashed color-mix(in srgb,var(--on-brand) 55%,transparent);border-radius:12px}
+.code span{flex:1;font:800 20px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.code button{min-height:40px;font-size:14px;border-radius:9px;padding:0 12px;background:var(--on-brand);color:var(--brand)}
+form label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+form input[type=text],form input[type=email]{width:100%;font:16px var(--font);min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink)}
+form label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.4;margin:12px 0 0;color:var(--ink)}
+form label.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--brand)}
+.small{font-size:13px;color:var(--muted);margin:10px 0 0!important}
+.err{color:#ff6b5b;font-weight:600;font-size:14px;margin:10px 0 0!important;min-height:0}
+#form .btns{margin-top:14px}
+#shot{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:12px;margin:0 0 12px;background:#000}
+#toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 40px));background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;padding:10px 16px;border-radius:12px;transition:transform .25s;z-index:9;pointer-events:none}
+#toast.on{transform:translate(-50%,0)}
 [hidden]{display:none!important}
 @keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-@media(max-width:400px){.brand{font-size:22px}.slot{width:42px;height:56px}.slot img{width:26px;height:26px}.row{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.slot.new{animation:none}button{transition:none}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:400px){.slot{width:42px;height:56px}.slot img{width:26px;height:26px}.row{grid-template-columns:1fr}.ticket .tt{font-size:26px}}
+@media(min-height:760px){.screen .panel{padding-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.slot.new,.sheet{animation:none}button{transition:none}}
 </style>
 </head>
 <body>
@@ -74,7 +133,7 @@ button:active,.file:active{transform:translateY(2px)}
 
 <div id="hud">
   <div class="top">
-    <div class="brand">Schatztruhe</div>
+    <div class="logo" data-logo></div>
     <div id="slots" aria-label="Gefundene Zeichen"></div>
     <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="moveB" type="button" hidden>Verschieben</button><button class="ghost" id="mute" type="button">Ton an</button></div>
   </div>
@@ -86,30 +145,101 @@ button:active,.file:active{transform:translateY(2px)}
     <div id="meter"><i></i></div>
     <button class="primary" id="manualB" type="button" hidden>Boden selbst einstellen</button>
     <div class="row" id="manualRow" hidden><button class="ghost" id="lowerB" type="button">Tiefer</button><button class="ghost" id="higherB" type="button">Höher</button></div>
-    <button class="primary" id="again" type="button" hidden>Neue Truhe</button>
+    <button class="primary" id="again" type="button" hidden>Gewinn ansehen</button>
   </div>
 </div>
 
-<div id="start">
+<section id="start" class="screen">
+  <div class="logo" data-logo></div>
   <div class="panel">
-    <h1>Die Schatztruhe</h1>
-    <p>Eine alte Truhe ist aufgetaucht. Finde die drei Zeichen an ihren Seiten, knack das Würfelschloss und stemm den schweren Deckel hoch.</p>
+    <h1 id="title">Die Schatztruhe</h1>
+    <p class="lead" id="intro">Finde die drei Zeichen, knack das Schloss und öffne die Truhe. Darin wartet dein Gewinn.</p>
+    <div class="prize" id="prizeBox"><span class="pk">Zu gewinnen</span><b id="prizeT"></b><span class="ps" id="prizeS"></span></div>
     <div class="btns">
       <button class="primary" id="b8w" type="button">In AR spielen</button>
       <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
       <div class="row">
         <button class="ghost" id="bXR" type="button" hidden>ARCore (Android)</button>
         <button class="ghost" id="bCam" type="button" hidden>Mit Kamera</button>
-        <label class="file ghost"><input type="file" id="fPhoto" accept="image/*">Foto als Boden</label>
+        <label class="file ghost" id="photoL"><input type="file" id="fPhoto" accept="image/*">Foto als Boden</label>
       </div>
     </div>
     <p id="note"></p>
-    <p class="ver">Version 7 · 8th-Wall-Tracking für iPhone und Android</p>
-    <p class="ver">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc. Genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (siehe Lizenz, Abschnitt 4).</p>
+    <p class="legal" id="legal"></p>
+    <p class="ver">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 8</span></p>
   </div>
-</div>
+</section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<section id="outro" class="screen" hidden>
+  <div class="logo" data-logo></div>
+  <div class="panel">
+    <h1 id="outroH">Danke fürs Spielen!</h1>
+    <p class="lead" id="outroP"></p>
+    <div class="btns">
+      <a class="primary btn" id="outroCta" target="_blank" rel="noopener">Zur Website</a>
+      <button class="ghost" id="outroAgain" type="button">Zurück zum Start</button>
+    </div>
+    <p class="legal" id="legal2"></p>
+  </div>
+</section>
+
+<div class="sheet" id="win" hidden><div class="in">
+  <div class="sh"><h2 id="winH">Geschafft!</h2><button class="peek" id="peekB" type="button">Truhe ansehen</button></div>
+  <p id="winP"></p>
+  <div class="ticket" id="ticket"><div class="tk">Dein Sofort-Gewinn</div><div class="tt" id="rwT"></div><div class="ts" id="rwS"></div><div class="code" id="codeRow"><span id="rwCode"></span><button type="button" id="copyB">Kopieren</button></div></div>
+  <div class="btns">
+    <button class="primary" id="enterB" type="button">Am Gewinnspiel teilnehmen</button>
+    <a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Jetzt einlösen</a>
+    <div class="row"><button class="ghost" id="snapB" type="button">Foto mit Truhe</button><button class="ghost" id="shareB" type="button">Teilen</button></div>
+    <div class="row"><button class="link" id="againB" type="button">Nochmal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
+  </div>
+</div></div>
+
+<div class="sheet" id="form" hidden><div class="in">
+  <form id="entry" novalidate>
+    <h2>Mitmachen und gewinnen</h2>
+    <p id="formP"></p>
+    <label for="fName">Vorname</label><input type="text" id="fName" autocomplete="given-name" maxlength="60" required>
+    <label for="fMail">E-Mail-Adresse</label><input type="email" id="fMail" autocomplete="email" maxlength="120" required>
+    <label class="chk" id="ageRow"><input type="checkbox" id="fAge"><span id="ageT"></span></label>
+    <label class="chk"><input type="checkbox" id="fTerms"><span id="termsT"></span></label>
+    <label class="chk" id="nlRow"><input type="checkbox" id="fNews"><span id="nlT"></span></label>
+    <p class="small" id="nlNote">Die Teilnahme hängt nicht von der Newsletter-Anmeldung ab.</p>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="btns"><button class="primary" type="submit" id="sendB">Teilnehmen</button><button class="link" type="button" id="formBack">Zurück</button></div>
+    <p class="small" id="demoNote">Demo-Modus: Es werden keine Daten gesendet.</p>
+  </form>
+</div></div>
+
+<div class="sheet" id="thanks" hidden><div class="in">
+  <h2 id="thxH">Du bist dabei!</h2>
+  <p id="thxP"></p>
+  <div class="btns">
+    <div class="row"><button class="primary" id="snapB2" type="button">Foto mit Truhe</button><button class="ghost" id="shareB2" type="button">Teilen</button></div>
+    <a class="ghost btn" id="ctaB2" target="_blank" rel="noopener">Zur Website</a>
+    <div class="row"><button class="link" id="againB2" type="button">Nochmal spielen</button><button class="link" id="endB2" type="button">Beenden</button></div>
+  </div>
+</div></div>
+
+<div class="sheet" id="photo" hidden><div class="in">
+  <img id="shot" alt="Foto mit der geöffneten Truhe">
+  <div class="row"><button class="primary" id="shotShare" type="button">Teilen</button><a class="ghost btn" id="shotSave" download="schatztruhe.jpg">Speichern</a></div>
+  <div class="btns"><button class="link" id="shotClose" type="button">Schließen</button></div>
+</div></div>
+
+<div class="sheet" id="exit" hidden><div class="in">
+  <h2>Spiel beenden?</h2>
+  <p>Kamera und AR werden ausgeschaltet. Dein Fortschritt in dieser Runde geht verloren.</p>
+  <div class="row"><button class="ghost" id="exitNo" type="button">Weiterspielen</button><button class="primary" id="exitYes" type="button">Beenden</button></div>
+</div></div>
+
+<div id="toast" role="status"></div>
+
+<script>
+// keep every camera stream we (or the AR engine) open, so "Beenden" can always switch the camera off
+(()=>{const P=window.MediaDevices&&MediaDevices.prototype;window.__camStreams=[];if(!P||!P.getUserMedia)return;const g=P.getUserMedia;P.getUserMedia=function(c){return g.call(this,c).then(s=>{window.__camStreams.push(s);return s})}})();
+</script>
+<script src="external/three/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -121,6 +251,42 @@ const SIDE_DE=['linke Seite','Rückseite','rechte Seite'];
 const TREASURE=['den Kompass der Kapitänin','eine Krone aus Meergold','drei Rubine, groß wie Kirschen','die Karte zur nächsten Insel','ein singendes Muschelhorn','den Schlüssel zu einer zweiten Truhe'];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const framed=(()=>{try{return self!==top}catch(e){return true}})();
+const PREVIEW=new URLSearchParams(location.search).has('preview');
+
+/* ---------- campaign config: everything a brand changes lives here ---------- */
+const FONTS={Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
+const DEF={id:'neutral',demo:true,
+  brand:{name:'Ihre Marke',placeholder:true,logo:'',url:'',color:'#e8b14c',bg:'#121418',bg2:'#343a46',ink:'#f5f2ea',font:'Inter',display:'Fraunces'},
+  chest:{wood:'eiche',metal:'gold',emblem:true},
+  copy:{title:'Die Schatztruhe',intro:'Finde die drei Zeichen, knack das Schloss und öffne die Truhe. Darin wartet dein Gewinn.',winTitle:'Geschafft!',winText:'Die Truhe ist offen. Das hier gehört dir:',outroTitle:'Danke fürs Spielen!',outroText:'Schön, dass du dabei warst.',ctaText:'Zur Website'},
+  reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'TRUHE10',ctaText:'Jetzt einlösen',ctaUrl:''},
+  draw:{enabled:true,prize:'ein Wochenende für zwei',text:'Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.',end:'2027-06-30',minAge:18,newsletter:true,newsletterText:'Ja, {brand} darf mir per E-Mail Angebote und Neuigkeiten schicken. Abmeldung jederzeit möglich.',endpoint:''},
+  legal:{organizer:'',terms:'',privacy:'',imprint:''},
+  share:{text:'Ich habe die Schatztruhe von {brand} geknackt!',hashtag:'#Schatztruhe',url:''},
+  ar:{engine:'8thwall'},
+  analytics:{dataLayer:true,endpoint:''}};
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+// deep merge that only accepts known keys with the same type as the default (config may come from a link)
+function merge(a,b){const o={...a};if(!isObj(b))return o;for(const k of Object.keys(a)){if(!(k in b))continue;const v=b[k];
+  if(isObj(a[k]))o[k]=merge(a[k],v);else if(typeof v===typeof a[k])o[k]=typeof v==='string'?v.slice(0,600):v}return o}
+let CFG=merge(DEF,{});
+const HEX=/^#[0-9a-f]{6}$/i,col=(v,d)=>HEX.test(v||'')?v:d;
+function safeURL(u,img){u=String(u||'').trim();if(!u)return'';
+  if(/^https:\/\//i.test(u)||(!img&&/^(http:\/\/|mailto:)/i.test(u)))return u;
+  if(img&&/^data:image\/(png|jpe?g|webp|gif);base64,[\w+/=]+$/i.test(u))return u;
+  if(/^(\.\/)?[\w-]+(\/[\w.-]+)*$/.test(u)&&!u.includes('..'))return u;return''}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const onColor=h=>contrast(h,'#16120a')>=contrast(h,'#ffffff')?'#16120a':'#ffffff';
+const rgba=(h,a)=>`rgba(${rgb(h).join(',')},${a})`;
+const endDate=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(CFG.draw.end||'');return m?new Date(+m[1],m[2]-1,+m[3],23,59,59):null};
+const endText=()=>{const d=endDate();return d?d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):'siehe Teilnahmebedingungen'};
+const drawOpen=()=>{const d=endDate();return CFG.draw.enabled&&(!d||new Date()<=d)};
+const fill=s=>String(s||'').replace(/\{brand\}/g,CFG.brand.name).replace(/\{prize\}/g,CFG.draw.prize).replace(/\{end\}/g,endText());
+const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+// small helper: text with optional links, built from DOM nodes (config text never becomes markup)
+function linkLine(el,parts){el.textContent='';parts.filter(Boolean).forEach((p,i)=>{if(i)el.append(' · ');if(typeof p==='string')el.append(p);else{const u=safeURL(p.url);if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=p.t;el.append(a)}else el.append(p.t)}})}
 
 /* ---------- drawing helpers ---------- */
 function makeSym(name,col,px){
@@ -137,9 +303,9 @@ function runeCanvas(sym,dots){
   x.shadowColor='#ffae2a';x.shadowBlur=24;x.drawImage(makeSym(SYM[sym],'#ffd877',200),28,12);
   x.fillStyle='#ffd877';for(let k=0;k<dots;k++){x.beginPath();x.arc(128+(k-(dots-1)/2)*48,276,16,0,PI*2);x.fill()}
   return c}
-function woodCanvas(){
+function woodCanvas(tone=[22,46,27]){
   const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
-  for(let p=0;p<4;p++){const y=p*64;x.fillStyle=`hsl(${22+rnd()*5},${46+rnd()*8}%,${27+rnd()*8}%)`;x.fillRect(0,y,512,64);
+  for(let p=0;p<4;p++){const y=p*64;x.fillStyle=`hsl(${tone[0]+rnd()*5},${tone[1]+rnd()*8}%,${tone[2]+rnd()*8}%)`;x.fillRect(0,y,512,64);
     for(let i=0;i<26;i++){x.strokeStyle=`rgba(40,16,5,${.08+rnd()*.16})`;x.lineWidth=.6+rnd()*1.6;x.beginPath();const yy=y+rnd()*64;x.moveTo(0,yy);for(let xx=0;xx<=512;xx+=32)x.lineTo(xx,yy+Math.sin(xx*.02+i)*2.5+(rnd()-.5)*1.4);x.stroke()}
     if(rnd()<.6){x.fillStyle='rgba(35,14,4,.4)';x.beginPath();x.ellipse(60+rnd()*390,y+20+rnd()*24,14,5,0,0,PI*2);x.fill()}
     x.fillStyle='rgba(18,7,2,.8)';x.fillRect(0,y,512,3);x.fillStyle='rgba(255,220,170,.12)';x.fillRect(0,y+3,512,2)}
@@ -217,7 +383,8 @@ const runes=SIDES.map((s,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.1,
 // treasure inside
 const dm=new THREE.Object3D();
 const coinG=new THREE.CylinderGeometry(.016,.016,.004,20);
-const pile=new THREE.InstancedMesh(coinG,mGold,70);
+const mCoin=new THREE.MeshStandardMaterial({color:0xe2a53a,metalness:.9,roughness:.28});
+const pile=new THREE.InstancedMesh(coinG,mCoin,70);
 for(let i=0;i<70;i++){const a=rnd()*PI*2,r=Math.sqrt(rnd());dm.position.set(Math.cos(a)*r*(W/2-T-.02),T+rnd()*(.03+.15*(1-r*r)),Math.sin(a)*r*(D/2-T-.02));dm.rotation.set((rnd()-.5)*.8,rnd()*3,(rnd()-.5)*.8);dm.updateMatrix();pile.setMatrixAt(i,dm.matrix)}
 rig.add(pile);
 const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.026),new THREE.MeshStandardMaterial({color:0xd0103a,emissive:0x600010,metalness:.2,roughness:.1}));gem.position.set(.04,T+.19,.02);rig.add(gem);
@@ -225,7 +392,7 @@ const glowL=new THREE.PointLight(0xffc04a,0,1.4,2);glowL.position.set(0,H+.03,.0
 const glowS=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(radialCanvas()),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));glowS.position.set(0,H+.06,0);glowS.scale.set(.46,.46,1);rig.add(glowS);
 
 // coin burst
-const NB=46,burst=new THREE.InstancedMesh(coinG,mGold,NB);burst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);burst.castShadow=true;rig.add(burst);
+const NB=46,burst=new THREE.InstancedMesh(coinG,mCoin,NB);burst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);burst.castShadow=true;rig.add(burst);
 const B=Array.from({length:NB},()=>({p:new V(),v:new V(),r:new V(),w:new V(),on:false,d:0}));
 function hideBurst(){B.forEach(b=>b.on=false);dm.scale.setScalar(0);dm.position.set(0,-1,0);dm.updateMatrix();for(let i=0;i<NB;i++)burst.setMatrixAt(i,dm.matrix);burst.instanceMatrix.needsUpdate=true;dm.scale.setScalar(1)}
 function fireBurst(){B.forEach(b=>{b.on=true;b.d=rnd()*.3;b.p.set((rnd()-.5)*.2,H-.02,(rnd()-.5)*.1);const a=rnd()*PI*2,s=.2+rnd()*.5;b.v.set(Math.cos(a)*s,1.2+rnd()*1.1,Math.sin(a)*s*.6+.35);b.r.set(rnd()*6,rnd()*6,rnd()*6);b.w.set(rnd()*14-7,rnd()*14-7,rnd()*14-7)})}
@@ -268,7 +435,7 @@ function setCard(){
     lock:['Das Schloss einstellen','Tippe auf die Würfel am Schloss, bis jeder das richtige Zeichen zeigt. Achte auf die Punkte.'],
     lift:['Klick! Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
     opening:['Der Deckel gibt nach!',''],
-    won:['Der Schatz ist dein!',`Du hast ${G.treasure} gefunden. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
+    won:[CFG.copy.winTitle,`Die Truhe ist offen. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
   if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'||G.mode==='8w'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
@@ -286,22 +453,23 @@ function newGame(){
   do{G.dials=[0,1,2].map(()=>rnd()*4|0)}while(G.dials.some((d,i)=>d===G.sol[i]));
   G.ang=G.dials.map(d=>d*PI/2);dials.forEach((g,i)=>g.rotation.x=G.ang[i]);
   Object.assign(G,{found:[],unlocked:false,lift:0,opened:false,openT:0,holding:false,t0:now(),lastWig:now()});
-  lidPivot.rotation.x=0;dialMat.emissive.setHex(0);glowL.intensity=0;glowS.material.opacity=0;hideBurst();
+  lidPivot.rotation.x=0;dialMat.emissive.setHex(0);glowL.intensity=0;glowS.material.opacity=0;hideBurst();showSheet(null);G.wonCode='';
   G.phase=(G.mode==='xr'||G.mode==='8w')&&!G.placed?'place':'seek';G.moving=G.phase==='place';G.placeStart=now();
   renderSlots(false);setCard();progress();
 }
 function found(r){
-  r.found=true;G.found.push(r);sfx.chime();buzz(30);renderSlots(true);progress();
+  r.found=true;G.found.push(r);sfx.chime();buzz(30);renderSlots(true);progress();track('rune',{n:G.found.length});
   if(G.found.length===3&&!G.unlocked){G.phase='lock';setCard()}}
 function turnDial(i){
   if(G.unlocked||G.moving||G.phase==='place'||G.phase==='idle')return;
   G.dials[i]=(G.dials[i]+1)%4;G.ang[i]+=PI/2;sfx.click();buzz(12);progress();
   if(G.dials.every((d,k)=>d===G.sol[k])){G.unlocked=true;setTimeout(unlock,380)}}
-function unlock(){G.phase='lift';sfx.clunk();buzz([30,40,60]);dialMat.emissive.setHex(0x7a5200);setCard();progress()}
+function unlock(){track('unlocked');G.phase='lift';sfx.clunk();buzz([30,40,60]);dialMat.emissive.setHex(0x7a5200);setCard();progress()}
 function openChest(){
-  G.opened=true;G.phase='opening';G.openT=0;G.holding=false;G.time=now()-G.t0;G.treasure=TREASURE[rnd()*TREASURE.length|0];
-  sfx.open();buzz([60,30,120]);fireBurst();setCard();
-  setTimeout(()=>{if(G.opened){G.phase='won';setCard()}},1600)}
+  G.opened=true;G.phase='opening';G.openT=0;G.holding=false;G.time=now()-G.t0;G.wonCode=CFG.reward.enabled?CFG.reward.code:'';
+  sfx.open();buzz([60,30,120]);fireBurst();setCard();track('opened',{seconds:Math.round(G.time),mode:G.mode});
+  // let the lid swing and the coins land before the prize sheet covers the lower half
+  setTimeout(()=>{if(G.opened&&G.phase==='opening'){G.phase='won';setCard();showWin()}},2100)}
 
 function hints(t){
   if(G.moving)return;
@@ -446,7 +614,7 @@ function finishDrop(){
   G.drop=false;dwell=0;hasCand=false;forceT=-9;setMeter(0);
   G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
   if(G.phase==='place'){G.phase='seek';G.t0=now()}
-  setCard();progress()}
+  setCard();progress();track('placed',{mode:G.mode})}
 
 // Manual floor: for phones whose ARCore finds no surfaces. Movement tracking still works,
 // so once the player sets the floor height by eye, the chest stays where it was put.
@@ -537,7 +705,7 @@ async function start8w(){
   renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
   G.cv=cv;G.track='LIMITED';G.trackReason='INITIALIZING';
   X.XrController.configure({disableWorldTracking:false});
-  X.addCameraPipelineModules([X.GlTextureRenderer.pipelineModule(),X.Threejs.pipelineModule(),X.XrController.pipelineModule(),{
+  X.addCameraPipelineModules([X.GlTextureRenderer.pipelineModule(),X.Threejs.pipelineModule(),X.XrController.pipelineModule(),X.CanvasScreenshot.pipelineModule(),{
     name:'schatztruhe',
     onStart:()=>{
       const {scene:s8,camera:c8,renderer:r8}=X.Threejs.xrScene();
@@ -546,8 +714,8 @@ async function start8w(){
       c8.position.set(0,CAM_H8,0);X.XrController.updateCameraProjectionMatrix({origin:c8.position,facing:c8.quaternion});
       scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
     onUpdate:()=>{tick(performance.now()/1000,null)},
-    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);toStart();$('bCam').hidden=false;note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Spiel „Mit Kamera“ oder ohne Kamera.':'Die AR-Engine ist abgestürzt ('+m.slice(0,80)+'). Versuch es nochmal oder spiel ohne Kamera.')},
-    onCameraStatusChange:st=>{const status=st.status;if(status==='failed'){console.warn('XR8 camera',JSON.stringify(st));}if(status==='failed'){note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen.');toStart()}},
+    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);setTimeout(toStart,0);$('bCam').hidden=false;note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Spiel „Mit Kamera“ oder ohne Kamera.':'Die AR-Engine ist abgestürzt ('+m.slice(0,80)+'). Versuch es nochmal oder spiel ohne Kamera.')},
+    onCameraStatusChange:st=>{const status=st.status;if(status==='failed'){console.warn('XR8 camera',JSON.stringify(st));}if(status==='failed'){note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen.');setTimeout(toStart,0)}},
     listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
   X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
 // the engine renders at the canvas' own pixel size, so keep it at full window size
@@ -584,8 +752,10 @@ function w8Frame(dt){
 /* ---------- modes ---------- */
 let stream=null;
 function note(t){$('note').textContent=t}
-function enterPlay(){G.userYaw=.35;G.spin=0;$('start').hidden=true;$('hud').classList.add('play');resize();newGame()}
-function toStart(){
+function enterPlay(){camera.clearViewOffset();camOff=0;G.userYaw=.35;G.spin=0;G.lastMode=G.mode;track('start',{mode:G.mode});$('start').hidden=true;$('outro').hidden=true;showSheet(null);$('hud').classList.add('play');resize();newGame()}
+function toStart(){resetToIdle();showStart();resumeLoop()}
+function showStart(){$('outro').hidden=true;$('start').hidden=false;$('hud').classList.remove('play')}
+function resetToIdle(){
   stop8w();
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   window.removeEventListener('deviceorientation',onOri);
@@ -595,7 +765,7 @@ function toStart(){
   Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false,manual:false,offerManual:false});manualUI();
   chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
   lidPivot.rotation.x=0;glowL.intensity=0;glowS.material.opacity=0;hideBurst();
-  $('hud').classList.remove('play');$('start').hidden=false;resize()}
+  showSheet(null);$('hud').classList.remove('play');resize()}
 
 async function startXR(){
   ac();
@@ -607,7 +777,7 @@ async function startXR(){
     // lighter shadows in AR: phones must hold 60 fps or the chest seems to lag behind the camera image
     renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
     G.mode='xr';G.placed=false;G.manual=false;G.offerManual=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
-    s.addEventListener('end',()=>{hitSrcs.forEach(h=>{try{h.cancel()}catch(e){}});hitSrcs=[];renderer.xr.enabled=false;toStart()});
+    s.addEventListener('end',()=>{hitSrcs.forEach(h=>{try{h.cancel()}catch(e){}});hitSrcs=[];renderer.xr.enabled=false;if(G.ending){G.ending=false;resetToIdle();if(!$('outro').hidden){last=0;ownLoop(performance.now(),null)}}else toStart()});
     // five rays (centre + a cross) sample the floor five times faster than one
     const vs=await s.requestReferenceSpace('viewer');
     for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
@@ -633,7 +803,7 @@ function onOri(e){
   if(!G.gyro){G.gyro=true;placeCam(new V(0,0,-1).applyQuaternion(camera.quaternion))}}
 
 function start3D(url){
-  ac();G.mode='3d';chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=!url;
+  ac();G.mode='3d';G.photoURL=url||null;chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=!url;
   if(url){const st=$('stage');st.style.backgroundImage=`url("${url}")`;st.classList.add('photo')}
   enterPlay()}
 
@@ -642,16 +812,11 @@ $('bCam').onclick=startCam;
 $('bXR').onclick=startXR;
 $('b8w').onclick=start8w;
 $('fPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)start3D(URL.createObjectURL(f));e.target.value=''};
-$('again').onclick=()=>{ac();newGame()};
 $('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.floorMsg='';manualUI()};
 $('lowerB').onclick=()=>{G.manualY-=.05};
 $('higherB').onclick=()=>{G.manualY+=.05};
-$('quit').onclick=()=>{const s=renderer.xr.getSession&&renderer.xr.getSession();if(s)s.end();else toStart()};
 $('moveB').onclick=()=>{ac();toggleMove()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Ton aus':'Ton an'};
-if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||framed){$('b8w').hidden=true;$('b3D').className='primary'}
-if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(ok&&!framed)$('bXR').hidden=false}).catch(()=>{})}
-if(framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera oder mit Foto.');
 
 /* ---------- loop ---------- */
 function resize(){
@@ -660,13 +825,18 @@ function resize(){
 addEventListener('resize',resize);resize();dealRunes();
 if(location.hash==='#debug')window.__dbg={G,start8w,turnDial,chest,Floor,xrFrame,manual:()=>$('manualB').click(),lower:()=>$('lowerB').click(),setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
 
-let camTy=.0;
+let camTy=.0,camOff=0,camDist=0;
+// 3D framing. On the start and end screens the chest sits in the free space above the text panel,
+// however tall the campaign's texts make that panel.
 function frame3D(dt){
-  const hf=2*Math.atan(Math.tan(d2r(camera.fov/2))*camera.aspect);
-  const dist=Math.max(1.05,.38/Math.tan(hf/2));
-  const ty=G.mode?(camera.aspect<.8?.06:.1):(camera.aspect<.8?-.16:-.04);
-  camTy+=(ty-camTy)*Math.min(1,dt*3);
-  camera.position.set(0,dist*.42,dist);camera.lookAt(0,camTy,0)}
+  const hf=2*Math.atan(Math.tan(d2r(camera.fov/2))*camera.aspect),H=innerHeight;
+  let dist=Math.max(1.05,.38/Math.tan(hf/2)),off=0,ty=G.mode?(camera.aspect<.8?.06:.1):.12;
+  const scr=!G.mode&&[$('start'),$('outro')].find(e=>!e.hidden);
+  if(scr){const top=scr.querySelector('.panel').getBoundingClientRect().top,head=70,avail=Math.max(140,top-head-10);
+    off=H/2-(head+avail/2);dist=Math.max(dist,.36/(2*Math.tan(d2r(camera.fov)/2)*Math.min(.85,avail/H)))}
+  const k=camDist?Math.min(1,dt*3):1;camTy+=(ty-camTy)*k;camOff+=(off-camOff)*k;camDist+=(dist-camDist)*k;
+  camera.position.set(0,camDist*.42,camDist);camera.lookAt(0,camTy,0);
+  if(Math.abs(camOff)>.5)camera.setViewOffset(innerWidth,H,0,camOff,innerWidth,H);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
 
 const cw=new V();
 function look(dt,t){
@@ -717,6 +887,227 @@ function tick(t,frame){
   sun.target.position.copy(chest.position);sun.position.copy(chest.position).add(new V(.8,1.6,1.1));
   if(DIAG&&(diagT-=dt)<=0){diagT=.25;diag()}
 }
+
+/* ---------- campaign: branding, reward, draw, photo, share, analytics ---------- */
+const STAT='truhe-stats:';
+function track(ev,props={}){
+  const data={event:'truhe_'+ev,campaign:CFG.id,...props};
+  try{if(CFG.analytics.dataLayer)(window.dataLayer=window.dataLayer||[]).push(data)}catch(e){}
+  const ep=safeURL(CFG.analytics.endpoint);if(/^https:/.test(ep)){try{navigator.sendBeacon(ep,JSON.stringify({...data,t:Date.now()}))}catch(e){}}
+  if(CFG.demo){try{const k=STAT+CFG.id,o=JSON.parse(localStorage.getItem(k)||'{}');o[ev]=(o[ev]||0)+1;localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+  if(framed){try{parent.postMessage({type:'truhe-event',ev,props},location.origin)}catch(e){}}}
+
+let logoImg=null,logoFor='';
+function renderLogo(el){
+  const b=CFG.brand,u=safeURL(b.logo,true);el.textContent='';el.className='logo';
+  if(u){const i=new Image();i.alt=b.name;i.src=u;el.append(i)}
+  else if(b.placeholder){el.classList.add('ph');el.append('Ihr Logo')}
+  else el.textContent=b.name}
+function loadLogo(){
+  const u=safeURL(CFG.brand.logo,true);if(u===logoFor)return;logoFor=u;logoImg=null;drawEmblem();if(!u)return;
+  const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{if(logoFor===u){logoImg=i;drawEmblem()}};i.src=u}
+
+// the brand on the chest: a metal name plate on the lid, plus wood and metal finish
+const WOOD={eiche:[22,46,27],nacht:[16,16,11],hell:[33,40,58],weiss:[38,14,84]};
+const METAL={gold:'#e2a53a',silber:'#c9cdd3',kupfer:'#c2703f',schwarz:'#2c2c31'};
+const embCv=document.createElement('canvas');embCv.width=512;embCv.height=160;
+const embTex=tex(embCv),mEmb=new THREE.MeshStandardMaterial({map:embTex,metalness:.5,roughness:.4});
+const emblem=new THREE.Mesh(new THREE.PlaneGeometry(.17,.053),mEmb);
+{const th=PI/6,a=D/2,bq=D/2*.72,ang=Math.atan2(Math.sin(th)/bq,Math.cos(th)/a);
+  emblem.position.set(0,bq*Math.sin(th)+Math.sin(ang)*.009,a*Math.cos(th)+Math.cos(ang)*.009);emblem.rotation.x=-ang;emblem.receiveShadow=true;lid.add(emblem)}
+function metalHex(){const m=CFG.chest.metal;return m==='marke'?col(CFG.brand.color,DEF.brand.color):METAL[m]||METAL.gold}
+function drawEmblem(){
+  const x=embCv.getContext('2d'),w=512,h=160,hex=metalHex(),L=lum(hex);
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,L>.3?'#ffffff':'#5a5a60');g.addColorStop(.18,hex);g.addColorStop(1,L>.3?'#3a2a12':'#0a0a0c');
+  x.globalAlpha=1;x.fillStyle=hex;x.fillRect(0,0,w,h);x.globalAlpha=.35;x.fillStyle=g;x.fillRect(0,0,w,h);x.globalAlpha=1;
+  x.strokeStyle=L>.3?'rgba(40,24,6,.45)':'rgba(255,255,255,.35)';x.lineWidth=5;x.strokeRect(14,14,w-28,h-28);
+  x.fillStyle=x.strokeStyle;for(const [px,py] of [[28,28],[w-28,28],[28,h-28],[w-28,h-28]]){x.beginPath();x.arc(px,py,6,0,PI*2);x.fill()}
+  const ink=L>.3?'rgba(28,18,6,.9)':'rgba(255,250,240,.94)';
+  if(logoImg&&logoImg.naturalWidth){const bw=w-110,bh=h-62,k=Math.min(bw/logoImg.naturalWidth,bh/logoImg.naturalHeight);const iw=logoImg.naturalWidth*k,ih=logoImg.naturalHeight*k;try{x.drawImage(logoImg,(w-iw)/2,(h-ih)/2,iw,ih)}catch(e){}}
+  else{const t=CFG.brand.placeholder?'IHR LOGO':CFG.brand.name,fam=(FONTS[CFG.brand.display]||FONTS.Fraunces);let s=64;x.font=`800 ${s}px ${fam}`;while(x.measureText(t).width>w-120&&s>22){s-=2;x.font=`800 ${s}px ${fam}`}
+    x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h/2+3)}
+  embTex.needsUpdate=true;
+  // keep the data out of a tainted canvas: if the logo host forbids CORS, fall back to the wordmark
+  try{embCv.getContext('2d').getImageData(0,0,1,1)}catch(e){logoImg=null;drawEmblem()}}
+let woodKey='';
+function restyleChest(){
+  const c=CFG.chest,wk=WOOD[c.wood]?c.wood:'eiche';
+  if(wk!==woodKey){woodKey=wk;const old=mWood.map;mWood.map=tex(woodCanvas(WOOD[wk]));dome.material.map=mWood.map;mWood.needsUpdate=dome.material.needsUpdate=true;old.dispose()}
+  mGold.color.set(metalHex());mCoin.color.set(c.metal==='silber'?METAL.silber:METAL.gold);
+  emblem.visible=!!c.emblem;drawEmblem()}
+
+let xrOK=false;
+function updateModes(){
+  const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),e=CFG.ar.engine,live=!framed;
+  const w8=live&&gum&&e==='8thwall',xr=live&&xrOK&&(e==='8thwall'||e==='webxr'),cam=live&&gum&&e==='none';
+  $('b8w').hidden=!w8;$('bXR').hidden=!xr;$('bCam').hidden=!cam;
+  $('bXR').className=e==='webxr'?'primary':'ghost';$('bXR').textContent=e==='webxr'?'In AR spielen':'ARCore (Android)';
+  $('b3D').className=w8||(xr&&e==='webxr')?'ghost':'primary'}
+
+function applyCfg(){
+  const b=CFG.brand,R=document.documentElement,st=R.style;
+  const bg=col(b.bg,DEF.brand.bg),bg2=col(b.bg2,DEF.brand.bg2),ink=col(b.ink,DEF.brand.ink),br=col(b.color,DEF.brand.color);
+  const vars={'--bg':bg,'--bg2':bg2,'--ink':ink,'--brand':br,'--on-brand':onColor(br),'--panel':rgba(bg,.9),'--sheet':rgba(bg,.97),'--line':rgba(ink,.18),'--muted':rgba(ink,.74),'--soft':rgba(ink,.08),'--font':FONTS[b.font]||FONTS.Inter,'--display':FONTS[b.display]||FONTS.Fraunces};
+  for(const k in vars)st.setProperty(k,vars[k]);
+  st.colorScheme=lum(bg)>.4?'light':'dark';document.querySelector('meta[name=theme-color]').content=bg;
+  document.title=`${CFG.copy.title} · ${b.name}`;
+  document.querySelectorAll('[data-logo]').forEach(renderLogo);
+  $('title').textContent=CFG.copy.title;$('intro').textContent=fill(CFG.copy.intro);
+  const r=CFG.reward,d=CFG.draw,pb=$('prizeBox');
+  pb.hidden=!d.enabled&&!r.enabled;
+  if(d.enabled){pb.querySelector('.pk').textContent=drawOpen()?'Zu gewinnen':'Gewinnspiel beendet';$('prizeT').textContent=d.prize.charAt(0).toUpperCase()+d.prize.slice(1);$('prizeS').textContent=r.enabled?`Sofort für alle, die die Truhe öffnen: ${r.title}`:''}
+  else if(r.enabled){pb.querySelector('.pk').textContent='In der Truhe wartet';$('prizeT').textContent=r.title;$('prizeS').textContent=r.text}
+  const L=CFG.legal,legal=[];
+  if(d.enabled){if(endDate())legal.push(`Teilnahme bis ${endText()}`);if(d.minAge)legal.push(`ab ${d.minAge} Jahren`);legal.push('Teilnahme kostenlos')}
+  if(L.organizer)legal.push(`Veranstalter: ${L.organizer}`);
+  if(d.enabled)legal.push({t:'Teilnahmebedingungen',url:L.terms});
+  if(safeURL(L.privacy))legal.push({t:'Datenschutz',url:L.privacy});
+  if(safeURL(L.imprint))legal.push({t:'Impressum',url:L.imprint});
+  linkLine($('legal'),legal);linkLine($('legal2'),legal.filter(p=>typeof p==='string'?p.startsWith('Veranstalter'):p.t!=='Teilnahmebedingungen'));
+  $('outroH').textContent=CFG.copy.outroTitle;
+  const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=CFG.copy.ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=CFG.copy.ctaText;
+  if(!PREVIEW&&framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera oder mit Foto.');
+  if(PREVIEW)note('');
+  updateModes();restyleChest();loadLogo();
+  document.fonts&&document.fonts.load(`800 40px ${FONTS[b.display]||FONTS.Fraunces}`).then(drawEmblem).catch(()=>{})}
+
+/* sheets */
+const SHEETS=['win','form','thanks','photo','exit'];
+function showSheet(id){SHEETS.forEach(k=>{$(k).hidden=k!==id});document.body.classList.toggle('sheet',!!id)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function showWin(){
+  const r=CFG.reward,d=CFG.draw;
+  $('winH').textContent=CFG.copy.winTitle;$('winP').textContent=`${fill(CFG.copy.winText)}`+(r.enabled?'':` (${fmt(G.time)})`);
+  $('ticket').hidden=!r.enabled;$('rwT').textContent=r.title;$('rwS').textContent=r.text;$('codeRow').hidden=!r.code;$('rwCode').textContent=r.code;
+  const ctaU=safeURL(r.ctaUrl);$('ctaB').hidden=!r.enabled||!ctaU;$('ctaB').href=ctaU||'#';$('ctaB').textContent=r.ctaText;
+  $('enterB').hidden=!drawOpen()||G.entered;
+  $('snapB').hidden=G.mode==='xr';
+  showSheet('win');track('reward_view')}
+function openForm(){
+  const d=CFG.draw,L=CFG.legal;
+  $('formP').textContent=fill(d.text);
+  $('ageRow').hidden=!d.minAge;$('ageT').textContent=`Ich bin mindestens ${d.minAge} Jahre alt.`;
+  const t=$('termsT');t.textContent='';const lk=(u,txt)=>{const s=safeURL(u);if(!s)return txt;const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener';a.textContent=txt;return a};
+  t.append('Ich akzeptiere die ',lk(L.terms,'Teilnahmebedingungen'),' und habe die ',lk(L.privacy,'Datenschutzhinweise'),' gelesen.');
+  $('nlRow').hidden=$('nlNote').hidden=!d.newsletter;$('nlT').textContent=fill(d.newsletterText);
+  const live=!CFG.demo&&/^https:/.test(safeURL(d.endpoint));$('demoNote').hidden=live;
+  $('demoNote').textContent=CFG.demo?'Demo-Modus: Es werden keine Daten gesendet.':'Kein Empfänger eingestellt: Es werden keine Daten gesendet.';
+  $('fErr').textContent='';showSheet('form');track('form_open');setTimeout(()=>{try{$('fName').focus({preventScroll:true})}catch(e){}},350)}
+function showThanks(){
+  $('thxP').textContent=`Wir drücken dir die Daumen! Wer gewinnt, bekommt nach dem ${endText()} eine E-Mail.`+(CFG.reward.enabled&&CFG.reward.code?` Dein Code ${CFG.reward.code} gilt schon jetzt.`:'');
+  $('snapB2').hidden=G.mode==='xr';showSheet('thanks')}
+$('entry').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('fName').value.trim(),m=$('fMail').value.trim(),er=$('fErr'),d=CFG.draw;
+  const bad=(msg,el)=>{er.textContent=msg;if(el)el.focus()};
+  if(!n)return bad('Bitte gib deinen Vornamen an.',$('fName'));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return bad('Bitte prüf deine E-Mail-Adresse.',$('fMail'));
+  if(d.minAge&&!$('fAge').checked)return bad(`Bitte bestätige, dass du mindestens ${d.minAge} Jahre alt bist.`,$('fAge'));
+  if(!$('fTerms').checked)return bad('Bitte stimme den Teilnahmebedingungen zu.',$('fTerms'));
+  const nl=!!d.newsletter&&$('fNews').checked;
+  // the consent texts travel with the entry, as proof of what the person agreed to
+  const payload={campaign:CFG.id,firstName:n,email:m,newsletter:nl,newsletterText:nl?fill(d.newsletterText):'',ageConfirmed:d.minAge?d.minAge:null,termsAccepted:true,termsUrl:safeURL(CFG.legal.terms),
+    reward:CFG.reward.enabled?CFG.reward.code:'',playSeconds:Math.round(G.time),mode:G.lastMode||'',submittedAt:new Date().toISOString(),page:location.origin+location.pathname};
+  const ep=safeURL(d.endpoint),btn=$('sendB');
+  if(!CFG.demo&&/^https:/.test(ep)){
+    btn.disabled=true;btn.textContent='Wird gesendet …';
+    try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(r.status)}
+    catch(_){btn.disabled=false;btn.textContent='Teilnehmen';return bad('Das Senden hat nicht geklappt. Bitte versuch es gleich nochmal.')}
+    btn.disabled=false;btn.textContent='Teilnehmen'}
+  G.entered=true;$('entry').reset();track('lead',{newsletter:nl});showThanks()});
+
+/* photo with a brand frame */
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function cover(x,img,w,h){const iw=img.videoWidth||img.naturalWidth||img.width,ih=img.videoHeight||img.naturalHeight||img.height;if(!iw||!ih)return;const k=Math.max(w/iw,h/ih);x.drawImage(img,(w-iw*k)/2,(h-ih*k)/2,iw*k,ih*k)}
+async function snap(){
+  const back=SHEETS.find(k=>!$(k).hidden)||null;G.photoBack=back;
+  try{
+    const vw=innerWidth,vh=innerHeight,S=Math.min(2,1080/vw),out=document.createElement('canvas');out.width=Math.round(vw*S);out.height=Math.round(vh*S);
+    const x=out.getContext('2d'),W=out.width,H=out.height;
+    if(G.mode==='8w'){const b64=await XR8.CanvasScreenshot.takeScreenshot();cover(x,await loadImg('data:image/jpeg;base64,'+b64),W,H)}
+    else{
+      const bgImg=G.mode==='cam'?$('cam'):G.photoURL?await loadImg(G.photoURL):null;
+      if(bgImg)cover(x,bgImg,W,H);else{const g=x.createRadialGradient(W/2,H*.4,0,W/2,H*.4,Math.max(W,H)*.75);g.addColorStop(0,col(CFG.brand.bg2,DEF.brand.bg2));g.addColorStop(1,col(CFG.brand.bg,DEF.brand.bg));x.fillStyle=g;x.fillRect(0,0,W,H)}
+      renderer.render(scene,camera);x.drawImage(canvas,0,0,W,H)}
+    // frame: a brand band along the bottom with logo or name and the hashtag
+    const bh=Math.round(H*.11),br=col(CFG.brand.color,DEF.brand.color),on=onColor(br),pad=Math.round(W*.05),fam=FONTS[CFG.brand.display]||FONTS.Fraunces;
+    x.fillStyle=br;x.fillRect(0,H-bh,W,bh);x.fillStyle=on;x.textBaseline='middle';
+    const tag=CFG.share.hashtag||'',ff=FONTS[CFG.brand.font]||FONTS.Inter,name=CFG.brand.placeholder?'Ihr Logo':CFG.brand.name;
+    let ts=Math.round(bh*.24);x.font=`700 ${ts}px ${ff}`;while(tag&&x.measureText(tag).width>W*.42&&ts>12){ts--;x.font=`700 ${ts}px ${ff}`}
+    const tagW=tag?x.measureText(tag).width+pad:0,room=W-2*pad-tagW;
+    if(tag){x.textAlign='right';x.fillText(tag,W-pad,H-bh/2)}
+    if(logoImg&&logoImg.naturalWidth){const lh=bh*.5,lw=Math.min(room,logoImg.naturalWidth*lh/logoImg.naturalHeight),lh2=lw*logoImg.naturalHeight/logoImg.naturalWidth;try{x.drawImage(logoImg,pad,H-bh/2-lh2/2,lw,lh2)}catch(e){}}
+    else{let ns=Math.round(bh*.34);x.font=`800 ${ns}px ${fam}`;while(x.measureText(name).width>room&&ns>12){ns--;x.font=`800 ${ns}px ${fam}`}x.textAlign='left';x.fillText(name,pad,H-bh/2)}
+    const blob=await new Promise(r=>out.toBlob(r,'image/jpeg',.9));if(!blob)throw new Error('blob');
+    if(G.shotURL)URL.revokeObjectURL(G.shotURL);G.shot=blob;G.shotURL=URL.createObjectURL(blob);$('shot').src=$('shotSave').href=G.shotURL;
+    showSheet('photo');track('photo',{mode:G.mode})}
+  catch(e){console.warn(e);toast('Das Foto hat leider nicht geklappt.')}}
+const shareText=()=>fill(CFG.share.text)+(CFG.share.hashtag?' '+CFG.share.hashtag:'');
+async function shareShot(){
+  const f=new File([G.shot],'schatztruhe.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()});track('share',{kind:'photo'})}catch(e){}}
+  else{$('shotSave').click();track('share',{kind:'download'})}}
+async function shareLink(){
+  const url=safeURL(CFG.share.url)||location.href;
+  if(navigator.share){try{await navigator.share({title:document.title,text:shareText(),url});track('share',{kind:'link'})}catch(e){}return}
+  try{await navigator.clipboard.writeText(shareText()+' '+url);toast('Link kopiert');track('share',{kind:'copy'})}catch(e){toast('Teilen geht in diesem Browser leider nicht.')}}
+
+/* ending: always a full stop (camera, AR engine, render loop), then a branded outro */
+function inRound(){return !!G.mode&&G.phase!=='won'&&G.phase!=='idle'}
+function stopCams(){(window.__camStreams||[]).forEach(s=>s.getTracks().forEach(t=>{try{t.stop()}catch(e){}}));if(window.__camStreams)window.__camStreams.length=0}
+function teardown(){
+  const s=renderer.xr.getSession&&renderer.xr.getSession();
+  if(s){G.ending=true;try{s.end().catch(()=>{})}catch(e){}}
+  resetToIdle();stopCams()}
+function quitGame(){track('quit',{phase:G.phase,mode:G.mode||''});teardown();showOutro()}
+function showOutro(){
+  showSheet(null);$('start').hidden=true;$('hud').classList.remove('play');
+  const code=G.wonCode;$('outroP').textContent=fill(CFG.copy.outroText)+(code?` Dein Code ${code} ist gespeichert, solange diese Seite offen ist.`:'');
+  $('outro').hidden=false;track('outro');
+  last=0;camDist=0;ownLoop(performance.now(),null);renderer.setAnimationLoop(null)} // one still frame of the chest, then the loop rests
+function resumeLoop(){renderer.setAnimationLoop(ownLoop)}
+function goto(s){ // used by the campaign studio preview
+  if(s==='start'){teardown();showStart();resumeLoop();return}
+  if(s==='outro'){teardown();showOutro();return}
+  if(G.mode!=='3d'){teardown();start3D()}resumeLoop();
+  if(s==='play'){showSheet(null);newGame();return}
+  runes.forEach(r=>{if(!r.found){r.found=true;G.found.push(r)}});renderSlots(false);
+  G.dials=G.sol.slice();G.ang=G.dials.map(d=>d*PI/2);G.unlocked=true;dialMat.emissive.setHex(0x7a5200);
+  if(!G.opened){G.time=42;G.opened=true;G.openT=5;glowL.intensity=2.4;glowS.material.opacity=.7}
+  G.phase='won';G.wonCode=CFG.reward.enabled?CFG.reward.code:'';setCard();
+  if(s==='win')showWin();else if(s==='form')openForm();else if(s==='thanks')showThanks()}
+
+$('quit').onclick=()=>{if(inRound())showSheet('exit');else quitGame()};
+$('exitNo').onclick=()=>showSheet(null);
+$('exitYes').onclick=quitGame;
+$('endB').onclick=$('endB2').onclick=quitGame;
+$('outroAgain').onclick=()=>{$('outro').hidden=true;showStart();resumeLoop();track('restart')};
+$('again').onclick=showWin;
+$('againB').onclick=$('againB2').onclick=()=>{ac();showSheet(null);newGame();track('replay')};
+$('enterB').onclick=openForm;
+$('formBack').onclick=showWin;
+$('peekB').onclick=()=>showSheet(null); // look at the open chest; the card's button brings the prize back
+$('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(CFG.reward.code);toast('Code kopiert')}catch(e){toast(`Dein Code: ${CFG.reward.code}`)}track('code_copy')};
+$('ctaB').onclick=()=>track('cta',{where:'reward'});$('ctaB2').onclick=()=>track('cta',{where:'thanks'});$('outroCta').onclick=()=>track('cta',{where:'outro'});
+$('snapB').onclick=$('snapB2').onclick=snap;
+$('shareB').onclick=$('shareB2').onclick=shareLink;
+$('shotShare').onclick=shareShot;
+$('shotClose').onclick=()=>showSheet(G.photoBack||null);
+$('shotSave').addEventListener('click',()=>track('photo_save'));
+
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||!isObj(e.data))return;
+  if(e.data.type==='truhe-cfg'){CFG=merge(DEF,e.data.cfg);applyCfg()}
+  if(e.data.type==='truhe-goto')goto(String(e.data.screen))});
+
+(async function boot(){
+  const q=new URLSearchParams(location.search),c=q.get('c');let file={},hash={};
+  if(c&&/^[a-z0-9-]{1,40}$/.test(c)){try{const r=await fetch(`campaigns/${c}.json`,{cache:'no-cache'});if(r.ok)file=await r.json()}catch(e){}}
+  const h=/cfg=([\w-]+)/.exec(location.hash);if(h){try{hash=JSON.parse(b64dec(h[1]))}catch(e){}}
+  CFG=merge(merge(DEF,file),hash);applyCfg();track('view',{source:q.get('utm_source')||q.get('src')||''});
+  if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{xrOK=ok;updateModes()}).catch(()=>{});
+  if(framed)try{parent.postMessage({type:'truhe-ready',def:DEF,cfg:CFG},location.origin)}catch(e){}
+})();
+
 }
 </script>
 </body>

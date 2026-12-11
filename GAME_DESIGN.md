@@ -115,6 +115,21 @@ Auf echten Geräten ist das noch ungetestet.
 - Die Namensnennung steht auf dem Startbildschirm und in der README.
 - Für eine spätere kommerzielle Nutzung muss die Lizenz erneut geprüft werden.
 
+## Version 8: Marketing-Produkt
+Das Spiel ist jetzt eine White-Label-Vorlage für Marken-Gewinnspiele.
+- **Gerüst:** Kampagnen-Konfiguration, neutrales Platzhalter-Branding und Marken-Truhe (Holz, Metall, Logo-Plakette).
+- **Ablauf nach dem Öffnen:** Gutschein, Verlosung mit Einwilligungen, Foto im Markenrahmen, Teilen, Abschluss-Bildschirm.
+- **Messung:** Ereignisse für den Funnel.
+- **Weitere Seiten:** Kampagnen-Baukasten und Pitch-Seite.
+
+Details in MARKETING.md.
+
+**Fehlerbehebung „Beenden“:**
+- Beenden fragt mitten in der Runde nach.
+- Es schaltet Kamera, AR-Engine und WebXR-Sitzung hart ab: Alle Kamera-Streams werden zentral erfasst und gestoppt, auch wenn die Engine hängt.
+- Danach zeigt es einen Abschluss-Bildschirm und stoppt die Render-Schleife, damit der Akku geschont wird.
+- Fehler aus der Engine führen verzögert zum Startbildschirm, statt mitten in ihrem eigenen Callback.
+
 ## Kritische Selbstprüfung
 1. **Arm-Ermüdung:** Das Handy hochzuhalten wird nach ~3 Minuten anstrengend. → Sitzung bewusst kurz gehalten, kein Timer-Druck.
 2. **Platzbedarf:** Herumgehen braucht ~1,5 m² frei. Im Sitzen geht es nicht. → In allen Nicht-XR-Modi dreht man die Truhe per Finger, die Mechanik bleibt gleich. *Offen:* In WebXR gibt es noch keinen Dreh-Fallback.

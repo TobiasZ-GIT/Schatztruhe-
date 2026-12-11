@@ -1,17 +1,32 @@
-# Die Schatztruhe – AR
+# Die Schatztruhe – AR-Gewinnspiel für Marken
 
-Ein kurzes AR-Rätsel im Browser: Truhe im Raum platzieren, drei leuchtende Zeichen an ihren Seiten finden, Würfelschloss einstellen, schweren Deckel hochstemmen.
+Ein kurzes AR-Rätsel im Browser als White-Label-Kampagne:
+1. Truhe auf den Boden stellen.
+2. Drei Zeichen finden.
+3. Würfelschloss einstellen.
+4. Deckel öffnen.
 
-**Spielen:** über die GitHub-Pages-Adresse dieses Repos auf dem Handy öffnen (HTTPS ist Pflicht für Kamera und AR).
+In der Truhe wartet ein Gutschein. Danach folgen die Teilnahme an einer Verlosung, ein Foto im Markenrahmen und ein Abschluss-Bildschirm. Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
+
+**Seiten** (HTTPS ist Pflicht für Kamera und AR):
+
+| Seite | Wofür |
+|---|---|
+| `index.html` | Das Spiel. `?c=ID` lädt `campaigns/ID.json`. |
+| `studio.html` | Kampagnen-Baukasten mit Live-Vorschau, Link, QR-Code und JSON |
+| `marken.html` | Pitch-Seite für Marken und Agenturen |
+
+**Spielmodi:**
 
 | Gerät | Modus |
 |---|---|
-| iPhone (Safari) + Android (Chrome) | „In AR spielen“: echtes AR mit der 8th-Wall-Engine, Truhe steht auf dem Boden |
-| Android mit funktionierendem ARCore | „ARCore (Android)“: WebXR-AR |
-| Rückfall | „Mit Kamera“ (erscheint, wenn die Engine nicht lädt) |
-| überall | „Foto als Boden“ oder „Ohne Kamera spielen“ |
+| iPhone (Safari) + Android (Chrome) | „In AR spielen“: 8th-Wall-Engine, Truhe steht auf dem Boden |
+| Android mit funktionierendem ARCore | „ARCore (Android)“: WebXR |
+| überall | „Ohne Kamera spielen“ (3D) oder „Foto als Boden“ |
 
-Das Spiel steckt in einer Datei (`index.html`) und nutzt three.js r128 von cdnjs. Die AR-Engine liegt in `external/xr/`.
+Einrichtung, Datenformat, Ereignisse, Rechts-Checkliste und Vertrieb stehen in [MARKETING.md](MARKETING.md), Spielkonzept und Technik in [GAME_DESIGN.md](GAME_DESIGN.md).
+
+**Vor dem ersten bezahlten Einsatz:** Die Lizenz der AR-Engine schränkt kommerzielle Nutzung ein (siehe MARKETING.md, Abschnitt „Lizenz“).
 
 ## Drittsoftware
 
@@ -21,4 +36,8 @@ Das Spiel steckt in einer Datei (`index.html`) und nutzt three.js r128 von cdnjs
 - Die Software wird ohne Gewährleistung bereitgestellt („AS IS“). Siehe den Haftungsausschluss in der Lizenz.
 - Quelle: npm-Paket `@8thwall/engine-binary` 1.0.0.
 
-**three.js** r128: MIT-Lizenz, © three.js authors. Konzept und kritische Bewertung: [GAME_DESIGN.md](GAME_DESIGN.md).
+**three.js** r128 (`external/three/`): MIT-Lizenz, © three.js authors.
+
+**qrcode-generator** (`external/qrcode/`): MIT-Lizenz, © 2009 Kazuhiko Arase.
+
+**Schriften** (`assets/fonts/`): Inter, Fraunces, Montserrat, Nunito, Pirata One. SIL Open Font License 1.1, Lizenztexte liegen bei. Alle Schriften werden lokal geladen, nicht von Google Fonts. Konzept und kritische Bewertung: [GAME_DESIGN.md](GAME_DESIGN.md).
