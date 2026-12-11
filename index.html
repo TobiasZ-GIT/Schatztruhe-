@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Die Schatztruhe AR</title>
-<meta name="claude:search" content="Ein spielerisches Augmented-Reality-Rätsel: Eine alte Schatztruhe erscheint im Raum, man sucht drei leuchtende Zeichen an ihren Seiten, stellt das Würfelschloss ein und stemmt den schweren Deckel hoch, bis Münzen herausspringen. Läuft als WebXR-AR auf Android, mit Kamera auf dem Handy, mit eigenem Foto als Hintergrund oder als 3D-Szene. Escape-Room-Minispiel, Schatzsuche, Puzzle-Box.">
+<meta name="claude:search" content="Ein spielerisches Augmented-Reality-Rätsel: Man stellt eine alte Schatztruhe auf den echten Fußboden und kann sie jederzeit verschieben, sucht drei leuchtende Zeichen an ihren Seiten, stellt das Würfelschloss ein und stemmt den schweren Deckel hoch, bis Münzen herausspringen. Läuft als WebXR-AR mit Bodenerkennung auf Android, mit Kamera auf dem Handy, mit eigenem Foto als Hintergrund oder als 3D-Szene. Escape-Room-Minispiel, Schatzsuche, Puzzle-Box.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,10 +24,10 @@ body{background:#260c07;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-se
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #hud.play{display:flex}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.brand{font-family:'Pirata One',serif;font-size:28px;line-height:1;text-shadow:0 2px 0 #0008;margin:2px 0 8px}
-.tools{display:flex;gap:6px;pointer-events:auto}
-.tools button{min-height:36px;font-size:14px;padding:0 12px;border-radius:10px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px}
+.brand{font-family:'Pirata One',serif;font-size:28px;line-height:1;text-shadow:0 2px 0 #0008}
+.tools{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;pointer-events:auto}
+.tools button{min-height:40px;font-size:14px;padding:0 14px;border-radius:10px;white-space:nowrap;background:#2b130cb3}
 #slots{display:flex;gap:6px}
 .slot{width:48px;height:62px;border-radius:10px;background:var(--panel);border:1.5px solid #f2b63244;display:grid;place-items:center;align-content:center;gap:2px;color:#f7e9cc66;font:800 20px Nunito}
 .slot img{width:32px;height:32px;display:block}
@@ -68,11 +68,9 @@ button:active,.file:active{transform:translateY(2px)}
 
 <div id="hud">
   <div class="top">
-    <div>
-      <div class="brand">Schatztruhe</div>
-      <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="mute" type="button">Ton an</button></div>
-    </div>
+    <div class="brand">Schatztruhe</div>
     <div id="slots" aria-label="Gefundene Zeichen"></div>
+    <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="moveB" type="button" hidden>Verschieben</button><button class="ghost" id="mute" type="button">Ton an</button></div>
   </div>
   <div class="card" id="card" aria-live="polite">
     <h2 id="cardH">Drei Zeichen suchen</h2>
@@ -220,6 +218,8 @@ function fireBurst(){B.forEach(b=>{b.on=true;b.d=rnd()*.3;b.p.set((rnd()-.5)*.2,
 
 // ground shadow, AR reticle, dust
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMaterial({opacity:.4}));ground.rotation.x=-PI/2;ground.receiveShadow=true;chest.add(ground);
+{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+  const blob=new THREE.Mesh(new THREE.PlaneGeometry(W+.22,D+.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));blob.rotation.x=-PI/2;blob.position.y=.001;chest.add(blob)}
 const reticle=new THREE.Mesh(new THREE.RingGeometry(.13,.16,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xf2b632}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
 const dustP=new Float32Array(240*3);for(let i=0;i<240;i++){dustP[i*3]=(rnd()-.5)*2.4;dustP[i*3+1]=rnd()*1.2;dustP[i*3+2]=(rnd()-.5)*2}
 const dustG=new THREE.BufferGeometry();dustG.setAttribute('position',new THREE.BufferAttribute(dustP,3));
@@ -240,21 +240,24 @@ const sfx={
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- game state ---------- */
-const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:''};
+const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:'',moving:false,drop:false,floorMin:Infinity,floorMsg:'',prevPos:new V(),anchorTok:0};
+const CAM_H=1.3; // Kamera-Modus: angenommene Handyhöhe über dem Boden in Metern
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const move=()=>G.mode==='xr'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Finger';
 
 function renderSlots(fresh){
   $('slots').innerHTML=[0,1,2].map(i=>{const r=G.found[i];return r?`<div class="slot on${fresh&&i===G.found.length-1?' new':''}"><img alt="${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}" src="${symURL[r.sym]}"><b>${'•'.repeat(r.ring+1)}</b></div>`:'<div class="slot">?</div>'}).join('')}
 function setCard(){
-  const P={place:['Platz suchen','Richte die Kamera auf den Boden oder einen Tisch. Tippe, sobald der goldene Ring liegt.'],
+  let P={place:['Platz auf dem Boden suchen','Richte die Kamera auf den Fußboden, nicht auf Tisch oder Sofa. Erscheint die Truhe auf dem goldenen Ring: tippen.'],
     seek:['Drei Zeichen suchen',move()+'. An drei Seiten glimmen Zeichen, aber nur, wenn du direkt draufschaust.'],
     lock:['Das Schloss einstellen','Tippe auf die Würfel am Schloss, bis jeder das richtige Zeichen zeigt. Achte auf die Punkte.'],
     lift:['Klick! Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
     opening:['Der Deckel gibt nach!',''],
     won:['Der Schatz ist dein!',`Du hast ${G.treasure} gefunden. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
-  $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');
-  $('meter').style.display=G.phase==='lift'?'block':'none';$('again').hidden=G.phase!=='won';
+  if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'?'Zeig auf eine freie Stelle am Fußboden und tippe, um die Truhe dort abzustellen.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
+  $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
+  $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
+  const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';
 }
 function hint(t){const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'}
 function progress(){G.prog=now();G.hint=0;hint('')}
@@ -269,14 +272,14 @@ function newGame(){
   G.ang=G.dials.map(d=>d*PI/2);dials.forEach((g,i)=>g.rotation.x=G.ang[i]);
   Object.assign(G,{found:[],unlocked:false,lift:0,opened:false,openT:0,holding:false,t0:now(),lastWig:now()});
   lidPivot.rotation.x=0;dialMat.emissive.setHex(0);glowL.intensity=0;glowS.material.opacity=0;hideBurst();
-  G.phase=G.mode==='xr'&&!G.placed?'place':'seek';
+  G.phase=G.mode==='xr'&&!G.placed?'place':'seek';G.moving=G.phase==='place';
   renderSlots(false);setCard();progress();
 }
 function found(r){
   r.found=true;G.found.push(r);sfx.chime();buzz(30);renderSlots(true);progress();
   if(G.found.length===3&&!G.unlocked){G.phase='lock';setCard()}}
 function turnDial(i){
-  if(G.unlocked||G.phase==='place'||G.phase==='idle')return;
+  if(G.unlocked||G.moving||G.phase==='place'||G.phase==='idle')return;
   G.dials[i]=(G.dials[i]+1)%4;G.ang[i]+=PI/2;sfx.click();buzz(12);progress();
   if(G.dials.every((d,k)=>d===G.sol[k])){G.unlocked=true;setTimeout(unlock,380)}}
 function unlock(){G.phase='lift';sfx.clunk();buzz([30,40,60]);G.wig=1;dialMat.emissive.setHex(0x7a5200);setCard();progress()}
@@ -286,6 +289,7 @@ function openChest(){
   setTimeout(()=>{if(G.opened){G.phase='won';setCard()}},1600)}
 
 function hints(t){
+  if(G.moving)return;
   const idle=t-G.prog;
   if(G.phase==='seek'&&idle>20&&G.hint<1){G.hint=1;const miss=runes.filter(r=>!r.found).map(r=>SIDE_DE[r.side]);hint(`Tipp: Schau dir auch die ${miss.join(' und die ')} an, genau von vorn.`)}
   if(G.phase==='lock'&&idle>18&&G.hint<1){G.hint=1;hint('Tipp: Ein Punkt gehört zum linken Würfel, zwei zur Mitte, drei nach rechts.')}
@@ -301,31 +305,68 @@ function pickScreen(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX
 let pd=null;
 canvas.addEventListener('pointerdown',e=>{
   if(!G.mode||G.mode==='xr')return;ac();try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-  pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false};
+  pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false,move:false};
+  if(G.moving){pd.move=true;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}
   if(G.phase==='lift'&&pickScreen(e)){G.holding=true;pd.hold=true}});
 canvas.addEventListener('pointermove',e=>{
-  if(!pd)return;const dx=e.clientX-pd.lx;pd.lx=e.clientX;
+  if(!pd)return;if(pd.move){slideTo(e);return}const dx=e.clientX-pd.lx;pd.lx=e.clientX;
   if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>8)pd.moved=true;
   if(!pd.hold&&pd.moved){G.userYaw+=dx*.009;G.spin=dx*.009}});
-const up=e=>{if(!pd)return;
+const up=e=>{if(!pd)return;if(pd.move){pd=null;return}
   if(pd.hold)G.holding=false;
   else if(!pd.moved&&now()-pd.t<.5){G.spin=0;const h=pickScreen(e);if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)}
   pd=null};
 canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',e=>{if(pd&&pd.hold)G.holding=false;pd=null});
 
+// moving the chest across the floor plane (camera / 3D / photo)
+const grab=new V(),fp=new V(),floorPlane=new THREE.Plane(new V(0,1,0),0);
+function floorPoint(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);floorPlane.constant=G.mode==='cam'?CAM_H:0;return ray.ray.intersectPlane(floorPlane,fp)?fp:null}
+function slideTo(e){const h=floorPoint(e);if(!h)return;const x=h.x+grab.x,z=h.z+grab.z;
+  if(G.mode==='cam'){const d=Math.hypot(x,z);if(d<.7||d>4)return;chest.position.set(x,-CAM_H,z)}
+  else{const d=Math.hypot(x,z),k=d>.35?.35/d:1;chest.position.set(x*k,0,z*k)}}
+function toggleMove(){
+  if(!G.mode||G.phase==='place')return;
+  if(!G.moving){G.moving=true;G.holding=false;G.prevPos.copy(chest.position);setCard();return}
+  if(G.mode==='xr'){if(lastFloor){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false}
+  G.moving=false;sfx.thump();G.wig=.6;setCard();progress()}
+
 /* ---------- WebXR ---------- */
+let anchor=null,lastFloor=null;
+function faceViewer(p){G.baseYaw=Math.atan2(p.x-chest.position.x,p.z-chest.position.z);G.userYaw=0}
+// Only accept real floor: an upward-facing horizontal surface, clearly below the phone and not above the lowest surface seen so far.
+function xrFloor(frame){
+  const ref=renderer.xr.getReferenceSpace();
+  if(anchor&&!G.moving&&frame.trackedAnchors&&frame.trackedAnchors.has(anchor)){const ap=frame.getPose(anchor.anchorSpace,ref);if(ap){const q=ap.transform.position;chest.position.set(q.x,q.y,q.z)}}
+  if(!G.moving||!hitSrc){reticle.visible=false;lastFloor=null;return}
+  const vp=frame.getViewerPose(ref);if(!vp)return;
+  const cy=vp.transform.position.y,hs=frame.getHitTestResults(hitSrc);
+  let msg='Schwenk das Handy langsam über den Fußboden, bis er erkannt wird.',ok=null,pose=null;
+  for(const h of hs){const p=h.getPose(ref);if(!p)continue;const m=p.transform.matrix;
+    if(m[5]<.92){msg='Das ist eine Wand oder Schräge. Zeig auf den Fußboden.';pose=pose||p;continue}
+    G.floorMin=Math.min(G.floorMin,m[13]);
+    if(cy-m[13]<.8||m[13]>G.floorMin+.15){msg='Das ist zu hoch für den Boden (Tisch, Sofa?). Zeig auf den Fußboden.';pose=pose||p;continue}
+    ok=h;pose=p;break}
+  lastFloor=ok;
+  if(pose){reticle.visible=true;reticle.matrix.fromArray(pose.transform.matrix);reticle.material.color.setHex(ok?0xf2b632:0x8a807a)}else reticle.visible=false;
+  chest.visible=!!ok||(!G.moving&&G.placed);
+  if(ok){const q=pose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(vp.transform.position);msg='Boden erkannt. Tippe, um die Truhe abzustellen.'}
+  if(msg!==G.floorMsg){G.floorMsg=msg;hint(msg)}
+  if(G.drop){G.drop=false;if(ok)drop(ok)}}
+function drop(hit){
+  if(anchor){try{anchor.delete()}catch(e){}anchor=null}
+  const tok=++G.anchorTok;
+  if(hit.createAnchor)hit.createAnchor().then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{});
+  G.moving=false;G.placed=true;chest.visible=true;reticle.visible=false;lastFloor=null;sfx.thump();buzz(40);G.wig=1;
+  if(G.phase==='place'){G.phase='seek';G.t0=now()}
+  setCard();progress()}
 let hitSrc=null;
 const ctrl=renderer.xr.getController(0);scene.add(ctrl);
 function xrPick(){tmpM.identity().extractRotation(ctrl.matrixWorld);ray.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);return pick()}
-ctrl.addEventListener('selectstart',()=>{if(G.mode==='xr'&&G.phase==='lift'&&xrPick())G.holding=true});
+ctrl.addEventListener('selectstart',()=>{if(G.mode==='xr'&&!G.moving&&G.phase==='lift'&&xrPick())G.holding=true});
 ctrl.addEventListener('selectend',()=>{G.holding=false});
 ctrl.addEventListener('select',()=>{
   if(G.mode!=='xr')return;
-  if(!G.placed){if(!reticle.visible)return;
-    chest.position.setFromMatrixPosition(reticle.matrix);
-    const cp=new V().setFromMatrixPosition(renderer.xr.getCamera(camera).matrixWorld);
-    G.baseYaw=Math.atan2(cp.x-chest.position.x,cp.z-chest.position.z);G.userYaw=0;
-    chest.visible=true;reticle.visible=false;G.placed=true;G.phase='seek';G.t0=now();sfx.thump();buzz(40);G.wig=1;setCard();progress();return}
+  if(G.moving){G.drop=true;return}
   const h=xrPick();if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)});
 $('card').addEventListener('beforexrselect',e=>e.preventDefault());
 document.querySelector('.tools').addEventListener('beforexrselect',e=>e.preventDefault());
@@ -338,7 +379,8 @@ function toStart(){
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   window.removeEventListener('deviceorientation',onOri);
   $('cam').style.display='none';const st=$('stage');st.className='';st.style.backgroundImage='';
-  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false});
+  if(anchor){try{anchor.delete()}catch(e){}anchor=null}lastFloor=null;
+  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false,floorMin:Infinity});
   chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
   lidPivot.rotation.x=0;glowL.intensity=0;glowS.material.opacity=0;hideBurst();
   $('hud').classList.remove('play');$('start').hidden=false;resize()}
@@ -346,9 +388,9 @@ function toStart(){
 async function startXR(){
   ac();
   try{
-    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:$('hud')}});
+    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors'],domOverlay:{root:$('hud')}});
     renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
-    G.mode='xr';G.placed=false;chest.visible=false;dust.visible=false;enterPlay();
+    G.mode='xr';G.placed=false;G.floorMin=Infinity;chest.visible=false;dust.visible=false;enterPlay();
     s.addEventListener('end',()=>{hitSrc=null;renderer.xr.enabled=false;toStart()});
     const vs=await s.requestReferenceSpace('viewer');hitSrc=await s.requestHitTestSource({space:vs});
   }catch(e){note('AR konnte nicht starten. Probier „Mit Kamera“ oder „Ohne Kamera“.')}}
@@ -362,8 +404,9 @@ async function startCam(){
   }catch(e){note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder nimm ein Foto als Boden.':'Kein Kamerazugriff. Erlaube die Kamera oder spiel ohne.');if(stream)toStart();return}
   G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
   camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
-  window.addEventListener('deviceorientation',onOri);enterPlay()}
-function placeCam(f){f.y=0;if(f.lengthSq()<.01)f.set(0,0,-1);f.normalize();chest.position.copy(f).multiplyScalar(.95);chest.position.y=-.38;G.baseYaw=Math.atan2(-f.x,-f.z)}
+  window.addEventListener('deviceorientation',onOri);enterPlay();
+  hint('Ohne AR-Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Steht die Truhe falsch: „Verschieben“.')}
+function placeCam(f){const h=new V(f.x,0,f.z);if(h.lengthSq()<1e-4)h.set(0,0,-1);h.normalize();let d=1.6;if(f.y<-.15)d=Math.min(3,Math.max(.8,CAM_H*Math.hypot(f.x,f.z)/-f.y));chest.position.copy(h).multiplyScalar(d);chest.position.y=-CAM_H;G.baseYaw=Math.atan2(-h.x,-h.z)}
 const eul=new THREE.Euler(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),zee=new V(0,0,1),d2r=THREE.MathUtils.degToRad;
 function onOri(e){
   if(e.alpha==null||G.mode!=='cam')return;
@@ -382,6 +425,7 @@ $('bXR').onclick=startXR;
 $('fPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)start3D(URL.createObjectURL(f));e.target.value=''};
 $('again').onclick=()=>{ac();newGame()};
 $('quit').onclick=()=>{const s=renderer.xr.getSession&&renderer.xr.getSession();if(s)s.end();else toStart()};
+$('moveB').onclick=()=>{ac();toggleMove()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Ton aus':'Ton an'};
 if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('bCam').hidden=true;
 if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(ok&&!framed){$('bXR').hidden=false;$('b3D').className='ghost'}}).catch(()=>{})}
@@ -392,7 +436,7 @@ function resize(){
   if(renderer.xr.isPresenting)return;
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();dealRunes();
-if(location.hash==='#debug')window.__dbg={G,turnDial};
+if(location.hash==='#debug')window.__dbg={G,turnDial,chest};
 
 let camTy=.0;
 function frame3D(dt){
@@ -409,13 +453,13 @@ function look(dt,t){
   const active=G.phase==='seek'||G.phase==='lock'||G.phase==='lift';
   for(const r of runes){
     const d=cw.dot(r.n),f=Math.max(0,(d-.5)/.5);r.look+=(f-r.look)*Math.min(1,dt*6);
-    if(active&&!r.found){if(d>.8){r.t+=dt;if(r.t>.45)found(r)}else r.t=0}
+    if(active&&!G.moving&&!r.found){if(d>.8){r.t+=dt;if(r.t>.45)found(r)}else r.t=0}
     r.mesh.material.opacity=r.found?.8+.2*Math.sin(t*3+r.side):.14+.86*r.look*r.look}}
 
 let last=0;
 renderer.setAnimationLoop((ms,frame)=>{
   const t=ms/1000,dt=Math.min(.05,last?t-last:.016);last=t;
-  if(G.mode==='xr'&&frame&&hitSrc&&!G.placed){const hs=frame.getHitTestResults(hitSrc);if(hs.length){const p=hs[0].getPose(renderer.xr.getReferenceSpace());reticle.visible=true;reticle.matrix.fromArray(p.transform.matrix)}else reticle.visible=false}
+  if(G.mode==='xr'&&frame)xrFloor(frame);
   if(G.mode!=='xr'&&G.mode!=='cam')frame3D(dt);
   if(!G.mode)G.userYaw+=dt*.3;
   if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}

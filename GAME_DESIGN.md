@@ -36,6 +36,18 @@ Die eine Sache, die AR besser kann als ein Bildschirm: **den eigenen Körper als
 
 iOS Safari unterstützt WebXR-AR nicht. Echtes, verankertes AR auf dem iPhone bräuchte AR Quick Look (USDZ, ohne Spiellogik), eine native App (ARKit) oder eine kommerzielle Web-AR-Engine (8th Wall o. ä.).
 
+## Platzierung: wirklich auf dem Fußboden
+- **WebXR (Android):** Ein Treffer der Bodenerkennung zählt nur, wenn alle drei Bedingungen gelten:
+  1. Die Fläche ist waagerecht und zeigt nach oben (Neigung unter ca. 23°).
+  2. Sie liegt mindestens 80 cm unter dem Handy.
+  3. Sie liegt nicht höher als 15 cm über der tiefsten bisher erkannten Fläche.
+
+  Tische, Sofas, Wände und Schrägen werden so abgelehnt: Der Ring wird grau und ein Hinweis sagt, warum. Die Truhe erscheint als Vorschau auf dem Ring und wird per Tippen abgestellt. Danach hängt sie an einem **WebXR-Anker** und bleibt auch beim Herumgehen fest an ihrer Stelle.
+- **Verschieben:** Der Button „Verschieben“ funktioniert jederzeit, ohne dass der Spielstand verloren geht.
+  - In AR: auf eine neue Bodenstelle zeigen und tippen.
+  - In den anderen Modi: die Truhe mit dem Finger über die Bodenebene ziehen, dann „Fertig“.
+- **Kamera-Modus (iPhone):** Ohne AR-Tracking gibt es keine Bodenerkennung. Der Boden wird geschätzt (Handy ca. 1,30 m über dem Boden), und die Truhe kann per Finger an die richtige Stelle gezogen werden. Beim Herumgehen bleibt sie aber nicht verankert. Das ist eine technische Grenze von Safari und kein Bug.
+
 ## Kritische Selbstprüfung
 1. **Arm-Ermüdung:** Das Handy hochzuhalten wird nach ~3 Minuten anstrengend. → Sitzung bewusst kurz gehalten, kein Timer-Druck.
 2. **Platzbedarf:** Herumgehen braucht ~1,5 m² frei. Im Sitzen geht es nicht. → In allen Nicht-XR-Modi dreht man die Truhe per Finger, die Mechanik bleibt gleich. *Offen:* In WebXR gibt es noch keinen Dreh-Fallback.
