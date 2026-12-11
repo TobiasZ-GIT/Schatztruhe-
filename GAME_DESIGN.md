@@ -29,12 +29,13 @@ Die eine Sache, die AR besser kann als ein Bildschirm: **den eigenen Körper als
 ## Plattformen & Modi (ehrliche Bestandsaufnahme)
 | Modus | Gerät | Was passiert | Qualität |
 |---|---|---|---|
-| **WebXR AR** | Android + Chrome, über HTTPS | Truhe steht verankert auf dem echten Boden, man läuft herum | echtes AR (6DoF) |
-| **Kamera-Modus** | iPhone/Safari, sonst alle Handys | Kamerabild + Gyroskop; die Truhe dreht man mit dem Finger | „AR light“ (3DoF), nicht auf dem Boden verankert |
+| **8th-Wall-AR (Standard, ab Version 7)** | iPhone (Safari) und Android (Chrome), über HTTPS | eigene SLAM-Engine im Browser, braucht weder ARKit noch ARCore; Truhe steht auf dem Boden, man läuft herum | echtes AR (6DoF) |
+| **WebXR AR („ARCore (Android)“)** | Android + Chrome, über HTTPS | Truhe steht verankert auf dem echten Boden, man läuft herum | echtes AR (6DoF), hängt aber an ARCores Flächenerkennung |
+| **Kamera-Modus** | nur als Rückfall, wenn die Engine nicht lädt | Kamerabild + Gyroskop; die Truhe dreht man mit dem Finger | „AR light“ (3DoF), nicht auf dem Boden verankert |
 | **Foto-Modus** | überall, auch in der Claude-Vorschau | eigenes Foto als Hintergrund, Truhe steht darauf | Fake-AR, aber teilbar |
 | **Ohne Kamera** | überall | 3D-Szene | Fallback |
 
-iOS Safari unterstützt WebXR-AR nicht. Echtes, verankertes AR auf dem iPhone bräuchte AR Quick Look (USDZ, ohne Spiellogik), eine native App (ARKit) oder eine kommerzielle Web-AR-Engine (8th Wall o. ä.).
+iOS Safari unterstützt WebXR-AR nicht. Seit Version 7 läuft deshalb auf allen Handys die kostenlose 8th-Wall-Engine (siehe unten).
 
 ## Platzierung: wirklich auf dem Fußboden (Version 3)
 **Was in Version 2 schieflief:** Als Boden galt der *einzelne tiefste* je gemessene Punkt. Ein einziger Ausreißer reichte, und danach wurde der echte Boden als „zu hoch“ abgelehnt. Außerdem übernahm die Truhe die Höhe jedes einzelnen verrauschten Messpunkts (sie schwebte oder versank) und lief dem Blick nach, bis man tippte.
@@ -90,6 +91,29 @@ Auf echten Geräten ist das noch ungetestet.
 **Verschieben:** Funktioniert jederzeit über den Button, ohne dass der Spielstand verloren geht. In AR wird das gleiche System wie beim ersten Abstellen genutzt.
 
 **Kamera-Modus (iPhone):** Ohne AR-Tracking gibt es keine Bodenerkennung. Der Boden wird geschätzt (Handy ca. 1,30 m hoch) und die Truhe lässt sich per Finger verschieben. Beim Herumgehen bleibt sie aber nicht verankert. Das ist eine technische Grenze von Safari.
+
+## Version 7: 8th-Wall-Engine für alle Handys
+**Warum:** Auf dem Testhandy meldete ARCore auch bei gutem Licht 0 Flächen und 0 Treffer; selbst das offizielle WebXR-Beispiel zeigte keinen Ring. Auf dem iPhone gibt es im Browser gar kein ARKit. Eine eigene Tracking-Engine zu schreiben wäre Jahre an Arbeit. Die 8th-Wall-Engine (Niantic Spatial) ist seit 2026 kostenlos als Binärdatei verfügbar und bringt ihr eigenes SLAM mit, das nur Kamerabild und Bewegungssensoren nutzt.
+
+**Wie die Truhe ihren Platz findet:**
+- In der Welt der Engine ist der Boden per Definition die Ebene y = 0. Das Handy startet 1,35 m darüber.
+- Es gibt keine Flächensuche. Der Blickstrahl des Handys wird mit dieser Ebene geschnitten. Gültig ist ein Punkt 0,5 bis 4 m vor dem Spieler.
+- Ein goldener Umriss zeigt die Stelle. Nach 1,1 s Stillhalten (oder Antippen) steht die Truhe dort fest.
+- Solange das Tracking nicht „normal“ meldet, wird nichts abgestellt. Stattdessen sagt das Spiel, was fehlt: Start, zu schnelle Bewegung oder zu wenig Struktur im Bild.
+
+**Ehrliche Grenzen:**
+- Die Größe stimmt nur, wenn man beim Start ungefähr auf Brusthöhe hält. Sitzt man, wirkt die Truhe größer.
+- Die Engine wiegt beim ersten Laden ca. 6 MB.
+- Auf echten Geräten ist das noch nicht von mir getestet, nur im Browser mit simulierter Kamera.
+
+**Rückfälle:** Lädt die Engine nicht oder wird das Gerät nicht unterstützt, erscheint „Mit Kamera“. WebXR bleibt als Knopf „ARCore (Android)“ erhalten.
+
+**Lizenz:** XR Engine License Agreement von Niantic Spatial.
+- Kostenlos nutzbar und weitergebbar, aber nur unverändert.
+- Nicht erlaubt in einem kostenpflichtigen Produkt, dessen Wert im Wesentlichen aus der Engine kommt.
+- Die Engine liegt unverändert in `external/xr/`, mit Lizenztext.
+- Die Namensnennung steht auf dem Startbildschirm und in der README.
+- Für eine spätere kommerzielle Nutzung muss die Lizenz erneut geprüft werden.
 
 ## Kritische Selbstprüfung
 1. **Arm-Ermüdung:** Das Handy hochzuhalten wird nach ~3 Minuten anstrengend. → Sitzung bewusst kurz gehalten, kein Timer-Druck.

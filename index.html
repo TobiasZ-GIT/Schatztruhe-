@@ -61,6 +61,8 @@ button:active,.file:active{transform:translateY(2px)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 #note{font-size:14px;color:#f7e9ccbb;margin:12px 0 0;min-height:1em}
 .ver{font-size:13px;color:#f7e9cc80;margin:6px 0 0}
+.ver a{color:inherit}
+#xr8{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
 [hidden]{display:none!important}
 @keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @media(max-width:400px){.brand{font-size:22px}.slot{width:42px;height:56px}.slot img{width:26px;height:26px}.row{grid-template-columns:1fr}}
@@ -93,15 +95,17 @@ button:active,.file:active{transform:translateY(2px)}
     <h1>Die Schatztruhe</h1>
     <p>Eine alte Truhe ist aufgetaucht. Finde die drei Zeichen an ihren Seiten, knack das Würfelschloss und stemm den schweren Deckel hoch.</p>
     <div class="btns">
-      <button class="primary" id="bXR" type="button" hidden>In AR spielen</button>
-      <button class="primary" id="b3D" type="button">Ohne Kamera spielen</button>
+      <button class="primary" id="b8w" type="button">In AR spielen</button>
+      <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
       <div class="row">
-        <button class="ghost" id="bCam" type="button">Mit Kamera</button>
+        <button class="ghost" id="bXR" type="button" hidden>ARCore (Android)</button>
+        <button class="ghost" id="bCam" type="button" hidden>Mit Kamera</button>
         <label class="file ghost"><input type="file" id="fPhoto" accept="image/*">Foto als Boden</label>
       </div>
     </div>
     <p id="note"></p>
-    <p class="ver">Version 6 · Boden notfalls selbst einstellen</p>
+    <p class="ver">Version 7 · 8th-Wall-Tracking für iPhone und Android</p>
+    <p class="ver">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc. Genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (siehe Lizenz, Abschnitt 4).</p>
   </div>
 </div>
 
@@ -151,15 +155,17 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.setClearColor(0,0);
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(42,1,.01,50);
-{ // warm environment for metal reflections
+const scene0=new THREE.Scene(),camera0=new THREE.PerspectiveCamera(42,1,.01,50);
+let scene=scene0,camera=camera0;
+function makeEnv(r){ // warm environment for metal reflections (built per renderer: GL textures are per context)
   const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#fff4dc');g.addColorStop(.45,'#e0925a');g.addColorStop(1,'#2a120a');x.fillStyle=g;x.fillRect(0,0,4,128);
   const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(5,32,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.BackSide})));
   const lamp=new THREE.Mesh(new THREE.PlaneGeometry(3,1.5),new THREE.MeshBasicMaterial({color:0xffffff}));lamp.position.set(1.5,3,2);lamp.lookAt(0,0,0);es.add(lamp);
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(es,.02).texture;pm.dispose();
-}
-scene.add(new THREE.HemisphereLight(0xffe9c8,0x40200f,.55));
+  const pm=new THREE.PMREMGenerator(r),tx=pm.fromScene(es,.02).texture;pm.dispose();
+  r.getContext().useProgram(null);r.state.reset(); // never leave a deleted program bound (the AR engine restores GL state)
+  return tx}
+scene.environment=makeEnv(renderer);
+const hemi=new THREE.HemisphereLight(0xffe9c8,0x40200f,.55);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff0d6,1.25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 {const sc=sun.shadow.camera;sc.left=sc.bottom=-.7;sc.right=sc.top=.7;sc.near=.1;sc.far=4}
 sun.shadow.bias=-.0008;scene.add(sun,sun.target);
@@ -252,18 +258,18 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:'',moving:false,drop:false,floorMsg:'',prevPos:new V(),anchorTok:0};
 const CAM_H=1.3; // Kamera-Modus: angenommene Handyhöhe über dem Boden in Metern
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-const move=()=>G.mode==='xr'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Finger';
+const move=()=>G.mode==='xr'||G.mode==='8w'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Finger';
 
 function renderSlots(fresh){
   $('slots').innerHTML=[0,1,2].map(i=>{const r=G.found[i];return r?`<div class="slot on${fresh&&i===G.found.length-1?' new':''}"><img alt="${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}" src="${symURL[r.sym]}"><b>${'•'.repeat(r.ring+1)}</b></div>`:'<div class="slot">?</div>'}).join('')}
 function setCard(){
-  let P={place:['Platz auf dem Boden suchen','Zeig auf den Fußboden und schwenk das Handy langsam hin und her. Sobald der Boden sicher erkannt ist, stellt sich die Truhe von selbst ab.'],
+  let P={place:['Platz auf dem Boden suchen',G.mode==='8w'?'Halte das Handy auf Brusthöhe und zeig auf eine freie Stelle am Boden. Halte kurz still oder tippe, dann steht die Truhe dort fest.':'Zeig auf den Fußboden und schwenk das Handy langsam hin und her. Sobald der Boden sicher erkannt ist, stellt sich die Truhe von selbst ab.'],
     seek:['Drei Zeichen suchen',move()+'. An drei Seiten glimmen Zeichen, aber nur, wenn du direkt draufschaust.'],
     lock:['Das Schloss einstellen','Tippe auf die Würfel am Schloss, bis jeder das richtige Zeichen zeigt. Achte auf die Punkte.'],
     lift:['Klick! Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
     opening:['Der Deckel gibt nach!',''],
     won:['Der Schatz ist dein!',`Du hast ${G.treasure} gefunden. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
-  if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
+  if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'||G.mode==='8w'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
   const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';manualUI();
@@ -281,7 +287,7 @@ function newGame(){
   G.ang=G.dials.map(d=>d*PI/2);dials.forEach((g,i)=>g.rotation.x=G.ang[i]);
   Object.assign(G,{found:[],unlocked:false,lift:0,opened:false,openT:0,holding:false,t0:now(),lastWig:now()});
   lidPivot.rotation.x=0;dialMat.emissive.setHex(0);glowL.intensity=0;glowS.material.opacity=0;hideBurst();
-  G.phase=G.mode==='xr'&&!G.placed?'place':'seek';G.moving=G.phase==='place';G.placeStart=now();
+  G.phase=(G.mode==='xr'||G.mode==='8w')&&!G.placed?'place':'seek';G.moving=G.phase==='place';G.placeStart=now();
   renderSlots(false);setCard();progress();
 }
 function found(r){
@@ -309,23 +315,26 @@ function hints(t){
 /* ---------- picking ---------- */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),tmpM=new THREE.Matrix4();
 function pick(){ray.camera=camera;return ray.intersectObject(rig,true).find(h=>h.object.isMesh&&h.object.visible)}
-function pickScreen(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return pick()}
+function pickScreen(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return pick()}
 
 let pd=null;
-canvas.addEventListener('pointerdown',e=>{
-  if(!G.mode||G.mode==='xr')return;ac();try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+function bindPointer(el){
+el.addEventListener('pointerdown',e=>{
+  if(!G.mode||G.mode==='xr')return;ac();try{el.setPointerCapture(e.pointerId)}catch(_){}
   pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false,move:false};
-  if(G.moving){pd.move=true;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}
+  if(G.moving&&G.mode!=='8w'){pd.move=true;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}
   if(G.phase==='lift'&&pickScreen(e)){G.holding=true;pd.hold=true}});
-canvas.addEventListener('pointermove',e=>{
+el.addEventListener('pointermove',e=>{
   if(!pd)return;if(pd.move){slideTo(e);return}const dx=e.clientX-pd.lx;pd.lx=e.clientX;
   if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>8)pd.moved=true;
-  if(!pd.hold&&pd.moved){G.userYaw+=dx*.009;G.spin=dx*.009}});
+  if(!pd.hold&&pd.moved&&G.mode!=='8w'){G.userYaw+=dx*.009;G.spin=dx*.009}});
 const up=e=>{if(!pd)return;if(pd.move){pd=null;return}
+  if(G.moving&&G.mode==='8w'){if(!pd.moved)G.drop=true;pd=null;return}
   if(pd.hold)G.holding=false;
   else if(!pd.moved&&now()-pd.t<.5){G.spin=0;const h=pickScreen(e);if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)}
   pd=null};
-canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',e=>{if(pd&&pd.hold)G.holding=false;pd=null});
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{if(pd&&pd.hold)G.holding=false;pd=null})}
+bindPointer(canvas);
 
 // moving the chest across the floor plane (camera / 3D / photo)
 const grab=new V(),fp=new V(),floorPlane=new THREE.Plane(new V(0,1,0),0);
@@ -336,7 +345,7 @@ function slideTo(e){const h=floorPoint(e);if(!h)return;const x=h.x+grab.x,z=h.z+
 function toggleMove(){
   if(!G.mode||G.phase==='place')return;
   if(!G.moving){G.moving=true;G.holding=false;G.placeStart=now();G.prevPos.copy(chest.position);setCard();return}
-  if(G.mode==='xr'){if(hasCand){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false;setMeter(0)}
+  if(G.mode==='xr'||G.mode==='8w'){if(hasCand){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false;setMeter(0)}
   G.moving=false;sfx.thump();G.appear=0;setCard();progress()}
 
 /* ---------- WebXR: robust floor placement ---------- */
@@ -489,6 +498,7 @@ document.querySelector('.tools').addEventListener('beforexrselect',e=>e.preventD
 let lastHits=0,lastAnchorErr=null;
 function diag(){
   const L=[`Modus      ${G.mode||'-'}   Phase ${G.phase}${G.moving?' (platzieren)':''}`,`FPS        ${fps.toFixed(0)}`];
+  if(G.mode==='8w')L.push(`Engine     8th Wall ${window.XR8&&XR8.version?XR8.version():''}`,`Tracking   ${G.track} (${G.trackReason})`,`Handyhöhe  ${camera.position.y.toFixed(2)} (Start ${CAM_H8})`,`Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`);
   if(G.mode==='xr'){
     L.push(`Tracking   ${lostT>0?'VERLOREN':'ok'}`,`Strahlen   ${lastHits}/${hitSrcs.length} treffen waagerecht`,
       `Boden      ${G.manual?'manuell '+(camRef-G.manualY).toFixed(2)+' m unter Handy':Floor.y==null?'noch unbekannt':(camRef-Floor.y).toFixed(2)+' m unter Handy'}${Floor.stable?' stabil':''}`,
@@ -499,11 +509,84 @@ function diag(){
       `Truhe-Anker ${lastAnchorErr==null?'-':(lastAnchorErr*1000).toFixed(0)+' mm'}`)}
   $('diag').textContent=L.join('\n')}
 
+
+/* ---------- 8th Wall engine: own SLAM tracking in the browser, iPhone + Android, no ARCore/ARKit ---------- */
+// Engine world: the floor is the plane y=0 by construction and the phone starts CAM_H8 above it.
+// So no surface detection is needed: the chest can be placed on the floor right away.
+const CAM_H8=1.35,TRACK_DE={INITIALIZING:'Tracking startet … beweg das Handy langsam etwas hin und her.',TOO_MUCH_MOTION:'Zu schnell bewegt. Halte das Handy ruhiger.',NOT_ENOUGH_TEXTURE:'Zu wenig zu sehen. Richte die Kamera auf eine Stelle mit mehr Muster oder Licht.'};
+let xr8Load=null;
+function loadXR8(){
+  if(window.XR8)return Promise.resolve(window.XR8);
+  if(xr8Load)return xr8Load;
+  xr8Load=new Promise((res,rej)=>{
+    const sc=document.createElement('script');sc.src='external/xr/xr.js';sc.async=true;sc.crossOrigin='anonymous';sc.dataset.preloadChunks='slam';
+    sc.onerror=()=>{xr8Load=null;rej(new Error('load'))};
+    window.addEventListener('xrloaded',()=>res(window.XR8),{once:true});document.head.appendChild(sc)})
+    .then(X=>X.loadChunk('slam').then(()=>X));
+  return xr8Load}
+async function start8w(){
+  ac();
+  // iOS asks for motion access only inside the tap, so request it before anything is awaited
+  const asks=[];
+  for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&typeof E.requestPermission==='function')asks.push(E.requestPermission().catch(()=>'denied'));
+  note('AR-Engine wird geladen (ca. 6 MB, nur beim ersten Mal) …');$('b8w').disabled=true;
+  let X;
+  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('b8w').disabled=false;$('bCam').hidden=false;note('Die AR-Engine konnte nicht geladen werden. Prüf die Verbindung oder spiel „Mit Kamera“ bzw. ohne Kamera.');return}
+  $('b8w').disabled=false;note('');
+  const cv=document.createElement('canvas');cv.id='xr8';$('stage').appendChild(cv);sizeXR(cv);$('stage').classList.add('live');
+  renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
+  G.cv=cv;G.track='LIMITED';G.trackReason='INITIALIZING';
+  X.XrController.configure({disableWorldTracking:false});
+  X.addCameraPipelineModules([X.GlTextureRenderer.pipelineModule(),X.Threejs.pipelineModule(),X.XrController.pipelineModule(),{
+    name:'schatztruhe',
+    onStart:()=>{
+      const {scene:s8,camera:c8,renderer:r8}=X.Threejs.xrScene();
+      r8.outputEncoding=THREE.sRGBEncoding;r8.shadowMap.enabled=true;r8.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+      s8.environment=makeEnv(r8);[hemi,sun,sun.target,chest,ghost,reticle].forEach(o=>s8.add(o));
+      c8.position.set(0,CAM_H8,0);X.XrController.updateCameraProjectionMatrix({origin:c8.position,facing:c8.quaternion});
+      scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
+    onUpdate:()=>{tick(performance.now()/1000,null)},
+    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);toStart();$('bCam').hidden=false;note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Spiel „Mit Kamera“ oder ohne Kamera.':'Die AR-Engine ist abgestürzt ('+m.slice(0,80)+'). Versuch es nochmal oder spiel ohne Kamera.')},
+    onCameraStatusChange:st=>{const status=st.status;if(status==='failed'){console.warn('XR8 camera',JSON.stringify(st));}if(status==='failed'){note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen.');toStart()}},
+    listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
+  X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
+// the engine renders at the canvas' own pixel size, so keep it at full window size
+function sizeXR(cv){if(!cv)return;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+addEventListener('resize',()=>sizeXR(G.cv));addEventListener('orientationchange',()=>setTimeout(()=>sizeXR(G.cv),300));
+function stop8w(){
+  if(!G.cv)return;
+  try{XR8.stop();XR8.clearCameraPipelineModules()}catch(e){}
+  G.cv.remove();G.cv=null;scene=scene0;camera=camera0;[hemi,sun,sun.target,chest,ghost,reticle].forEach(o=>scene0.add(o));
+  sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+  canvas.style.display='';last=0;renderer.setAnimationLoop(ownLoop)}
+function w8Frame(dt){
+  const lim=G.track!=='NORMAL';
+  if(!G.moving){reticle.visible=false;ghost.visible=false;chest.visible=true;setStatus(lim?(TRACK_DE[G.trackReason]||''):'');return}
+  const cp=camera.position;dirV.set(0,0,-1).applyQuaternion(camera.quaternion);
+  let msg,ok=false;
+  if(lim)msg=TRACK_DE[G.trackReason]||'Tracking startet … beweg das Handy langsam.';
+  else if(dirV.y>-.12)msg='Zeig mit dem Handy schräg nach unten auf den Boden.';
+  else{const k=-cp.y/dirV.y,x=cp.x+dirV.x*k,z=cp.z+dirV.z*k,d=Math.hypot(x-cp.x,z-cp.z);
+    if(d<.5)msg='Zeig etwas weiter vor dich auf den Boden.';else if(d>4)msg='Zeig näher vor dich auf den Boden.';
+    else{ok=true;cand.set(x,0,z)}}
+  chest.visible=false;
+  if(ok){
+    if(!hasCand){candS.copy(cand);hasCand=true}
+    const rd=G.rawDt||dt,jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-rd*10));dwell=jump<.06?dwell+rd:Math.max(0,dwell-rd*2);
+    ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
+    reticle.visible=true;reticle.matrix.makeTranslation(candS.x,0,candS.z);reticle.material.color.setHex(0xf2b632);
+    msg=dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Halte kurz still oder tippe, um die Truhe hier abzustellen.';
+    setMeter(Math.min(1,dwell/DWELL));
+    if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);finishDrop();return}}
+  else{hasCand=false;dwell=0;ghost.visible=false;reticle.visible=false;setMeter(0)}
+  G.drop=false;setStatus(msg)}
+
 /* ---------- modes ---------- */
 let stream=null;
 function note(t){$('note').textContent=t}
 function enterPlay(){G.userYaw=.35;G.spin=0;$('start').hidden=true;$('hud').classList.add('play');resize();newGame()}
 function toStart(){
+  stop8w();
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   window.removeEventListener('deviceorientation',onOri);
   ghost.visible=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -557,6 +640,7 @@ function start3D(url){
 $('b3D').onclick=()=>start3D();
 $('bCam').onclick=startCam;
 $('bXR').onclick=startXR;
+$('b8w').onclick=start8w;
 $('fPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)start3D(URL.createObjectURL(f));e.target.value=''};
 $('again').onclick=()=>{ac();newGame()};
 $('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.floorMsg='';manualUI()};
@@ -565,16 +649,16 @@ $('higherB').onclick=()=>{G.manualY+=.05};
 $('quit').onclick=()=>{const s=renderer.xr.getSession&&renderer.xr.getSession();if(s)s.end();else toStart()};
 $('moveB').onclick=()=>{ac();toggleMove()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Ton aus':'Ton an'};
-if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('bCam').hidden=true;
-if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(ok&&!framed){$('bXR').hidden=false;$('b3D').className='ghost'}}).catch(()=>{})}
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||framed){$('b8w').hidden=true;$('b3D').className='primary'}
+if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-ar').then(ok=>{if(ok&&!framed)$('bXR').hidden=false}).catch(()=>{})}
 if(framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera oder mit Foto.');
 
 /* ---------- loop ---------- */
 function resize(){
-  if(renderer.xr.isPresenting)return;
+  if(renderer.xr.isPresenting||G.mode==='8w')return;
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();dealRunes();
-if(location.hash==='#debug')window.__dbg={G,turnDial,chest,Floor,xrFrame,manual:()=>$('manualB').click(),lower:()=>$('lowerB').click(),setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
+if(location.hash==='#debug')window.__dbg={G,start8w,turnDial,chest,Floor,xrFrame,manual:()=>$('manualB').click(),lower:()=>$('lowerB').click(),setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
 
 let camTy=.0;
 function frame3D(dt){
@@ -595,10 +679,13 @@ function look(dt,t){
     r.mesh.material.opacity=r.found?.8+.2*Math.sin(t*3+r.side):.14+.86*r.look*r.look}}
 
 let last=0,fps=60,diagT=0;const DIAG=location.hash==='#diag';if(DIAG)$('diag').style.display='block';
-renderer.setAnimationLoop((ms,frame)=>{
-  const t=ms/1000,raw=last?t-last:.016,dt=Math.min(.05,raw);last=t;fps=fps*.95+(raw>0?1/raw:60)*.05;
+const ownLoop=(ms,frame)=>{tick(ms/1000,frame);renderer.render(scene,camera)};
+renderer.setAnimationLoop(ownLoop);
+function tick(t,frame){
+  const raw=last?t-last:.016,dt=Math.min(.05,Math.max(0,raw));last=t;G.rawDt=Math.min(.12,Math.max(0,raw));fps=fps*.95+(raw>0?1/raw:60)*.05;
   if(G.mode==='xr'&&frame)xrFrame(frame,dt);
-  if(G.mode!=='xr'&&G.mode!=='cam')frame3D(dt);
+  if(G.mode==='8w')w8Frame(dt);
+  if(!G.mode||G.mode==='3d')frame3D(dt);
   if(!G.mode)G.userYaw+=dt*.3;
   if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}
   chest.rotation.y=G.baseYaw+G.userYaw;
@@ -629,8 +716,7 @@ renderer.setAnimationLoop((ms,frame)=>{
   if(dust.visible)dust.rotation.y+=dt*.03;
   sun.target.position.copy(chest.position);sun.position.copy(chest.position).add(new V(.8,1.6,1.1));
   if(DIAG&&(diagT-=dt)<=0){diagT=.25;diag()}
-  renderer.render(scene,camera);
-});
+}
 }
 </script>
 </body>
