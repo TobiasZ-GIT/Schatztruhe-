@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Admersive · Immersive Ad Experiences</title>
 <meta name="description" content="Admersive baut Augmented-Reality-Erlebnisse für Marken, im Browser und ohne App. Fertige Vorlagen wie die Schatztruhe oder ein individuelles Konzept.">
-<meta name="claude:search" content="Die Verkaufsseite von Admersive, Immersive Ad Experiences: Augmented-Reality-Erlebnisse für Marken im Browser. Mobil zuerst gestaltet im Risodruck-Look, mit Icon-Leiste am unteren Rand, Vollbild-Menü, wischbaren Vorlagen-Karten, einem Bereich für individuelle Konzepte, der Schatztruhe als erster Vorlage mit spielbarer Demo, Einsatzszenarien, Messung, Datenschutz, Ablauf, Paketen und häufigen Fragen.">
+<meta name="claude:search" content="Die Verkaufsseite von Admersive, Immersive Ad Experiences: Augmented-Reality-Erlebnisse für Marken im Browser. Mobil zuerst im Risodruck-Look, gegliedert in klar getrennte, nummerierte Bänder: Vorlagen (die Schatztruhe als erste, weitere in Arbeit), individuelle Konzepte, die Schatztruhe im Detail, Wirkung und Einsatz, Messung und Datenschutz, Pakete und Fragen. Mit Icon-Leiste am unteren Rand, Vollbild-Menü und spielbarer Demo.">
 <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1b20" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Admersive: Werbung, die im Raum steht">
@@ -13,323 +13,275 @@
 <meta property="og:image" content="assets/og-marken.jpg">
 <meta property="og:type" content="website">
 <style>
-/* VOICE occasion: a confident product site for brand and agency people, read mostly on a phone
-   IDEA a riso zine you thumb through: a printed ticket as tab bar, swipeable cards, one dictionary entry for the name
-   PICTURE on phones the demo is one tap away (no QR, no phone in a phone); on desktop the live frame and a QR
-   COLOUR house inks: paper, ink, pink (spot-1), blue (spot-2), yellow once for the closing call
-   TYPE Archivo condensed for headlines, Archivo for text, Courier Prime for kickers and events, Gochi Hand notes
-   LAYOUT one column and swipe rows on phones, six-column tile grid from 640px, inline nav from 1000px */
+/* VOICE occasion: a calm, confident product site for brand and agency people, read mostly on a phone
+   IDEA a riso zine in clear chapters: each section is one full-width printed band with a big outlined number
+   PICTURE on phones the demo is one tap away; on desktop the live frame and a QR
+   COLOUR house inks: bands alternate paper, grey and ink; pink for one accent per band, yellow once for the closing call
+   TYPE Archivo condensed for headlines and numbers, Archivo for text, Courier Prime for labels, Gochi Hand notes
+   LAYOUT one column, few boxes, content sits directly on the band; details fold away */
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Gochi Hand';font-weight:400;font-display:swap;src:url(assets/fonts/gochi-hand-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2) format('woff2')}
-:root{color-scheme:light;--paper:#eeede7;--paper-sunk:#e0ded5;--ink:#1f1d1b;--ink-soft:#57534d;--spot-1:#ff48b0;--on-spot-1:#1f1d1b;--spot-2:#3255a4;--on-spot-2:#eeede7;--spot-3:#ffe800;--on-spot-3:#1f1d1b;--mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--rand:max(4vw,14px);
+:root{color-scheme:light;--paper:#eeede7;--paper-sunk:#e0ded5;--ink:#1f1d1b;--ink-soft:#57534d;--spot-1:#ff48b0;--on-spot-1:#1f1d1b;--spot-2:#3255a4;--on-spot-2:#eeede7;--spot-3:#ffe800;--on-spot-3:#1f1d1b;--mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--rand:max(5vw,18px);--linie:color-mix(in srgb,currentColor 22%,transparent);
   --font:Archivo,system-ui,sans-serif;--mono:'Courier Prime','Courier New',monospace;--hand:'Gochi Hand','Segoe Print',cursive;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1c1b20;--paper-sunk:#28272d;--ink:#efece4;--ink-soft:#b4afa6;--spot-1:#ff5cba;--on-spot-1:#1c1b20;--spot-2:#7b98e6;--on-spot-2:#1c1b20;--spot-3:#ffe24a;--on-spot-3:#1c1b20;--mix:screen}}
 :root[data-theme=dark]{color-scheme:dark;--paper:#1c1b20;--paper-sunk:#28272d;--ink:#efece4;--ink-soft:#b4afa6;--spot-1:#ff5cba;--on-spot-1:#1c1b20;--spot-2:#7b98e6;--on-spot-2:#1c1b20;--spot-3:#ffe24a;--on-spot-3:#1c1b20;--mix:screen}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper-sunk);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 img{max-width:100%;display:block;height:auto}
 a{color:inherit}
 p{margin:0}
 h1,h2,h3{margin:0;font-family:var(--font);font-weight:850;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(50px,13vw,96px);line-height:.88;font-stretch:72%;max-width:10ch;position:relative;isolation:isolate}
-h1::before,.ghost::before{content:attr(data-text);position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
-h2{font-size:clamp(36px,8.6vw,56px);line-height:.92;font-stretch:76%;max-width:16ch}
-h3{font-size:22px;line-height:1.05;font-weight:800;font-stretch:85%}
-.ghost{position:relative;isolation:isolate}
-.wrap{max-width:1240px;margin:0 auto;padding:0 var(--rand)}
-section{padding:56px 0 0;scroll-margin-top:60px}
-.kopf{margin:0 2px 18px;display:grid;gap:10px}
-.kicker{font:700 13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px;color:var(--ink-soft)}
-.kicker b{background:var(--ink);color:var(--paper);padding:4px 6px 3px;font-weight:700}
-.kopf>p{color:var(--ink-soft);max-width:56ch}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.t{grid-column:span 6;position:relative;isolation:isolate;background:var(--paper);color:var(--ink);padding:22px;display:flex;flex-direction:column;gap:10px}
-.t::after,.korn::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:2}
-:root[data-theme=dark] :is(.t,.korn)::after{filter:invert(1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.t,.korn)::after{filter:invert(1)}}
-.pink{background:var(--spot-1);color:var(--on-spot-1)}
-.gelb{background:var(--spot-3);color:var(--on-spot-3)}
-.tinte{background:var(--ink);color:var(--paper)}
-.tinte .soft,.tinte .kicker{color:color-mix(in srgb,var(--paper) 78%,var(--ink))}
-.tinte .kicker b{background:var(--spot-1);color:var(--on-spot-1)}
+h1{font-size:clamp(52px,14vw,100px);line-height:.88;font-stretch:72%;max-width:10ch;position:relative;isolation:isolate}
+h1::before{content:attr(data-text);position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
+h2{font-size:clamp(36px,9.4vw,58px);line-height:.92;font-stretch:76%;max-width:15ch}
+h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--rand)}
 .soft{color:var(--ink-soft)}
-.lead{font-size:18px;line-height:1.45;max-width:46ch}
-.src{font-size:14px;color:var(--ink-soft);margin:12px 2px 0;max-width:80ch}
-.passer{position:absolute;top:10px;right:10px;width:14px;height:14px;color:var(--ink-soft)}
 .versatz{box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
-
-/* icons: one hand-drawn set, stroke follows the text colour */
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ico{width:46px;height:46px;display:grid;place-items:center;flex:none;border:var(--strich) solid currentColor;border-radius:50% 46% 52% 44%/48% 52% 46% 54%;transform:rotate(-4deg)}
-.ico .i{width:26px;height:26px}
+.ico{width:44px;height:44px;display:grid;place-items:center;flex:none;border:var(--strich) solid currentColor;border-radius:50% 46% 52% 44%/48% 52% 46% 54%;transform:rotate(-4deg)}
+.ico .i{width:24px;height:24px}
 
-/* buttons: at least 44px, icon first, the main one prints pink over blue */
+/* bands: one per section, full width, alternating ink */
+.band{position:relative;isolation:isolate;padding:56px 0 64px;border-top:var(--strich) solid var(--ink);scroll-margin-top:58px}
+.band::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:-1}
+.b-papier{background:var(--paper)}
+.b-grau{background:var(--paper-sunk)}
+.b-tinte{background:var(--ink);color:var(--paper);border-top-color:var(--ink)}
+.b-tinte .soft{color:color-mix(in srgb,var(--paper) 76%,var(--ink))}
+.b-gelb{background:var(--spot-3);color:var(--on-spot-3)}
+:root[data-theme=dark] :is(.band,.t)::after{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.band,.t)::after{filter:invert(1)}}
+.kopf{display:grid;gap:14px;margin-bottom:30px}
+.marke{display:flex;align-items:flex-end;gap:12px}
+.nr{font:850 72px/.78 var(--font);font-stretch:62%;color:transparent;-webkit-text-stroke:var(--strich) var(--ink);letter-spacing:0}
+.b-tinte .nr{-webkit-text-stroke-color:var(--paper)}
+.kicker{font:700 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding-bottom:4px;border-bottom:var(--strich) solid var(--spot-1)}
+.kopf p{font-size:17px;max-width:50ch}
+.b-papier .kopf p,.b-grau .kopf p{color:var(--ink-soft)}
+
+/* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:3px;font:740 17px/1 var(--font);font-stretch:90%;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .08s,box-shadow .08s;touch-action:manipulation}
 .btn .i{width:21px;height:21px;stroke-width:2.3}
 .btn.haupt{background:var(--spot-1);color:var(--on-spot-1);box-shadow:3px 3px 0 0 var(--spot-2)}
-.btn.papier{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 var(--strich) var(--ink)}
+.btn.papier{background:transparent;color:inherit;box-shadow:inset 0 0 0 var(--strich) currentColor}
 .btn.tinte{background:var(--ink);color:var(--paper)}
 .btn:active{transform:translate(2px,2px)}
 .btn.haupt:active{box-shadow:1px 1px 0 0 var(--spot-2)}
 .btn.klein{min-height:44px;padding:0 14px;font-size:15px}
 :is(a,button,summary):focus-visible{outline:3px solid var(--spot-2);outline-offset:3px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
 .cta .btn{flex:1 1 auto}
-
-.stempel{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:var(--strich) solid currentColor;border-radius:3px;padding:4px 10px;font:760 14px/1.2 var(--font);font-stretch:85%;transform:rotate(-3deg)}
+.stempel{align-self:flex-start;justify-self:start;display:inline-flex;border:var(--strich) solid currentColor;border-radius:3px;padding:4px 10px;font:760 14px/1.2 var(--font);font-stretch:85%;transform:rotate(-3deg)}
 .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font:760 13px/1.2 var(--font);font-stretch:85%;padding:3px 8px;border-radius:3px;white-space:nowrap;border:var(--strich) solid}
 .tag .i{width:14px;height:14px;stroke-width:2.6}
 .tag.yes{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .tag.next{border-color:var(--spot-2);color:var(--spot-2)}
-.hand{align-self:flex-start;font:400 21px/1.1 var(--hand);color:var(--spot-2);transform:rotate(-3deg);transform-origin:left bottom;display:inline-flex;align-items:flex-end;gap:4px}
-.hand svg{width:40px;height:30px;flex:none}
-.tinte .hand,.pink .hand{color:inherit}
+.hand{display:inline-block;font:400 21px/1.1 var(--hand);color:var(--spot-2);transform:rotate(-3deg);transform-origin:left bottom}
+.b-tinte .hand{color:var(--spot-1)}
 
 /* top bar */
 .bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--strich) solid var(--ink);padding-top:env(safe-area-inset-top)}
-.bar .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
-.mark{display:flex;align-items:center;gap:9px;font:850 25px/1 var(--font);font-stretch:72%;text-decoration:none;white-space:nowrap;margin-right:auto;letter-spacing:-.005em}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.mark{display:flex;align-items:center;gap:9px;font:850 25px/1 var(--font);font-stretch:72%;text-decoration:none;white-space:nowrap}
 .mark svg{flex:none}
 .mark .ov{mix-blend-mode:var(--mix)}
-.mark small{display:none;font:700 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-left:2px;align-self:flex-end;padding-bottom:2px}
-.bar ul{display:none;gap:18px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:620}
+.wo{margin-right:auto;font:700 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:4px}
+.wo b{color:var(--ink);font-weight:700}
+.bar ul{display:none;gap:20px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:620}
 .bar ul a{text-decoration:none;padding:8px 0}
-.bar ul a:hover,.bar ul a[aria-current]{text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:6px}
-.rund{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:3px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
-.rund:active{background:var(--paper-sunk)}
+.bar ul a:hover,.bar ul a[aria-current]{text-decoration:underline;text-decoration-color:var(--spot-1);text-decoration-thickness:var(--strich);text-underline-offset:6px}
+.rund{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:3px;background:transparent;color:inherit;cursor:pointer;padding:0;margin-right:-8px}
+.rund .i{width:28px;height:28px}
 .bar .btn{min-height:44px;padding:0 14px;font-size:15px;box-shadow:2px 2px 0 0 var(--spot-2)}
 .nur-gross{display:none!important}
 
-/* full-screen menu */
+/* menu */
 #menu{margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;background:var(--paper);color:var(--ink)}
 #menu::backdrop{background:transparent}
 #menu[open]{display:flex;flex-direction:column;animation:auf .22s ease-out}
 @keyframes auf{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-.menukopf{display:flex;align-items:center;min-height:60px;padding:env(safe-area-inset-top) var(--rand) 0;border-bottom:var(--strich) solid var(--ink)}
-.menukopf .mark{pointer-events:none}
-#menu nav{flex:1;overflow:auto;padding:10px var(--rand) 0}
-#menu ol{list-style:none;margin:0;padding:0;counter-reset:m}
-#menu li a{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent);text-decoration:none;font:850 clamp(30px,9vw,48px)/1 var(--font);font-stretch:72%;counter-increment:m}
-#menu li a::before{content:counter(m,decimal-leading-zero);font:700 13px/1 var(--mono);color:var(--ink-soft);width:22px;flex:none}
-#menu li a .i{margin-left:auto;color:var(--spot-2);width:28px;height:28px}
-#menu li a:active{color:var(--spot-2)}
-.menufuss{padding:16px var(--rand) calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;border-top:var(--strich) solid var(--ink);position:relative}
-.menufuss .hand{position:absolute;right:var(--rand);top:-34px}
+.menukopf{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:env(safe-area-inset-top) var(--rand) 0;border-bottom:var(--strich) solid var(--ink)}
+#menu nav{flex:1;overflow:auto;padding:8px var(--rand) 0}
+#menu ol{list-style:none;margin:0;padding:0}
+#menu li a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--linie);text-decoration:none;font:850 clamp(30px,9vw,46px)/1 var(--font);font-stretch:72%}
+#menu li a span{font:700 13px/1 var(--mono);color:var(--ink-soft);width:22px;flex:none}
+#menu li a .i{margin-left:auto;color:var(--spot-2);width:26px;height:26px}
+.menufuss{padding:16px var(--rand) calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;border-top:var(--strich) solid var(--ink)}
 
-/* bottom ticket: thumb-zone navigation on phones */
-.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:stretch;gap:4px;padding:5px;background:var(--paper);border:var(--strich) solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 0 var(--spot-2);transition:transform .25s ease,opacity .25s;max-width:560px;margin:0 auto}
+/* bottom ticket */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:4px;padding:5px;background:var(--paper);color:var(--ink);border:var(--strich) solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 0 var(--spot-2);transition:transform .25s ease,opacity .25s;max-width:520px;margin:0 auto}
 .dock.weg{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
-.dock a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;text-decoration:none;font:700 11.5px/1 var(--font);font-stretch:90%;border-radius:3px;color:var(--ink-soft)}
-.dock a .i{width:23px;height:23px}
+.dock a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;text-decoration:none;font:700 11.5px/1 var(--font);font-stretch:90%;border-radius:3px;color:var(--ink-soft)}
+.dock a .i{width:22px;height:22px}
 .dock a[aria-current]{color:var(--ink);background:var(--paper-sunk)}
 .dock a[aria-current] .i{color:var(--spot-2)}
 .dock .los{flex:1.5 1 0;flex-direction:row;gap:8px;font-size:16px;background:var(--spot-1);color:var(--on-spot-1)}
-.dock .los .i{width:21px;height:21px;stroke-width:2.4}
-.dock .los:active{transform:translate(1px,1px)}
+.dock .los .i{width:20px;height:20px;stroke-width:2.4}
 
 /* hero */
-.hero{padding-top:10px}
-.hero .t.w4{gap:16px;padding-top:26px}
-.fakten{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:650}
-.fakten li{display:flex;align-items:center;gap:6px}
-.fakten .i{width:18px;height:18px;color:var(--spot-2);stroke-width:2.4}
-.demo{padding:0;overflow:hidden}
-.poster{display:block;position:relative;text-decoration:none;color:var(--ink)}
-.poster img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 38%}
-.poster .play{position:absolute;left:18px;bottom:72px;width:76px;height:76px;display:grid;place-items:center;background:var(--spot-1);color:var(--on-spot-1);box-shadow:4px 4px 0 0 var(--spot-2);transform:rotate(-4deg);z-index:3}
-.poster .play .i{width:38px;height:38px;stroke-width:2.2;margin-left:4px}
-.poster span.unter{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-top:var(--strich) solid var(--ink);font-weight:760;font-size:17px;position:relative;z-index:3;background:var(--paper)}
-.poster span.unter small{display:block;font-weight:500;font-size:14px;color:var(--ink-soft)}
-.poster:active .play{transform:rotate(-4deg) translate(3px,3px);box-shadow:1px 1px 0 0 var(--spot-2)}
-.frame{width:min(100%,300px);aspect-ratio:390/844;box-shadow:0 0 0 var(--strich) var(--ink);position:relative;overflow:hidden;background:var(--paper-sunk)}
+.hero{border-top:0;padding:30px 0 40px}
+.hero .wrap{display:grid;gap:30px}
+.hero .text{display:grid;gap:20px;align-content:center}
+.hero .lead{font-size:18px;line-height:1.45;max-width:44ch}
+.poster{display:block;position:relative;text-decoration:none;color:var(--ink);background:var(--paper);box-shadow:0 0 0 var(--strich) var(--ink),4px 4px 0 var(--strich) var(--spot-2)}
+.poster img{width:100%;aspect-ratio:4/3.2;object-fit:cover;object-position:50% 40%}
+.poster .play{position:absolute;right:16px;top:16px;width:68px;height:68px;display:grid;place-items:center;background:var(--spot-1);color:var(--on-spot-1);box-shadow:3px 3px 0 0 var(--spot-2);transform:rotate(-4deg)}
+.poster .play .i{width:34px;height:34px;margin-left:4px}
+.poster .unter{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-top:var(--strich) solid var(--ink);font-weight:760;font-size:17px}
+.poster .unter small{display:block;font-weight:500;font-size:14px;color:var(--ink-soft)}
+.frame{width:min(100%,290px);aspect-ratio:390/844;box-shadow:0 0 0 var(--strich) var(--ink),5px 5px 0 var(--strich) var(--spot-2);position:relative;overflow:hidden;background:var(--paper-sunk);justify-self:center}
 .frame iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
-.lexikon{gap:8px}
-.lexikon .wort{font:850 44px/.9 var(--font);font-stretch:72%;letter-spacing:-.01em}
-.lexikon .laut{font:400 15px/1.3 var(--mono)}
-.lexikon ol{margin:4px 0 0;padding-left:22px;display:grid;gap:4px}
-.lexikon .herkunft{font:400 14px/1.35 var(--mono);border-top:1px dashed currentColor;padding-top:8px;margin-top:4px}
-.qr{display:flex;align-items:center;gap:16px;font-size:16px}
-.qr canvas{flex:none;width:104px;height:104px;background:#fff;padding:6px;box-shadow:inset 0 0 0 1px #1f1d1b}
+.qr{display:flex;align-items:center;gap:16px;font-size:15px;color:var(--ink-soft);max-width:44ch}
+.qr canvas{flex:none;width:84px;height:84px;background:#fff;padding:5px;box-shadow:inset 0 0 0 1px #1f1d1b}
 
-/* swipe rows on phones, grids on large screens */
-.wisch{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--rand);padding:2px var(--rand) 14px;margin:0 calc(-1*var(--rand));scrollbar-width:none}
+/* swipe rows on phones */
+.wisch{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--rand);padding:4px var(--rand) 16px;margin:0 calc(-1*var(--rand));scrollbar-width:none}
 .wisch::-webkit-scrollbar{display:none}
-.wisch>*{scroll-snap-align:start;grid-column:auto}
-.wischhin{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 0}
-.wischhin .hand{font-size:19px}
-.punkte{display:flex;gap:6px}
-.punkte i{width:8px;height:8px;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:background .2s,width .2s}
+.wisch>*{scroll-snap-align:start}
+.punkte{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.punkte i{width:8px;height:8px;background:var(--linie);transition:background .2s,width .2s}
 .punkte i.an{background:var(--spot-1);width:22px}
 
-/* template cards */
-.vorlage{padding:0;gap:0}
+/* cards (only where a card means "one thing") */
+.t{position:relative;isolation:isolate;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.t::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:2}
+.pink{background:var(--spot-1);color:var(--on-spot-1)}
 .vorlage .bild{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:var(--strich) solid var(--ink);background:var(--paper-sunk)}
-.vorlage .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.vorlage .nr{position:absolute;left:14px;top:12px;font:700 13px/1 var(--mono);background:var(--paper);color:var(--ink);padding:5px 7px;z-index:3;box-shadow:inset 0 0 0 1px var(--ink)}
+.vorlage .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.vorlage .nr2{position:absolute;left:12px;top:12px;font:700 13px/1 var(--mono);background:var(--paper);color:var(--ink);padding:5px 7px;z-index:3;box-shadow:inset 0 0 0 1px var(--ink)}
 .vorlage .text{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.vorlage .text .cta{margin-top:auto;padding-top:6px}
+.vorlage .text .cta{margin-top:auto;padding-top:8px}
 .vorlage h3{font-size:30px;font-stretch:74%}
-.mini{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:620}
-.mini li{display:flex;align-items:center;gap:6px}
-.mini .i{width:19px;height:19px;color:var(--spot-2)}
-.raster{position:absolute;inset:0;background-image:radial-gradient(var(--ink-soft) 1.3px,transparent 1.7px);background-size:9px 9px;opacity:.55}
-.raster+b{position:absolute;inset:0;display:grid;place-items:center;font:850 150px/1 var(--font);font-stretch:62%;color:var(--paper);-webkit-text-stroke:var(--strich) var(--ink);z-index:1}
+.vorlage .text p{font-size:15px}
+.raster{position:absolute;inset:0;background-image:radial-gradient(var(--ink-soft) 1.3px,transparent 1.7px);background-size:9px 9px;opacity:.5}
+.raster+b{position:absolute;inset:0;display:grid;place-items:center;font:850 140px/1 var(--font);font-stretch:62%;color:var(--paper);-webkit-text-stroke:var(--strich) var(--ink);z-index:1}
 .vorlage.pink .bild{background:var(--spot-1);border-color:var(--on-spot-1)}
-.vorlage.pink .raster{background-image:radial-gradient(var(--on-spot-1) 1.3px,transparent 1.7px);opacity:.25}
+.vorlage.pink .raster{background-image:radial-gradient(var(--on-spot-1) 1.3px,transparent 1.7px);opacity:.22}
 .vorlage.pink .raster+b{color:var(--spot-1);-webkit-text-stroke-color:var(--on-spot-1);font-size:120px}
 
-/* concept band */
-.band{margin-top:56px;padding:46px 0 50px;position:relative;isolation:isolate}
-.band h2{max-width:13ch}
-.band .ghost::before{mix-blend-mode:normal;z-index:-1}
-.bausteine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin:26px 0 0;list-style:none;padding:0}
-.bausteine li{display:flex;flex-direction:column;gap:8px;font-size:15px}
-.bausteine b{font-size:18px;font-stretch:88%}
-.bausteine .ico{color:var(--spot-1)}
-.schritte{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
-.schritte li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:14px 0;border-top:1px dashed currentColor;counter-increment:s}
-.schritte li::before{content:counter(s,decimal-leading-zero);grid-row:span 2;font:850 30px/1 var(--font);font-stretch:70%;color:var(--spot-1)}
-.schritte b{font-size:18px}
-.schritte span{font-size:15px}
-.band .cta{margin-top:24px}
-.band .btn.papier{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 var(--strich) var(--paper)}
-.band .hand{margin-top:18px}
+/* lists that sit directly on the band */
+.liste{list-style:none;margin:0;padding:0;display:grid}
+.liste li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--linie);align-items:start}
+.liste li:last-child{border-bottom:1px solid var(--linie)}
+.liste .ico{grid-row:span 2}
+.liste b{font-size:18px;font-stretch:88%;line-height:1.2;padding-top:2px}
+.liste span:not(.ico){font-size:15px}
+.b-tinte .liste .ico{color:var(--spot-1)}
+.b-papier .liste .ico,.b-grau .liste .ico{color:var(--spot-2)}
+.schritte{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;counter-reset:s}
+.schritte li{display:grid;gap:4px;counter-increment:s;border-top:var(--strich) solid currentColor;padding-top:10px}
+.schritte li::before{content:counter(s,decimal-leading-zero);font:850 30px/1 var(--font);font-stretch:70%;color:var(--spot-1)}
+.schritte b{font-size:17px}
+.schritte span{font-size:14px;line-height:1.4}
+.unten{margin-top:34px;display:grid;gap:16px;justify-items:start}
+.unten .cta{width:100%}
 
-/* icon tiles */
-.itile{gap:10px}
-.itile .ico{color:var(--spot-2)}
-.pink.itile .ico,.tinte.itile .ico{color:inherit}
-.itile p{font-size:15px}
-.kompakt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.kompakt .t{padding:16px;gap:8px;grid-column:auto}
-.kompakt h3{font-size:19px}
-.kompakt p{font-size:14px;line-height:1.4}
-.kompakt .ico{width:40px;height:40px}
-.kompakt .ico .i{width:22px;height:22px}
-
-/* story: the four screens of the chest */
-.story{grid-auto-columns:64%}
-.story figure{margin:0;display:flex;flex-direction:column;gap:10px}
-.story img{box-shadow:0 0 0 1px var(--ink-soft);background:var(--paper)}
-.story figcaption{font-size:14px;line-height:1.4}
-.story figcaption b{display:flex;align-items:baseline;gap:8px;font-size:18px;font-stretch:88%;margin-bottom:2px}
+.story{grid-auto-columns:62%}
+.story figure,.shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.story img,.shots img{box-shadow:0 0 0 1px var(--ink-soft);background:var(--paper)}
+.story figcaption{font-size:14px;line-height:1.4;color:var(--ink-soft)}
+.story figcaption b{display:flex;align-items:baseline;gap:8px;font-size:18px;font-stretch:88%;color:var(--ink);margin-bottom:2px}
 .story figcaption b span{font:700 13px/1 var(--mono);color:var(--paper);background:var(--ink);padding:3px 5px}
-.shots{grid-auto-columns:46%}
-.shots figure{margin:0}
-.shots img{box-shadow:0 0 0 1px var(--ink-soft)}
-.shots figcaption{margin-top:8px;font-size:13px;line-height:1.35}
-.shots b{display:block;font-size:15px}
-.conf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 28px}
-.conf li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:15px}
-.conf .i{color:var(--spot-2);margin-top:1px}
-.conf b{display:block;font-size:16px}
+.shots{grid-auto-columns:44%}
+.shots figcaption{font-size:13px;line-height:1.35;color:var(--ink-soft)}
+.shots b{display:block;font-size:15px;color:var(--ink)}
+.zwischen{font-size:clamp(26px,6.6vw,38px);line-height:.95;font-stretch:76%;margin:44px 0 8px}
+.notiz{font-size:14px;color:var(--ink-soft);margin:6px 0 18px}
 
+.mehr{margin-top:34px;border-top:var(--strich) solid currentColor}
+.mehr details{border-bottom:1px solid var(--linie)}
+.mehr summary,.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:740;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}
+.mehr summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+:is(.mehr,.faq) summary .i{color:var(--spot-2);transition:transform .2s}
+:is(.mehr,.faq) details[open] summary .i{transform:rotate(45deg)}
+.mehr .innen{padding:0 0 18px}
+.conf{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px;color:var(--ink-soft)}
+.conf b{display:block;color:var(--ink);font-size:16px}
 .mech{width:100%;border-collapse:collapse;font-size:15px}
-.mech th,.mech td{text-align:left;padding:12px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);vertical-align:top}
-.mech th{font-size:13px;font-weight:640;color:var(--ink-soft)}
-.mech td:first-child{font-weight:720;width:26%}
+.mech td{padding:10px 0;border-bottom:1px solid var(--linie);vertical-align:top}
+.mech td:first-child{font-weight:720;padding-right:12px}
+.mech td:last-child{text-align:right;padding-left:12px}
 
-.flow{list-style:none;margin:6px 0 0 6px;padding:0;display:grid;gap:0}
-.flow li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0 9px 22px;border-left:var(--strich) dashed currentColor;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:var(--strich) solid var(--ink);border-radius:3px;font-weight:680;font-size:15px;background:var(--paper)}
+.chips .i{width:20px;height:20px;color:var(--spot-2)}
+.src{font-size:13px;color:var(--ink-soft);margin-top:18px;max-width:70ch}
+
+.zwei{display:grid;gap:44px}
+.zwei h3{font-size:clamp(26px,6.6vw,34px);font-stretch:76%;line-height:1;margin-bottom:10px}
+.zwei>div>p{color:var(--ink-soft);margin-bottom:16px}
+.flow{list-style:none;margin:0;padding:0;display:grid}
+.flow li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0 9px 22px;border-left:var(--strich) dashed var(--ink);position:relative;font-size:15px}
 .flow li::before{content:'';position:absolute;left:-6px;top:15px;width:10px;height:10px;background:var(--spot-1)}
 .flow b{font-size:16px}
-.flow code{font:14px/1.3 var(--mono);overflow-wrap:anywhere;text-align:right}
-.three{display:grid;gap:18px}
-.three>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start}
-.three .ico{grid-row:span 2;width:40px;height:40px;color:var(--spot-2)}
-.three .ico .i{width:22px;height:22px}
-.three p{color:var(--ink-soft);font-size:15px}
-
+.flow code{font:13px/1.3 var(--mono);color:var(--ink-soft);text-align:right;overflow-wrap:anywhere}
 .checks{list-style:none;padding:0;margin:0;display:grid}
-.checks li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:15px}
-.checks .i{width:26px;height:26px;color:var(--spot-2);stroke-width:3}
-.checks b{display:block;font-size:16px}
-.checks span{color:var(--ink-soft)}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--linie);font-weight:650;font-size:16px}
+.checks .i{color:var(--spot-2);stroke-width:3;margin-top:-1px}
+.klein{font-size:13px;color:var(--ink-soft);margin-top:14px}
 
-.time{list-style:none;margin:0;padding:0;display:grid}
-.time li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 12px;padding-bottom:16px;position:relative}
-.time li::before{content:'';width:12px;height:12px;background:var(--spot-1);margin-top:5px;grid-row:span 2}
-.time li:not(:last-child)::after{content:'';position:absolute;left:5px;top:22px;bottom:2px;border-left:var(--strich) solid var(--ink)}
-.time b{font-size:17px}
-.time span{color:var(--ink-soft);font-size:15px}
-
-.plan{gap:12px}
-.plan .kicker{color:inherit}
-.plan h3{font-size:30px;font-stretch:74%}
+.plan{padding:22px;gap:12px;height:100%}
+.plan .label{font:700 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.plan h3{font-size:32px;font-stretch:74%}
 .plan ul{margin:0;padding:0;list-style:none;font-size:15px;display:grid;gap:8px}
 .plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
 .plan li .i{width:20px;height:20px;stroke-width:2.6;color:var(--spot-2)}
 .plan.pink li .i{color:inherit}
 .plan .price{font:700 15px/1.2 var(--mono);margin-top:auto;padding-top:12px;border-top:1px dashed currentColor}
 
-.faq{padding-top:6px;padding-bottom:6px}
-.faq details{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
-.faq details:first-child{border-top:0}
-.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:720;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .i{color:var(--spot-2);transition:transform .2s}
-.faq details[open] summary .i{transform:rotate(45deg)}
-.faq p{padding:0 0 16px;color:var(--ink-soft);max-width:70ch}
+.faq{border-top:var(--strich) solid var(--ink)}
+.faq details{border-bottom:1px solid var(--linie)}
+.faq p{padding:0 0 16px;color:var(--ink-soft);max-width:66ch}
 
-.closing .t{padding-top:30px;padding-bottom:26px}
-.closing h2{max-width:14ch}
+.closing h2{max-width:13ch}
+.closing .wrap{display:grid;gap:22px}
 .closing .cta{flex-direction:column}
-footer{padding:44px 0 30px;font-size:14px;color:var(--ink-soft)}
-footer .wrap{display:grid;gap:20px}
+footer{background:var(--paper-sunk);border-top:var(--strich) solid var(--ink);padding:40px 0 30px;font-size:14px;color:var(--ink-soft)}
+footer .wrap{display:grid;gap:24px}
 footer a{color:var(--ink)}
-footer p+p{margin-top:8px}
-footer .mark{font-size:22px;color:var(--ink);margin:0 0 6px}
+.lexikon{padding:22px;gap:6px;max-width:400px}
+.lexikon .wort{font:850 46px/.9 var(--font);font-stretch:72%;letter-spacing:-.01em}
+.lexikon .laut{font:400 14px/1.3 var(--mono)}
+.lexikon p:last-child{font-size:15px;margin-top:6px}
 [hidden]{display:none!important}
 
-@media(min-width:420px){.lexikon .wort{font-size:52px}}
-@media(min-width:420px) and (max-width:999px),(min-width:1200px){.bar .mark small{display:inline}}
 @media(min-width:640px){
   body{font-size:17px}
   .nur-klein{display:none!important}.nur-gross{display:flex!important}
-  .w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}
-  .grid{gap:12px}.t{padding:clamp(22px,2.4vw,30px)}
-  .hero .t.w4{min-height:560px;justify-content:center}
-  .demo{align-items:center;justify-content:center;padding:22px}
+  .band{padding:80px 0 88px}
+  .hero{padding:50px 0 70px}
+  .hero .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:48px}
   .cta .btn{flex:0 0 auto}
-  .wisch{grid-auto-columns:46%}
-  .story{grid-auto-columns:34%}.shots{grid-auto-columns:30%}
-  .bausteine{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .schritte{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 18px}
-  .schritte li{grid-template-columns:minmax(0,1fr);border-top:var(--strich) solid currentColor}
-  .schritte li::before{grid-row:auto;margin-bottom:6px}
-  .kompakt{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .time{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
-  .time li{grid-template-columns:minmax(0,1fr);border-top:var(--strich) solid var(--ink);padding:14px 0 0}
-  .time li::before{position:absolute;top:-7px;left:0;margin:0}
-  .time li:not(:last-child)::after{display:none}
+  .wisch{grid-auto-columns:46%}.story{grid-auto-columns:32%}.shots{grid-auto-columns:28%}
+  .schritte{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .liste.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+  .liste.drei li{grid-template-columns:minmax(0,1fr);border-bottom:0}
+  .liste.drei .ico{grid-row:auto;margin-bottom:6px}
+  .liste.vier{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+  .zwei{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
   .closing .cta{flex-direction:row}
-  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}
+  .mehr .innen .conf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
 }
 @media(min-width:1000px){
   body{padding-bottom:0}
   .bar ul{display:flex}.dock,.bar .rund{display:none}
-  section{scroll-margin-top:70px}
+  .wo{display:none}.bar .mark{margin-right:auto}
+  .band{scroll-margin-top:66px}
   .wisch{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
-  .wischhin{display:none}
-  .story{grid-template-columns:repeat(4,minmax(0,1fr))}.shots{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .flow{grid-template-columns:repeat(7,minmax(0,1fr));margin-left:0}
-  .flow li{flex-direction:column;border-left:0;border-top:var(--strich) dashed currentColor;padding:12px 0 0}
-  .flow li::before{left:0;top:-6px}
-  .flow code{text-align:left}
-  .time{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .band{padding:72px 0}
+  .story,.shots{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .punkte{display:none}
+  .liste.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+  .liste.vier li{grid-template-columns:minmax(0,1fr);border-bottom:0}
+  .liste.vier .ico{grid-row:auto;margin-bottom:6px}
 }
-@media(max-width:639px){
-  .mech thead{display:none}.mech tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}.mech td{border:0;padding:0!important}.mech td:first-child{width:auto}.mech td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--ink-soft)}.mech td:nth-child(3){grid-row:1;grid-column:2}
-}
-@media(max-width:374px){.dock a span{font-size:10.5px}.dock .los span{font-size:15px}.kompakt{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.dock,.punkte i,.faq summary .i{transition:none}#menu[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.dock,.punkte i,summary .i{transition:none}#menu[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -370,223 +322,191 @@ footer .mark{font-size:22px;color:var(--ink);margin:0 0 6px}
 </svg>
 
 <header class="bar"><div class="wrap">
-  <a class="mark" href="#top" aria-label="Admersive, zum Anfang"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive<small>Immersive Ad Experiences</small></a>
-  <ul aria-label="Abschnitte"><li><a href="#vorlagen">Vorlagen</a></li><li><a href="#konzept">Individuell</a></li><li><a href="#schatztruhe">Schatztruhe</a></li><li><a href="#einsatz">Einsatz</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
+  <a class="mark" href="#top" aria-label="Admersive, zum Anfang"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
+  <span class="wo" id="wo" aria-hidden="true"></span>
+  <ul aria-label="Abschnitte"><li><a href="#vorlagen">Vorlagen</a></li><li><a href="#konzept">Individuell</a></li><li><a href="#schatztruhe">Schatztruhe</a></li><li><a href="#wirkung">Wirkung</a></li><li><a href="#sicher">Daten</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
   <a class="btn haupt nur-gross" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
-  <button class="rund" id="auf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menu"><svg class="i" style="width:28px;height:28px"><use href="#i-menu"/></svg></button>
+  <button class="rund" id="auf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
 </div></header>
 
 <dialog id="menu" aria-label="Menü">
-  <div class="menukopf"><span class="mark"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</span><button class="rund" id="zu" type="button" aria-label="Menü schließen"><svg class="i" style="width:28px;height:28px"><use href="#i-close"/></svg></button></div>
+  <div class="menukopf"><span class="mark"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</span><button class="rund" id="zu" type="button" aria-label="Menü schließen"><svg class="i"><use href="#i-close"/></svg></button></div>
   <nav aria-label="Menü"><ol>
-    <li><a href="#vorlagen">Vorlagen<svg class="i"><use href="#i-vorlagen"/></svg></a></li>
-    <li><a href="#konzept">Individuell<svg class="i"><use href="#i-stift"/></svg></a></li>
-    <li><a href="#schatztruhe">Schatztruhe<svg class="i"><use href="#i-geschenk"/></svg></a></li>
-    <li><a href="#einsatz">Einsatz<svg class="i"><use href="#i-ort"/></svg></a></li>
-    <li><a href="#messbar">Messbar<svg class="i"><use href="#i-chart"/></svg></a></li>
-    <li><a href="#datenschutz">Datenschutz<svg class="i"><use href="#i-schild"/></svg></a></li>
-    <li><a href="#pakete">Pakete<svg class="i"><use href="#i-paket"/></svg></a></li>
-    <li><a href="#faq">Fragen<svg class="i"><use href="#i-frage"/></svg></a></li>
+    <li><a href="#vorlagen"><span>01</span>Vorlagen<svg class="i"><use href="#i-vorlagen"/></svg></a></li>
+    <li><a href="#konzept"><span>02</span>Individuell<svg class="i"><use href="#i-stift"/></svg></a></li>
+    <li><a href="#schatztruhe"><span>03</span>Schatztruhe<svg class="i"><use href="#i-geschenk"/></svg></a></li>
+    <li><a href="#wirkung"><span>04</span>Wirkung<svg class="i"><use href="#i-tippen"/></svg></a></li>
+    <li><a href="#sicher"><span>05</span>Messung, Daten<svg class="i"><use href="#i-schild"/></svg></a></li>
+    <li><a href="#pakete"><span>06</span>Pakete<svg class="i"><use href="#i-paket"/></svg></a></li>
+    <li><a href="#faq"><span>07</span>Fragen<svg class="i"><use href="#i-frage"/></svg></a></li>
   </ol></nav>
   <div class="menufuss">
-    <span class="hand">einfach mal ausprobieren</span>
     <a class="btn haupt" href="index.html"><svg class="i"><use href="#i-play"/></svg>Schatztruhe spielen</a>
     <a class="btn papier" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Zum Baukasten</a>
   </div>
 </dialog>
 
 <main>
-<section class="hero" id="top"><div class="wrap grid">
-  <div class="t w4">
-    <svg class="passer" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 0v14M0 7h14" stroke="currentColor" stroke-width="1.2"/></svg>
+<section class="band b-papier hero" id="top"><div class="wrap">
+  <div class="text">
     <span class="stempel" style="color:var(--spot-2)">Immersive Ad Experiences</span>
     <h1 data-text="Werbung, die im Raum steht.">Werbung, die im Raum steht.</h1>
-    <p class="lead">Admersive bringt Ihre Marke als Augmented Reality zu Ihrer Kundschaft: auf den Fußboden, den Küchentisch, den Messestand. Im Browser, ohne App, in Ihrem Branding.</p>
+    <p class="lead">Admersive bringt Ihre Marke als Augmented Reality zu Ihrer Kundschaft nach Hause. Im Browser, ohne App, in Ihrem Branding.</p>
     <div class="cta" id="heroCta">
       <a class="btn haupt" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
       <a class="btn papier" href="#konzept"><svg class="i"><use href="#i-stift"/></svg>Eigenes Konzept</a>
     </div>
-    <ul class="fakten">
-      <li><svg class="i"><use href="#i-handy"/></svg>Ohne App</li>
-      <li><svg class="i"><use href="#i-haken"/></svg>iPhone und Android</li>
-      <li><svg class="i"><use href="#i-chart"/></svg>Jeder Schritt messbar</li>
-    </ul>
+    <div class="qr nur-gross"><canvas id="qr" width="84" height="84" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen und die Schatztruhe in echtem AR auf den eigenen Boden stellen.</p></div>
   </div>
-  <div class="t w2 demo">
-    <a class="poster nur-klein" href="index.html">
-      <img src="assets/shots/neutral-play.webp" alt="Die Schatztruhe steht im Raum, bereit zum Spielen" width="780" height="1688">
-      <span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
-      <span class="unter"><span>Jetzt hier spielen<small>Die Schatztruhe, echtes AR im Browser</small></span><svg class="i"><use href="#i-pfeil"/></svg></span>
-    </a>
-    <div class="frame nur-gross" id="scr"><iframe id="live" title="Spielbare Demo der Schatztruhe" data-src="index.html?preview=1&amp;c=neutral"></iframe></div>
-  </div>
-  <div class="t w2 pink lexikon">
-    <div class="wort">Ad·mer·sive</div>
-    <p class="laut">[ˈæd.mɜː.sɪv] · Adjektiv</p>
-    <ol><li>Werbung, in die man eintaucht, statt an ihr vorbeizuscrollen.</li><li>Was in Ihrem Wohnzimmer steht und Ihr Logo trägt.</li></ol>
-    <p class="herkunft">aus engl. ad (Werbung) und immersive (eintauchend)</p>
-  </div>
-  <div class="t w4 nur-gross" id="demo-qr" style="flex-direction:column">
-    <h3>Echtes AR auf dem eigenen Handy</h3>
-    <div class="qr"><canvas id="qr" width="104" height="104" aria-label="QR-Code zur Demo"></canvas><p>Code mit dem Handy scannen. AR läuft im Browser auf aktuellen iPhones und Android-Handys. Wo AR nicht geht, spielt man dieselbe Szene in 3D. Daneben läuft die Demo ohne Kamera.</p></div>
-    <span class="hand"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>Kamera erlauben, auf den Boden zeigen</span>
-  </div>
+  <a class="poster nur-klein" href="index.html">
+    <img src="assets/shots/neutral-play.webp" alt="Die Schatztruhe steht im Raum, bereit zum Spielen" width="780" height="1688">
+    <span class="play" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span>
+    <span class="unter"><span>Jetzt hier spielen<small>Die Schatztruhe, echtes AR im Browser</small></span><svg class="i"><use href="#i-pfeil"/></svg></span>
+  </a>
+  <div class="frame nur-gross" id="scr"><iframe id="live" title="Spielbare Demo der Schatztruhe" data-src="index.html?preview=1&amp;c=neutral"></iframe></div>
 </div></section>
 
-<section id="vorlagen"><div class="wrap">
+<section class="band b-grau" id="vorlagen" data-titel="Vorlagen"><div class="wrap">
   <div class="kopf">
-    <span class="kicker"><b>01</b>Vorlagen</span>
+    <div class="marke"><span class="nr">01</span><span class="kicker">Vorlagen</span></div>
     <h2>Fertige Erlebnisse, in Ihrem Branding.</h2>
-    <p>Jede Vorlage ist ein erprobtes AR-Spiel mit Mechanik, Gewinn und Messung. Sie bringen Logo, Farben und Texte, der Baukasten macht daraus Ihre Kampagne. Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit.</p>
+    <p>Jede Vorlage ist ein erprobtes AR-Spiel mit Gewinn und Messung. Sie bringen Logo, Farben und Texte, der Baukasten macht daraus Ihre Kampagne.</p>
   </div>
   <div class="wisch" id="vorlagenWisch">
     <article class="t vorlage versatz">
-      <div class="bild"><span class="nr">Vorlage 01</span><img src="assets/shots/roestwerk-play.webp" alt="Die Schatztruhe im Branding einer Kaffeemarke steht im Raum" loading="lazy" width="780" height="1688" style="object-position:50% 58%"></div>
+      <div class="bild"><span class="nr2">Vorlage 01</span><img src="assets/shots/roestwerk-play.webp" alt="Die Schatztruhe im Branding einer Kaffeemarke steht im Raum" loading="lazy" width="780" height="1688"></div>
       <div class="text">
         <span class="tag yes"><svg class="i"><use href="#i-haken"/></svg>Verfügbar</span>
         <h3>Die Schatztruhe</h3>
-        <p>Eine Truhe steht im Raum. Drei Zeichen finden, das Schloss einstellen, den Deckel heben: Darin liegt Ihr Gutschein, danach folgt Ihre Verlosung.</p>
-        <ul class="mini"><li><svg class="i"><use href="#i-geschenk"/></svg>Gutschein</li><li><svg class="i"><use href="#i-post"/></svg>Verlosung</li><li><svg class="i"><use href="#i-kamera"/></svg>Foto</li></ul>
-        <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Spielen</a><a class="btn papier klein" href="#schatztruhe"><svg class="i"><use href="#i-runter"/></svg>So geht's</a></div>
+        <p>Zeichen finden, Schloss einstellen, Deckel heben: Darin liegt Ihr Gutschein, danach folgt die Verlosung.</p>
+        <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Spielen</a><a class="btn papier klein" href="#schatztruhe">Details</a></div>
       </div>
     </article>
     <article class="t vorlage">
-      <div class="bild" aria-hidden="true"><span class="nr">Vorlage 02</span><span class="raster"></span><b>02</b></div>
+      <div class="bild" aria-hidden="true"><span class="nr2">Vorlage 02</span><span class="raster"></span><b>02</b></div>
       <div class="text">
         <span class="tag next"><svg class="i"><use href="#i-uhr"/></svg>In Arbeit</span>
         <h3>Die nächste Vorlage</h3>
-        <p>Eine neue Spielmechanik für den Raum entsteht gerade. Wir zeigen sie, sobald sie auf echten Handys besteht.</p>
-        <p class="soft" style="font-size:14px">Weitere folgen. Jede Vorlage nutzt denselben Baukasten, dieselbe Messung und dieselben Datenschutz-Grundlagen.</p>
+        <p>Eine neue Spielmechanik für den Raum entsteht gerade. Wir zeigen sie, sobald sie auf echten Handys besteht. Weitere folgen.</p>
       </div>
     </article>
     <article class="t vorlage pink">
-      <div class="bild" aria-hidden="true"><span class="nr">Ihre Vorlage</span><span class="raster"></span><b>?</b></div>
+      <div class="bild" aria-hidden="true"><span class="nr2">Ihre Vorlage</span><span class="raster"></span><b>?</b></div>
       <div class="text">
-        <span class="stempel">individuell</span>
+        <span class="tag" style="border-color:currentColor">individuell</span>
         <h3>Ihre Idee</h3>
-        <p>Keine Vorlage passt? Dann entwickeln wir ein Erlebnis nur für Ihre Marke, mit eigenem Objekt und eigener Mechanik.</p>
+        <p>Keine Vorlage passt? Dann entwickeln wir ein Erlebnis nur für Ihre Marke.</p>
         <div class="cta"><a class="btn tinte klein" href="#konzept"><svg class="i"><use href="#i-stift"/></svg>Zum Konzept</a></div>
       </div>
     </article>
   </div>
-  <div class="wischhin" aria-hidden="true"><span class="hand">wischen →</span><span class="punkte" data-fuer="vorlagenWisch"></span></div>
+  <div class="punkte" data-fuer="vorlagenWisch" aria-hidden="true"></div>
 </div></section>
 
-<section id="konzept" class="band tinte korn"><div class="wrap">
+<section class="band b-tinte" id="konzept" data-titel="Individuell"><div class="wrap">
   <div class="kopf">
-    <span class="kicker"><b>02</b>Individuell</span>
-    <h2 class="ghost" data-text="Ihr Konzept. Ihr Objekt. Ihre Mechanik.">Ihr Konzept. Ihr Objekt. Ihre Mechanik.</h2>
-    <p class="lead soft">Vorlagen sind der schnelle Weg. Wenn Ihre Marke eine eigene Geschichte braucht, entwickeln wir das Erlebnis mit Ihnen von der Idee an, auf derselben Technik: im Browser, ohne App, messbar.</p>
+    <div class="marke"><span class="nr">02</span><span class="kicker">Individuell</span></div>
+    <h2>Ihr Konzept. Ihr Objekt. Ihre Mechanik.</h2>
+    <p class="soft">Wenn Ihre Marke eine eigene Geschichte braucht, entwickeln wir das Erlebnis mit Ihnen von der Idee an. Auf derselben Technik: im Browser, ohne App, messbar.</p>
   </div>
-  <ul class="bausteine">
+  <ul class="liste vier">
     <li><span class="ico"><svg class="i"><use href="#i-objekt"/></svg></span><b>Eigenes Objekt</b><span class="soft">Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen in 3D.</span></li>
     <li><span class="ico"><svg class="i"><use href="#i-wuerfel"/></svg></span><b>Eigene Mechanik</b><span class="soft">Suchen, sammeln, bauen, öffnen: Das Spiel folgt Ihrer Botschaft.</span></li>
-    <li><span class="ico"><svg class="i"><use href="#i-ort"/></svg></span><b>Eigener Ort</b><span class="soft">Verpackung, Schaufenster, Messestand, Plakat oder Wohnzimmer.</span></li>
-    <li><span class="ico"><svg class="i"><use href="#i-chart"/></svg></span><b>Eigenes Ziel</b><span class="soft">Leads, Abverkauf, Reichweite oder Launch, gemessen an Ihren Ereignissen.</span></li>
+    <li><span class="ico"><svg class="i"><use href="#i-ort"/></svg></span><b>Eigener Ort</b><span class="soft">Verpackung, Schaufenster, Messestand oder Wohnzimmer.</span></li>
+    <li><span class="ico"><svg class="i"><use href="#i-chart"/></svg></span><b>Eigenes Ziel</b><span class="soft">Leads, Abverkauf, Reichweite oder Launch.</span></li>
   </ul>
   <ol class="schritte">
-    <li><b>Briefing</b><span class="soft">Ziel, Zielgruppe, Ort und Zeitraum.</span></li>
-    <li><b>Konzept</b><span class="soft">Idee, Ablauf und Skizze zum Abstimmen.</span></li>
-    <li><b>Prototyp</b><span class="soft">Auf dem Handy, in Ihrem Raum getestet.</span></li>
-    <li><b>Kampagne</b><span class="soft">Live, mit Messung und Auswertung.</span></li>
+    <li><b>Briefing</b><span class="soft">Ziel, Zielgruppe, Ort, Zeitraum.</span></li>
+    <li><b>Konzept</b><span class="soft">Idee und Skizze zum Abstimmen.</span></li>
+    <li><b>Prototyp</b><span class="soft">Auf dem Handy, in Ihrem Raum.</span></li>
+    <li><b>Kampagne</b><span class="soft">Live, mit Messung.</span></li>
   </ol>
-  <div class="cta">
-    <a class="btn haupt" data-kontakt hidden><svg class="i"><use href="#i-chat"/></svg>Konzept besprechen</a>
-    <a class="btn papier" href="#pakete"><svg class="i"><use href="#i-paket"/></svg>Pakete ansehen</a>
+  <div class="unten">
+    <span class="hand">Am Anfang reicht ein Satz.</span>
+    <div class="cta">
+      <a class="btn haupt" data-kontakt hidden><svg class="i"><use href="#i-chat"/></svg>Konzept besprechen</a>
+      <a class="btn papier" href="#pakete"><svg class="i"><use href="#i-paket"/></svg>Pakete ansehen</a>
+    </div>
   </div>
-  <span class="hand">Am Anfang reicht ein Satz.</span>
 </div></section>
 
-<section id="warum"><div class="wrap">
+<section class="band b-papier" id="schatztruhe" data-titel="Schatztruhe"><div class="wrap">
   <div class="kopf">
-    <span class="kicker"><b>03</b>Warum AR</span>
-    <h2>Wer sich etwas erspielt, erinnert sich an die Marke.</h2>
-  </div>
-  <div class="grid">
-    <div class="t w3 itile"><span class="ico"><svg class="i"><use href="#i-tippen"/></svg></span><h3>Aktiv statt durchgeklickt</h3><p>Klassische Gewinnspiele sind ein Formular mit Preis. Hier wird gespielt. Wer etwas selbst geschafft hat, schätzt das Ergebnis höher.</p></div>
-    <div class="t w3 itile tinte"><span class="ico"><svg class="i"><use href="#i-objekt"/></svg></span><h3>Ihre Marke im eigenen Raum</h3><p class="soft">Ihr Logo steht auf dem echten Boden. Man geht drumherum und schaut genau hin.</p></div>
-    <div class="t w3 itile"><span class="ico"><svg class="i"><use href="#i-geschenk"/></svg></span><h3>Belohnung im richtigen Moment</h3><p>Der Code erscheint, wenn das Ziel erreicht ist, mit einem Knopf direkt in Ihren Shop.</p></div>
-    <div class="t w3 itile"><span class="ico"><svg class="i"><use href="#i-teilen"/></svg></span><h3>Teilen ist eingebaut</h3><p>Ein Foto mit Ihrem Logo und Hashtag, mit einem Tippen geteilt.</p></div>
-  </div>
-  <p class="src">Hintergrund: der „IKEA-Effekt“, Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012. Eigene Erfolgszahlen messen Sie mit den eingebauten Ereignissen.</p>
-</div></section>
-
-<section id="schatztruhe"><div class="wrap">
-  <div class="kopf">
-    <span class="kicker"><b>04</b>Vorlage 01 · Schatztruhe</span>
+    <div class="marke"><span class="nr">03</span><span class="kicker">Vorlage 01 · Schatztruhe</span></div>
     <h2>So spielt Ihre Kundschaft.</h2>
   </div>
   <div class="wisch story" id="storyWisch">
-    <figure><img src="assets/shots/roestwerk-start.webp" alt="Startbildschirm mit Truhe, Preis und Spielknöpfen" loading="lazy" width="780" height="1688"><figcaption><b><span>1</span>Code scannen</b>Von Verpackung, Plakat, Newsletter oder Social Post. Die Kampagne startet sofort im Browser.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-play.webp" alt="Die Truhe steht im Raum, oben drei leere Felder für Zeichen" loading="lazy" width="780" height="1688"><figcaption><b><span>2</span>Truhe abstellen</b>Aufs Handy schauen, auf den Boden zeigen, kurz stillhalten. Die Truhe steht fest.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-win.webp" alt="Offene Truhe mit Gewinnschein und Code" loading="lazy" width="780" height="1688"><figcaption><b><span>3</span>Rätsel lösen</b>Zeichen an den Seiten finden, das Würfelschloss einstellen, den Deckel heben.</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-form.webp" alt="Teilnahmeformular mit Name, E-Mail und Einwilligungen" loading="lazy" width="780" height="1688"><figcaption><b><span>4</span>Gewinnen und mitmachen</b>Code kopieren, an der Verlosung teilnehmen, Foto teilen.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-start.webp" alt="Startbildschirm mit Truhe, Preis und Spielknöpfen" loading="lazy" width="780" height="1688"><figcaption><b><span>1</span>Code scannen</b>Von Packung, Plakat oder Post. Startet sofort im Browser.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-play.webp" alt="Die Truhe steht im Raum, oben drei leere Felder für Zeichen" loading="lazy" width="780" height="1688"><figcaption><b><span>2</span>Truhe abstellen</b>Auf den Boden zeigen, kurz stillhalten. Die Truhe steht.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-win.webp" alt="Offene Truhe mit Gewinnschein und Code" loading="lazy" width="780" height="1688"><figcaption><b><span>3</span>Rätsel lösen</b>Zeichen finden, Schloss einstellen, Deckel heben.</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-form.webp" alt="Teilnahmeformular mit Name, E-Mail und Einwilligungen" loading="lazy" width="780" height="1688"><figcaption><b><span>4</span>Gewinnen</b>Code kopieren, an der Verlosung teilnehmen, Foto teilen.</figcaption></figure>
   </div>
-  <div class="wischhin" aria-hidden="true"><span class="hand">wischen →</span><span class="punkte" data-fuer="storyWisch"></span></div>
+  <div class="punkte" data-fuer="storyWisch" aria-hidden="true"></div>
 
-  <div class="kopf" style="margin-top:40px"><h2 style="font-size:clamp(30px,7vw,44px)">Ihre Marke, nicht unsere.</h2><p>Ohne Einstellungen druckt die Truhe in den Hausfarben mit einem Platzhalter fürs Logo. Ein paar Felder im Baukasten genügen, dann trägt alles Ihre Farben, bis zur Plakette auf dem Deckel.</p></div>
+  <h3 class="zwischen">Ihre Marke, nicht unsere.</h3>
+  <p class="notiz">Ein paar Felder im Baukasten genügen. Röstwerk, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
   <div class="wisch shots" id="shotsWisch">
     <figure><img src="assets/shots/neutral-start.webp" alt="Neutrale Vorlage in den Hausfarben mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><figcaption><b>Neutral</b>Hausfarben, Eiche, Gold</figcaption></figure>
-    <figure><img src="assets/shots/roestwerk-start.webp" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><figcaption><b>Röstwerk Kaffee</b>Orange und Waldgrün, Eiche</figcaption></figure>
-    <figure><img src="assets/shots/sprintwerk-start.webp" alt="Sportmarke auf dunklem Papier in Orange und Aqua" loading="lazy" width="780" height="1688"><figcaption><b>Sprintwerk</b>Nachtdruck, Zine-Stufe, Nachtholz</figcaption></figure>
-    <figure><img src="assets/shots/lunea-start.webp" alt="Kosmetikmarke in Ton und Braun mit weißer Truhe" loading="lazy" width="780" height="1688"><figcaption><b>Lunea</b>Ruhige Stufe, weiß lackiert, Silber</figcaption></figure>
+    <figure><img src="assets/shots/roestwerk-start.webp" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><figcaption><b>Röstwerk Kaffee</b>Orange, Waldgrün</figcaption></figure>
+    <figure><img src="assets/shots/sprintwerk-start.webp" alt="Sportmarke auf dunklem Papier in Orange und Aqua" loading="lazy" width="780" height="1688"><figcaption><b>Sprintwerk</b>Nachtdruck, Zine-Stufe</figcaption></figure>
+    <figure><img src="assets/shots/lunea-start.webp" alt="Kosmetikmarke in Ton und Braun mit weißer Truhe" loading="lazy" width="780" height="1688"><figcaption><b>Lunea</b>Ruhig, weiß lackiert</figcaption></figure>
   </div>
-  <div class="wischhin" aria-hidden="true"><span class="hand">wischen →</span><span class="punkte" data-fuer="shotsWisch"></span></div>
-  <div class="grid" style="margin-top:12px">
-    <div class="t w2 pink"><span class="stempel">fiktive Marken</span><h3>Röstwerk, Sprintwerk und Lunea gibt es nicht.</h3><p>Sie zeigen, wie weit eine Vorlage mit zwei Farben, einer Schrift und einer Druckstufe reicht.</p><div class="cta" style="margin-top:auto"><a class="btn tinte klein" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Im Baukasten gestalten</a></div></div>
-    <div class="t w4">
-      <ul class="conf">
-        <li><svg class="i"><use href="#i-palette"/></svg><div><b>Logo und Farben</b>Logo als Bild oder Schriftzug, Haupt- und Zweitfarbe, Papierton. Der Baukasten prüft den Kontrast.</div></li>
-        <li><svg class="i"><use href="#i-regler"/></svg><div><b>Druckbild</b>Ruhig, Druck oder Zine: wie viel Korn, Versatz und Handschrift Ihre Kampagne zeigt.</div></li>
-        <li><svg class="i"><use href="#i-objekt"/></svg><div><b>Die Truhe selbst</b>Eiche, Nachtschwarz, Birke oder weiß lackiert; Beschläge in Gold, Silber, Kupfer, Schwarz oder Markenfarbe.</div></li>
-        <li><svg class="i"><use href="#i-stern"/></svg><div><b>Logo-Plakette</b>Ihr Logo als Metallschild auf dem Deckel, sichtbar in jedem Foto.</div></li>
-        <li><svg class="i"><use href="#i-text"/></svg><div><b>Texte</b>Titel, Einleitung, Gewinn- und Abschlusstexte, Beschriftung der Knöpfe.</div></li>
-        <li><svg class="i"><use href="#i-geschenk"/></svg><div><b>Gutschein, Verlosung, Teilen</b>Code und Shop-Link; Hauptpreis, Teilnahmeschluss, Mindestalter; Hashtag und Teilen-Text.</div></li>
-      </ul>
-    </div>
-  </div>
+  <div class="punkte" data-fuer="shotsWisch" aria-hidden="true"></div>
 
-  <div class="kopf" style="margin-top:40px"><h2 style="font-size:clamp(30px,7vw,44px)">Was drin ist, und was als Nächstes kommt.</h2></div>
-  <div class="grid"><div class="t">
-    <table class="mech">
-      <thead><tr><th>Mechanik</th><th>Was passiert</th><th>Stand</th></tr></thead>
-      <tbody>
-        <tr><td>Sofort-Gutschein</td><td>Code und Shop-Link in der geöffneten Truhe, mit Kopieren-Knopf.</td><td><span class="tag yes">Enthalten</span></td></tr>
-        <tr><td>Verlosung</td><td>Formular mit Vorname, E-Mail, Alter, Teilnahmebedingungen und freiwilligem Newsletter-Opt-in.</td><td><span class="tag yes">Enthalten</span></td></tr>
-        <tr><td>Foto zum Teilen</td><td>Bild der offenen Truhe mit Logo und Hashtag zum Teilen oder Speichern.</td><td><span class="tag yes">Enthalten</span></td></tr>
-        <tr><td>Messung</td><td>Ereignisse für jeden Schritt, an Tag Manager oder eigenen Empfänger.</td><td><span class="tag yes">Enthalten</span></td></tr>
-        <tr><td>Sofortgewinn mit Quote</td><td>Verschiedene Preise mit festen Kontingenten, serverseitig gezogen und fälschungssicher.</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-        <tr><td>Code von der Verpackung</td><td>Die Truhe öffnet sich nur mit einem Code aus dem Produkt, einmal einlösbar.</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-        <tr><td>Eigenes 3D-Objekt</td><td>Statt Truhe Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen.</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-        <tr><td>Mehrsprachig</td><td>Englisch und weitere Sprachen, automatisch nach Browsersprache.</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-      </tbody>
-    </table>
-  </div></div>
+  <div class="mehr">
+    <details><summary>Was Sie einstellen können<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><ul class="conf">
+      <li><b>Logo und Farben</b>Logo als Bild oder Schriftzug, Haupt- und Zweitfarbe, Papierton. Der Baukasten prüft den Kontrast.</li>
+      <li><b>Druckbild</b>Ruhig, Druck oder Zine: wie viel Korn, Versatz und Handschrift Ihre Kampagne zeigt.</li>
+      <li><b>Die Truhe selbst</b>Eiche, Nachtschwarz, Birke oder weiß lackiert; Beschläge in Gold, Silber, Kupfer, Schwarz oder Markenfarbe.</li>
+      <li><b>Logo-Plakette</b>Ihr Logo als Metallschild auf dem Deckel, sichtbar in jedem Foto.</li>
+      <li><b>Texte</b>Titel, Einleitung, Gewinn- und Abschlusstexte, Beschriftung der Knöpfe.</li>
+      <li><b>Gutschein, Verlosung, Teilen</b>Code und Shop-Link; Hauptpreis, Teilnahmeschluss, Mindestalter; Hashtag und Teilen-Text.</li>
+    </ul></div></details>
+    <details><summary>Was drin ist, was als Nächstes kommt<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><table class="mech"><tbody>
+      <tr><td>Sofort-Gutschein mit Shop-Link</td><td><span class="tag yes">Enthalten</span></td></tr>
+      <tr><td>Verlosung mit Einwilligungen</td><td><span class="tag yes">Enthalten</span></td></tr>
+      <tr><td>Foto zum Teilen</td><td><span class="tag yes">Enthalten</span></td></tr>
+      <tr><td>Messung jedes Schritts</td><td><span class="tag yes">Enthalten</span></td></tr>
+      <tr><td>Sofortgewinn mit Kontingenten</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+      <tr><td>Code von der Verpackung</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+      <tr><td>Eigenes 3D-Objekt</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+      <tr><td>Mehrsprachig</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+    </tbody></table></div></details>
+  </div>
+  <div class="cta" style="margin-top:24px"><a class="btn tinte" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Im Baukasten gestalten</a></div>
 </div></section>
 
-<section id="einsatz"><div class="wrap">
+<section class="band b-grau" id="wirkung" data-titel="Wirkung"><div class="wrap">
   <div class="kopf">
-    <span class="kicker"><b>05</b>Einsatz</span>
-    <h2>Wo AR wirkt.</h2>
+    <div class="marke"><span class="nr">04</span><span class="kicker">Wirkung</span></div>
+    <h2>Wer sich etwas erspielt, erinnert sich an die Marke.</h2>
   </div>
-  <div class="kompakt">
-    <div class="t itile"><span class="ico"><svg class="i"><use href="#i-kalender"/></svg></span><h3>Saison-Aktion</h3><p>Advent, Ostern, Sommer: ein Erlebnis pro Aktion, mit Hauptpreis und Gutschein für alle.</p></div>
-    <div class="t itile pink"><span class="ico"><svg class="i"><use href="#i-stern"/></svg></span><h3>Produktlaunch</h3><p>Das Neue steht zuerst im Wohnzimmer. Wer es entdeckt, bekommt den Launch-Rabatt.</p></div>
-    <div class="t itile"><span class="ico"><svg class="i"><use href="#i-tuete"/></svg></span><h3>Verpackung und POS</h3><p>QR-Code auf Packung, Aufsteller oder Kassenbon. Die Aktion geht mit nach Hause.</p></div>
-    <div class="t itile"><span class="ico"><svg class="i"><use href="#i-plakat"/></svg></span><h3>Plakat und Außen</h3><p>Ein Aufruf und ein Code. Gespielt wird später auf dem Sofa.</p></div>
-    <div class="t itile tinte"><span class="ico"><svg class="i"><use href="#i-leute"/></svg></span><h3>Messe und Event</h3><p class="soft">Am Stand oder im Saal. Teilnahmen mit sauberer Einwilligung statt Visitenkarten.</p></div>
-    <div class="t itile"><span class="ico"><svg class="i"><use href="#i-post"/></svg></span><h3>Newsletter und Social</h3><p>Ein Anlass zum Klicken und ein Foto, das neue Reichweite bringt.</p></div>
-  </div>
+  <ul class="liste drei">
+    <li><span class="ico"><svg class="i"><use href="#i-tippen"/></svg></span><b>Aktiv statt durchgeklickt</b><span class="soft">Wer etwas selbst geschafft hat, schätzt das Ergebnis höher.</span></li>
+    <li><span class="ico"><svg class="i"><use href="#i-objekt"/></svg></span><b>Ihre Marke im eigenen Raum</b><span class="soft">Ihr Logo steht auf dem echten Boden. Man schaut genau hin.</span></li>
+    <li><span class="ico"><svg class="i"><use href="#i-teilen"/></svg></span><b>Belohnen und teilen</b><span class="soft">Gutschein im richtigen Moment, Foto mit Logo zum Teilen.</span></li>
+  </ul>
+  <h3 class="zwischen" style="margin-top:40px">Passt zu</h3>
+  <ul class="chips">
+    <li><svg class="i"><use href="#i-kalender"/></svg>Saison-Aktion</li>
+    <li><svg class="i"><use href="#i-stern"/></svg>Produktlaunch</li>
+    <li><svg class="i"><use href="#i-tuete"/></svg>Verpackung und POS</li>
+    <li><svg class="i"><use href="#i-plakat"/></svg>Plakat</li>
+    <li><svg class="i"><use href="#i-leute"/></svg>Messe und Event</li>
+    <li><svg class="i"><use href="#i-post"/></svg>Newsletter und Social</li>
+  </ul>
+  <p class="src">Hintergrund: der „IKEA-Effekt“, Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012. Eigene Zahlen messen Sie mit den eingebauten Ereignissen.</p>
 </div></section>
 
-<section id="messbar"><div class="wrap">
+<section class="band b-papier" id="sicher" data-titel="Messung, Daten"><div class="wrap">
   <div class="kopf">
-    <span class="kicker"><b>06</b>Messbar</span>
-    <h2>Jeder Schritt zählt.</h2>
+    <div class="marke"><span class="nr">05</span><span class="kicker">Messung und Datenschutz</span></div>
+    <h2>Messbar. Und sauber.</h2>
   </div>
-  <div class="grid">
-    <div class="t tinte">
-      <p class="soft">Jedes Erlebnis meldet seine Schritte als Ereignisse, ohne Cookie. Sie entscheiden, wohin: in Ihren Google Tag Manager, an einen eigenen Empfänger oder beides. Beispiel Schatztruhe:</p>
+  <div class="zwei">
+    <div>
+      <h3>Jeder Schritt zählt</h3>
+      <p>Als Ereignis ohne Cookie, an Ihren Tag Manager oder einen eigenen Empfänger. Beispiel Schatztruhe:</p>
       <ol class="flow">
         <li><b>Aufruf</b><code>truhe_view</code></li>
         <li><b>Spielstart</b><code>truhe_start</code></li>
@@ -597,88 +517,57 @@ footer .mark{font-size:22px;color:var(--ink);margin:0 0 6px}
         <li><b>Geteilt, Shop</b><code>truhe_share · truhe_cta</code></li>
       </ol>
     </div>
-    <div class="t"><div class="three">
-      <div><span class="ico"><svg class="i"><use href="#i-weg"/></svg></span><h3>Funnel und Abbrüche</h3><p>Von Aufruf bis Teilnahme, je Schritt. Mit Quelle aus dem Link (utm_source), etwa Packung gegen Plakat.</p></div>
-      <div><span class="ico"><svg class="i"><use href="#i-handy"/></svg></span><h3>AR-Quote und Geräte</h3><p>Wie viele in AR spielen, wie viele in 3D, und auf welchen Geräten.</p></div>
-      <div><span class="ico"><svg class="i"><use href="#i-uhr"/></svg></span><h3>Opt-ins und Spielzeit</h3><p>Newsletter-Zustimmungen getrennt gezählt; Spielzeit bis zum Ziel.</p></div>
-    </div></div>
-  </div>
-</div></section>
-
-<section id="datenschutz"><div class="wrap">
-  <div class="kopf">
-    <span class="kicker"><b>07</b>Datenschutz</span>
-    <h2>Von Anfang an mitgedacht.</h2>
-  </div>
-  <div class="grid">
-    <div class="t w2 pink"><span class="ico"><svg class="i"><use href="#i-schild"/></svg></span><h3>Die Daten bleiben bei Ihnen</h3><p>Für Kampagnen im deutschsprachigen Raum gebaut. Die Rechtstexte liefern Sie, die Technik macht es Ihnen leicht.</p><p style="margin-top:auto;font-size:14px">Keine Rechtsberatung. Teilnahmebedingungen und Datenschutzhinweise prüft Ihre Rechtsabteilung.</p></div>
-    <div class="t w4">
+    <div>
+      <h3>Die Daten bleiben bei Ihnen</h3>
+      <p>Für Kampagnen im deutschsprachigen Raum gebaut.</p>
       <ul class="checks">
-        <li><svg class="i"><use href="#i-haken"/></svg><div><b>Keine Drittanbieter beim Laden</b><span>Schriften, 3D-Engine und AR-Engine liegen auf Ihrem Server. Kein CDN, keine Google Fonts.</span></div></li>
-        <li><svg class="i"><use href="#i-haken"/></svg><div><b>Das Kamerabild bleibt auf dem Handy</b><span>Das Tracking rechnet im Browser. Es werden keine Bilder hochgeladen.</span></div></li>
-        <li><svg class="i"><use href="#i-haken"/></svg><div><b>Teilnahmen nur an Ihren Empfänger</b><span>Name und E-Mail gehen direkt an Ihr System, mit dem Einwilligungstext als Nachweis.</span></div></li>
-        <li><svg class="i"><use href="#i-haken"/></svg><div><b>Newsletter getrennt und freiwillig</b><span>Nie vorangekreuzt und keine Bedingung für die Teilnahme (Kopplungsverbot).</span></div></li>
-        <li><svg class="i"><use href="#i-haken"/></svg><div><b>Pflichtangaben an Bord</b><span>Veranstalter, Teilnahmebedingungen, Datenschutz, Impressum, Mindestalter und Teilnahmeschluss. Der Baukasten warnt, wenn etwas fehlt.</span></div></li>
-        <li><svg class="i"><use href="#i-haken"/></svg><div><b>Demo-Modus</b><span>Zum Testen und Präsentieren: sendet nichts und zählt nur im eigenen Browser.</span></div></li>
+        <li><svg class="i"><use href="#i-haken"/></svg>Keine Drittanbieter beim Laden</li>
+        <li><svg class="i"><use href="#i-haken"/></svg>Das Kamerabild bleibt auf dem Handy</li>
+        <li><svg class="i"><use href="#i-haken"/></svg>Teilnahmen gehen nur an Ihr System</li>
+        <li><svg class="i"><use href="#i-haken"/></svg>Newsletter getrennt und freiwillig</li>
+        <li><svg class="i"><use href="#i-haken"/></svg>Der Baukasten warnt bei fehlenden Pflichtangaben</li>
+        <li><svg class="i"><use href="#i-haken"/></svg>Demo-Modus, der nichts sendet</li>
       </ul>
+      <p class="klein">Keine Rechtsberatung. Teilnahmebedingungen und Datenschutzhinweise prüft Ihre Rechtsabteilung.</p>
     </div>
   </div>
 </div></section>
 
-<section id="start"><div class="wrap">
+<section class="band b-grau" id="pakete" data-titel="Pakete"><div class="wrap">
   <div class="kopf">
-    <span class="kicker"><b>08</b>Ablauf</span>
-    <h2>Von der Idee zur Live-Kampagne.</h2>
-  </div>
-  <div class="grid"><div class="t">
-    <ol class="time">
-      <li><b>Briefing</b><span>Ziel, Preise, Zeitraum, Zielgruppe.</span></li>
-      <li><b>Vorlage oder Konzept</b><span>Fertige Vorlage im Baukasten oder eigenes Erlebnis.</span></li>
-      <li><b>Recht und Daten</b><span>Rechtstexte verlinken, Empfänger anbinden.</span></li>
-      <li><b>Gerätetest</b><span>Auf iPhones und Android-Geräten Ihrer Zielgruppe.</span></li>
-      <li><b>Live</b><span>QR-Codes, Links, Kampagnen-Material.</span></li>
-      <li><b>Auswertung</b><span>Funnel, Teilnahmen, Erkenntnisse für die nächste Aktion.</span></li>
-    </ol>
-  </div></div>
-</div></section>
-
-<section id="pakete"><div class="wrap">
-  <div class="kopf">
-    <span class="kicker"><b>09</b>Pakete</span>
+    <div class="marke"><span class="nr">06</span><span class="kicker">Pakete</span></div>
     <h2>Drei Wege zu Ihrer Kampagne.</h2>
   </div>
-  <div class="grid">
-    <div class="t w2 plan"><span class="kicker">Vorlage</span><h3>Start</h3><p class="soft">Für eine erste Aktion mit eigenem Look.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Vorlage im eigenen Branding</li><li><svg class="i"><use href="#i-haken"/></svg>Sofort-Gutschein und Verlosung</li><li><svg class="i"><use href="#i-haken"/></svg>Foto zum Teilen</li><li><svg class="i"><use href="#i-haken"/></svg>Hosting als Link und QR-Code</li></ul><p class="price">Preis auf Anfrage</p></div>
-    <div class="t w2 plan"><span class="kicker">Vorlage</span><h3>Kampagne</h3><p class="soft">Für Aktionen mit Lead-Ziel und Auswertung.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Alles aus Start</li><li><svg class="i"><use href="#i-haken"/></svg>Anbindung an Ihr CRM oder Formular-System</li><li><svg class="i"><use href="#i-haken"/></svg>Tag-Manager-Ereignisse und Funnel-Report</li><li><svg class="i"><use href="#i-haken"/></svg>Eigene Domain und Gerätetest</li></ul><p class="price">Preis auf Anfrage</p></div>
-    <div class="t w2 plan pink versatz"><span class="kicker">Konzept</span><h3>Individuell</h3><p>Ein Erlebnis, das es nur für Ihre Marke gibt.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Konzept und Prototyp</li><li><svg class="i"><use href="#i-haken"/></svg>Eigenes 3D-Objekt und eigene Mechanik</li><li><svg class="i"><use href="#i-haken"/></svg>Sofortgewinn, Code von der Verpackung</li><li><svg class="i"><use href="#i-haken"/></svg>Mehrsprachigkeit</li></ul><p class="price">Preis nach Briefing</p></div>
+  <div class="wisch" id="paketeWisch">
+    <div class="t plan"><span class="label">Vorlage</span><h3>Start</h3><p class="soft">Eine erste Aktion mit eigenem Look.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Vorlage im eigenen Branding</li><li><svg class="i"><use href="#i-haken"/></svg>Gutschein und Verlosung</li><li><svg class="i"><use href="#i-haken"/></svg>Link und QR-Code</li></ul><p class="price">Preis auf Anfrage</p></div>
+    <div class="t plan"><span class="label">Vorlage</span><h3>Kampagne</h3><p class="soft">Mit Lead-Ziel und Auswertung.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Alles aus Start</li><li><svg class="i"><use href="#i-haken"/></svg>Anbindung an Ihr CRM</li><li><svg class="i"><use href="#i-haken"/></svg>Funnel-Report, eigene Domain</li></ul><p class="price">Preis auf Anfrage</p></div>
+    <div class="t plan pink versatz"><span class="label">Konzept</span><h3>Individuell</h3><p>Ein Erlebnis nur für Ihre Marke.</p><ul><li><svg class="i"><use href="#i-haken"/></svg>Konzept und Prototyp</li><li><svg class="i"><use href="#i-haken"/></svg>Eigenes Objekt, eigene Mechanik</li><li><svg class="i"><use href="#i-haken"/></svg>Messung und Auswertung</li></ul><p class="price">Preis nach Briefing</p></div>
   </div>
+  <div class="punkte" data-fuer="paketeWisch" aria-hidden="true"></div>
 </div></section>
 
-<section id="faq"><div class="wrap">
+<section class="band b-papier" id="faq" data-titel="Fragen"><div class="wrap">
   <div class="kopf">
-    <span class="kicker"><b>10</b>Fragen</span>
+    <div class="marke"><span class="nr">07</span><span class="kicker">Fragen</span></div>
     <h2>Häufige Fragen.</h2>
   </div>
-  <div class="grid"><div class="t faq">
+  <div class="faq">
     <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein individuelles Konzept.</p></details>
     <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Jedes Erlebnis ist eine Webseite. Link oder QR-Code öffnen, Kamera erlauben, spielen.</p></details>
     <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf aktuellen iPhones (Safari) und Android-Handys (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dieselbe Szene in 3D oder auf einem eigenen Foto. Niemand fällt heraus.</p></details>
     <details><summary>Was kostet ein individuelles Konzept?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das hängt von Objekt, Mechanik und Umfang ab. Nach dem Briefing erhalten Sie ein Angebot mit klaren Schritten.</p></details>
-    <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Formular sendet jede Teilnahme als JSON an eine Adresse Ihrer Wahl: Ihr CRM, einen Formular-Dienst oder einen eigenen Server. Mitgeschickt werden die Zustimmungen samt Wortlaut und der Zeitpunkt.</p></details>
-    <details><summary>Können wir unser Produkt zeigen?<svg class="i"><use href="#i-plus"/></svg></summary><p>In der Schatztruhe steht Ihr Logo auf dem Deckel. Ein eigenes 3D-Objekt als Inhalt oder anstelle der Truhe ist als Ausbaustufe oder im individuellen Konzept möglich.</p></details>
-    <details><summary>Läuft die Kampagne unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Ja. Es sind statische Dateien, die auf jedem Webserver oder Hosting laufen, etwa unter aktion.ihre-marke.de.</p></details>
-  </div></div>
+    <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Formular sendet jede Teilnahme als JSON an eine Adresse Ihrer Wahl: Ihr CRM, einen Formular-Dienst oder einen eigenen Server, mit den Zustimmungen samt Wortlaut und Zeitpunkt.</p></details>
+    <details><summary>Läuft die Kampagne unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Ja. Es sind statische Dateien, die auf jedem Webserver laufen, etwa unter aktion.ihre-marke.de.</p></details>
+  </div>
 </div></section>
 
-<section class="closing"><div class="wrap grid">
-  <div class="t gelb">
-    <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
-    <p class="lead">Fangen Sie mit der Schatztruhe an oder mit einem Satz zu Ihrer Idee.</p>
-    <div class="cta">
-      <a class="btn haupt" data-kontakt hidden><svg class="i"><use href="#i-chat"/></svg>Gespräch vereinbaren</a>
-      <a class="btn tinte" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Zum Baukasten</a>
-      <a class="btn papier" href="index.html"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
-    </div>
+<section class="band b-gelb closing"><div class="wrap">
+  <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
+  <p style="font-size:18px;max-width:40ch">Fangen Sie mit der Schatztruhe an oder mit einem Satz zu Ihrer Idee.</p>
+  <div class="cta">
+    <a class="btn haupt" data-kontakt hidden><svg class="i"><use href="#i-chat"/></svg>Gespräch vereinbaren</a>
+    <a class="btn tinte" href="studio.html"><svg class="i"><use href="#i-regler"/></svg>Zum Baukasten</a>
+    <a class="btn papier" href="index.html"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
   </div>
 </div></section>
 </main>
@@ -691,8 +580,13 @@ footer .mark{font-size:22px;color:var(--ink);margin:0 0 6px}
 </nav>
 
 <footer><div class="wrap">
-  <div><span class="mark"><svg width="24" height="21" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</span><p>Immersive Ad Experiences. Die Schatztruhe ist die erste Vorlage. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken.</p></div>
-  <div><p>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte im Ordner <code>external</code> und <code>assets/fonts</code>.</p></div>
+  <div class="t pink lexikon">
+    <div class="wort">Ad·mer·sive</div>
+    <p class="laut">[ˈæd.mɜː.sɪv] · Adjektiv, aus engl. ad und immersive</p>
+    <p>Werbung, in die man eintaucht, statt an ihr vorbeizuscrollen.</p>
+  </div>
+  <div><p>Admersive · Immersive Ad Experiences. Die Schatztruhe ist die erste Vorlage. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
+  <p style="margin-top:10px">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte im Ordner <code>external</code> und <code>assets/fonts</code>.</p></div>
 </div></footer>
 
 <script src="external/qrcode/qrcode.js"></script>
@@ -713,7 +607,7 @@ new ResizeObserver(fit).observe(scr);gross.addEventListener('change',frame);fram
 try{const url=new URL('index.html',location.href).href,q=qrcode(0,'M');q.addData(url);q.make();const c=$('qr'),x=c.getContext('2d'),n=q.getModuleCount(),s=c.width/n;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(Math.floor(k*s),Math.floor(r*s),Math.ceil(s),Math.ceil(s))}catch(e){$('qr').hidden=true}
 
-// full-screen menu
+// full-screen menu; links jump without the long smooth scroll
 const menu=$('menu');
 $('auf').onclick=()=>menu.showModal();
 $('zu').onclick=()=>menu.close();
@@ -724,16 +618,18 @@ menu.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;men
 const dock=$('dock');
 new IntersectionObserver(([e])=>dock.classList.toggle('weg',e.isIntersecting||e.boundingClientRect.top>0)).observe($('heroCta'));
 
-// mark the section in view, in the ticket and in the top bar
-const ziele=[...document.querySelectorAll('.dock a[href^="#"],.bar ul a')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id='#'+e.target.id;
-  ziele.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('main section[id]').forEach(s=>spy.observe(s));
+// where am I: section number and name in the top bar, current tab in the ticket
+const wo=$('wo'),ziele=[...document.querySelectorAll('.dock a[href^="#"],.bar ul a')];
+const setze=sec=>{const id=sec&&sec.dataset.titel?'#'+sec.id:'';
+  wo.innerHTML=id?`<b>${sec.querySelector('.nr').textContent}</b> · ${sec.dataset.titel}`:'';
+  ziele.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setze(e.target)}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main .band').forEach(s=>spy.observe(s));
 
 // dots under the swipe rows
 document.querySelectorAll('.punkte').forEach(p=>{const row=$(p.dataset.fuer),kids=[...row.children];
   p.innerHTML=kids.map(()=>'<i></i>').join('');const dots=[...p.children];
-  const mark=()=>{const w=kids[0].getBoundingClientRect().width+12,end=row.scrollLeft>=row.scrollWidth-row.clientWidth-4,i=end?kids.length-1:Math.min(kids.length-1,Math.round(row.scrollLeft/w));dots.forEach((d,k)=>d.classList.toggle('an',k===i))};
+  const mark=()=>{const w=kids[0].getBoundingClientRect().width+14,end=row.scrollLeft>=row.scrollWidth-row.clientWidth-4,i=end?kids.length-1:Math.min(kids.length-1,Math.round(row.scrollLeft/w));dots.forEach((d,k)=>d.classList.toggle('an',k===i))};
   row.addEventListener('scroll',mark,{passive:true});mark()});
 }
 </script>
