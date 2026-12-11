@@ -1,10 +1,54 @@
 {
   "id": "lunea",
   "demo": true,
-  "brand": { "name": "Lunea", "placeholder": false, "logo": "", "url": "", "color": "#8f5e4a", "bg": "#f4ede7", "bg2": "#ffffff", "ink": "#2b211c", "font": "Inter", "display": "Fraunces" },
-  "chest": { "wood": "weiss", "metal": "silber", "emblem": true },
-  "copy": { "title": "Ein kleines Geheimnis", "intro": "Unsere neue Pflegelinie ist da. Öffne die Truhe und entdecke dein Willkommensgeschenk.", "winTitle": "Für dich!", "winText": "Die Truhe ist offen. Dein Geschenk:", "outroTitle": "Danke für deinen Besuch", "outroText": "Schön, dass du da warst.", "ctaText": "Pflegelinie entdecken" },
-  "reward": { "enabled": true, "title": "Gratis Probierset", "text": "zu jeder Bestellung ab 30 €", "code": "LUNEA-SET", "ctaText": "Gutschein einlösen", "ctaUrl": "" },
-  "draw": { "enabled": true, "prize": "ein Wellness-Wochenende für zwei", "text": "Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.", "end": "2027-05-31", "minAge": 18, "newsletter": true, "newsletterText": "Ja, {brand} darf mir per E-Mail Neuigkeiten und Angebote schicken. Abmeldung jederzeit möglich.", "endpoint": "" },
-  "share": { "text": "Mein Geschenk von {brand}!", "hashtag": "#LuneaTruhe", "url": "" }
+  "brand": {
+    "name": "Lunea",
+    "placeholder": false,
+    "logo": "",
+    "url": "",
+    "color": "#d8b4a6",
+    "bg": "#f2f0ee",
+    "ink": "#2b211c",
+    "font": "Archivo",
+    "display": "Fraunces",
+    "color2": "#7a4b3a",
+    "hand": 0
+  },
+  "chest": {
+    "wood": "weiss",
+    "metal": "silber",
+    "emblem": true
+  },
+  "copy": {
+    "title": "Ein kleines Geheimnis",
+    "intro": "Unsere neue Pflegelinie ist da. Öffne die Truhe und entdecke dein Willkommensgeschenk.",
+    "winTitle": "Für dich.",
+    "winText": "Die Truhe ist offen. Dein Geschenk:",
+    "outroTitle": "Danke für deinen Besuch",
+    "outroText": "Schön, dass du da warst.",
+    "ctaText": "Pflegelinie entdecken"
+  },
+  "reward": {
+    "enabled": true,
+    "title": "Gratis Probierset",
+    "text": "zu jeder Bestellung ab 30 €",
+    "code": "LUNEA-SET",
+    "ctaText": "Gutschein einlösen",
+    "ctaUrl": ""
+  },
+  "draw": {
+    "enabled": true,
+    "prize": "ein Wellness-Wochenende für zwei",
+    "text": "Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.",
+    "end": "2027-05-31",
+    "minAge": 18,
+    "newsletter": true,
+    "newsletterText": "Ja, {brand} darf mir per E-Mail Neuigkeiten und Angebote schicken. Abmeldung jederzeit möglich.",
+    "endpoint": ""
+  },
+  "share": {
+    "text": "Mein Willkommensgeschenk von {brand}.",
+    "hashtag": "#LuneaTruhe",
+    "url": ""
+  }
 }

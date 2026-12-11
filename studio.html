@@ -3,91 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kampagnen-Baukasten Schatztruhe</title>
+<title>Baukasten · Schatztruhe</title>
+<meta name="theme-color" content="#eeede7">
 <meta name="claude:search" content="Ein Kampagnen-Baukasten für das AR-Gewinnspiel Schatztruhe: Links stellt man Marke, Logo, Farben, Schrift, Holz und Metall der Truhe, Texte, Sofort-Gutschein, Verlosung, Rechtstexte und Teilen ein, rechts zeigt ein Handy die Kampagne live. Dazu Vorlagen fiktiver Beispielmarken, Kontrastprüfung, Vorschau-Link mit QR-Code, JSON-Export und ein Funnel der Demo-Spiele in diesem Browser. Ähnlich einem White-Label-Editor oder Theme-Konfigurator.">
 <style>
 /* VOICE work: a brand manager's configurator, calm and exact
-   IDEA a print proof desk: settings on the left, the live phone proof in the middle, hand-off material on the right
-   PICTURE the live campaign running in a phone frame, updating with every change
-   COLOUR graphite ink on white, warm gold of the product as the one accent; dark theme is the same at night
-   TYPE Inter 800 for headings, Inter for everything else, self-hosted
-   LAYOUT laptop: form column | phone proof | link, QR and funnel; 720px: form beside phone, hand-off below; phone: proof first, then form */
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(assets/fonts/inter-latin-800-normal.woff2) format('woff2')}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--bg2:light-dark(#f4f3ef,#1b1e24);--ink:light-dark(#16181d,#f3f1ec);--muted:light-dark(#5b5f69,#a7abb4);--line:light-dark(#dedcd5,#2e333c);--gold:light-dark(#b07d1c,#e8b14c);--goldbg:light-dark(#fbf3e2,#2b2416);--bad:light-dark(#b42318,#ff7a6b);--good:light-dark(#1f7a3d,#6fd28e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA a riso print desk: settings sheet on the left, the live proof on a halftone board in the middle, hand-off sheets on the right
+   PICTURE the live campaign running in a plain cut frame, updating with every change
+   COLOUR house inks, because this is a product surface: paper, ink, pink fill for the one main action, blue for focus and data, no yellow
+   TYPE Archivo condensed for headings, Archivo for text, Courier Prime for numbers, codes and links
+   LAYOUT laptop: form sheet | proof board | hand-off sheets; 1180px: form beside proof, hand-off below; phone: proof first, then form */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light;--paper:#eeede7;--paper-sunk:#e0ded5;--ink:#1f1d1b;--ink-soft:#57534d;--spot-1:#ff48b0;--on-spot-1:#1f1d1b;--spot-2:#3255a4;--on-spot-2:#eeede7;--fehler:#b42a2f;--mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--fein:1.5px;
+  --font:Archivo,system-ui,sans-serif;--mono:'Courier Prime','Courier New',monospace;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1c1b20;--paper-sunk:#28272d;--ink:#efece4;--ink-soft:#b4afa6;--spot-1:#ff5cba;--on-spot-1:#1c1b20;--spot-2:#7b98e6;--on-spot-2:#1c1b20;--fehler:#ff8a8f;--mix:screen}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1c1b20;--paper-sunk:#28272d;--ink:#efece4;--ink-soft:#b4afa6;--spot-1:#ff5cba;--on-spot-1:#1c1b20;--spot-2:#7b98e6;--on-spot-2:#1c1b20;--fehler:#ff8a8f;--mix:screen}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--paper-sunk);color:var(--ink);font:15px/1.5 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px max(16px,3vw);border-bottom:1px solid var(--line)}
-h1{font-size:clamp(22px,2.6vw,30px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
-header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+code{font:14px var(--mono)}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:-1}
+:root[data-theme=dark] .grain::after{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .grain::after{filter:invert(1)}}
+
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px max(16px,2vw);background:var(--paper);border-bottom:var(--strich) solid var(--ink)}
+.mark{display:flex;align-items:center;gap:12px}
+.mark svg{flex:none}
+.mark .ov{mix-blend-mode:var(--mix)}
+h1{font-size:clamp(24px,2.6vw,32px);line-height:1;letter-spacing:-.01em;margin:0;font-weight:850;font-stretch:75%}
+header p{margin:3px 0 0;color:var(--ink-soft);font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .l{font-weight:650;font-size:14px}
 button,.btn,select,input,textarea{font:inherit;color:inherit}
-button,.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
-button:hover,.btn:hover{background:var(--bg2)}
-button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr) minmax(0,340px);gap:0;align-items:start}
-.form{border-right:1px solid var(--line);padding:8px max(16px,1.6vw) 40px}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+button,.btn{min-height:40px;padding:0 14px;border-radius:3px;border:0;background:var(--paper);box-shadow:inset 0 0 0 var(--fein) var(--ink);cursor:pointer;font-weight:680;font-stretch:92%;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap;transition:transform .08s,box-shadow .08s}
+button:hover,.btn:hover{background:var(--paper-sunk)}
+button.main{background:var(--spot-1);color:var(--on-spot-1);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
+button.main:hover{background:var(--spot-1)}
+button.main:active{transform:translate(var(--versatz),var(--versatz));box-shadow:none}
+button:focus-visible,.btn:focus-within,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--spot-2);outline-offset:2px}
+.colr input:focus-visible{outline-offset:0}
+
+.wrap{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr) minmax(0,340px);gap:0;align-items:start}
+.form{background:var(--paper);border-right:var(--strich) solid var(--ink);padding:4px max(16px,1.6vw) 40px;min-height:calc(100vh - 70px)}
+details{border-bottom:var(--fein) dashed var(--ink-soft)}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;padding:15px 0 13px;font-weight:820;font-stretch:80%;font-size:21px;line-height:1;display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--muted);font-weight:400;font-size:20px}
+summary::after{content:'+';font:400 22px/1 var(--mono);color:var(--ink-soft)}
 details[open] summary::after{content:'–'}
-.fields{display:grid;gap:12px;padding:0 0 18px}
-.f{display:grid;gap:4px}
-.f label,.f .l{font-weight:600;font-size:14px}
-.f small{color:var(--muted);font-size:13px}
-input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:16px}
+.fields{display:grid;gap:13px;padding:2px 0 20px}
+.f{display:grid;gap:5px}
+.f label,.f .l{font-weight:650;font-size:14px}
+.f small,small.hint{color:var(--ink-soft);font-size:13px;line-height:1.4}
+input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;min-height:42px;padding:8px 11px;border:0;border-radius:3px;background:var(--paper);box-shadow:inset 0 0 0 var(--fein) var(--ink);font-size:16px}
+select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+input::placeholder,textarea::placeholder{color:var(--ink-soft);opacity:1}
 textarea{min-height:76px;resize:vertical;line-height:1.4}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.colr{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:4px 8px 4px 4px}
-.colr input[type=color]{width:38px;height:34px;border:0;padding:0;background:none;cursor:pointer;flex:none}
-.colr input[type=text]{border:0;min-height:34px;padding:0;font:13px ui-monospace,Menlo,monospace}
-.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
-.chk input{width:20px;height:20px;accent-color:var(--gold);margin:0}
-.note{font-size:13px;padding:8px 10px;border-radius:8px;background:var(--bg2);color:var(--muted)}
-.note.bad{color:var(--bad)}
+.two,.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.colr{display:flex;align-items:center;gap:8px;border-radius:3px;box-shadow:inset 0 0 0 var(--fein) var(--ink);padding:4px 8px 4px 4px;background:var(--paper)}
+.colr input[type=color]{width:36px;height:34px;border:0;padding:0;background:none;cursor:pointer;flex:none;border-radius:2px}
+.colr input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.colr input[type=color]::-webkit-color-swatch{border:0;border-radius:2px;box-shadow:inset 0 0 0 1px #0003}
+.colr input[type=text]{box-shadow:none;min-height:34px;padding:0;font:15px var(--mono);background:none}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;line-height:1.35}
+.chk input{width:20px;height:20px;accent-color:var(--spot-2);margin:0;flex:none}
+.note{font-size:13px;line-height:1.4;padding:10px 12px;background:var(--paper-sunk);color:var(--ink-soft)}
 .note b{color:var(--ink)}
 .logoRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.logoRow img{max-height:36px;max-width:120px;border:1px solid var(--line);border-radius:6px;padding:3px;background:var(--bg2)}
-.stage{position:sticky;top:0;padding:20px max(16px,2vw) 28px;display:grid;justify-items:center;gap:12px;background:var(--bg2);min-height:calc(100vh - 70px)}
+.logoRow img{max-height:36px;max-width:120px;box-shadow:0 0 0 1px var(--ink-soft);padding:3px;background:var(--paper-sunk)}
+
+/* proof checks: one line each, a stamp at the end */
+.proof{display:grid;gap:7px;padding:12px;background:var(--paper-sunk)}
+.proof div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:13px;line-height:1.3}
+.proof .v{font:700 14px var(--mono);font-variant-numeric:tabular-nums}
+.stempel{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px 3px;border:var(--fein) solid currentColor;border-radius:2px;transform:rotate(-2deg);white-space:nowrap}
+.stempel.ok{color:var(--spot-2)}
+.stempel.alt{color:var(--ink-soft)}
+.stempel.bad{color:var(--fehler)}
+.proof p{margin:2px 0 0;font-size:13px;color:var(--ink-soft)}
+.legal{font-size:13px;line-height:1.4;padding:10px 12px;background:var(--paper-sunk);display:flex;gap:10px;align-items:flex-start}
+.legal .stempel{flex:none;margin-top:-1px}
+
+.stage{position:sticky;top:0;padding:20px max(16px,2vw) 28px;display:grid;justify-items:center;align-content:start;gap:14px;min-height:calc(100vh - 70px);background-color:var(--paper-sunk);background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 13%,transparent) 28%,transparent 32%);background-size:9px 9px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.chips button{min-height:36px;font-size:13px;border-radius:999px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.phone{position:relative;width:min(100%,340px);aspect-ratio:390/844;border-radius:42px;background:#0b0b0d;padding:10px;box-shadow:0 0 0 1px #0003,0 24px 60px -20px #0006}
-.screen{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#000}
+.chips button{min-height:34px;font-size:13px;padding:0 11px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.phone{position:relative;width:min(100%,340px);aspect-ratio:390/844;background:var(--paper);padding:0;box-shadow:0 0 0 var(--strich) var(--ink),calc(var(--versatz)*3) calc(var(--versatz)*3) 0 var(--strich) var(--spot-2)}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;background:var(--paper)}
 .screen iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
-.side{padding:18px max(16px,1.6vw) 40px;display:grid;gap:22px;border-left:1px solid var(--line)}
-.side h2{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
-.side p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.stage small{font-size:13px;color:var(--ink-soft)}
+
+.side{padding:14px max(14px,1.2vw) 40px;display:grid;gap:12px;align-content:start}
+.side section{background:var(--paper);padding:18px 18px 20px}
+.side h2{font-size:24px;font-weight:850;font-stretch:78%;line-height:1;margin:0 0 10px;letter-spacing:-.01em}
+.side p{margin:0 0 10px;color:var(--ink-soft);font-size:14px}
 .linkBox{display:flex;gap:6px}
-.linkBox input{flex:1;font:13px ui-monospace,Menlo,monospace;min-height:40px}
+.linkBox input{flex:1;font:13px var(--mono);min-height:40px}
 .linkBox button{flex:none}
-#qr{display:block;width:180px;height:180px;margin:10px 0 6px;image-rendering:pixelated;background:#fff;border-radius:8px;padding:8px}
-.funnel{display:grid;gap:7px}
-.fr{display:grid;grid-template-columns:9em minmax(0,1fr) 3em 3.4em;gap:8px;align-items:center;font-size:14px}
-.fr .track{height:14px;border-radius:0 4px 4px 0;background:var(--line);overflow:hidden}
-.fr .track i{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0}
-.fr .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.fr .p{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;transition:transform .2s;z-index:5}
-.toast.on{transform:translate(-50%,0)}
+#qr{display:block;width:180px;height:180px;margin:12px 0 8px;image-rendering:pixelated;background:#fff;padding:8px;box-shadow:inset 0 0 0 1px #1f1d1b}
+.funnel{display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2.6em 3.4em;gap:8px;align-items:center;font-size:14px}
+.fr .track{height:12px;background:var(--paper-sunk)}
+.fr .track i{display:block;height:100%;background:var(--spot-2)}
+.fr .n{text-align:right;font:700 15px var(--mono);font-variant-numeric:tabular-nums}
+.fr .p{text-align:right;color:var(--ink-soft);font:13px var(--mono);font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,180%);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:3px;font-weight:650;box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-1);transition:transform .2s,visibility .2s;visibility:hidden;z-index:5}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 [hidden]{display:none!important}
-@media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
-@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:relative;order:-1;min-height:0}.phone{width:min(100%,300px)}.form{border-right:0}}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:1180px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding-top:14px}}
+@media(max-width:720px){.chips{gap:5px}.chips button{padding:0 8px;font-size:12.5px}.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:relative;order:-1;min-height:0}.phone{width:min(100%,300px)}.form{border-right:0;border-top:var(--strich) solid var(--ink);min-height:0}}
+@media(prefers-reduced-motion:reduce){.toast,button{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Kampagnen-Baukasten</h1><p>Die Schatztruhe in Ihrem Branding: einstellen, live prüfen, Link oder Datei weitergeben.</p></div>
+  <div class="mark"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="0" y="0" width="22" height="22" fill="var(--spot-2)"/><rect class="ov" x="11" y="6" width="22" height="22" fill="var(--spot-1)"/></svg>
+    <div><h1>Baukasten Schatztruhe</h1><p>Marke einstellen, live prüfen, als Link oder Datei weitergeben.</p></div></div>
   <div class="bar">
-    <label for="preset" class="l" style="font-weight:600;font-size:14px">Vorlage</label>
+    <label for="preset" class="l">Vorlage</label>
     <select id="preset" style="width:auto">
       <option value="neutral">Neutral (Platzhalter)</option>
       <option value="roestwerk">Röstwerk Kaffee (fiktiv)</option>
@@ -101,7 +140,7 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
 </header>
 
 <div class="wrap">
-<form class="form" id="form" autocomplete="off" onsubmit="return false">
+<form class="form grain" id="form" autocomplete="off" onsubmit="return false">
   <details open><summary>Marke</summary><div class="fields">
     <div class="f"><label for="brand.name">Markenname</label><input type="text" id="brand.name" maxlength="60"></div>
     <div class="f"><span class="l">Logo</span>
@@ -110,16 +149,19 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
       <small>Eine Datei wirkt in Vorschau und JSON. Für den Teilen-Link eine Logo-Adresse nutzen.</small></div>
     <div class="f"><label for="brand.url">Website</label><input type="url" id="brand.url" placeholder="https://"></div>
     <div class="cols">
-      <div class="f"><span class="l">Markenfarbe</span><div class="colr"><input type="color" data-for="brand.color" aria-label="Markenfarbe wählen"><input type="text" id="brand.color" maxlength="7"></div></div>
-      <div class="f"><span class="l">Textfarbe</span><div class="colr"><input type="color" data-for="brand.ink" aria-label="Textfarbe wählen"><input type="text" id="brand.ink" maxlength="7"></div></div>
-      <div class="f"><span class="l">Hintergrund</span><div class="colr"><input type="color" data-for="brand.bg" aria-label="Hintergrund wählen"><input type="text" id="brand.bg" maxlength="7"></div></div>
-      <div class="f"><span class="l">Lichtkegel</span><div class="colr"><input type="color" data-for="brand.bg2" aria-label="Lichtkegel wählen"><input type="text" id="brand.bg2" maxlength="7"></div></div>
+      <div class="f"><span class="l">Hauptfarbe</span><div class="colr"><input type="color" data-for="brand.color" aria-label="Hauptfarbe wählen"><input type="text" id="brand.color" maxlength="7" aria-label="Hauptfarbe als Hex-Wert"></div></div>
+      <div class="f"><span class="l">Zweitfarbe</span><div class="colr"><input type="color" data-for="brand.color2" aria-label="Zweitfarbe wählen"><input type="text" id="brand.color2" maxlength="7" aria-label="Zweitfarbe als Hex-Wert"></div></div>
+      <div class="f"><span class="l">Papier</span><div class="colr"><input type="color" data-for="brand.bg" aria-label="Papierfarbe wählen"><input type="text" id="brand.bg" maxlength="7" aria-label="Papierfarbe als Hex-Wert"></div></div>
+      <div class="f"><span class="l">Tinte</span><div class="colr"><input type="color" data-for="brand.ink" aria-label="Textfarbe wählen"><input type="text" id="brand.ink" maxlength="7" aria-label="Textfarbe als Hex-Wert"></div></div>
     </div>
-    <div class="note" id="contrast"></div>
+    <small class="hint">Die Hauptfarbe füllt Knöpfe und Flächen, die Zweitfarbe liegt leicht versetzt darunter und färbt Links und Markierungen. Dunkles Papier schaltet auf Nachtdruck.</small>
+    <div class="proof" id="contrast" aria-live="polite"></div>
     <div class="two">
-      <div class="f"><label for="brand.display">Überschriften</label><select id="brand.display"><option>Fraunces</option><option>Montserrat</option><option>Inter</option><option>Nunito</option><option>Pirata One</option></select></div>
-      <div class="f"><label for="brand.font">Fließtext</label><select id="brand.font"><option>Inter</option><option>Montserrat</option><option>Nunito</option></select></div>
+      <div class="f"><label for="brand.display">Überschriften</label><select id="brand.display"><option>Archivo</option><option>Fraunces</option><option>Montserrat</option><option>Inter</option><option>Nunito</option><option>Pirata One</option></select></div>
+      <div class="f"><label for="brand.font">Fließtext</label><select id="brand.font"><option>Archivo</option><option>Inter</option><option>Montserrat</option><option>Nunito</option></select></div>
     </div>
+    <div class="f"><label for="brand.hand">Druckbild</label><select id="brand.hand"><option value="0">Ruhig: glatte Flächen, keine Handnotiz</option><option value="1">Druck: leichter Versatz, Korn, eine Notiz</option><option value="2">Zine: kräftiger Versatz, mehr Korn</option></select>
+      <small>Wie sichtbar der Druck ist. Für Premium-Marken eher ruhig, für junge Marken gern Zine.</small></div>
   </div></details>
 
   <details open><summary>Truhe</summary><div class="fields">
@@ -136,7 +178,7 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
     <div class="two"><div class="f"><label for="copy.winTitle">Gewinn-Überschrift</label><input type="text" id="copy.winTitle" maxlength="40"></div><div class="f"><label for="copy.winText">Gewinn-Zeile</label><input type="text" id="copy.winText" maxlength="90"></div></div>
     <div class="two"><div class="f"><label for="copy.outroTitle">Abschluss-Überschrift</label><input type="text" id="copy.outroTitle" maxlength="40"></div><div class="f"><label for="copy.ctaText">Website-Button</label><input type="text" id="copy.ctaText" maxlength="30"></div></div>
     <div class="f"><label for="copy.outroText">Abschluss-Text</label><input type="text" id="copy.outroText" maxlength="120"></div>
-    <small class="note">Platzhalter: {brand} wird zum Markennamen, {prize} zum Hauptpreis, {end} zum Teilnahmeschluss.</small>
+    <small class="hint">Platzhalter: {brand} wird zum Markennamen, {prize} zum Hauptpreis, {end} zum Teilnahmeschluss.</small>
   </div></details>
 
   <details><summary>Sofort-Gewinn</summary><div class="fields">
@@ -160,7 +202,7 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
     <div class="f"><label for="legal.organizer">Veranstalter</label><input type="text" id="legal.organizer" maxlength="160" placeholder="Firma, Anschrift"></div>
     <div class="f"><label for="legal.terms">Teilnahmebedingungen</label><input type="url" id="legal.terms" placeholder="https://"></div>
     <div class="two"><div class="f"><label for="legal.privacy">Datenschutz</label><input type="url" id="legal.privacy" placeholder="https://"></div><div class="f"><label for="legal.imprint">Impressum</label><input type="url" id="legal.imprint" placeholder="https://"></div></div>
-    <div class="note" id="legalCheck"></div>
+    <div class="legal" id="legalCheck" aria-live="polite"></div>
   </div></details>
 
   <details><summary>Teilen</summary><div class="fields">
@@ -185,14 +227,14 @@ textarea{min-height:76px;resize:vertical;line-height:1.4}
 </section>
 
 <aside class="side">
-  <section>
+  <section class="grain">
     <h2>Weitergeben</h2>
     <p>Der Link enthält die ganze Einstellung. Für eine Live-Kampagne die JSON-Datei in den Ordner <code>campaigns</code> legen und mit <code>?c=ID</code> aufrufen.</p>
     <div class="linkBox"><input type="text" id="link" readonly aria-label="Vorschau-Link"><button type="button" id="copyL">Kopieren</button></div>
     <canvas id="qr" width="180" height="180" aria-label="QR-Code zum Vorschau-Link"></canvas>
     <p id="qrNote">Mit dem Handy scannen und direkt in AR testen.</p>
   </section>
-  <section>
+  <section class="grain">
     <h2>Demo-Funnel</h2>
     <p id="fnNote">Spiele in diesem Browser für die Kampagne „neutral“. Spielen Sie in der Vorschau, die Zahlen laufen mit.</p>
     <div class="funnel" id="funnel"></div>
@@ -220,12 +262,24 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),HEX=/^#[0-9a-f]{6}$/i;
 const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 function checks(){
-  const b=cfg.brand;if(![b.ink,b.bg,b.color].every(v=>HEX.test(v)))return;
-  const t=ratio(b.ink,b.bg),on=Math.max(ratio(b.color,'#16120a'),ratio(b.color,'#ffffff')),br=ratio(b.color,b.bg);
-  const c=$('contrast');c.textContent='';const add=(lbl,v,min)=>{const s=document.createElement('div');s.append(`${lbl}: `);const x=document.createElement('b');x.textContent=`${v.toFixed(1)} : 1`;s.append(x,v>=min?' ausreichend':` zu wenig (mind. ${min} : 1)`);c.append(s);return v>=min};
-  const ok=[add('Text auf Hintergrund',t,4.5),add('Schrift auf Markenfarbe',on,4.5),add('Markenfarbe auf Hintergrund',br,3)].every(Boolean);c.classList.toggle('bad',!ok);
+  const b=cfg.brand;if(![b.ink,b.bg,b.color,b.color2].every(v=>HEX.test(v)))return;
+  // the same rules the game applies when it computes its inks, so the proof shows what will happen
+  const dark=lum(b.bg)<.4,ink=ratio(b.ink,b.bg),on=Math.max(ratio(b.color,'#1f1d1b'),ratio(b.color,'#ffffff')),c2=ratio(b.color2,b.bg),c1=ratio(b.color,b.bg);
+  const c=$('contrast');c.textContent='';
+  const row=(lbl,v,st,txt)=>{const d=document.createElement('div'),l=document.createElement('span'),x=document.createElement('span'),s=document.createElement('span');
+    l.textContent=lbl;x.className='v';x.textContent=`${v.toFixed(1)}:1`;s.className=`stempel ${st}`;s.textContent=txt;d.append(l,x,s);c.append(d);return st!=='bad'};
+  const ok=[row('Tinte auf Papier',ink,ink>=7?'ok':'alt',ink>=7?'passt':'ersetzt'),
+    row('Schrift auf Hauptfarbe',on,on>=4.5?'ok':'bad',on>=4.5?'passt':'zu wenig'),
+    row('Hauptfarbe neben Papier',c1,c1>=1.4?'ok':'bad',c1>=1.4?'passt':'zu blass'),
+    row('Zweitfarbe als Text',c2,c2>=4.5?'ok':'alt',c2>=4.5?'passt':'nur Fläche')].every(Boolean);
+  const notes=[];
+  if(ink<7)notes.push(`Die Tinte ist zu schwach, das Spiel druckt mit ${dark?'hellem':'dunklem'} Standardschwarz.`);
+  if(c2<4.5)notes.push('Die Zweitfarbe bleibt Versatz und Fläche, Links laufen in Tinte.');
+  if(!ok)notes.push('Bitte eine kräftigere Hauptfarbe wählen.');
+  if(notes.length){const p=document.createElement('p');p.textContent=notes.join(' ');c.append(p)}
   const L=cfg.legal,miss=[];if(cfg.draw.enabled&&!L.terms)miss.push('Teilnahmebedingungen');if(!L.privacy)miss.push('Datenschutz');if(!L.imprint)miss.push('Impressum');if(cfg.draw.enabled&&!L.organizer)miss.push('Veranstalter');
-  const lc=$('legalCheck');lc.textContent=miss.length?`Vor dem Start nötig: ${miss.join(', ')}.`:'Alle Pflichtangaben sind eingetragen.';lc.classList.toggle('bad',!!miss.length)}
+  const lc=$('legalCheck');lc.textContent='';const st=document.createElement('span');st.className=`stempel ${miss.length?'bad':'ok'}`;st.textContent=miss.length?'fehlt':'komplett';
+  const t=document.createElement('span');t.textContent=miss.length?`Vor dem Start nötig: ${miss.join(', ')}.`:'Alle Pflichtangaben sind eingetragen.';lc.append(st,t)}
 
 function toForm(){
   for(const e of fields){const v=get(cfg,e.id);if(e.type==='checkbox')e.checked=!!v;else e.value=v??''}
@@ -237,8 +291,9 @@ function push(){clearTimeout(tm);tm=setTimeout(()=>{if(ready)pv.contentWindow.po
 function onField(e){
   const el=e.target;if(!el.id||!fields.includes(el))return;
   let v=el.type==='checkbox'?el.checked:el.type==='number'?Math.max(0,parseInt(el.value||'0',10)||0):el.value;
+  if(el.id==='brand.hand')v=Math.max(0,Math.min(2,parseInt(el.value,10)||0));
   if(el.id==='id')v=String(v).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'kampagne';
-  if(el.id.startsWith('brand.')&&/color|ink|bg/.test(el.id)&&!HEX.test(v))return;
+  if(/^brand\.(color2?|ink|bg)$/.test(el.id)&&!HEX.test(v))return;
   if(el.id==='brand.logo'&&!v&&cfg.brand.logo.startsWith('data:'))return;
   set(cfg,el.id,v);
   if(el.id==='brand.name'||el.id==='brand.logo')cfg.brand.placeholder=false;

@@ -130,6 +130,14 @@ Details in MARKETING.md.
 - Danach zeigt es einen Abschluss-Bildschirm und stoppt die Render-Schleife, damit der Akku geschont wird.
 - Fehler aus der Engine führen verzögert zum Startbildschirm, statt mitten in ihrem eigenen Callback.
 
+## Version 9: Risodruck
+Alle Oberflächen außer der Truhe selbst haben eine eigene Gestaltung bekommen. Vorbild ist der Risodruck: Papier, zwei Druckfarben mit leichtem Versatz, Korn, eine handschriftliche Notiz je Bildschirm. Die Regeln stehen in DESIGN.md.
+- **Spiel:** Bögen statt halbtransparenter Karten, Gewinnschein mit Perforation, Fotostreifen statt Rahmen, ruhigere Texte („Die Truhe ist offen!“ statt „Geschafft!“).
+- **Marken:** Neben der Hauptfarbe gibt es eine Zweitfarbe (`brand.color2`) und das Druckbild (`brand.hand`, 0 bis 2). Das Spiel berechnet daraus alle Farben und prüft jede Textpaarung auf Kontrast. Ist eine Farbe zu schwach, weicht es auf Schwarz aus. Der Lichtkegel (`bg2`) entfällt.
+- **Marken-Seite:** Kachelraster mit gemischten Breiten, eine farbige Kachel je Reihe, keine hervorgehobene Preisstufe.
+- **Baukasten:** Hausfarben, Felder für Zweitfarbe und Druckbild, Kontrastprüfung mit Stempeln.
+- **Schriften:** Archivo (schmal für Überschriften), Gochi Hand für Notizen, Courier Prime für Codes. Alle lokal und frei lizenziert.
+
 ## Kritische Selbstprüfung
 1. **Arm-Ermüdung:** Das Handy hochzuhalten wird nach ~3 Minuten anstrengend. → Sitzung bewusst kurz gehalten, kein Timer-Druck.
 2. **Platzbedarf:** Herumgehen braucht ~1,5 m² frei. Im Sitzen geht es nicht. → In allen Nicht-XR-Modi dreht man die Truhe per Finger, die Mechanik bleibt gleich. *Offen:* In WebXR gibt es noch keinen Dreh-Fallback.

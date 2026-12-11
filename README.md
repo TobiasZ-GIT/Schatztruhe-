@@ -24,7 +24,9 @@ In der Truhe wartet ein Gutschein. Danach folgen die Teilnahme an einer Verlosun
 | Android mit funktionierendem ARCore | „ARCore (Android)“: WebXR |
 | überall | „Ohne Kamera spielen“ (3D) oder „Foto als Boden“ |
 
-Einrichtung, Datenformat, Ereignisse, Rechts-Checkliste und Vertrieb stehen in [MARKETING.md](MARKETING.md), Spielkonzept und Technik in [GAME_DESIGN.md](GAME_DESIGN.md).
+Einrichtung, Datenformat, Ereignisse, Rechts-Checkliste und Vertrieb stehen in [MARKETING.md](MARKETING.md), Spielkonzept und Technik in [GAME_DESIGN.md](GAME_DESIGN.md), die Gestaltung (Risodruck, Farben, Schrift, Text und Ton) in [DESIGN.md](DESIGN.md).
+
+Die Schatztruhe ist die erste Vorlage für ein geplantes Produkt mit dem Arbeitstitel *Immersive Ad Experience*: ein Baukasten für mehrere AR-Werbespiele.
 
 **Vor dem ersten bezahlten Einsatz:** Die Lizenz der AR-Engine schränkt kommerzielle Nutzung ein (siehe MARKETING.md, Abschnitt „Lizenz“).
 
@@ -40,4 +42,6 @@ Einrichtung, Datenformat, Ereignisse, Rechts-Checkliste und Vertrieb stehen in [
 
 **qrcode-generator** (`external/qrcode/`): MIT-Lizenz, © 2009 Kazuhiko Arase.
 
-**Schriften** (`assets/fonts/`): Inter, Fraunces, Montserrat, Nunito, Pirata One. SIL Open Font License 1.1, Lizenztexte liegen bei. Alle Schriften werden lokal geladen, nicht von Google Fonts. Konzept und kritische Bewertung: [GAME_DESIGN.md](GAME_DESIGN.md).
+**Schriften** (`assets/fonts/`): Archivo, Gochi Hand und Courier Prime für die Oberfläche, dazu Inter, Fraunces, Montserrat, Nunito und Pirata One als wählbare Markenschriften. SIL Open Font License 1.1, Lizenztexte liegen bei. Alle Schriften werden lokal geladen, nicht von Google Fonts.
+
+Konzept und kritische Bewertung: [GAME_DESIGN.md](GAME_DESIGN.md).

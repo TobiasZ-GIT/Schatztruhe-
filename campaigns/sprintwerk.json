@@ -1,10 +1,54 @@
 {
   "id": "sprintwerk",
   "demo": true,
-  "brand": { "name": "Sprintwerk", "placeholder": false, "logo": "", "url": "", "color": "#ff5a36", "bg": "#0d0e11", "bg2": "#2a2d36", "ink": "#ffffff", "font": "Inter", "display": "Montserrat" },
-  "chest": { "wood": "nacht", "metal": "marke", "emblem": true },
-  "copy": { "title": "Bereit für den Start?", "intro": "Drei Zeichen, ein Schloss, eine Truhe. Wer sie öffnet, läuft mit einem Rabatt nach Hause.", "winTitle": "Ziel erreicht!", "winText": "Starke Zeit. Dein Gewinn:", "outroTitle": "Danke fürs Mitlaufen!", "outroText": "Wir sehen uns an der Startlinie.", "ctaText": "Zum Shop" },
-  "reward": { "enabled": true, "title": "20 % auf Laufschuhe", "text": "einmal einlösbar im Onlineshop", "code": "SPRINT20", "ctaText": "Jetzt einlösen", "ctaUrl": "" },
-  "draw": { "enabled": true, "prize": "einen Startplatz beim Stadtlauf samt Ausrüstung", "text": "Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.", "end": "2027-04-30", "minAge": 16, "newsletter": true, "newsletterText": "Ja, {brand} darf mir per E-Mail Trainingstipps und Angebote schicken. Abmeldung jederzeit möglich.", "endpoint": "" },
-  "share": { "text": "Truhe geknackt bei {brand}!", "hashtag": "#SprintwerkTruhe", "url": "" }
+  "brand": {
+    "name": "Sprintwerk",
+    "placeholder": false,
+    "logo": "",
+    "url": "",
+    "color": "#ff5a36",
+    "bg": "#16171b",
+    "ink": "#f4f4f0",
+    "font": "Archivo",
+    "display": "Montserrat",
+    "color2": "#5ec8e5",
+    "hand": 2
+  },
+  "chest": {
+    "wood": "nacht",
+    "metal": "marke",
+    "emblem": true
+  },
+  "copy": {
+    "title": "Bereit für den Start?",
+    "intro": "Drei Zeichen, ein Schloss, eine Truhe. Wer sie öffnet, läuft mit einem Rabatt nach Hause.",
+    "winTitle": "Ziel erreicht!",
+    "winText": "Starke Zeit. Dein Gewinn:",
+    "outroTitle": "Danke fürs Mitlaufen.",
+    "outroText": "Wir sehen uns an der Startlinie.",
+    "ctaText": "Zum Shop"
+  },
+  "reward": {
+    "enabled": true,
+    "title": "20 % auf Laufschuhe",
+    "text": "einmal einlösbar im Onlineshop",
+    "code": "SPRINT20",
+    "ctaText": "Code einlösen",
+    "ctaUrl": ""
+  },
+  "draw": {
+    "enabled": true,
+    "prize": "einen Startplatz beim Stadtlauf samt Ausrüstung",
+    "text": "Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.",
+    "end": "2027-04-30",
+    "minAge": 16,
+    "newsletter": true,
+    "newsletterText": "Ja, {brand} darf mir per E-Mail Trainingstipps und Angebote schicken. Abmeldung jederzeit möglich.",
+    "endpoint": ""
+  },
+  "share": {
+    "text": "Truhe geöffnet bei {brand}.",
+    "hashtag": "#SprintwerkTruhe",
+    "url": ""
+  }
 }

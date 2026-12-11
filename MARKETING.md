@@ -41,7 +41,7 @@ Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen B
 
 1. **Einstellen:** `studio.html` öffnen und eine Vorlage wählen.
    - Marke, Truhe, Texte, Gutschein, Verlosung, Rechtliches und Teilen ausfüllen.
-   - Der Baukasten prüft Farbkontraste und warnt, wenn Pflichtangaben fehlen.
+   - Der Baukasten prüft die Farben mit denselben Regeln wie das Spiel und stempelt jede Prüfung: „passt“, „ersetzt“ (das Spiel weicht auf Schwarz aus), „nur Fläche“ (Zweitfarbe zu hell für Text) oder „zu wenig“. Fehlen Pflichtangaben, steht dort „fehlt“.
 2. **Abstimmen:** „Weitergeben“ erzeugt einen Link mit allen Einstellungen und einen QR-Code.
    - Damit kann das Team der Marke die Kampagne sofort auf dem eigenen Handy in AR testen.
    - Ein hochgeladenes Logo passt nicht in den Link. Dafür eine Logo-Adresse eintragen oder die JSON-Datei nutzen.
@@ -55,7 +55,7 @@ Die Schatztruhe ist ein AR-Gewinnspiel im Browser, das Marken in ihrem eigenen B
 
 | Bereich | Schlüssel | Bedeutung |
 |---|---|---|
-| `brand` | `name`, `logo`, `url`, `color`, `bg`, `bg2`, `ink`, `font`, `display`, `placeholder` | Markenname, Logo (https-Adresse oder Datei), Website, Farben, Schriften. `placeholder: true` zeigt „Ihr Logo“. |
+| `brand` | `name`, `logo`, `url`, `color`, `color2`, `bg`, `ink`, `font`, `display`, `hand`, `placeholder` | Markenname, Logo (https-Adresse oder Datei), Website. `color` ist die Hauptfarbe (Knöpfe, Flächen), `color2` die Zweitfarbe (Versatz, Links, Markierungen), `bg` das Papier, `ink` die Schrift. Dunkles Papier schaltet auf Nachtdruck. `font`/`display`: Archivo, Inter, Fraunces, Montserrat, Nunito, Pirata One (nur Überschriften). `hand`: Druckbild 0 ruhig, 1 Druck, 2 Zine. `placeholder: true` zeigt „Ihr Logo“. |
 | `chest` | `wood` (eiche, nacht, hell, weiss), `metal` (gold, silber, kupfer, schwarz, marke), `emblem` | Holz und Beschläge der Truhe, Logo-Plakette auf dem Deckel |
 | `copy` | `title`, `intro`, `winTitle`, `winText`, `outroTitle`, `outroText`, `ctaText` | Alle Texte. Platzhalter: `{brand}`, `{prize}`, `{end}` |
 | `reward` | `enabled`, `title`, `text`, `code`, `ctaText`, `ctaUrl` | Sofort-Gutschein in der Truhe |
