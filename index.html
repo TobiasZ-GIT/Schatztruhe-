@@ -42,6 +42,8 @@ body{background:#260c07;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-se
 #meter{height:10px;border-radius:5px;background:#0006;margin-top:12px;overflow:hidden;display:none}
 #meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a1c,#ffe9a8)}
 #again{margin-top:12px;width:100%}
+#manualB{margin-top:12px;width:100%}
+#manualRow{margin-top:12px}
 #start{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,transparent 30%,#1f0a05d9 72%,#1f0a05 100%)}
 #start[hidden]{display:none}
 .panel{width:100%;max-width:520px}
@@ -80,6 +82,8 @@ button:active,.file:active{transform:translateY(2px)}
     <p id="cardP"></p>
     <div id="hint"></div>
     <div id="meter"><i></i></div>
+    <button class="primary" id="manualB" type="button" hidden>Boden selbst einstellen</button>
+    <div class="row" id="manualRow" hidden><button class="ghost" id="lowerB" type="button">Tiefer</button><button class="ghost" id="higherB" type="button">Höher</button></div>
     <button class="primary" id="again" type="button" hidden>Neue Truhe</button>
   </div>
 </div>
@@ -97,7 +101,7 @@ button:active,.file:active{transform:translateY(2px)}
       </div>
     </div>
     <p id="note"></p>
-    <p class="ver">Version 5 · Boden-Ebenen + Licht</p>
+    <p class="ver">Version 6 · Boden notfalls selbst einstellen</p>
   </div>
 </div>
 
@@ -262,7 +266,7 @@ function setCard(){
   if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
-  const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';
+  const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';manualUI();
 }
 function hint(t){const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'}
 function progress(){G.prog=now();G.hint=0;hint('')}
@@ -277,7 +281,7 @@ function newGame(){
   G.ang=G.dials.map(d=>d*PI/2);dials.forEach((g,i)=>g.rotation.x=G.ang[i]);
   Object.assign(G,{found:[],unlocked:false,lift:0,opened:false,openT:0,holding:false,t0:now(),lastWig:now()});
   lidPivot.rotation.x=0;dialMat.emissive.setHex(0);glowL.intensity=0;glowS.material.opacity=0;hideBurst();
-  G.phase=G.mode==='xr'&&!G.placed?'place':'seek';G.moving=G.phase==='place';
+  G.phase=G.mode==='xr'&&!G.placed?'place':'seek';G.moving=G.phase==='place';G.placeStart=now();
   renderSlots(false);setCard();progress();
 }
 function found(r){
@@ -331,7 +335,7 @@ function slideTo(e){const h=floorPoint(e);if(!h)return;const x=h.x+grab.x,z=h.z+
   else{const d=Math.hypot(x,z),k=d>.35?.35/d:1;chest.position.set(x*k,0,z*k)}}
 function toggleMove(){
   if(!G.mode||G.phase==='place')return;
-  if(!G.moving){G.moving=true;G.holding=false;G.prevPos.copy(chest.position);setCard();return}
+  if(!G.moving){G.moving=true;G.holding=false;G.placeStart=now();G.prevPos.copy(chest.position);setCard();return}
   if(G.mode==='xr'){if(hasCand){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false;setMeter(0)}
   G.moving=false;sfx.thump();G.appear=0;setCard();progress()}
 
@@ -378,7 +382,9 @@ function xrFrame(frame,dt){
   // 2. tracking lost: hide the chest instead of letting it slide
   if(lost){lostT+=dt;if(lostT>.25){chest.visible=false;reticle.visible=false;setMeter(0);setStatus('Tracking unterbrochen. Halte das Handy kurz ruhig und richte es auf den Boden.')}return}
   if(lostT>.25)setStatus('');lostT=0;
-  if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else holdInPlace(frame,ref,dt,fy)}
+  if(G.moving&&G.manual&&fy!=null&&Floor.stable){G.manual=false;hasCand=false} // ARCore found the floor after all: back to automatic
+  if(G.moving&&G.manual)placingManual(frame,ref,dt,vp,cp);
+  else if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else holdInPlace(frame,ref,dt,fy)}
 
 
 // ARCore plane detection (if the phone offers it): the floor is the lowest LARGE horizontal plane.
@@ -392,7 +398,8 @@ function scanPlanes(frame,ref){
   return best}
 function placing(dt,t,cp,center,cPose,tilt,fy,sure){
   let msg,ok=false;
-  if(!cPose){msg=tilt?'Das ist eine Wand oder Schräge. Zeig auf den Fußboden.':'Beweg das Handy langsam seitlich hin und her und zeig dabei auf den Fußboden.';reticle.visible=false}
+  G.offerManual=fy==null&&now()-G.placeStart>6;
+  if(!cPose){msg=tilt?'Das ist eine Wand oder Schräge. Zeig auf den Fußboden.':G.offerManual?'ARCore findet hier keinen Boden. Tippe auf „Boden selbst einstellen“.':'Geh einen Schritt seitlich hin und her und zeig dabei auf den Fußboden.';reticle.visible=false}
   else{
     const q=cPose.transform.position,d=Math.hypot(q.x-cp.x,q.z-cp.z);
     if(fy==null)msg=camRef-q.y<.85?'Das ist zu hoch für den Boden (Tisch, Sofa?). Zeig auf den Fußboden.':'Boden wird vermessen … langsam weiter schwenken.';
@@ -417,17 +424,45 @@ function placing(dt,t,cp,center,cPose,tilt,fy,sure){
       if(t-forceT<2.5){const q=cPose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(cp);drop(center,cPose,true);return}
       forceT=t}
     if(t-forceT<2.5)msg='Kein sicherer Boden. Nochmal tippen, um die Truhe trotzdem hier abzustellen.'}
-  G.drop=false;setStatus(msg)}
+  G.drop=false;setStatus(msg);manualUI()}
 
 function drop(hit,pose,forced){
-  G.drop=false;dwell=0;hasCand=false;forceT=-9;G.forced=forced;setMeter(0);
+  G.forced=forced;
   if(anchor){try{anchor.delete()}catch(e){}anchor=null}
   const tok=++G.anchorTok,q=pose.transform.position;
   anchorOff.set(chest.position.x-q.x,chest.position.y-q.y,chest.position.z-q.z);
   if(hit&&hit.createAnchor)hit.createAnchor().then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{});
+  finishDrop()}
+function finishDrop(){
+  G.drop=false;dwell=0;hasCand=false;forceT=-9;setMeter(0);
   G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
   if(G.phase==='place'){G.phase='seek';G.t0=now()}
   setCard();progress()}
+
+// Manual floor: for phones whose ARCore finds no surfaces. Movement tracking still works,
+// so once the player sets the floor height by eye, the chest stays where it was put.
+const dirV=new V(),qT=new THREE.Quaternion();
+function manualUI(){
+  const on=G.mode==='xr'&&G.moving,b=$('manualB'),r=$('manualRow'),wb=on&&!G.manual&&!!G.offerManual,wr=on&&!!G.manual;
+  if(b.hidden===wb)b.hidden=!wb;if(r.hidden===wr)r.hidden=!wr}
+function placingManual(frame,ref,dt,vp,cp){
+  const o=vp.transform.orientation;dirV.set(0,0,-1).applyQuaternion(qT.set(o.x,o.y,o.z,o.w));
+  let msg='Stell mit „Tiefer“ und „Höher“ den Umriss genau auf den Boden. Prüfen: einen Schritt zur Seite gehen, der Umriss darf nicht über den Boden rutschen. Dann tippen.',ok=false;
+  if(dirV.y>-.12)msg='Zeig mit dem Handy schräg nach unten auf den Boden.';
+  else{const k=(G.manualY-cp.y)/dirV.y,x=cp.x+dirV.x*k,z=cp.z+dirV.z*k,d=Math.hypot(x-cp.x,z-cp.z);
+    if(d<.5)msg='Zeig etwas weiter vor dich auf den Boden.';else if(d>4)msg='Zeig näher vor dich auf den Boden.';
+    else{ok=true;cand.set(x,G.manualY,z);if(!hasCand){candS.copy(cand);hasCand=true}candS.lerp(cand,1-Math.exp(-dt*12))}}
+  chest.visible=false;
+  if(ok){ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);reticle.visible=true;reticle.matrix.makeTranslation(candS.x,candS.y,candS.z);reticle.material.color.setHex(0xf2b632)}
+  else{ghost.visible=false;reticle.visible=false;hasCand=false}
+  if(G.drop){G.drop=false;if(ok){chest.position.copy(candS);faceViewer(cp);dropFree(frame,ref);return}}
+  setStatus(msg);manualUI()}
+function dropFree(frame,ref){
+  G.forced=true;anchorOff.set(0,0,0);
+  if(anchor){try{anchor.delete()}catch(e){}anchor=null}
+  const tok=++G.anchorTok;
+  try{if(frame.createAnchor&&window.XRRigidTransform)frame.createAnchor(new XRRigidTransform({x:chest.position.x,y:chest.position.y,z:chest.position.z}),ref).then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{})}catch(e){}
+  finishDrop()}
 
 // After placement: follow the anchor (it moves with ARCore's refined floor), smoothed.
 // Small jitter is ignored, big jumps (relocalisation) are taken at once.
@@ -456,7 +491,7 @@ function diag(){
   const L=[`Modus      ${G.mode||'-'}   Phase ${G.phase}${G.moving?' (platzieren)':''}`,`FPS        ${fps.toFixed(0)}`];
   if(G.mode==='xr'){
     L.push(`Tracking   ${lostT>0?'VERLOREN':'ok'}`,`Strahlen   ${lastHits}/${hitSrcs.length} treffen waagerecht`,
-      `Boden      ${Floor.y==null?'noch unbekannt':(camRef-Floor.y).toFixed(2)+' m unter Handy'}${Floor.stable?' stabil':''}`,
+      `Boden      ${G.manual?'manuell '+(camRef-G.manualY).toFixed(2)+' m unter Handy':Floor.y==null?'noch unbekannt':(camRef-Floor.y).toFixed(2)+' m unter Handy'}${Floor.stable?' stabil':''}`,
       `Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`,`Features   ${G.feat||'-'}`,
       `Ebenen     ${G.planesOn?nPlanes+' waagerecht, Boden-Ebene '+(bigPlane?bigPlane.a.toFixed(1)+' m²':'noch keine (≥1 m²)'):'nicht unterstützt'}`,
       `Licht      ${lux==null?'unbekannt':lux.toFixed(2)}`,
@@ -474,7 +509,7 @@ function toStart(){
   ghost.visible=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   $('cam').style.display='none';const st=$('stage');st.className='';st.style.backgroundImage='';
   if(anchor){try{anchor.delete()}catch(e){}anchor=null}Floor.reset();hasCand=false;dwell=0;
-  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false});
+  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false,manual:false,offerManual:false});manualUI();
   chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
   lidPivot.rotation.x=0;glowL.intensity=0;glowS.material.opacity=0;hideBurst();
   $('hud').classList.remove('play');$('start').hidden=false;resize()}
@@ -488,7 +523,7 @@ async function startXR(){
     lightProbe=null;lux=null;if(G.feat.includes('light-estimation')&&s.requestLightProbe)s.requestLightProbe().then(l=>{lightProbe=l}).catch(()=>{});
     // lighter shadows in AR: phones must hold 60 fps or the chest seems to lag behind the camera image
     renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
-    G.mode='xr';G.placed=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
+    G.mode='xr';G.placed=false;G.manual=false;G.offerManual=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
     s.addEventListener('end',()=>{hitSrcs.forEach(h=>{try{h.cancel()}catch(e){}});hitSrcs=[];renderer.xr.enabled=false;toStart()});
     // five rays (centre + a cross) sample the floor five times faster than one
     const vs=await s.requestReferenceSpace('viewer');
@@ -524,6 +559,9 @@ $('bCam').onclick=startCam;
 $('bXR').onclick=startXR;
 $('fPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)start3D(URL.createObjectURL(f));e.target.value=''};
 $('again').onclick=()=>{ac();newGame()};
+$('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.floorMsg='';manualUI()};
+$('lowerB').onclick=()=>{G.manualY-=.05};
+$('higherB').onclick=()=>{G.manualY+=.05};
 $('quit').onclick=()=>{const s=renderer.xr.getSession&&renderer.xr.getSession();if(s)s.end();else toStart()};
 $('moveB').onclick=()=>{ac();toggleMove()};
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Ton aus':'Ton an'};
@@ -536,7 +574,7 @@ function resize(){
   if(renderer.xr.isPresenting)return;
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();dealRunes();
-if(location.hash==='#debug')window.__dbg={G,turnDial,chest,Floor,xrFrame,setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
+if(location.hash==='#debug')window.__dbg={G,turnDial,chest,Floor,xrFrame,manual:()=>$('manualB').click(),lower:()=>$('lowerB').click(),setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
 
 let camTy=.0;
 function frame3D(dt){

@@ -79,6 +79,14 @@ Auf echten Geräten ist das noch ungetestet.
 - **Neu:** Bietet das Handy die ARCore-Ebenenerkennung (`plane-detection`) an, gilt als Boden die tiefste *große* waagerechte Fläche (≥ 1 m²). Couchtische und Sofas bleiben darunter. Solange keine große Fläche erkannt ist, wird nicht automatisch abgestellt (Tippen geht weiterhin).
 - **Diagnose zeigt zusätzlich:** Anzahl der Ebenen, Größe der Boden-Ebene und die Lichtschätzung (`light-estimation`).
 
+**Version 6 (nach zweitem Screenshot und Gegenprobe):**
+- **Befund:** Bei gutem Licht meldete ARCore **0 Flächen**. Auch die offizielle Testseite der WebXR-Arbeitsgruppe zeigte auf demselben Handy keinen Ring. Die Flächenerkennung von ARCore fällt auf diesem Gerät also aus. Die Bewegungserkennung („Tracking ok“) funktioniert dagegen.
+- **Neu:** Findet ARCore nach 6 s keinen Boden, erscheint „Boden selbst einstellen“.
+  - Der Spieler stellt einen goldenen Umriss mit „Tiefer“ und „Höher“ (je 5 cm) auf den Boden. Prüfen lässt sich das mit einem Schritt zur Seite: Der Umriss darf nicht über den Boden rutschen.
+  - Antippen stellt die Truhe ab, mit einem freien WebXR-Anker.
+  - Findet ARCore den Boden später doch noch, wechselt das Spiel automatisch zurück.
+- Damit funktioniert das Spiel auf jedem Android-Handy mit WebXR, solange wenigstens die Bewegungserkennung arbeitet.
+
 **Verschieben:** Funktioniert jederzeit über den Button, ohne dass der Spielstand verloren geht. In AR wird das gleiche System wie beim ersten Abstellen genutzt.
 
 **Kamera-Modus (iPhone):** Ohne AR-Tracking gibt es keine Bodenerkennung. Der Boden wird geschätzt (Handy ca. 1,30 m hoch) und die Truhe lässt sich per Finger verschieben. Beim Herumgehen bleibt sie aber nicht verankert. Das ist eine technische Grenze von Safari.
