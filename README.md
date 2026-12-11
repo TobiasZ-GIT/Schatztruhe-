@@ -15,6 +15,7 @@ In der Truhe wartet ein Gutschein. Danach folgen die Teilnahme an einer Verlosun
 | `index.html` | Das Spiel. `?c=ID` lädt `campaigns/ID.json`. |
 | `studio.html` | Kampagnen-Baukasten mit Live-Vorschau, Link, QR-Code und JSON |
 | `marken.html` | Pitch-Seite für Marken und Agenturen |
+| `vertrieb/` | Verkaufsunterlagen zum Drucken: One-Pager, Verkaufsleitfaden, Angebotsvorlage |
 
 **Spielmodi:**
 

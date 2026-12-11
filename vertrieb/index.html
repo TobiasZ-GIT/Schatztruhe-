@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verkaufsunterlagen · Schatztruhe AR</title>
+<meta name="claude:search" content="Übersicht der Verkaufsunterlagen für das AR-Gewinnspiel Schatztruhe: ein One-Pager zum Mitgeben, ein interner Verkaufsleitfaden und eine ausfüllbare Angebotsvorlage, alle druckbar auf A4. Gestaltet wie ein Risodruck mit Kacheln in Pink, Blau und Gelb. Ähnlich einem Sales Kit.">
+<link rel="stylesheet" href="vertrieb.css">
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,14px) 64px;display:grid;gap:14px}
+.wrap h1{font-size:clamp(40px,6vw,64px);max-width:14ch}
+.kacheln{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.k{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;padding:26px;min-height:220px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.k::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:.13;mix-blend-mode:multiply;pointer-events:none;z-index:-1}
+.k h2{font-size:30px}
+.k p{font-size:15px;color:var(--soft);max-width:44ch}
+.k .los{margin-top:auto;font-weight:700;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:5px}
+.k.pink{background:var(--pink)}.k.pink p{color:var(--ink)}
+.k.pink h2{text-shadow:2px 1px 0 var(--blue)}
+.k:hover .los{text-decoration-thickness:3px}
+.intro{background:var(--paper);padding:26px;display:grid;gap:12px}
+@media(min-width:720px){.k1{grid-column:span 4}.k2{grid-column:span 2}.k3{grid-column:span 6}}
+@media(max-width:719px){.k{grid-column:span 6}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="index.html"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Verkaufsunterlagen</a>
+  <nav aria-label="Unterlagen"><a href="onepager.html">One-Pager</a><a href="leitfaden.html">Verkaufsleitfaden</a><a href="angebot.html">Angebot</a></nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <p class="eyebrow">Schatztruhe AR · Vertrieb</p>
+    <h1>Unterlagen für den Termin und danach.</h1>
+    <p class="lead">Drei Papiere im Druckbild der Marke. Kontaktdaten und Angebotsfelder lassen sich direkt auf der Seite ausfüllen und bleiben in diesem Browser gespeichert. Gedruckt wird auf A4, als Papier oder PDF.</p>
+  </div>
+  <div class="kacheln">
+    <a class="k k1" href="onepager.html"><span class="stempel">Zum Mitgeben</span><h2>One-Pager</h2><p>Idee, Ablauf, Nutzen, Datenschutz, Pakete und der QR-Code zur Live-Demo auf einer Seite. Kontakt unten eintragen, dann drucken oder als PDF an die Mail hängen.</p><span class="los">Öffnen</span></a>
+    <a class="k k2 pink" href="leitfaden.html"><span class="stempel" style="color:var(--ink)">Intern</span><h2>Verkaufs&shy;leitfaden</h2><p>Vorbereitung in fünf Minuten, Gesprächsablauf, Einwände und was man nicht verspricht.</p><span class="los">Öffnen</span></a>
+    <a class="k k3" href="angebot.html"><span class="stempel">Ausfüllbar</span><h2>Angebotsvorlage</h2><p>Paket wählen, eigene Preise und Zusatzpositionen eintragen. Summe und Umsatzsteuer rechnen sich selbst, gedruckt wird nur das gewählte Paket.</p><span class="los">Öffnen</span></a>
+  </div>
+  <p class="klein" style="color:#8d877e">Das Pitch-Deck liegt als eigene Präsentation vor. Marken-Seite: <a href="../marken.html">marken.html</a>, Baukasten: <a href="../studio.html">studio.html</a>.</p>
+</main>
+</body>
+</html>

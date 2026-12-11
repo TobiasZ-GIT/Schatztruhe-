@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angebot · Schatztruhe AR</title>
+<meta name="claude:search" content="Eine ausfüllbare Angebotsvorlage für das AR-Gewinnspiel Schatztruhe auf zwei A4-Seiten: Empfänger, Angebotsnummer und Datum, Auswahl aus drei Paketen mit eigenen Preisen, Zusatzpositionen, automatische Summe mit Umsatzsteuer, Leistungsumfang, Mitwirkung der Marke und Unterschrift. Gestaltet wie ein Risodruck, druckbar als PDF. Ähnlich einer Angebots- oder Rechnungsvorlage.">
+<link rel="stylesheet" href="vertrieb.css">
+<style>
+.in{font:inherit;color:inherit;border:0;border-bottom:1px dashed var(--soft);background:transparent;padding:2px 3px;min-height:28px;width:100%;border-radius:0}
+.in:hover{background:#0000000a}
+.zahl{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8mm;font-size:13px;line-height:1.45}
+.adr .feld{min-height:1.45em}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;font-size:12px;color:var(--soft)}
+.meta label{display:grid;gap:1mm}
+.meta .in{color:var(--ink);font-size:14px}
+.pakete{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+.paket{cursor:pointer;position:relative}
+.paket input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.paket .wahl{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.paket.an{background:var(--pink);box-shadow:4px 4px 0 0 var(--blue)}
+.paket.an .wahl{color:var(--ink)}
+.paket.an .soft{color:var(--ink)}
+.paket:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.paket .preis{display:flex;align-items:baseline;gap:4px;margin-top:auto;font:700 14px var(--mono)}
+.pos{width:100%;border-collapse:collapse;font-size:13px}
+.pos th{font-size:11.5px;color:var(--soft);font-weight:600;text-align:left;padding:0 2mm 1.5mm;border-bottom:1.5px solid var(--ink)}
+.pos th.r,.pos td.r{text-align:right}
+.pos td{padding:1.4mm 2mm;border-bottom:1px dashed var(--soft);vertical-align:middle}
+.pos td.nr{font-family:var(--mono);color:var(--soft);width:8mm}
+.pos .weg{min-height:28px;width:28px;padding:0;justify-content:center;font-size:16px}
+.summe{display:grid;grid-template-columns:minmax(0,1fr) 42mm;gap:1.2mm 4mm;justify-content:end;font-size:13px;margin-left:auto;width:min(100%,105mm)}
+.summe span:nth-child(even){font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.summe .ges{font-weight:800;font-size:15px;border-top:1.5px solid var(--ink);padding-top:1.5mm}
+.summe select{font:inherit;border:0;border-bottom:1px dashed var(--soft);background:transparent}
+.unterschrift{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12mm;margin-top:6mm;font-size:12px;color:var(--soft)}
+.unterschrift div{border-top:1.5px solid var(--ink);padding-top:1.5mm}
+@media screen and (max-width:820px){.adr,.meta,.pakete,.unterschrift{grid-template-columns:minmax(0,1fr)}.pos th:nth-child(3),.pos td:nth-child(3){display:none}}
+@media print{.in::-webkit-calendar-picker-indicator{display:none}input[type=date]:invalid{color:transparent}.in{border-bottom-color:transparent}.in::placeholder{color:transparent}.paket:not(.an){display:none}.pakete{grid-template-columns:minmax(0,1fr)}.summe select{appearance:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="index.html"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Verkaufsunterlagen</a>
+  <nav aria-label="Unterlagen"><a href="onepager.html">One-Pager</a><a href="leitfaden.html">Verkaufsleitfaden</a><a href="angebot.html" aria-current="page">Angebot</a></nav>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="drucken" type="button">Drucken oder als PDF</button></div>
+  <p class="tip" id="druckTipp" hidden>Erscheint kein Druckdialog, blockiert diese Ansicht das Drucken. Dann die Seite auf GitHub Pages öffnen (Ordner vertrieb) und dort drucken: A4, Ränder „Keine“, Hintergrundgrafiken an.</p>
+</header>
+<main class="desk">
+<article class="sheet" aria-label="Angebot, Seite 1">
+  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Schatztruhe AR</span><span>Angebot · Seite 1 von 2</span></div>
+  <div class="adr">
+    <div>
+      <p class="klein soft">An</p>
+      <p class="feld" contenteditable="plaintext-only" data-store="a-kunde" data-leer="Firma" aria-label="Firma des Kunden"></p>
+      <p class="feld" contenteditable="plaintext-only" data-store="a-person" data-leer="Ansprechperson" aria-label="Ansprechperson"></p>
+      <p class="feld" contenteditable="plaintext-only" data-store="a-strasse" data-leer="Straße und Hausnummer" aria-label="Straße"></p>
+      <p class="feld" contenteditable="plaintext-only" data-store="a-ort" data-leer="PLZ und Ort" aria-label="PLZ und Ort"></p>
+    </div>
+    <div>
+      <p class="klein soft">Von</p>
+      <p class="feld" contenteditable="plaintext-only" data-store="name" data-leer="Ihr Name" aria-label="Ihr Name"></p>
+      <p class="feld" contenteditable="plaintext-only" data-store="firma" data-leer="Funktion, Firma" aria-label="Funktion und Firma"></p>
+      <p class="feld mono" contenteditable="plaintext-only" data-store="mail" data-leer="E-Mail" aria-label="E-Mail"></p>
+      <p class="feld mono" contenteditable="plaintext-only" data-store="tel" data-leer="Telefon" aria-label="Telefon"></p>
+    </div>
+  </div>
+  <div class="meta">
+    <label>Angebotsnummer<input class="in mono" data-keep="a-nr" placeholder="2026-001"></label>
+    <label>Datum<input class="in" type="date" required id="datum" data-keep="a-datum"></label>
+    <label>Gültig bis<input class="in" type="date" required id="gueltig" data-keep="a-gueltig"></label>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:2.5mm">
+    <p class="eyebrow">Angebot</p>
+    <h1 style="font-size:40px">AR-Gewinnspiel <span class="feld" style="display:inline-block;min-width:40mm;text-shadow:none" contenteditable="plaintext-only" data-store="a-titel" data-leer="Name der Aktion" aria-label="Name der Aktion"></span></h1>
+    <p class="feld soft" style="font-size:13.5px;line-height:1.45" contenteditable="plaintext-only" data-multi="1" data-store="a-text" data-leer="Einleitung" aria-label="Einleitung">Vielen Dank für das Gespräch. Wie besprochen bieten wir Ihnen die Schatztruhe als AR-Gewinnspiel in Ihrem Branding an: im Browser, ohne App, mit Gutschein und Verlosung.</p>
+  </div>
+
+  <fieldset class="pakete" style="border:0;padding:0;margin:0">
+    <legend class="klein soft" style="padding:0;margin-bottom:2mm">Paket wählen</legend>
+    <label class="t papier paket"><input type="radio" name="paket" value="Start" data-keep="p-start"><span class="wahl">Paket</span><h3>Start</h3><p class="soft">Branding im Baukasten, Sofort-Gutschein und Verlosung, Foto zum Teilen, Hosting als Link und QR-Code.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-start" placeholder="0,00" aria-label="Preis Start in Euro"> €</span></label>
+    <label class="t papier paket"><input type="radio" name="paket" value="Kampagne" data-keep="p-kampagne"><span class="wahl">Paket</span><h3>Kampagne</h3><p class="soft">Alles aus Start, dazu CRM- oder Formular-Anbindung, Tag Manager und Funnel-Report, eigene Domain, Gerätetest.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-kampagne" placeholder="0,00" aria-label="Preis Kampagne in Euro"> €</span></label>
+    <label class="t papier paket"><input type="radio" name="paket" value="Individuell" data-keep="p-individuell"><span class="wahl">Paket</span><h3>Individuell</h3><p class="soft">Eigenes 3D-Objekt und Rätsel, Sofortgewinn mit Kontingent, Code von der Verpackung, Mehrsprachigkeit.</p><span class="preis"><input class="in zahl" inputmode="decimal" data-keep="preis-individuell" placeholder="0,00" aria-label="Preis Individuell in Euro"> €</span></label>
+  </fieldset>
+
+  <section aria-label="Positionen" style="display:flex;flex-direction:column;gap:2mm">
+    <table class="pos">
+      <thead><tr><th>Pos.</th><th>Leistung</th><th class="r">Menge</th><th class="r">Einzelpreis</th><th class="r">Gesamt</th><th class="noprint"><span class="klein" style="position:absolute;left:-9999px">Entfernen</span></th></tr></thead>
+      <tbody id="zeilen"></tbody>
+    </table>
+    <button class="btn papier noprint" id="neu" type="button" style="align-self:flex-start;min-height:36px">Position hinzufügen</button>
+    <div class="summe" aria-live="polite">
+      <span>Summe netto</span><span id="netto">0,00 €</span>
+      <span>Umsatzsteuer <select id="ust" data-keep="a-ust" aria-label="Steuersatz"><option value="19">19 %</option><option value="7">7 %</option><option value="0">0 %</option></select></span><span id="steuer">0,00 €</span>
+      <span class="ges">Gesamt</span><span class="ges" id="brutto">0,00 €</span>
+    </div>
+  </section>
+  <div class="fuss"><span>Alle Preise in Euro.</span><span>Schatztruhe AR · Angebot</span></div>
+</article>
+
+<article class="sheet" aria-label="Angebot, Seite 2">
+  <div class="kopf"><span class="mark"><svg width="26" height="22" viewBox="0 0 34 28" aria-hidden="true"><rect width="22" height="22" fill="#3255a4"/><rect class="ov" x="11" y="6" width="22" height="22" fill="#ff48b0"/></svg> Schatztruhe AR</span><span>Angebot · Seite 2 von 2</span></div>
+  <p class="eyebrow">Leistungsumfang</p>
+  <h2>So entsteht Ihre Kampagne</h2>
+  <ol class="grid" style="list-style:none;padding:0;gap:2.5mm">
+    <li class="t w2"><span class="num">01</span><h3>Briefing</h3><p class="soft">Ziel, Gewinne, Zeitraum, Zielgruppe.</p></li>
+    <li class="t w2"><span class="num">02</span><h3>Branding</h3><p class="soft">Im Baukasten, live auf dem Handy abgestimmt.</p></li>
+    <li class="t w2"><span class="num">03</span><h3>Recht und Daten</h3><p class="soft">Rechtstexte verlinken, Empfänger anbinden.</p></li>
+    <li class="t w2"><span class="num">04</span><h3>Gerätetest</h3><p class="soft">Auf iPhones und Android-Geräten Ihrer Zielgruppe.</p></li>
+    <li class="t w2"><span class="num">05</span><h3>Live</h3><p class="soft">QR-Codes, Links, Kampagnen-Material.</p></li>
+    <li class="t w2"><span class="num">06</span><h3>Auswertung</h3><p class="soft">Funnel und Teilnahmen, je Quelle.</p></li>
+  </ol>
+  <div class="meta" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <label>Kampagne läuft ab<input class="in" type="date" required data-keep="a-von"></label>
+    <label>Teilnahmeschluss<input class="in" type="date" required data-keep="a-bis"></label>
+  </div>
+  <div class="grid" style="align-items:stretch">
+    <section class="t papier w3"><h3>Was Sie beitragen</h3>
+      <ul class="liste">
+        <li>Logo (PNG mit transparentem Grund), Farben, Schrift</li>
+        <li>Gutschein, Hauptpreis und Teilnahmebedingungen</li>
+        <li>Datenschutzhinweise und Impressum</li>
+        <li>Empfänger für Teilnahmen, etwa Ihr CRM</li>
+        <li>Freigabe vor dem Livegang</li>
+      </ul></section>
+    <section class="t gelb w3"><h3>Gut zu wissen</h3>
+      <ul class="liste">
+        <li>Keine Rechtsberatung: Ihre Rechtsabteilung prüft die Texte.</li>
+        <li>Die Ziehung der Gewinner läuft außerhalb des Spiels.</li>
+        <li>Sofortgewinn mit Kontingent und Einmal-Codes brauchen einen Server.</li>
+        <li>Erfolgszahlen liefert Ihre eigene Messung, Benchmarks versprechen wir nicht.</li>
+      </ul></section>
+  </div>
+  <section style="display:flex;flex-direction:column;gap:1.5mm">
+    <h3>Zahlungsbedingungen und Hinweise</h3>
+    <p class="feld" style="font-size:13px" contenteditable="plaintext-only" data-multi="1" data-store="a-zahlung" data-leer="Zahlungsbedingungen, Laufzeit des Hostings, Nutzungsrechte" aria-label="Zahlungsbedingungen und Hinweise"></p>
+  </section>
+  <p class="hand">Wir freuen uns auf Ihre Truhe.</p>
+  <div class="unterschrift">
+    <div>Ort, Datum</div>
+    <div>Auftrag erteilt: Unterschrift, Stempel</div>
+  </div>
+  <div class="fuss"><span>Dieses Angebot ist freibleibend bis zum genannten Datum.</span><span>Schatztruhe AR · Angebot</span></div>
+</article>
+</main>
+<script src="vertrieb.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='vertrieb:a-zeilen';
+const zahl=s=>{const n=parseFloat(String(s||'').replace(/\s|€/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:0};
+const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+if(!$('datum').value){const d=new Date();$('datum').value=iso(d);const g=new Date(d);g.setDate(g.getDate()+30);if(!$('gueltig').value)$('gueltig').value=iso(g)}
+
+// extra positions are kept as a small JSON list
+let extra=[];try{extra=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+if(!Array.isArray(extra))extra=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(extra))}catch(e){}};
+const paket=()=>document.querySelector('input[name=paket]:checked');
+function cell(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function input(val,cls,label,on){const i=document.createElement('input');i.className='in '+cls;i.value=val;i.setAttribute('aria-label',label);i.addEventListener('input',on);return i}
+function render(){
+  const tb=$('zeilen');tb.textContent='';let nr=1,netto=0;
+  const p=paket();
+  document.querySelectorAll('.paket').forEach(l=>l.classList.toggle('an',l.querySelector('input[type=radio]').checked));
+  if(p){const pr=zahl(document.querySelector(`[data-keep="preis-${p.value.toLowerCase()}"]`).value);netto+=pr;
+    const tr=document.createElement('tr');tr.append(cell('td','nr',String(nr++)),cell('td','',`Paket ${p.value}, wie oben beschrieben`),cell('td','r zahl','1'),cell('td','r zahl',eur(pr)),cell('td','r zahl',eur(pr)),cell('td','noprint'));tb.append(tr)}
+  else{const tr=document.createElement('tr');const td=cell('td','soft','Oben ein Paket wählen.');td.colSpan=6;tr.append(td);tb.append(tr)}
+  extra.forEach((z,i)=>{const tr=document.createElement('tr'),g=zahl(z.m)*zahl(z.p);netto+=g;const ges=cell('td','r zahl',eur(g));
+    const upd=()=>{const v=zahl(z.m)*zahl(z.p);ges.textContent=eur(v);save();sums()};
+    const a=cell('td'),b=cell('td','r'),c=cell('td','r'),x=cell('td','noprint');
+    a.append(input(z.t,'','Leistung',e=>{z.t=e.target.value;save()}));b.append(input(z.m,'zahl','Menge',e=>{z.m=e.target.value;upd()}));c.append(input(z.p,'zahl','Einzelpreis in Euro',e=>{z.p=e.target.value;upd()}));
+    const w=cell('button','btn papier weg','×');w.type='button';w.setAttribute('aria-label',`Position ${nr} entfernen`);w.onclick=()=>{extra.splice(i,1);save();render()};x.append(w);
+    tr.append(cell('td','nr',String(nr++)),a,b,c,ges,x);tb.append(tr)});
+  sums()}
+function sums(){
+  let netto=0;const p=paket();if(p)netto+=zahl(document.querySelector(`[data-keep="preis-${p.value.toLowerCase()}"]`).value);
+  for(const z of extra)netto+=zahl(z.m)*zahl(z.p);
+  const st=netto*zahl($('ust').value)/100;$('netto').textContent=eur(netto);$('steuer').textContent=eur(st);$('brutto').textContent=eur(netto+st)}
+$('neu').onclick=()=>{extra.push({t:'',m:'1',p:''});save();render();const ins=$('zeilen').querySelectorAll('tr:last-child input');ins[0]&&ins[0].focus()};
+document.querySelectorAll('input[name=paket]').forEach(r=>r.addEventListener('change',()=>{document.querySelectorAll('input[name=paket]').forEach(o=>{try{localStorage.setItem('vertrieb:'+o.dataset.keep,o.checked?'1':'0')}catch(e){}});render()}));
+document.querySelectorAll('.preis input').forEach(i=>i.addEventListener('input',render));
+$('ust').addEventListener('change',sums);
+render();
+}
+</script>
+</body>
+</html>

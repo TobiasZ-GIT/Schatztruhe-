@@ -154,6 +154,13 @@ Die Namensnennung, die die Lizenz verlangt, steht im Spiel, auf der Pitch-Seite 
 
 ## Verkaufen
 
+**Unterlagen** liegen in `vertrieb/`, alle im Druckbild der Marke und druckbar auf A4:
+- `onepager.html`: ein Blatt zum Mitgeben, mit QR-Code zur Demo und ausfüllbarem Kontakt.
+- `leitfaden.html`: intern, Vorbereitung, Gesprächsablauf, Einwände, was man nicht verspricht.
+- `angebot.html`: Angebotsvorlage mit Paketwahl, eigenen Preisen, Zusatzpositionen und automatischer Summe.
+
+Eingetragene Werte bleiben im eigenen Browser gespeichert. Ein Pitch-Deck gibt es zusätzlich als Präsentation.
+
 **Die beste Präsentation ist die eigene Marke im eigenen Raum.** Fünf Minuten vor dem Termin im Baukasten Logo und Farben der Marke eintragen. Im Termin den QR-Code zeigen, und der Kunde stellt seine eigene Truhe auf den Konferenzraumboden.
 
 **Einwände und Antworten:**
