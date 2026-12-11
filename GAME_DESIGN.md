@@ -36,17 +36,38 @@ Die eine Sache, die AR besser kann als ein Bildschirm: **den eigenen Körper als
 
 iOS Safari unterstützt WebXR-AR nicht. Echtes, verankertes AR auf dem iPhone bräuchte AR Quick Look (USDZ, ohne Spiellogik), eine native App (ARKit) oder eine kommerzielle Web-AR-Engine (8th Wall o. ä.).
 
-## Platzierung: wirklich auf dem Fußboden
-- **WebXR (Android):** Ein Treffer der Bodenerkennung zählt nur, wenn alle drei Bedingungen gelten:
-  1. Die Fläche ist waagerecht und zeigt nach oben (Neigung unter ca. 23°).
-  2. Sie liegt mindestens 80 cm unter dem Handy.
-  3. Sie liegt nicht höher als 15 cm über der tiefsten bisher erkannten Fläche.
+## Platzierung: wirklich auf dem Fußboden (Version 3)
+**Was in Version 2 schieflief:** Als Boden galt der *einzelne tiefste* je gemessene Punkt. Ein einziger Ausreißer reichte, und danach wurde der echte Boden als „zu hoch“ abgelehnt. Außerdem übernahm die Truhe die Höhe jedes einzelnen verrauschten Messpunkts (sie schwebte oder versank) und lief dem Blick nach, bis man tippte.
 
-  Tische, Sofas, Wände und Schrägen werden so abgelehnt: Der Ring wird grau und ein Hinweis sagt, warum. Die Truhe erscheint als Vorschau auf dem Ring und wird per Tippen abgestellt. Danach hängt sie an einem **WebXR-Anker** und bleibt auch beim Herumgehen fest an ihrer Stelle.
-- **Verschieben:** Der Button „Verschieben“ funktioniert jederzeit, ohne dass der Spielstand verloren geht.
-  - In AR: auf eine neue Bodenstelle zeigen und tippen.
-  - In den anderen Modi: die Truhe mit dem Finger über die Bodenebene ziehen, dann „Fertig“.
-- **Kamera-Modus (iPhone):** Ohne AR-Tracking gibt es keine Bodenerkennung. Der Boden wird geschätzt (Handy ca. 1,30 m über dem Boden), und die Truhe kann per Finger an die richtige Stelle gezogen werden. Beim Herumgehen bleibt sie aber nicht verankert. Das ist eine technische Grenze von Safari und kein Bug.
+**Das neue System (WebXR, Android):**
+1. **5 Messstrahlen statt 1:** Mitte plus Kreuz. Der Boden wird dadurch fünfmal schneller vermessen.
+2. **Robustes Bodenmodell:** Alle waagerechten Treffer kommen in ein Höhen-Histogramm mit 2-cm-Schritten, das langsam vergisst.
+   - Als Boden gilt der *tiefste Höhenbereich mit genug Messungen*, der mindestens 85 cm unter dem Handy liegt.
+   - Einzelne Ausreißer haben zu wenig Messungen und fallen raus. Ein Tisch verliert, weil der Boden tiefer liegt.
+   - Als Handyhöhe zählt das Maximum der letzten Sekunden. Kurzes Hinknien wirft den Boden nicht weg.
+3. **Stabilitätsprüfung:** Abgestellt wird erst, wenn die Bodenhöhe 0,35 s lang auf 1,5 cm genau ruhig ist und die Stelle 0,6–3,2 m entfernt liegt.
+4. **Selbstständiges Abstellen:** Hält man das Handy 1,1 s ruhig, stellt sich die Truhe selbst ab (Fortschrittsbalken). Mit Tippen geht es sofort.
+5. **Feste Höhe:** Die Truhe steht auf der geglätteten Bodenhöhe, nicht auf dem verrauschten Einzelpunkt.
+6. **Anker mit Glättung:** Nach dem Abstellen folgt die Truhe einem WebXR-Anker auf der erkannten Bodenfläche.
+   - Verfeinert ARCore den Boden, folgt sie weich.
+   - Zittern unter 4 mm wird ignoriert.
+   - Sprünge über 25 cm (Neu-Lokalisierung) werden sofort übernommen.
+   - Ohne Anker-Unterstützung korrigiert das Bodenmodell die Höhe.
+7. **Tracking-Verlust** (`emulatedPosition`): Die Truhe wird ausgeblendet, statt sichtbar wegzurutschen, und ein Hinweis erklärt das.
+8. **Notausgang:** Ein doppeltes Tippen stellt die Truhe trotzdem auf eine abgelehnte waagerechte Fläche, z. B. beim Spielen im Knien.
+
+**Geprüft in einer Simulation** mit verrauschten Messungen (±8 mm), 3 % Ausreißern, Tisch im Bild, Anker-Zittern, Boden-Verfeinerung, Neu-Lokalisierung und Tracking-Verlust:
+- Abgestellt nach 1,1–1,5 s, Höhenfehler 1 mm.
+- Bei 3 mm Anker-Zittern bewegt sich die Truhe nur 1,5 mm.
+- Tische werden abgelehnt.
+
+Auf echten Geräten ist das noch ungetestet.
+
+**Grenzen, die kein Code löst:** ARCore braucht Licht und Struktur. Auf einfarbigen Fliesen, glänzendem Boden oder im Dunkeln dauert die Erkennung länger.
+
+**Verschieben:** Funktioniert jederzeit über den Button, ohne dass der Spielstand verloren geht. In AR wird das gleiche System wie beim ersten Abstellen genutzt.
+
+**Kamera-Modus (iPhone):** Ohne AR-Tracking gibt es keine Bodenerkennung. Der Boden wird geschätzt (Handy ca. 1,30 m hoch) und die Truhe lässt sich per Finger verschieben. Beim Herumgehen bleibt sie aber nicht verankert. Das ist eine technische Grenze von Safari.
 
 ## Kritische Selbstprüfung
 1. **Arm-Ermüdung:** Das Handy hochzuhalten wird nach ~3 Minuten anstrengend. → Sitzung bewusst kurz gehalten, kein Timer-Druck.

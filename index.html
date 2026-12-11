@@ -95,7 +95,7 @@ button:active,.file:active{transform:translateY(2px)}
       </div>
     </div>
     <p id="note"></p>
-    <p class="ver">Version 2 · mit Bodenerkennung und Verschieben</p>
+    <p class="ver">Version 3 · robuste Bodenerkennung</p>
   </div>
 </div>
 
@@ -219,7 +219,7 @@ function hideBurst(){B.forEach(b=>b.on=false);dm.scale.setScalar(0);dm.position.
 function fireBurst(){B.forEach(b=>{b.on=true;b.d=rnd()*.3;b.p.set((rnd()-.5)*.2,H-.02,(rnd()-.5)*.1);const a=rnd()*PI*2,s=.2+rnd()*.5;b.v.set(Math.cos(a)*s,1.2+rnd()*1.1,Math.sin(a)*s*.6+.35);b.r.set(rnd()*6,rnd()*6,rnd()*6);b.w.set(rnd()*14-7,rnd()*14-7,rnd()*14-7)})}
 
 // ground shadow, AR reticle, dust
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMaterial({opacity:.4}));ground.rotation.x=-PI/2;ground.receiveShadow=true;chest.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMaterial({opacity:.5}));ground.rotation.x=-PI/2;ground.receiveShadow=true;chest.add(ground);
 {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(W+.22,D+.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));blob.rotation.x=-PI/2;blob.position.y=.001;chest.add(blob)}
 const reticle=new THREE.Mesh(new THREE.RingGeometry(.13,.16,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xf2b632}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
@@ -242,7 +242,7 @@ const sfx={
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- game state ---------- */
-const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:'',moving:false,drop:false,floorMin:Infinity,floorMsg:'',prevPos:new V(),anchorTok:0};
+const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:'',moving:false,drop:false,floorMsg:'',prevPos:new V(),anchorTok:0};
 const CAM_H=1.3; // Kamera-Modus: angenommene Handyhöhe über dem Boden in Metern
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const move=()=>G.mode==='xr'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Finger';
@@ -250,13 +250,13 @@ const move=()=>G.mode==='xr'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Fi
 function renderSlots(fresh){
   $('slots').innerHTML=[0,1,2].map(i=>{const r=G.found[i];return r?`<div class="slot on${fresh&&i===G.found.length-1?' new':''}"><img alt="${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}" src="${symURL[r.sym]}"><b>${'•'.repeat(r.ring+1)}</b></div>`:'<div class="slot">?</div>'}).join('')}
 function setCard(){
-  let P={place:['Platz auf dem Boden suchen','Richte die Kamera auf den Fußboden, nicht auf Tisch oder Sofa. Erscheint die Truhe auf dem goldenen Ring: tippen.'],
+  let P={place:['Platz auf dem Boden suchen','Zeig auf den Fußboden und schwenk das Handy langsam hin und her. Sobald der Boden sicher erkannt ist, stellt sich die Truhe von selbst ab.'],
     seek:['Drei Zeichen suchen',move()+'. An drei Seiten glimmen Zeichen, aber nur, wenn du direkt draufschaust.'],
     lock:['Das Schloss einstellen','Tippe auf die Würfel am Schloss, bis jeder das richtige Zeichen zeigt. Achte auf die Punkte.'],
     lift:['Klick! Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
     opening:['Der Deckel gibt nach!',''],
     won:['Der Schatz ist dein!',`Du hast ${G.treasure} gefunden. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
-  if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'?'Zeig auf eine freie Stelle am Fußboden und tippe, um die Truhe dort abzustellen.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
+  if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
   const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';
@@ -329,39 +329,100 @@ function slideTo(e){const h=floorPoint(e);if(!h)return;const x=h.x+grab.x,z=h.z+
 function toggleMove(){
   if(!G.mode||G.phase==='place')return;
   if(!G.moving){G.moving=true;G.holding=false;G.prevPos.copy(chest.position);setCard();return}
-  if(G.mode==='xr'){if(lastFloor){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false}
+  if(G.mode==='xr'){if(hasCand){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false;setMeter(0)}
   G.moving=false;sfx.thump();G.wig=.6;setCard();progress()}
 
-/* ---------- WebXR ---------- */
-let anchor=null,lastFloor=null;
+/* ---------- WebXR: robust floor placement ---------- */
+/*FLOOR*/
+// Floor model from many noisy hit-test samples: 2 cm height histogram with slow decay.
+// Floor = the LOWEST height cluster with enough support that is clearly below the phone.
+// Single stray points cannot win (they lack support); tables lose because the floor is lower.
+function makeFloor(){return{bins:new Map(),y:null,hist:[],stable:false,
+  reset(){this.bins.clear();this.hist.length=0;this.y=null;this.stable=false},
+  add(y){const k=Math.round(y/.02);this.bins.set(k,(this.bins.get(k)||0)+1)},
+  decay(f){for(const [k,v] of this.bins){const n=v*f;if(n<.2)this.bins.delete(k);else this.bins.set(k,n)}},
+  solve(camY,t){
+    let found=null;const ks=[...this.bins.keys()].sort((x,y)=>x-y);
+    for(const k of ks){let sw=0,sy=0;for(let j=k-1;j<=k+1;j++){const v=this.bins.get(j)||0;sw+=v;sy+=v*j*.02}
+      if(sw<20)continue;const y=sy/sw;if(camY-y>=.85)found=y;break}
+    this.y=found;
+    if(found==null){this.hist.length=0;this.stable=false;return null}
+    this.hist.push([t,found]);while(t-this.hist[0][0]>.6)this.hist.shift();
+    let lo=Infinity,hi=-Infinity;for(const h of this.hist){lo=Math.min(lo,h[1]);hi=Math.max(hi,h[1])}
+    this.stable=t-this.hist[0][0]>.35&&hi-lo<.015;return found}}}
+/*END FLOOR*/
+const Floor=makeFloor();
+let hitSrcs=[],anchor=null,hasCand=false,dwell=0,lostT=0,forceT=-9,camRef=0;
+const cand=new V(),candS=new V(),tgt=new V(),anchorOff=new V();
 function faceViewer(p){G.baseYaw=Math.atan2(p.x-chest.position.x,p.z-chest.position.z);G.userYaw=0}
-// Only accept real floor: an upward-facing horizontal surface, clearly below the phone and not above the lowest surface seen so far.
-function xrFloor(frame){
-  const ref=renderer.xr.getReferenceSpace();
-  if(anchor&&!G.moving&&frame.trackedAnchors&&frame.trackedAnchors.has(anchor)){const ap=frame.getPose(anchor.anchorSpace,ref);if(ap){const q=ap.transform.position;chest.position.set(q.x,q.y,q.z)}}
-  if(!G.moving||!hitSrc){reticle.visible=false;lastFloor=null;return}
-  const vp=frame.getViewerPose(ref);if(!vp)return;
-  const cy=vp.transform.position.y,hs=frame.getHitTestResults(hitSrc);
-  let msg='Schwenk das Handy langsam über den Fußboden, bis er erkannt wird.',ok=null,pose=null;
-  for(const h of hs){const p=h.getPose(ref);if(!p)continue;const m=p.transform.matrix;
-    if(m[5]<.92){msg='Das ist eine Wand oder Schräge. Zeig auf den Fußboden.';pose=pose||p;continue}
-    G.floorMin=Math.min(G.floorMin,m[13]);
-    if(cy-m[13]<.8||m[13]>G.floorMin+.15){msg='Das ist zu hoch für den Boden (Tisch, Sofa?). Zeig auf den Fußboden.';pose=pose||p;continue}
-    ok=h;pose=p;break}
-  lastFloor=ok;
-  if(pose){reticle.visible=true;reticle.matrix.fromArray(pose.transform.matrix);reticle.material.color.setHex(ok?0xf2b632:0x8a807a)}else reticle.visible=false;
-  chest.visible=!!ok||(!G.moving&&G.placed);
-  if(ok){const q=pose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(vp.transform.position);msg='Boden erkannt. Tippe, um die Truhe abzustellen.'}
-  if(msg!==G.floorMsg){G.floorMsg=msg;hint(msg)}
-  if(G.drop){G.drop=false;if(ok)drop(ok)}}
-function drop(hit){
+function setStatus(m){if(m!==G.floorMsg){G.floorMsg=m;hint(m)}}
+function setMeter(v){const m=$('meter');m.style.display=v>0?'block':'none';m.firstChild.style.width=(v*100)+'%'}
+const DWELL=1.1; // seconds of holding still before the chest sets itself down
+
+function xrFrame(frame,dt){
+  const ref=renderer.xr.getReferenceSpace(),vp=frame.getViewerPose(ref);if(!vp)return;
+  const cp=vp.transform.position,t=now(),lost=!!vp.emulatedPosition;
+  camRef=Math.max(cp.y,camRef-dt*.05); // phone height, falls slowly when crouching
+  // 1. sample the floor with every ray (first result per ray = nearest surface)
+  let center=null,cPose=null,tilt=false;
+  hitSrcs.forEach((src,i)=>{const h=frame.getHitTestResults(src)[0];if(!h)return;const p=h.getPose(ref);if(!p)return;
+    if(p.transform.matrix[5]<.95){if(i===0)tilt=true;return}
+    if(!lost)Floor.add(p.transform.matrix[13]);if(i===0){center=h;cPose=p}});
+  Floor.decay(Math.pow(.5,dt/30));
+  const fy=lost?Floor.y:Floor.solve(camRef,t);
+  // 2. tracking lost: hide the chest instead of letting it slide
+  if(lost){lostT+=dt;if(lostT>.25){chest.visible=false;reticle.visible=false;setMeter(0);setStatus('Tracking unterbrochen. Halte das Handy kurz ruhig und richte es auf den Boden.')}return}
+  if(lostT>.25)setStatus('');lostT=0;
+  if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy);else holdInPlace(frame,ref,dt,fy)}
+
+function placing(dt,t,cp,center,cPose,tilt,fy){
+  let msg,ok=false;
+  if(!cPose){msg=tilt?'Das ist eine Wand oder Schräge. Zeig auf den Fußboden.':'Beweg das Handy langsam seitlich hin und her und zeig dabei auf den Fußboden.';reticle.visible=false}
+  else{
+    const q=cPose.transform.position,d=Math.hypot(q.x-cp.x,q.z-cp.z);
+    if(fy==null)msg=camRef-q.y<.85?'Das ist zu hoch für den Boden (Tisch, Sofa?). Zeig auf den Fußboden.':'Boden wird vermessen … langsam weiter schwenken.';
+    else if(q.y>fy+.06)msg='Das ist nicht der Boden, sondern höher (Tisch, Sofa?). Zeig auf den Fußboden.';
+    else if(d<.6)msg='Zu nah. Zeig etwas weiter vor dich auf den Boden.';
+    else if(d>3.2)msg='Zu weit weg. Zeig näher vor dich auf den Boden.';
+    else if(!Floor.stable)msg='Boden wird vermessen … gleich geschafft.';
+    else{ok=true;cand.set(q.x,fy,q.z)}
+    reticle.visible=true;reticle.matrix.fromArray(cPose.transform.matrix);if(ok)reticle.matrix.elements[13]=fy;
+    reticle.material.color.setHex(ok?0xf2b632:0x8a807a)}
+  if(ok){
+    if(!hasCand){candS.copy(cand);hasCand=true}
+    const jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-dt*10));
+    dwell=jump<.06?dwell+dt:Math.max(0,dwell-dt*2);
+    chest.position.copy(candS);faceViewer(cp);chest.visible=true;
+    msg=dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
+    setMeter(Math.min(1,dwell/DWELL));
+    if(dwell>=DWELL||G.drop){drop(center,cPose,false);return}}
+  else{
+    hasCand=false;dwell=0;chest.visible=false;setMeter(0);
+    if(G.drop&&cPose&&!tilt){ // escape hatch: second tap forces placement on a horizontal surface
+      if(t-forceT<2.5){const q=cPose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(cp);drop(center,cPose,true);return}
+      forceT=t}
+    if(t-forceT<2.5)msg='Kein sicherer Boden. Nochmal tippen, um die Truhe trotzdem hier abzustellen.'}
+  G.drop=false;setStatus(msg)}
+
+function drop(hit,pose,forced){
+  G.drop=false;dwell=0;hasCand=false;forceT=-9;G.forced=forced;setMeter(0);
   if(anchor){try{anchor.delete()}catch(e){}anchor=null}
-  const tok=++G.anchorTok;
-  if(hit.createAnchor)hit.createAnchor().then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{});
-  G.moving=false;G.placed=true;chest.visible=true;reticle.visible=false;lastFloor=null;sfx.thump();buzz(40);G.wig=1;
+  const tok=++G.anchorTok,q=pose.transform.position;
+  anchorOff.set(chest.position.x-q.x,chest.position.y-q.y,chest.position.z-q.z);
+  if(hit&&hit.createAnchor)hit.createAnchor().then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{});
+  G.moving=false;G.placed=true;chest.visible=true;reticle.visible=false;sfx.thump();buzz(40);G.wig=1;
   if(G.phase==='place'){G.phase='seek';G.t0=now()}
   setCard();progress()}
-let hitSrc=null;
+
+// After placement: follow the anchor (it moves with ARCore's refined floor), smoothed.
+// Small jitter is ignored, big jumps (relocalisation) are taken at once.
+function holdInPlace(frame,ref,dt,fy){
+  reticle.visible=false;chest.visible=true;
+  if(anchor&&frame.trackedAnchors&&frame.trackedAnchors.has(anchor)){
+    const ap=frame.getPose(anchor.anchorSpace,ref);if(!ap)return;const q=ap.transform.position;
+    tgt.set(q.x,q.y,q.z).add(anchorOff);const d=tgt.distanceTo(chest.position);
+    if(d>.25)chest.position.copy(tgt);else if(d>.004)chest.position.lerp(tgt,1-Math.exp(-dt*8))}
+  else if(!anchor&&fy!=null&&Floor.stable&&!G.forced){const e=fy-chest.position.y;if(Math.abs(e)<.08)chest.position.y+=e*(1-Math.exp(-dt*2))}}
 const ctrl=renderer.xr.getController(0);scene.add(ctrl);
 function xrPick(){tmpM.identity().extractRotation(ctrl.matrixWorld);ray.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);return pick()}
 ctrl.addEventListener('selectstart',()=>{if(G.mode==='xr'&&!G.moving&&G.phase==='lift'&&xrPick())G.holding=true});
@@ -381,8 +442,8 @@ function toStart(){
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   window.removeEventListener('deviceorientation',onOri);
   $('cam').style.display='none';const st=$('stage');st.className='';st.style.backgroundImage='';
-  if(anchor){try{anchor.delete()}catch(e){}anchor=null}lastFloor=null;
-  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false,floorMin:Infinity});
+  if(anchor){try{anchor.delete()}catch(e){}anchor=null}Floor.reset();hasCand=false;dwell=0;
+  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false});
   chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
   lidPivot.rotation.x=0;glowL.intensity=0;glowS.material.opacity=0;hideBurst();
   $('hud').classList.remove('play');$('start').hidden=false;resize()}
@@ -392,9 +453,11 @@ async function startXR(){
   try{
     const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors'],domOverlay:{root:$('hud')}});
     renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
-    G.mode='xr';G.placed=false;G.floorMin=Infinity;chest.visible=false;dust.visible=false;enterPlay();
-    s.addEventListener('end',()=>{hitSrc=null;renderer.xr.enabled=false;toStart()});
-    const vs=await s.requestReferenceSpace('viewer');hitSrc=await s.requestHitTestSource({space:vs});
+    G.mode='xr';G.placed=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
+    s.addEventListener('end',()=>{hitSrcs.forEach(h=>{try{h.cancel()}catch(e){}});hitSrcs=[];renderer.xr.enabled=false;toStart()});
+    // five rays (centre + a cross) sample the floor five times faster than one
+    const vs=await s.requestReferenceSpace('viewer');
+    for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
   }catch(e){note('AR konnte nicht starten. Probier „Mit Kamera“ oder „Ohne Kamera“.')}}
 
 async function startCam(){
@@ -438,7 +501,7 @@ function resize(){
   if(renderer.xr.isPresenting)return;
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();dealRunes();
-if(location.hash==='#debug')window.__dbg={G,turnDial,chest};
+if(location.hash==='#debug')window.__dbg={G,turnDial,chest,Floor,xrFrame,setSrcs:a=>{hitSrcs=a},anchor:()=>anchor};
 
 let camTy=.0;
 function frame3D(dt){
@@ -461,7 +524,7 @@ function look(dt,t){
 let last=0;
 renderer.setAnimationLoop((ms,frame)=>{
   const t=ms/1000,dt=Math.min(.05,last?t-last:.016);last=t;
-  if(G.mode==='xr'&&frame)xrFloor(frame);
+  if(G.mode==='xr'&&frame)xrFrame(frame,dt);
   if(G.mode!=='xr'&&G.mode!=='cam')frame3D(dt);
   if(!G.mode)G.userYaw+=dt*.3;
   if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}
@@ -471,7 +534,7 @@ renderer.setAnimationLoop((ms,frame)=>{
   if(G.phase==='seek'&&t>0&&now()-G.lastWig>7&&G.found.length===0){G.lastWig=now();G.wig=1;sfx.thump()}
   G.wig=Math.max(0,G.wig-dt*1.6);rig.rotation.z=Math.sin(t*32)*.035*G.wig;rig.position.y=Math.abs(Math.sin(t*16))*.012*G.wig;
   // heavy lid
-  if(G.phase==='lift'){
+  if(G.phase==='lift'&&!G.moving){
     G.lift=G.holding?Math.min(1,G.lift+dt*.5):Math.max(0,G.lift-dt*.7);
     if(G.holding){G.creakT-=dt;if(G.creakT<=0){G.creakT=.26;sfx.creak();buzz(15)}if(G.prog<now()-1)G.prog=now()-1}
     lidPivot.rotation.x=-G.lift*.26+(G.holding?Math.sin(t*38)*.012:0);
