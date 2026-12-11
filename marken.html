@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Admersive · Immersive Ad Experience</title>
-<meta name="description" content="Admersive baut AR-Werbespiele für Marken. Ihre Kundschaft stellt das Spiel mit Ihrem Logo im eigenen Raum auf, löst es und bekommt einen Gutschein. Die Schatztruhe als erste Vorlage oder ein individuelles Konzept.">
+<meta name="description" content="Admersive ergänzt Kampagnen um AR-Werbespiele. Ein Code auf Plakat, Packung oder Post stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft, mit Gutschein am Ende. Aus einer Vorlage oder als eigenes Konzept.">
 <meta name="claude:search" content="Die Marken-Seite von Admersive: AR-Werbespiele für Marken, gebaut von Admersive. Mobil zuerst im Risodruck-Look, gegliedert in klar getrennte Bänder: Vorlagen (die Schatztruhe als erste, weitere in Arbeit), individuelle Konzepte, die Schatztruhe im Detail, Wirkung und Einsatz, Messung und Datenschutz, Pakete und Fragen. Mit Navigationsleiste am unteren Rand, Vollbild-Menü und spielbarer Demo.">
 <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1b20" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Admersive: Werbung, die im Raum steht">
-<meta property="og:description" content="AR-Werbespiele für Marken: Ihre Kundschaft stellt das Spiel im eigenen Raum auf, löst es und bekommt einen Gutschein. Die Schatztruhe als erste Vorlage oder ein individuelles Konzept.">
+<meta property="og:description" content="AR-Werbespiele als zusätzliche Ebene Ihrer Kampagne: Ein Code führt in ein Spiel mit Ihrem Logo im Raum Ihrer Kundschaft. Aus einer Vorlage oder als eigenes Konzept.">
 <meta property="og:image" content="assets/og-marken.jpg">
 <meta property="og:type" content="website">
 <style>
@@ -245,6 +245,20 @@ footer a{color:var(--ink)}
 .zeitstrahl span{font-size:14px;opacity:.8}
 .idee{font-size:15px;line-height:1.45;padding-top:12px;border-top:1px dashed currentColor;display:grid;gap:2px}
 .pfad.dunkel .hand{color:var(--spot-1)}
+.vorlagen{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.vorlagen li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:var(--paper-sunk)}
+.vorlagen li+li{background:none;outline:1px dashed var(--ink-soft);outline-offset:-1px;color:var(--ink-soft)}
+.vorlagen b{font-size:16px}
+
+/* campaign + game as two print layers */
+.ebenen{display:grid;justify-items:stretch;margin-bottom:36px}
+.ebene{display:grid;gap:6px;padding:18px 20px 20px;border:var(--strich) solid var(--ink);background:var(--paper)}
+.ebene .tag{justify-self:start}
+.ebene b{font-size:26px;line-height:1.02;font-stretch:74%}
+.ebene>span:last-child{font-size:15px}
+.ebene.e2{background:var(--spot-1);color:var(--on-spot-1);border-color:var(--on-spot-1);box-shadow:5px 5px 0 0 var(--spot-2)}
+.naht{display:grid;place-items:center;padding:8px 0}
+.naht svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:no-preference){
   h1::before{animation:passer .32s cubic-bezier(.23,1,.32,1) .15s both}
   .js .zeitstrahl::before{transform:scaleY(0);transition:transform .7s cubic-bezier(.23,1,.32,1)}
@@ -279,6 +293,9 @@ footer a{color:var(--ink)}
   .zeitstrahl::before{left:0;right:0;top:4px;bottom:auto;width:auto;height:var(--strich);transform-origin:left}
   .zeitstrahl li::before{left:0;top:-22px}
   .zeitstrahl span{font-size:13px}
+  .ebenen{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch}
+  .naht{padding:0 14px}
+  .naht svg{transform:rotate(-90deg)}
   footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}
   .mehr .innen .conf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
 }
@@ -333,7 +350,7 @@ footer a{color:var(--ink)}
 <section class="band b-papier hero" id="top"><div class="wrap">
   <div class="text">
     <h1 data-text="Werbung, die im Raum steht.">Werbung, die im Raum steht.</h1>
-    <p class="lead">Admersive baut AR-Werbespiele für Marken. Ihre Kundschaft stellt ein Spiel mit Ihrem Logo im eigenen Raum auf, löst es und bekommt einen Gutschein. Im Browser, ohne App.</p>
+    <p class="lead">Admersive ergänzt Ihre Kampagne um ein AR-Werbespiel. Ein Code auf Plakat, Packung oder Post stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft. Wer es löst, bekommt einen Gutschein. Im Browser, ohne App.</p>
     <div class="cta" id="heroCta">
       <a class="btn haupt" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
       <a class="btn papier" href="#ablauf">Ablauf ansehen</a>
@@ -341,7 +358,7 @@ footer a{color:var(--ink)}
     <div class="qr nur-gross"><canvas id="qr" width="84" height="84" role="img" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen und die Schatztruhe in echtem AR auf den eigenen Boden stellen.</p></div>
   </div>
   <a class="poster nur-klein" href="index.html">
-    <img src="assets/shots/neutral-play.webp" alt="Die Schatztruhe steht im Raum, bereit zum Spielen" width="780" height="1688">
+    <img src="assets/ablauf/raum-neutral.webp" alt="Die Schatztruhe mit Platzhalter-Logo steht auf einem Teppich im Wohnzimmer" width="780" height="1688">
     <span class="unter"><span>Demo spielen<small>Die Schatztruhe auf Ihrem Handy</small></span></span>
   </a>
   <div class="frame nur-gross" id="scr"><iframe id="live" title="Spielbare Demo der Schatztruhe" data-src="index.html?preview=1&amp;c=neutral"></iframe></div>
@@ -350,21 +367,21 @@ footer a{color:var(--ink)}
 <section class="band b-grau" id="ablauf" data-titel="Ablauf"><div class="wrap">
   <div class="kopf">
     <h2>So spielt Ihre Kundschaft.</h2>
-    <p>Vier Schritte, am Beispiel der Schatztruhe einer erfundenen Kaffeemarke.</p>
+    <p>Vier Schritte, am Beispiel unserer ersten Vorlage, der Schatztruhe, für eine erfundene Kaffeemarke.</p>
   </div>
   <div class="spieler" id="spieler">
     <div class="handy">
-      <img class="an" src="assets/shots/roestwerk-start.webp" alt="Startbildschirm mit der Truhe, dem Gewinn und dem Knopf In AR spielen" width="780" height="1688">
-      <img src="assets/shots/roestwerk-play.webp" alt="Die Truhe steht im Raum, oben drei leere Felder für die Zeichen" width="780" height="1688" loading="lazy" aria-hidden="true">
-      <img src="assets/shots/roestwerk-win.webp" alt="Die Truhe ist offen, darin ein Gutschein mit Code" width="780" height="1688" loading="lazy" aria-hidden="true">
-      <img src="assets/shots/roestwerk-form.webp" alt="Formular zur Teilnahme an der Verlosung" width="780" height="1688" loading="lazy" aria-hidden="true">
+      <img class="an" src="assets/ablauf/1-scannen.webp" alt="Handykamera auf einer Kaffeepackung mit QR-Code, darunter der Link zur Truhe" width="780" height="1688">
+      <img src="assets/ablauf/2-aufstellen.webp" alt="Die Truhe steht auf dem Teppich im Wohnzimmer, oben drei leere Felder für die Zeichen" width="780" height="1688" loading="lazy" aria-hidden="true">
+      <img src="assets/ablauf/3-oeffnen.webp" alt="Die Truhe ist offen und leuchtet, alle drei Zeichen sind gefunden" width="780" height="1688" loading="lazy" aria-hidden="true">
+      <img src="assets/ablauf/4-gutschein.webp" alt="Gutschein für einen Cappuccino, darunter Verlosung, Foto und Teilen" width="780" height="1688" loading="lazy" aria-hidden="true">
     </div>
     <div class="schrittwahl">
       <ol>
-        <li><button class="schritt" type="button" aria-current="step"><span class="nr">1</span><b>Code scannen</b><span class="was">Von Packung, Plakat oder Post. Das Spiel öffnet im Browser, ohne App.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button" aria-current="step"><span class="nr">1</span><b>Code scannen</b><span class="was">Der Code steht auf Packung, Plakat oder Post. Das Spiel öffnet im Browser, ohne App.</span><i class="lauf" aria-hidden="true"></i></button></li>
         <li><button class="schritt" type="button"><span class="nr">2</span><b>Truhe aufstellen</b><span class="was">Das Handy auf den Boden richten, schon steht die Truhe im Raum. An ihren Seiten sind drei Zeichen versteckt.</span><i class="lauf" aria-hidden="true"></i></button></li>
-        <li><button class="schritt" type="button"><span class="nr">3</span><b>Truhe öffnen</b><span class="was">Mit den Zeichen das Schloss einstellen und den Deckel heben. Darin liegt Ihr Gutschein.</span><i class="lauf" aria-hidden="true"></i></button></li>
-        <li><button class="schritt" type="button"><span class="nr">4</span><b>Teilnehmen und teilen</b><span class="was">An Ihrer Verlosung teilnehmen, danach ein Foto mit der Truhe teilen.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">3</span><b>Truhe öffnen</b><span class="was">Mit den drei Zeichen das Schloss einstellen, dann geht der Deckel auf.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">4</span><b>Gutschein bekommen</b><span class="was">In der Truhe liegt Ihr Gutschein. Von hier geht es zur Verlosung, zum Foto mit der Truhe und zum Teilen.</span><i class="lauf" aria-hidden="true"></i></button></li>
       </ol>
       <button class="pause" id="pause" type="button" hidden>Anhalten</button>
     </div>
@@ -374,16 +391,20 @@ footer a{color:var(--ink)}
 <section class="band b-papier" id="wege" data-titel="Zwei Wege"><div class="wrap">
   <div class="kopf">
     <h2>Zwei Wege zu Ihrem Spiel.</h2>
-    <p>Mit der Vorlage sind Sie schnell live. Ein individuelles Spiel entwickeln wir von Grund auf für Ihre Marke.</p>
+    <p>Mit einer Vorlage sind Sie schnell live. Ein individuelles Spiel entwickeln wir von Grund auf für Ihre Marke.</p>
   </div>
   <div class="wege">
     <article class="t pfad versatz">
       <span class="tag yes">Vorlage</span>
-      <h3>Die Schatztruhe in Ihrem Branding</h3>
-      <p>Das fertige Spiel in Ihren Farben, mit Ihrem Logo auf dem Deckel.</p>
+      <h3>Eine Vorlage in Ihrem Branding</h3>
+      <p>Ein fertiges Spiel, das wir auf Ihre Marke einstellen. Die Schatztruhe ist die erste, weitere Vorlagen folgen.</p>
+      <ul class="vorlagen">
+        <li><b>Die Schatztruhe</b><span class="tag yes">Verfügbar</span></li>
+        <li><b>Weitere Vorlagen</b><span class="tag next">In Arbeit</span></li>
+      </ul>
       <dl class="fakten">
         <div><dt>Sie liefern</dt><dd>Logo, Farben, Texte und den Gewinn</dd></div>
-        <div><dt>Wir</dt><dd>bauen, testen und hosten die Kampagne</dd></div>
+        <div><dt>Wir</dt><dd>passen die Vorlage an, testen und hosten die Kampagne</dd></div>
         <div><dt>Pakete</dt><dd>Start oder Kampagne</dd></div>
       </dl>
       <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a></div>
@@ -408,8 +429,8 @@ footer a{color:var(--ink)}
     </article>
   </div>
 
-  <h3 class="zwischen">Die Schatztruhe in Ihren Farben.</h3>
-  <p class="notiz">Röstwerk, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
+  <h3 class="zwischen">Eine Vorlage, viele Marken.</h3>
+  <p class="notiz">Die Schatztruhe für vier Beispielmarken. Röstwerk, Sprintwerk und Lunea sind erfunden.</p>
   <div class="wisch shots" id="shotsWisch">
     <figure><img src="assets/shots/neutral-start.webp" alt="Neutrale Beispielmarke in den Hausfarben mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><figcaption><b>Neutral</b>Hausfarben, Eiche, Gold</figcaption></figure>
     <figure><img src="assets/shots/roestwerk-start.webp" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><figcaption><b>Röstwerk Kaffee</b>Orange, Waldgrün</figcaption></figure>
@@ -419,7 +440,7 @@ footer a{color:var(--ink)}
   <div class="punkte" data-fuer="shotsWisch" aria-hidden="true"></div>
 
   <div class="mehr">
-    <details><summary>Was wir für Sie anpassen<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><ul class="conf">
+    <details><summary>Was wir an der Schatztruhe anpassen<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><ul class="conf">
       <li><b>Logo und Farben</b>Logo als Bild oder Schriftzug, Haupt- und Zweitfarbe, Papierton. Wir prüfen den Kontrast.</li>
       <li><b>Druckbild</b>Ruhig, Druck oder Zine: wie viel Korn, Versatz und Handschrift Ihre Kampagne zeigt.</li>
       <li><b>Die Truhe selbst</b>Eiche, Nachtschwarz, Birke oder weiß lackiert; Beschläge in Gold, Silber, Kupfer, Schwarz oder Markenfarbe.</li>
@@ -434,7 +455,7 @@ footer a{color:var(--ink)}
       <tr><td>Messung jedes Schritts</td><td><span class="tag yes">Enthalten</span></td></tr>
       <tr><td>Sofortgewinn mit Kontingent</td><td><span class="tag next">Ausbaustufe</span></td></tr>
       <tr><td>Code von der Verpackung</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-      <tr><td>Eigenes 3D-Objekt in der Schatztruhe</td><td><span class="tag next">Ausbaustufe</span></td></tr>
+      <tr><td>Eigenes 3D-Objekt in der Vorlage</td><td><span class="tag next">Ausbaustufe</span></td></tr>
       <tr><td>Mehrsprachigkeit</td><td><span class="tag next">Ausbaustufe</span></td></tr>
     </tbody></table><p class="klein">Ausbaustufen sind in keinem Paket enthalten. Wir bauen sie nach Absprache.</p></div></details>
   </div>
@@ -442,16 +463,22 @@ footer a{color:var(--ink)}
 
 <section class="band b-grau" id="wirkung" data-titel="Wirkung"><div class="wrap">
   <div class="kopf">
-    <h2>Warum ein Spiel statt einer Anzeige.</h2>
+    <h2>Eine Ebene mehr für Ihre Kampagne.</h2>
+    <p>Ihre Kampagne läuft wie geplant. Ein Code darauf führt in das Spiel und damit in den Raum Ihrer Kundschaft.</p>
+  </div>
+  <div class="ebenen">
+    <div class="ebene e1"><span class="tag">Ihre Kampagne</span><b>Plakat, Packung, Spot, Post</b><span>trägt den Code zum Spiel</span></div>
+    <div class="naht" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+    <div class="ebene e2"><span class="tag">Dazu von Admersive</span><b>Das Spiel im Raum</b><span>mit Gutschein, Teilnahme und Foto zum Teilen</span></div>
   </div>
   <ul class="liste drei">
-    <li><b>Aktiv statt durchgeklickt</b><span class="soft">Was man selbst geschafft hat, ist einem mehr wert.</span></li>
     <li><b>Ihre Marke im eigenen Raum</b><span class="soft">Ihr Logo steht auf dem echten Boden der Kundschaft.</span></li>
-    <li><b>Belohnen und teilen</b><span class="soft">Gutschein, wenn der Deckel aufgeht, Foto mit Logo zum Teilen.</span></li>
+    <li><b>Zeit mit Ihrer Marke</b><span class="soft">Wer das Rätsel löst, beschäftigt sich selbst mit Ihrer Marke. Was man selbst geschafft hat, ist einem mehr wert.</span></li>
+    <li><b>Belohnen und teilen</b><span class="soft">Gutschein, wenn das Rätsel gelöst ist, Foto mit Logo zum Teilen.</span></li>
   </ul>
-  <h3 class="zwischen" style="margin-top:40px">Wo das Spiel eingesetzt wird</h3>
-  <p class="einsatz">Bei Saison-Aktionen und Produktlaunches, auf Verpackung, Plakat oder am POS, auf Messen und Events, im Newsletter und in Social Media.</p>
-  <p class="src">Quelle zum ersten Punkt: der IKEA-Effekt (Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012). Die Studie zeigt, dass Menschen selbst Geschaffenes höher bewerten. Über Markenerinnerung sagt sie nichts. Wie Ihre Kampagne wirkt, messen Sie mit den eingebauten Ereignissen.</p>
+  <h3 class="zwischen" style="margin-top:40px">Wo der Code hinkommt</h3>
+  <p class="einsatz">Auf alles, was Ihre Kampagne ohnehin zeigt: Plakat und Verpackung, Aufsteller am POS, TV- und Online-Spots, Newsletter, Social Media, Messestand und Event.</p>
+  <p class="src">Quelle zum zweiten Punkt: der IKEA-Effekt (Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012). Die Studie zeigt, dass Menschen selbst Geschaffenes höher bewerten. Über Markenerinnerung sagt sie nichts. Wie Ihre Kampagne wirkt, messen Sie mit den eingebauten Ereignissen.</p>
 </div></section>
 
 <section class="band b-papier" id="sicher" data-titel="Daten"><div class="wrap">
@@ -494,12 +521,12 @@ footer a{color:var(--ink)}
     <p>Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer Domain.</p>
   </div>
   <div class="wisch" id="paketeWisch">
-    <div class="t plan"><h3>Start</h3><ul><li>Die Schatztruhe in Ihrem Branding</li><li>Gutschein und Verlosung</li><li>Foto zum Teilen</li><li>Link und QR-Code</li><li>Wir hosten die Kampagne</li></ul><p class="price">Preis auf Anfrage</p></div>
+    <div class="t plan"><h3>Start</h3><ul><li>Eine Vorlage in Ihrem Branding, heute die Schatztruhe</li><li>Gutschein und Verlosung</li><li>Foto zum Teilen</li><li>Link und QR-Code</li><li>Wir hosten die Kampagne</li></ul><p class="price">Preis auf Anfrage</p></div>
     <div class="t plan"><h3>Kampagne</h3><ul><li>Alles aus Start</li><li>Anbindung an Ihr CRM oder einen Formular-Dienst</li><li>Tag Manager und Funnel-Report</li><li>Eigene Domain</li><li>Gerätetest</li></ul><p class="price">Preis auf Anfrage</p></div>
     <div class="t plan pink versatz"><h3>Individuell</h3><ul><li>Eigenes Konzept mit eigenem Objekt und eigener Mechanik</li><li>Konzept und Prototyp</li><li>Messung wie in den anderen Paketen</li></ul><p class="price">Preis nach Briefing</p></div>
   </div>
   <div class="punkte" data-fuer="paketeWisch" aria-hidden="true"></div>
-  <p class="klein">Ausbaustufen, in keinem Paket enthalten, nach Absprache: Sofortgewinn mit Kontingent, Code von der Verpackung, eigenes 3D-Objekt in der Schatztruhe, Mehrsprachigkeit.</p>
+  <p class="klein">Ausbaustufen, in keinem Paket enthalten, nach Absprache: Sofortgewinn mit Kontingent, Code von der Verpackung, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit.</p>
 </div></section>
 
 <section class="band b-papier" id="faq" data-titel="Fragen"><div class="wrap">
@@ -509,7 +536,7 @@ footer a{color:var(--ink)}
   <div class="faq">
     <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein individuelles Konzept.</p></details>
     <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Jedes Spiel ist eine Webseite. Link oder QR-Code öffnen, Kamera erlauben, spielen.</p></details>
-    <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dieselbe Truhe in 3D oder auf einem eigenen Foto.</p></details>
+    <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dasselbe Spiel ohne Kamera in 3D.</p></details>
     <details><summary>Was kostet ein individuelles Konzept?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das hängt von Objekt, Mechanik und Umfang ab. Nach dem Briefing erhalten Sie ein Angebot mit klaren Schritten.</p></details>
     <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Formular sendet jede Teilnahme als JSON an eine Adresse Ihrer Wahl: Ihr CRM, einen Formular-Dienst oder einen eigenen Server, mit den Zustimmungen samt Wortlaut und Zeitpunkt.</p></details>
     <details><summary>Läuft die Kampagne unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Mit dem Paket Kampagne ja, etwa unter aktion.ihre-marke.de. Sonst hosten wir die Kampagne für Sie.</p></details>
@@ -536,7 +563,7 @@ footer a{color:var(--ink)}
 <footer><div class="wrap">
   <div class="t pink lexikon">
     <div class="wort">Ad·mer·sive</div>
-    <p>aus engl. ad und immersive: Werbung, die man spielt, statt an ihr vorbeizuscrollen.</p>
+    <p>aus engl. ad und immersive: Werbung, die man im eigenen Raum spielt.</p>
   </div>
   <div><p>Admersive · Immersive Ad Experience. Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
   <p style="margin-top:10px">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte im Ordner <code>external</code> und <code>assets/fonts</code>.</p></div>

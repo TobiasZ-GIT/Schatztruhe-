@@ -35,12 +35,14 @@ Was AR besser kann als ein Bildschirm: **den eigenen Körper als Controller benu
 Solange noch kein Zeichen gefunden ist, wackelt und knarzt der Deckel alle 7 s. Die Truhe selbst bewegt sich nie von allein, ein hüpfender Körper sähe in AR wie ein Tracking-Fehler aus.
 
 ## Modi
+
+Auf dem Start stehen nur zwei Knöpfe: „Mit Kamera spielen“ wählt den besten Modus von oben nach unten, „Ohne Kamera spielen“ startet die 3D-Szene.
+
 | Modus | Gerät | Was passiert | Qualität |
 |---|---|---|---|
-| **8th-Wall-AR** („In AR spielen“, Standard) | iPhone (Safari) und Android (Chrome), über HTTPS | eigenes SLAM der Engine im Browser, braucht weder ARKit noch ARCore. Auf dem iPhone getestet. | echtes AR (6DoF) |
-| **WebXR-AR** („ARCore (Android)“) | Android und Chrome, über HTTPS | Truhe auf dem erkannten Boden verankert | echtes AR (6DoF), hängt an der Flächenerkennung von ARCore |
-| **Kamera** („Mit Kamera“) | Rückfall, wenn die Engine nicht lädt | Kamerabild und Gyroskop, Truhe mit dem Finger drehen | 3DoF, nicht auf dem Boden verankert |
-| **Foto** („Foto als Boden“) | überall | eigenes Foto als Hintergrund, Truhe steht darauf | kein Tracking, aber teilbar |
+| **8th-Wall-AR** (Standard) | iPhone (Safari) und Android (Chrome), über HTTPS | eigenes SLAM der Engine im Browser, braucht weder ARKit noch ARCore. Auf dem iPhone getestet. | echtes AR (6DoF) |
+| **WebXR-AR** | Android und Chrome, über HTTPS | Truhe auf dem erkannten Boden verankert | echtes AR (6DoF), hängt an der Flächenerkennung von ARCore |
+| **Kamera** | Rückfall, wenn keine AR-Technik startet | Kamerabild und Gyroskop, Truhe mit dem Finger drehen | 3DoF, nicht auf dem Boden verankert |
 | **Ohne Kamera** | überall | 3D-Szene | Rückfall |
 
 iOS Safari unterstützt WebXR-AR nicht. AR auf dem iPhone gibt es deshalb nur mit der 8th-Wall-Engine (zur Lizenzfrage siehe MARKETING.md).

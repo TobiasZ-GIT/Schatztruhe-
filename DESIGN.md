@@ -103,7 +103,9 @@ Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem l
 - Verboten: Erlebnis, immersiv und eintauchen (außer im Produktnamen und in der Worterklärung von Admersive), magisch, nahtlos, next level, ganz einfach, revolutionär, erprobt, „Niemand fällt heraus“, „Tauche ein“, Dreiklänge mit Punkt („Ihr X. Ihr Y. Ihr Z.“), Parolen („Messbar. Und sauber.“), unbelegte Wirkung („erinnert sich an die Marke“, „im besten Moment“).
 - Belege statt Behauptungen: eine Zahl nur, wenn sie aus einer echten Kampagne stammt, sonst weglassen. Keine erfundenen Kennzahlen, keine Kundenlogos ohne Kunden.
 - IKEA-Effekt nur so: „Was man selbst geschafft hat, ist einem mehr wert.“ (Norton, Mochon & Ariely, 2012). Keine Aussage über Markenerinnerung.
-- Worterklärung: „Ad·mer·sive, aus engl. ad und immersive: Werbung, die man spielt, statt an ihr vorbeizuscrollen.“
+- Worterklärung: „Ad·mer·sive, aus engl. ad und immersive: Werbung, die man im eigenen Raum spielt.“
+- Das Spiel ergänzt die Kampagne einer Marke, es ersetzt nichts. Keine Vergleiche, die andere Werbung schlechtreden („statt einer Anzeige“, „statt Klick“, „statt vorbeizuscrollen“).
+- Die Schatztruhe ist eine Vorlage von mehreren. Wo es um das Angebot geht: „eine Vorlage, heute die Schatztruhe“.
 - Claim, einziger und überall gleich: „Werbung, die im Raum steht.“
 
 ### Namen

@@ -24,11 +24,10 @@ Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 
 | Knopf | Gerät | Was passiert |
 |---|---|---|
-| „In AR spielen“ | iPhone (Safari), Android (Chrome) | 8th-Wall-Engine, die Truhe steht auf dem Boden |
-| „ARCore (Android)“ | Android mit funktionierendem ARCore | WebXR |
-| „Mit Kamera“ | erscheint, wenn die Engine nicht lädt | Kamerabild und Gyroskop, Boden geschätzt |
-| „Foto als Boden“ | überall | eigenes Foto als Hintergrund |
+| „Mit Kamera spielen“ | iPhone (Safari), Android (Chrome) | nimmt die beste verfügbare Technik: 8th-Wall-Engine, sonst WebXR (ARCore), sonst Kamerabild mit Gyroskop. Lädt die Engine nicht, startet der nächste Tipp das Kamerabild. |
 | „Ohne Kamera spielen“ | überall | 3D-Szene, Truhe mit dem Finger drehen |
+
+Mehr Knöpfe gibt es auf dem Start nicht. In einer eingebetteten Vorschau ist die Kamera gesperrt, dort erscheint nur „Ohne Kamera spielen“.
 
 ## Lokal starten
 

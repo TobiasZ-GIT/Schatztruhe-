@@ -2,6 +2,13 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 12 (11. Dezember 2026): Ergänzung statt Ersatz
+
+- **Positionierung:** Das Spiel ergänzt die Kampagne der Marke um eine Ebene im Raum, es ersetzt nichts. Keine Vergleiche mehr, die andere Werbung schlechtreden. Neuer Wirkung-Abschnitt mit zwei Ebenen: Kampagne trägt den Code, das Spiel steht im Raum.
+- **Vorlagen:** Die Schatztruhe ist eine Vorlage von mehreren. Karte „Eine Vorlage in Ihrem Branding“ mit Liste (Schatztruhe verfügbar, weitere in Arbeit), Paket Start „eine Vorlage, heute die Schatztruhe“.
+- **Spielstart:** nur noch zwei Knöpfe, „Mit Kamera spielen“ (wählt die beste Technik) und „Ohne Kamera spielen“. Foto als Hintergrund entfällt.
+- **Ablauf-Bilder:** eigene Szenen, die zum Text passen: Packung mit QR-Code im Sucher, die echte Truhe in einem gezeichneten Wohnzimmer, offene Truhe, Gutschein.
+
 ## Version 11 (11. Dezember 2026): einfacher erklärt
 
 - **Marken-Seite neu sortiert:** Ablauf, dann zwei Wege. „Individuell“ stand vorher an drei Stellen mit drei Rahmungen; jetzt steht es einmal, gleich aufgebaut wie die Vorlage (Sie liefern, Wir, Paket). Die leere Karte „Die nächste Vorlage“ ist weg.

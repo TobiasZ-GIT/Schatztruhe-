@@ -8,6 +8,10 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Einrichtung, D
 
 **Claim** (einziger, überall gleich): Werbung, die im Raum steht.
 
+**Rolle in der Kampagne:** Das Spiel ergänzt die Kampagne der Marke, es ersetzt keinen Kanal. Plakat, Packung, Spot oder Post tragen den Code, das Spiel ist die Ebene dahinter. Andere Werbeformen reden wir nicht schlecht.
+
+**Vorlagen:** Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Auf Flächen für Marken heißt es deshalb „eine Vorlage, heute die Schatztruhe“, nicht „die Schatztruhe“ als einziges Angebot.
+
 **Geschäftsmodell:** Admersive ist Dienstleister. Wir bauen die Kampagne für die Marke, aus einer Vorlage oder als eigenes Konzept. Die Marke liefert Logo, Farben, Texte und Gewinn. Es gibt keinen Self-Service: Der Baukasten ist unser internes Werkzeug.
 
 **Zielkunden:**
@@ -25,7 +29,7 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Einrichtung, D
 | Teilnahmen mit Einwilligung | Teilnahmen gehen direkt an das System der Marke. Der Wortlaut der Einwilligung wird mitgeschickt. |
 | Foto zum Teilen | Foto im Markenrahmen mit Hashtag, mit einem Tipp geteilt. |
 | Messung | Jeder Schritt wird als Ereignis gemeldet. Das Spiel selbst setzt keine Cookies. Ein angebundener Tag Manager kann welche setzen, das liegt dann bei der Marke. |
-| Geräte | AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dieselbe Truhe in 3D oder auf einem eigenen Foto. |
+| Geräte | AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dasselbe Spiel ohne Kamera in 3D. |
 
 **Keine Erfolgszahlen:** Es gibt noch keine Zahlen aus echten Kampagnen. Keine Benchmark-Zahlen versprechen. Stattdessen den eingebauten Funnel anbieten, damit die Marke ihre eigenen Zahlen bekommt.
 
@@ -33,7 +37,7 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Einrichtung, D
 
 | Paket | Inhalt | Preis |
 |---|---|---|
-| **Start** | Die Schatztruhe in Ihrem Branding, Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code. Wir hosten die Kampagne. | auf Anfrage |
+| **Start** | Eine Vorlage in Ihrem Branding, heute die Schatztruhe. Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code. Wir hosten die Kampagne. | auf Anfrage |
 | **Kampagne** | Alles aus Start, dazu Anbindung an Ihr CRM oder einen Formular-Dienst, Tag Manager und Funnel-Report, eigene Domain, Gerätetest. | auf Anfrage |
 | **Individuell** | Eigenes Konzept mit eigenem Objekt und eigener Mechanik, Konzept und Prototyp, Messung wie in den anderen Paketen. | nach Briefing |
 
@@ -42,7 +46,7 @@ Hosting: Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer 
 **Ausbaustufen** sind in keinem Paket enthalten und nur nach Absprache möglich:
 - Sofortgewinn mit Kontingent
 - Code von der Verpackung
-- eigenes 3D-Objekt in der Schatztruhe
+- eigenes 3D-Objekt in der Vorlage
 - Mehrsprachigkeit
 
 ## Dateien
@@ -190,7 +194,7 @@ Eingetragene Werte bleiben im eigenen Browser gespeichert. Ein Pitch-Deck gibt e
 | Einwand | Antwort |
 |---|---|
 | „AR ist doch Spielerei.“ | Jeder Schritt wird gemessen, vom Aufruf bis zur Teilnahme. Sie sehen, wie weit Ihre Kundschaft kommt. |
-| „Unsere Kundschaft hat ältere Handys.“ | Ohne AR läuft dieselbe Truhe als 3D-Szene oder auf einem eigenen Foto. Gutschein und Verlosung sind in jedem Modus gleich. |
+| „Unsere Kundschaft hat ältere Handys.“ | Ohne AR läuft dasselbe Spiel als 3D-Szene. Gutschein und Verlosung sind in jedem Modus gleich. |
 | „Datenschutz?“ | Das Spiel setzt keine Cookies. Teilnahmen gehen nur an Ihr System, mit Einwilligungsnachweis. (Aussagen zum Kamerabild erst nach dem Prüfpunkt unter „Recht und Datenschutz“.) |
 | „Zu aufwendig.“ | Wir bauen die Kampagne, Sie liefern Logo, Farben, Texte und Gewinn. Es braucht keine App und keinen App-Store. |
 | „Passt die Truhe zu uns?“ | Vier Holzarten, fünf Metalle, Ihre Farben und Ihr Logo auf dem Deckel. Ein eigenes 3D-Objekt ist eine Ausbaustufe. |

@@ -33,6 +33,8 @@ const rules = [
   ['Knöpfe mit „Jetzt“', [...PAGES, ...CAMPAIGNS], /["'>]\s*Jetzt /],
   ['Lautmalerei', [...PAGES, ...CAMPAIGNS], /Klick!|Wow|Klack/],
   ['Versalien mit Sperrung', STYLES, /text-transform\s*:\s*uppercase/],
+  ['keine Abwertung anderer Werbung', [...PAGES, ...DOCS], /statt einer Anzeige|statt Klick|vorbeizuscrollen|statt durchgeklickt/],
+  ['kein Foto-Modus mehr', [...PAGES, ...DOCS], /Foto als Boden|Foto wählen/],
   ['Augenbrauen-Zeilen', STYLES, /class="[^"]*\b(kicker|eyebrow)\b/],
 ];
 
@@ -74,4 +76,10 @@ test('Schritt-Player: ein Bild pro Schritt, Schritt 1 ist aktiv', () => {
   const schritte = spieler.match(/class="schritt"/g) || [];
   assert.equal(bilder.length, schritte.length);
   assert.match(spieler, /<button class="schritt" type="button" aria-current="step"><span class="nr">1</);
+});
+
+test('Spielstart hat genau zwei Knöpfe', () => {
+  const html = read('index.html');
+  const btns = html.slice(html.indexOf('<div class="btns">'), html.indexOf('<p id="note"'));
+  assert.deepEqual([...btns.matchAll(/<button[^>]*>([^<]+)</g)].map((m) => m[1]), ['Mit Kamera spielen', 'Ohne Kamera spielen']);
 });

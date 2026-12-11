@@ -83,16 +83,15 @@ body.sheet #card{display:none}
 #again,#manualB,#manualRow{margin-top:12px;width:100%}
 
 /* buttons: Knopf */
-button,.btn,.file{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-radius:3px;border:0;cursor:pointer;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s;position:relative}
+button,.btn{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-radius:3px;border:0;cursor:pointer;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s;position:relative}
 .primary{background:var(--spot-1);color:var(--on-spot-1);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
 .primary:active{transform:translate(var(--versatz),var(--versatz));box-shadow:0 0 0 0 var(--spot-2)}
 [data-hand="0"] .primary{box-shadow:inset 0 0 0 var(--strich) var(--ink)}
 .ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 var(--strich) var(--ink)}
 .ghost:active{background:var(--paper-sunk)}
 .link{background:none;color:var(--ink);min-height:44px;font-size:16px;text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:5px;padding:0 4px}
-button:focus-visible,.btn:focus-visible,.file:focus-within,input:focus-visible,label.chk input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:2px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,label.chk input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:2px}
 button:disabled{background:var(--paper-sunk);color:var(--ink-soft);box-shadow:none;cursor:default;transform:none}
-.file input{position:absolute;width:1px;height:1px;opacity:0}
 .btns{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 
@@ -159,7 +158,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
 @keyframes up{from{transform:translateY(24px)}to{transform:none}}
 @media(max-width:400px){.slot{width:40px;height:50px}.slot img{width:26px;height:26px}.row{grid-template-columns:1fr}.ticket .tt{font-size:38px}.screen>.panel,.sheet>.in{padding:18px 18px 16px}}
 @media(min-width:700px){.screen>.panel,.sheet>.in{padding:28px 32px 24px}}
-@media(max-height:900px){#start .panel{padding-top:18px;padding-bottom:14px}#start .lead{font-size:16px;margin:8px 0 12px}#start .prize{padding:10px 14px 11px;margin-bottom:14px}#start .prize b{font-size:20px}#start .prize .ps{font-size:14px}#start .btns{gap:10px}#start button,#start .file{min-height:46px}#start .legal{font-size:13px;margin-top:8px}#start .ver{font-size:12px;margin-top:4px;line-height:1.35}#start .hand{font-size:19px;margin-top:-2px}}
+@media(max-height:900px){#start .panel{padding-top:18px;padding-bottom:14px}#start .lead{font-size:16px;margin:8px 0 12px}#start .prize{padding:10px 14px 11px;margin-bottom:14px}#start .prize b{font-size:20px}#start .prize .ps{font-size:14px}#start .btns{gap:10px}#start button{min-height:46px}#start .legal{font-size:13px;margin-top:8px}#start .ver{font-size:12px;margin-top:4px;line-height:1.35}#start .hand{font-size:19px;margin-top:-2px}}
 @media(prefers-reduced-motion:reduce){.slot.new,.sheet{animation:none}button,#toast,label.chk .box svg{transition:none}}
 </style>
 </head>
@@ -192,18 +191,13 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <p class="lead" id="intro">An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.</p>
     <div class="prize" id="prizeBox"><span class="pk">Zu gewinnen</span><b id="prizeT"></b><span class="ps" id="prizeS"></span></div>
     <div class="btns">
-      <button class="primary" id="b8w" type="button">In AR spielen</button>
+      <button class="primary" id="bGo" type="button" hidden>Mit Kamera spielen</button>
       <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
       <span class="hand" id="handNote"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>klappt auch am Laptop</span>
-      <div class="row">
-        <button class="ghost" id="bXR" type="button" hidden>Mit ARCore spielen</button>
-        <button class="ghost" id="bCam" type="button" hidden>Mit Kamera spielen</button>
-        <label class="file ghost" id="photoL"><input type="file" id="fPhoto" accept="image/*">Foto wählen</label>
-      </div>
     </div>
     <p id="note" role="status"></p>
     <p class="legal" id="legal"></p>
-    <p class="ver">Admersive · Immersive Ad Experience<br>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 9</span></p>
+    <p class="ver">Admersive · Immersive Ad Experience<br>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 12</span></p>
   </div>
 </section>
 
@@ -738,10 +732,10 @@ async function start8w(){
   // iOS asks for motion access only inside the tap, so request it before anything is awaited
   const asks=[];
   for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&typeof E.requestPermission==='function')asks.push(E.requestPermission().catch(()=>'denied'));
-  note('AR-Engine wird geladen (ca. 6 MB, nur beim ersten Mal) …');$('b8w').disabled=true;
+  note('AR-Engine wird geladen (ca. 6 MB, nur beim ersten Mal) …');$('bGo').disabled=true;
   let X;
-  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('b8w').disabled=false;$('bCam').hidden=false;note('Die AR-Engine konnte nicht geladen werden. Prüf die Verbindung. Du kannst auch mit Kamera oder ohne Kamera spielen.');return}
-  $('b8w').disabled=false;note('');
+  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('bGo').disabled=false;camMode='cam';note('Die AR-Engine konnte nicht geladen werden. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.');return}
+  $('bGo').disabled=false;note('');
   const cv=document.createElement('canvas');cv.id='xr8';$('stage').appendChild(cv);sizeXR(cv);$('stage').classList.add('live');
   renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
   G.cv=cv;G.track='LIMITED';G.trackReason='INITIALIZING';
@@ -755,7 +749,7 @@ async function start8w(){
       c8.position.set(0,CAM_H8,0);X.XrController.updateCameraProjectionMatrix({origin:c8.position,facing:c8.quaternion});
       scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
     onUpdate:()=>{tick(performance.now()/1000,null)},
-    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);setTimeout(toStart,0);$('bCam').hidden=false;note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Spiel mit Kamera oder ohne Kamera.':'AR ist ausgefallen. Lade die Seite neu oder spiel ohne Kamera.')},
+    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);setTimeout(toStart,0);camMode='cam';note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.':'AR ist ausgefallen. Lade die Seite neu oder spiel ohne Kamera.')},
     onCameraStatusChange:st=>{const status=st.status;if(status==='failed'){console.warn('XR8 camera',JSON.stringify(st));}if(status==='failed'){note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen.');setTimeout(toStart,0)}},
     listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
   X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
@@ -801,7 +795,7 @@ function resetToIdle(){
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   window.removeEventListener('deviceorientation',onOri);
   ghost.visible=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  $('cam').style.display='none';const st=$('stage');st.className='';st.style.backgroundImage='';
+  $('cam').style.display='none';const st=$('stage');st.className='';
   if(anchor){try{anchor.delete()}catch(e){}anchor=null}Floor.reset();hasCand=false;dwell=0;
   Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false,manual:false,offerManual:false});manualUI();
   chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
@@ -822,7 +816,7 @@ async function startXR(){
     // five rays (centre + a cross) sample the floor five times faster than one
     const vs=await s.requestReferenceSpace('viewer');
     for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
-  }catch(e){note('AR konnte nicht starten. Spiel ohne Kamera oder wähl ein Foto als Boden.')}}
+  }catch(e){camMode='cam';note('AR konnte nicht starten. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')}}
 
 async function startCam(){
   ac();
@@ -830,7 +824,7 @@ async function startCam(){
   try{
     const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
     const v=$('cam');v.srcObject=st;stream=st;await v.play();v.style.display='block';
-  }catch(e){note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder nimm ein Foto als Boden.':'Kein Kamerazugriff. Erlaube die Kamera oder spiel ohne.');if(stream)toStart();return}
+  }catch(e){note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder spiel ohne Kamera.':'Kein Kamerazugriff. Erlaube die Kamera oder spiel ohne.');if(stream)toStart();return}
   G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
   camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
   window.addEventListener('deviceorientation',onOri);enterPlay();
@@ -843,16 +837,12 @@ function onOri(e){
   const so=d2r((screen.orientation&&screen.orientation.angle)||window.orientation||0);camera.quaternion.multiply(q0.setFromAxisAngle(zee,-so));
   if(!G.gyro){G.gyro=true;placeCam(new V(0,0,-1).applyQuaternion(camera.quaternion))}}
 
-function start3D(url){
-  ac();G.mode='3d';G.photoURL=url||null;chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=!url;
-  if(url){const st=$('stage');st.style.backgroundImage=`url("${url}")`;st.classList.add('photo')}
+function start3D(){
+  ac();G.mode='3d';chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=true;
   enterPlay()}
 
 $('b3D').onclick=()=>start3D();
-$('bCam').onclick=startCam;
-$('bXR').onclick=startXR;
-$('b8w').onclick=start8w;
-$('fPhoto').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)start3D(URL.createObjectURL(f));e.target.value=''};
+$('bGo').onclick=()=>({'8w':start8w,xr:startXR,cam:startCam})[camMode]();
 $('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.floorMsg='';manualUI()};
 $('lowerB').onclick=()=>{G.manualY-=.05};
 $('higherB').onclick=()=>{G.manualY+=.05};
@@ -980,13 +970,12 @@ function restyleChest(){
   mGold.color.set(metalHex());mCoin.color.set(c.metal==='silber'?METAL.silber:METAL.gold);
   emblem.visible=!!c.emblem;drawEmblem()}
 
-let xrOK=false;
+let xrOK=false,camMode='';
+// one camera button: 8th Wall where configured, else WebXR, else the plain camera image
 function updateModes(){
-  const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),e=CFG.ar.engine,live=!framed;
-  const w8=live&&gum&&e==='8thwall',xr=live&&xrOK&&(e==='8thwall'||e==='webxr'),cam=live&&gum&&e==='none';
-  $('b8w').hidden=!w8;$('bXR').hidden=!xr;$('bCam').hidden=!cam;
-  $('bXR').className=e==='webxr'?'primary':'ghost';$('bXR').textContent=e==='webxr'?'In AR spielen':'Mit ARCore spielen';
-  $('b3D').className=w8||(xr&&e==='webxr')?'ghost':'primary'}
+  const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),e=CFG.ar.engine;
+  camMode=framed?'':e==='8thwall'&&gum?'8w':e!=='none'&&xrOK?'xr':gum?'cam':'';
+  $('bGo').hidden=!camMode;$('b3D').className=camMode?'ghost':'primary'}
 
 function applyCfg(){
   const b=CFG.brand,R=document.documentElement,st=R.style;
@@ -1021,7 +1010,7 @@ function applyCfg(){
   const outroTitle=fill(CFG.copy.outroTitle),ctaText=fill(CFG.copy.ctaText);
   $('outroH').textContent=outroTitle;$('outroH').dataset.text=outroTitle;
   const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=ctaText;
-  if(!PREVIEW&&framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera oder mit Foto.');
+  if(!PREVIEW&&framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera.');
   if(PREVIEW)note('');
   updateModes();restyleChest();loadLogo();
   document.fonts&&document.fonts.load(`800 40px ${FONTS[b.display]||FONTS.Archivo}`).then(drawEmblem).catch(()=>{})}
@@ -1085,7 +1074,7 @@ async function snap(){
     const sc=document.createElement('canvas');sc.width=W;sc.height=H;const y=sc.getContext('2d');
     if(G.mode==='8w'){const b64=await XR8.CanvasScreenshot.takeScreenshot();cover(y,await loadImg('data:image/jpeg;base64,'+b64),W,H)}
     else{
-      const bgImg=G.mode==='cam'?$('cam'):G.photoURL?await loadImg(G.photoURL):null;
+      const bgImg=G.mode==='cam'?$('cam'):null;
       if(bgImg)cover(y,bgImg,W,H);else{y.fillStyle=css('--paper');y.fillRect(0,0,W,H);y.fillStyle=css('--paper-sunk');const st=Math.round(9*S),r=st*.3;for(let py=st/2;py<H;py+=st)for(let px=st/2;px<W;px+=st){y.beginPath();y.arc(px,py,r,0,PI*2);y.fill()}}
       renderer.render(scene,camera);y.drawImage(canvas,0,0,W,H)}
     const m=Math.round(W*.045),bh=Math.round(H*.1),pw=W-2*m,ph=H-m-bh;
