@@ -127,7 +127,7 @@ test('Tastatur im 3D-Modus', () => {
 });
 
 test('Versionsnummer', () => {
-  assert.match(html, /<span id="verNo">Version 17<\/span>/);
+  assert.match(html, /<span id="verNo">Version 18<\/span>/);
 });
 
 test('HUD: Ton und Beenden als Icons mit Namen, kein Verschieben-Knopf', () => {
@@ -152,6 +152,28 @@ return slideXZ;`);
   assert.equal(f(0, -.3), false, 'zu nah'); assert.equal(f(0, -6), false, 'zu weit'); assert.equal(chest.position.z, -2);
   assert.match(html, /if\(xrDrag\)xrDragStep\(\);holdInPlace/);
   assert.match(html, /anchorOff\.x\+=chest\.position\.x-x0/);
+});
+
+test('Zwei Finger drehen die Truhe, auch in WebXR', () => {
+  const wrapPI = new Function(`return ${html.match(/const wrapPI=([^;]+);/)[1]}`)();
+  assert.ok(Math.abs(wrapPI(2 * Math.PI - 0.1) + 0.1) < 1e-9, 'über die Naht von ±180° ohne Sprung');
+  assert.match(html, /if\(pts\.size===2&&!G\.moving\)/);
+  assert.match(html, /G\.userYaw-=wrapPI\(a-twist\.a\)/);
+  assert.match(html, /const ctrl1=renderer\.xr\.getController\(1\)/);
+  assert.match(html, /if\(xrTwist\)xrTwistStep\(\);else if\(xrDrag\)xrDragStep\(\)/);
+});
+
+test('Gewinn-Fenster: kein Foto, Knöpfe nebeneinander, HUD bleibt frei', () => {
+  assert.doesNotMatch(html, /snapB|id="photo"|Foto mit Truhe|CanvasScreenshot/);
+  const win = html.slice(html.indexOf('<div class="sheet" id="win"'), html.indexOf('<div class="sheet" id="form"'));
+  assert.match(win, /<div class="duo"><button class="link" id="againB"[^>]*>Noch mal spielen<\/button><button class="link" id="endB"/);
+  assert.match(html, /#win,#thanks\{max-height:calc\(100% - 150px/);
+});
+
+test('Start: Links in einer Zeile, der Rest hinter „Mehr Infos“', () => {
+  assert.match(html, /<button class="link more" id="moreB"[^>]*aria-controls="moreT">Mehr Infos<\/button>/);
+  assert.match(html, /<div id="moreT" hidden><p class="legal" id="legalMore"><\/p>\s*<p class="ver">/);
+  assert.match(html, /linkLine\(\$\('legal'\),legal\.filter\(p=>typeof p!=='string'\)\)/);
 });
 
 test('Vorlage ohne Marke: ruhiges Druckbild, neutrale Farben', () => {

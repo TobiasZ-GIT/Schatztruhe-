@@ -2,6 +2,13 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 18 (12. Dezember 2026): drehen mit zwei Fingern, weniger Text im Bild
+
+- **Drehen:** Zwei Finger drehen die Truhe auf der Stelle, auch in WebXR. Der Ring zum Verschieben bleibt wie er ist.
+- **Start:** Unten stehen nur noch Teilnahmebedingungen, Datenschutz und Impressum. Teilnahmeschluss, Veranstalter und der Lizenzhinweis von 8th Wall kommen mit „Mehr Infos“ oder beim Scrollen ans Ende.
+- **Gewinn:** Das Fenster ist kompakter und bleibt unter Logo, Knöpfen und Zeichenleiste. Je zwei Knöpfe nebeneinander, darüber die offene Truhe.
+- **Foto entfernt:** Kein „Foto mit Truhe“ mehr, auch nicht in Paketen, Unterlagen und Datenschutz. Geteilt wird der Link.
+
 ## Version 17 (12. Dezember 2026): Beispielmarken ohne Admersive-Look
 
 - **Beispiele:** Röstwerk Kaffee und Sprintwerk laufen wie Lunea im ruhigen Druckbild, jede Marke mit eigenen Schriften (Montserrat, Inter, Fraunces) statt Archivo. Röstwerk bekommt einen warmen Cremeton statt des Admersive-Papiers.

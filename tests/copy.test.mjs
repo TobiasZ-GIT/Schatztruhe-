@@ -36,6 +36,7 @@ const rules = [
   ['keine Abwertung anderer Werbung', [...PAGES, ...DOCS], /statt einer Anzeige|statt Klick|vorbeizuscrollen|statt durchgeklickt/],
   ['Kampagne meint nur die Werbekampagne der Marke', [...PAGES, ...DOCS.filter((f) => f !== 'LEITFADEN.md')], /hosten die Kampagne|bauen die Kampagne|baut die Kampagnen|Paket Kampagne|Start, Kampagne|Konzept anfragen|bauen Prototyp und Kampagne/],
   ['kein Foto-Modus mehr', [...PAGES, ...DOCS], /Foto als Boden|Foto wählen/],
+  ['kein Foto zum Teilen mehr', [...PAGES, ...DOCS], /Foto zum Teilen|Foto mit Truhe|Foto mit Logo|Fotostreifen|Markenrahmen/],
   ['Augenbrauen-Zeilen', STYLES, /class="[^"]*\b(kicker|eyebrow)\b/],
 ];
 

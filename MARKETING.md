@@ -27,7 +27,7 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Zusammenarbeit
 | Spielzeit am Logo | Die Spielenden lösen drei Rätselschritte an einer Truhe mit dem Logo der Marke. |
 | Gutschein als Belohnung | Der Gutschein liegt in der Truhe, die man selbst geöffnet hat, mit dem Knopf „Code einlösen“ zum Shop. Hintergrund ist der IKEA-Effekt: Was man selbst geschafft hat, ist einem mehr wert (Norton, Mochon & Ariely, 2012). Eine Aussage über Markenerinnerung folgt daraus nicht. |
 | Teilnahmen mit Einwilligung | Teilnahmen gehen direkt an das System der Marke. Der Wortlaut der Einwilligung wird mitgeschickt. |
-| Foto zum Teilen | Foto im Markenrahmen mit Hashtag, mit einem Tipp geteilt. |
+| Link zum Teilen | Link mit Teilen-Text und Hashtag, mit einem Tipp geteilt. |
 | Messung | Jeder Schritt wird als Ereignis gemeldet. Das Spiel selbst setzt keine Cookies. Ein angebundener Tag Manager kann welche setzen, das liegt dann bei der Marke. |
 | Geräte | AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Notfallplan: Klappt AR nicht, läuft das Spiel mit Kamerabild weiter, wird die Kamera abgelehnt, in 3D. Nichts bricht ab. |
 
@@ -37,7 +37,7 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Zusammenarbeit
 
 | Paket | Inhalt | Preis |
 |---|---|---|
-| **Basis** | Eine Vorlage in Ihrem Branding, heute die Schatztruhe. Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code, kurzer Gerätetest. Betrieb während der Laufzeit, Beratung und Auswertung. | ab 500 € netto je Laufzeit |
+| **Basis** | Eine Vorlage in Ihrem Branding, heute die Schatztruhe. Gutschein und Verlosung, Link und QR-Code, kurzer Gerätetest. Betrieb während der Laufzeit, Beratung und Auswertung. | ab 500 € netto je Laufzeit |
 | **Plus** | Alles aus Basis, dazu Anbindung an Ihr CRM oder einen Formular-Dienst, Tag Manager und Funnel-Report, eigene Domain, Gerätetest auf Geräten Ihrer Zielgruppe. | auf Anfrage |
 | **Eigenes Spiel** | Ein Spiel nur für die Marke, mit eigenem Objekt und eigener Mechanik. Konzept, Prototyp und Entwicklung als Projekt, danach Laufzeit mit Basis oder Plus. | nach Briefing |
 
@@ -102,7 +102,7 @@ Gilt gleich für One-Pager, Angebot und Verkaufsleitfaden.
 | `reward` | `enabled`, `title`, `text`, `code`, `ctaText`, `ctaUrl` | Gutschein in der Truhe. Der Knopf heißt standardmäßig „Code einlösen“. |
 | `draw` | `enabled`, `prize`, `text`, `end` (JJJJ-MM-TT), `minAge`, `newsletter`, `newsletterText`, `endpoint` | Verlosung mit Formular. Nach dem Teilnahmeschluss schließt das Formular von selbst. |
 | `legal` | `organizer`, `terms`, `privacy`, `imprint` | Veranstalter und Links zu den Rechtstexten |
-| `share` | `text`, `hashtag`, `url` | Teilen-Text, Hashtag im Foto, geteilter Link |
+| `share` | `text`, `hashtag`, `url` | Teilen-Text, Hashtag, geteilter Link |
 | `ar` | `engine` (8thwall, webxr, none) | AR-Technik, siehe „Lizenz der AR-Engine“ |
 | `analytics` | `dataLayer`, `endpoint` | Ereignisse an den Google Tag Manager und/oder per `sendBeacon` an einen eigenen Empfänger |
 | (oberste Ebene) | `id`, `demo` | Kampagnen-ID. Im Demo-Modus sendet das Spiel keine Ereignisse nach außen und zählt nur im eigenen Browser. |
@@ -154,8 +154,7 @@ Jedes Ereignis und jede Teilnahme trägt `campaign`, die Quelle aus dem Link (`u
 | `truhe_opened` | Truhe offen (`seconds` Spielzeit) |
 | `truhe_reward_view`, `truhe_code_copy`, `truhe_cta` | Gutschein gesehen, Code kopiert, Shop-Knopf (`where`: reward, thanks, outro) |
 | `truhe_form_open`, `truhe_lead` | Formular geöffnet, Teilnahme abgeschickt (`newsletter` ja/nein) |
-| `truhe_photo`, `truhe_photo_save` | Foto erstellt, Foto gespeichert |
-| `truhe_share` | geteilt (`kind`: photo, link, copy, download) |
+| `truhe_share` | geteilt (`kind`: link, copy) |
 | `truhe_quit`, `truhe_outro` | Beendet (mit Phase), Abschluss-Bildschirm |
 | `truhe_replay`, `truhe_restart` | Neue Runde nach dem Öffnen, Neustart vom Abschluss-Bildschirm |
 | `truhe_ar_fail` | AR oder Kamera ging nicht, das Spiel läuft weiter (`mode`, `reason`) |
@@ -191,7 +190,7 @@ Die AR-Engine (8th Wall, Niantic Spatial) ist kostenlos, ihr Lizenzvertrag (`ext
 
 **Daraus folgt:** Der Baukasten (`studio.html`) bleibt intern. Nicht verlinken, nicht vorführen, nicht weitergeben, kein Self-Service. Ändert sich das Angebot in diese Richtung, vorher eine schriftliche Freigabe von Niantic Spatial einholen oder anwaltlich prüfen lassen.
 
-**Plan B ohne Engine:** Mit `"ar": {"engine": "webxr"}` gibt es AR nur auf Android, sonst 3D. Mit `"none"` gibt es Kamera, 3D und Foto, aber kein AR. iPhones bekommen in beiden Fällen kein AR. Der Baukasten bietet beides unter „Technik“ an. Eine kommerziell lizenzierte Web-AR-Engine wäre kostenpflichtig.
+**Plan B ohne Engine:** Mit `"ar": {"engine": "webxr"}` gibt es AR nur auf Android, sonst 3D. Mit `"none"` gibt es Kamera und 3D, aber kein AR. iPhones bekommen in beiden Fällen kein AR. Der Baukasten bietet beides unter „Technik“ an. Eine kommerziell lizenzierte Web-AR-Engine wäre kostenpflichtig.
 
 Die Namensnennung, die die Lizenz verlangt, steht im Spiel, auf der Marken-Seite und in der README. Sie bleibt auch bei White Label.
 

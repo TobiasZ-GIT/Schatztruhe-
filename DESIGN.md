@@ -8,7 +8,7 @@ Leitgedanke: **gedruckt, nicht gerendert.** Was nach Software-Vorlage aussieht, 
 
 - **Flächen von Admersive** (Marken-Seite, Baukasten, Vertriebsunterlagen, Dokumente) drucken immer mit den Hausfarben: `spot-1` Pink, `spot-2` Blau, `spot-3` Gelb.
 - **Vorlagen** (die Spieloberflächen, etwa die Schatztruhe) drucken mit den Farben der Kundenmarke. Ohne Kampagne nehmen sie die Hausfarben.
-- Jede Vorlage nutzt Bogen, Knopf, Eingabefeld, Gewinnschein, Meldung, Fotostreifen und Kleingedrucktes unverändert. Sie bringt höchstens ein eigenes HUD-Element mit, bei der Schatztruhe die Zeichenleiste.
+- Jede Vorlage nutzt Bogen, Knopf, Eingabefeld, Gewinnschein, Meldung und Kleingedrucktes unverändert. Sie bringt höchstens ein eigenes HUD-Element mit, bei der Schatztruhe die Zeichenleiste.
 - Jede Vorlage hat einen eigenen Namen in Plakatschrift („Die Schatztruhe“). Admersive und der Produktname erscheinen in der Vorlage nur im Kleingedruckten.
 
 ## Grundsätze

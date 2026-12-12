@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Die Schatztruhe</title>
-<meta name="claude:search" content="Ein AR-Werbespiel als Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, stellt das Würfelschloss ein und öffnet den Deckel. Darin liegt ein Gutschein mit Code, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen, ein Foto mit Markenrahmen zum Teilen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
+<meta name="claude:search" content="Ein AR-Werbespiel als Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, stellt das Würfelschloss ein und öffnet den Deckel. Darin liegt ein Gutschein mit Code, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
 <meta name="theme-color" content="#eeede7">
 <style>
 /* VOICE occasion: a two-minute brand moment that ends with a prize; friendly, clear, never loud
    IDEA risograph print: paper, two spot inks that slip out of register, grain, one handwritten note
-   PICTURE the live 3D chest on camera feed, photo, or printed paper with a halftone field
+   PICTURE the live 3D chest on camera feed or plain paper
    COLOUR paper + ink + spot-1 (brand main) + spot-2 (brand second) + yellow once; dark paper when the brand is dark
    TYPE Archivo (condensed for the poster line, normal for text), Gochi Hand for one note, Courier Prime for codes; brands may swap the display face
    LAYOUT full-bleed stage; logo top left; one cut paper sheet at the bottom at a time; no shadows, no blur */
@@ -97,7 +97,7 @@ button,.btn{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-
 [data-hand="0"] .ghost,[data-hand="0"] .peek{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
 [data-hand="0"] .card{border-radius:var(--r);box-shadow:0 8px 28px #0000002e}
 [data-hand="0"] .screen>.panel,[data-hand="0"] .sheet>.in{border-radius:var(--r)}
-[data-hand="0"] .prize,[data-hand="0"] .ticket,[data-hand="0"] #shot{border-radius:var(--rb)}
+[data-hand="0"] .prize,[data-hand="0"] .ticket
 [data-hand="0"] .ticket{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
 [data-hand="0"] .code{border-top-width:1.5px}
 [data-hand="0"] .code span,[data-hand="0"] #meter,[data-hand="0"] #meter i,[data-hand="0"] #toast{border-radius:8px}
@@ -136,6 +136,10 @@ button:disabled{background:var(--paper-sunk);color:var(--ink-soft);box-shadow:no
 .qr canvas{width:88px;height:88px;flex:none;image-rendering:pixelated}
 #note{font-size:15px;color:var(--ink-soft);margin:10px 0 0;min-height:1em}
 #note:empty{margin:0}
+.fine{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:10px}
+.fine .legal{margin:0}
+.more{min-height:32px;font-size:13px;padding:0 2px;color:var(--ink-soft)}
+#moreT .legal{margin-top:4px}
 .legal,.ver{font-size:14px;color:var(--ink-soft);margin:10px 0 0;line-height:1.45}
 .legal a,.ver a{color:var(--ink);text-decoration-color:var(--spot-2);text-decoration-thickness:1.5px;text-underline-offset:3px}
 .ver{font-size:13px}
@@ -172,7 +176,19 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
 .small a{color:var(--ink)}
 .err{color:var(--fehler);font-weight:600;font-size:15px;margin:12px 0 0!important;min-height:0}
 #form .btns{margin-top:16px}
-#shot{display:block;width:100%;max-height:52vh;object-fit:contain;margin:0 0 14px;background:var(--paper-sunk);box-shadow:inset 0 0 0 1px var(--ink-soft)}
+/* win and thanks stay below the HUD (logo, sound, quit, symbols) */
+#win,#thanks{max-height:calc(100% - 150px - env(safe-area-inset-top))}
+#win .in,#thanks .in{padding:16px 18px 12px}
+#win h2,#thanks h2{font-size:28px}
+#win .ticket{margin-bottom:12px}
+#win .ticket .tp{padding:12px 16px 10px}
+#win .ticket .tt{font-size:32px;margin:4px 0 2px}
+#win .code{padding:8px 14px 10px}
+#win .code span{font-size:20px;padding:6px 10px}
+#win .btns,#thanks .btns{gap:10px}
+.duo{display:flex;gap:12px}
+.duo>*{flex:1 1 0}
+.duo .link{min-height:40px}
 /* Meldung */
 #toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 40px));background:var(--ink);color:var(--paper);font:640 15px/1.3 var(--font);padding:12px 16px;box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-1);transition:transform .12s ease-out;z-index:9;pointer-events:none;max-width:calc(100% - 32px)}
 #toast.on{transform:translate(-50%,0)}
@@ -222,8 +238,9 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
       <div class="qr" id="qrBox" hidden><canvas id="qrC" aria-hidden="true"></canvas><span>Mit Kamera: auf dem Handy öffnen</span></div>
     </div>
     <p id="note" role="status"></p>
-    <p class="legal" id="legal"></p>
-    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 17</span></p>
+    <div class="fine"><p class="legal" id="legal"></p><button class="link more" id="moreB" type="button" aria-expanded="false" aria-controls="moreT">Mehr Infos</button></div>
+    <div id="moreT" hidden><p class="legal" id="legalMore"></p>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 18</span></p></div>
   </div>
 </section>
 
@@ -246,9 +263,8 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
   <div class="ticket" id="ticket"><div class="tp"><div class="tk">Dein Gutschein</div><div class="tt" id="rwT"></div><div class="ts" id="rwS"></div></div><div class="code" id="codeRow"><span id="rwCode"></span><button type="button" id="copyB">Kopieren</button></div></div>
   <div class="btns">
     <button class="primary" id="enterB" type="button">An Verlosung teilnehmen</button>
-    <a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Code einlösen</a>
-    <div class="row"><button class="ghost" id="snapB" type="button">Foto mit Truhe</button><button class="ghost" id="shareB" type="button">Link teilen</button></div>
-    <div class="row"><button class="link" id="againB" type="button">Noch mal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
+    <div class="duo"><a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Code einlösen</a><button class="ghost" id="shareB" type="button">Link teilen</button></div>
+    <div class="duo"><button class="link" id="againB" type="button">Noch mal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
   </div>
 </div></div>
 
@@ -272,16 +288,9 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
   <h2 id="thxH">Du bist dabei.</h2>
   <p id="thxP"></p>
   <div class="btns">
-    <div class="row"><button class="primary" id="snapB2" type="button">Foto mit Truhe</button><button class="ghost" id="shareB2" type="button">Link teilen</button></div>
-    <a class="ghost btn" id="ctaB2" target="_blank" rel="noopener">Zu Musterfirma</a>
-    <div class="row"><button class="link" id="againB2" type="button">Noch mal spielen</button><button class="link" id="endB2" type="button">Beenden</button></div>
+    <div class="duo"><a class="primary btn" id="ctaB2" target="_blank" rel="noopener">Zu Musterfirma</a><button class="ghost" id="shareB2" type="button">Link teilen</button></div>
+    <div class="duo"><button class="link" id="againB2" type="button">Noch mal spielen</button><button class="link" id="endB2" type="button">Beenden</button></div>
   </div>
-</div></div>
-
-<div class="sheet" id="photo" hidden><div class="in grain">
-  <img id="shot" alt="Foto mit der geöffneten Truhe">
-  <div class="row"><button class="primary" id="shotShare" type="button">Foto teilen</button><a class="ghost btn" id="shotSave" download="schatztruhe.jpg">Speichern</a></div>
-  <div class="btns"><button class="link" id="shotClose" type="button">Schließen</button></div>
 </div></div>
 
 <div class="sheet" id="exit" hidden><div class="in grain">
@@ -560,22 +569,32 @@ const canDrag=()=>(G.mode==='cam'||G.mode==='8w'||G.mode==='xr')&&!G.moving&&!G.
 function onBase(){ray.camera=camera;const h=ray.intersectObjects([rig,base],true).find(h=>h.object.isMesh&&h.object.visible);return !!h&&h.object===base}
 
 let pd=null,kbd=false,keyHold=false; // kbd: the player uses the keyboard
+// two fingers turn the chest: the angle between them on screen, clockwise on screen is clockwise seen from above
+const twistAngle=m=>{const [a,b]=[...m.values()];return Math.atan2(b.y-a.y,b.x-a.x)};
+const wrapPI=d=>Math.atan2(Math.sin(d),Math.cos(d));
 function bindPointer(el){
+const pts=new Map();let twist=null;
+const endTwist=()=>{twist=null;G.twisting=false;pd=null};
 el.addEventListener('pointerdown',e=>{
   if(!G.mode||G.mode==='xr')return;ac();try{el.setPointerCapture(e.pointerId)}catch(_){}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&!G.moving){if(pd&&pd.hold)G.holding=false;G.dragging=false;pd=null;G.spin=0;twist={a:twistAngle(pts)};G.twisting=true;return}
+  if(pts.size>1)return;
   pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false,move:false};
   if(canDrag()){pickScreen(e);if(onBase()){pd.move=true;G.dragging=true;G.holding=false;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}}
   if(G.phase==='lift'&&pickScreen(e)){G.holding=true;pd.hold=true}});
 el.addEventListener('pointermove',e=>{
+  if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(twist){if(pts.size>=2){const a=twistAngle(pts);G.userYaw-=wrapPI(a-twist.a);twist.a=a}return}
   if(!pd)return;if(pd.move){slideTo(e);return}const dx=e.clientX-pd.lx;pd.lx=e.clientX;
   if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>8)pd.moved=true;
   if(!pd.hold&&pd.moved&&G.mode!=='8w'){G.userYaw+=dx*.009;G.spin=dx*.009}});
-const up=e=>{if(!pd)return;if(pd.move){pd=null;G.dragging=false;buzz(12);return}
+const up=e=>{pts.delete(e.pointerId);if(twist){if(pts.size<2)endTwist();return}if(!pd)return;if(pd.move){pd=null;G.dragging=false;buzz(12);return}
   if(G.moving&&G.mode==='8w'){if(!pd.moved)G.drop=true;pd=null;return}
   if(pd.hold)G.holding=false;
   else if(!pd.moved&&now()-pd.t<.5){G.spin=0;const h=pickScreen(e);if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)}
   pd=null};
-el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{if(pd&&pd.hold)G.holding=false;pd=null;G.dragging=false})}
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(twist&&pts.size<2)endTwist();if(pd&&pd.hold)G.holding=false;pd=null;G.dragging=false})}
 bindPointer(canvas);
 
 // moving the chest across its own floor height, never closer than 0.6 m or farther than 4.5 m
@@ -629,7 +648,7 @@ function xrFrame(frame,dt){
   if(lostT>.25)setStatus('');lostT=0;
   if(G.moving&&G.manual&&fy!=null&&Floor.stable){G.manual=false;hasCand=false} // ARCore found the floor after all: back to automatic
   if(G.moving&&G.manual)placingManual(frame,ref,dt,vp,cp);
-  else if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else{if(xrDrag)xrDragStep();holdInPlace(frame,ref,dt,fy)}}
+  else if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else{if(xrTwist)xrTwistStep();else if(xrDrag)xrDragStep();holdInPlace(frame,ref,dt,fy)}}
 
 
 // ARCore plane detection (if the phone offers it): the floor is the lowest LARGE horizontal plane.
@@ -682,7 +701,7 @@ function finishDrop(){
   G.drop=false;dwell=0;hasCand=false;forceT=-9;setMeter(0);
   G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
   if(G.phase==='place'){G.phase='seek';G.t0=now()}
-  setCard();progress();hint('Am Ring unter der Truhe kannst du sie verschieben.');track('placed',{mode:G.mode})}
+  setCard();progress();hint('Am Ring ziehen verschiebt die Truhe, mit zwei Fingern drehst du sie.');track('placed',{mode:G.mode})}
 
 // Manual floor: for phones whose ARCore finds no surfaces. Movement tracking still works,
 // so once the player sets the floor height by eye, the chest stays where it was put.
@@ -719,19 +738,26 @@ function holdInPlace(frame,ref,dt,fy){
     if(d>.25)chest.position.copy(tgt);else if(d>.004)chest.position.lerp(tgt,1-Math.exp(-dt*8))}
   else if(!anchor&&fy!=null&&Floor.stable&&!G.forced){const e=fy-chest.position.y;if(Math.abs(e)<.08)chest.position.y+=e*(1-Math.exp(-dt*2))}}
 const ctrl=renderer.xr.getController(0);scene.add(ctrl);
-function ctrlRay(){tmpM.identity().extractRotation(ctrl.matrixWorld);ray.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM)}
+function ctrlRay(c=ctrl){tmpM.identity().extractRotation(c.matrixWorld);ray.ray.origin.setFromMatrixPosition(c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM)}
 function xrPick(){ctrlRay();return pick()}
 // WebXR has no pointer events: the screen touch arrives as a controller ray, so the drag runs per frame
-let xrDrag=null;
+let xrDrag=null,xrTwist=null,twistEnd=-9;
+const ctrl1=renderer.xr.getController(1);scene.add(ctrl1);const xrSel=[false,false];
+function floorHit(c){ctrlRay(c);floorPlane.constant=-chest.position.y;return ray.ray.intersectPlane(floorPlane,new V())}
+function xrTwistStep(){const a=floorHit(ctrl),b=floorHit(ctrl1);if(!a||!b)return;const ang=Math.atan2(-(b.z-a.z),b.x-a.x);
+  if(xrTwist.a!=null)G.userYaw+=wrapPI(ang-xrTwist.a);xrTwist.a=ang}
+function xrSelStart(i){xrSel[i]=true;if(xrSel[0]&&xrSel[1]&&G.mode==='xr'&&!G.moving){xrDrag=null;G.dragging=false;G.holding=false;xrTwist={a:null};G.twisting=true}}
+function xrSelEnd(i){xrSel[i]=false;if(xrTwist){xrTwist=null;G.twisting=false;twistEnd=now()}}
+ctrl1.addEventListener('selectstart',()=>xrSelStart(1));ctrl1.addEventListener('selectend',()=>xrSelEnd(1));
 function xrDragStep(){ctrlRay();floorPlane.constant=-chest.position.y;if(!ray.ray.intersectPlane(floorPlane,fp))return;
   if(!xrDrag.off){xrDrag.off=new V(chest.position.x-fp.x,0,chest.position.z-fp.z);return}
   const x0=chest.position.x,z0=chest.position.z;if(slideXZ(fp.x+xrDrag.off.x,fp.z+xrDrag.off.z)){anchorOff.x+=chest.position.x-x0;anchorOff.z+=chest.position.z-z0}}
-ctrl.addEventListener('selectstart',()=>{if(G.mode!=='xr'||G.moving)return;
+ctrl.addEventListener('selectstart',()=>{xrSelStart(0);if(G.mode!=='xr'||G.moving||xrTwist)return;
   if(canDrag()){ctrlRay();if(onBase()){xrDrag={off:null};G.dragging=true;return}}
   if(G.phase==='lift'&&xrPick())G.holding=true});
-ctrl.addEventListener('selectend',()=>{G.holding=false;if(xrDrag){buzz(12);setTimeout(()=>{xrDrag=null;G.dragging=false})}});
+ctrl.addEventListener('selectend',()=>{xrSelEnd(0);G.holding=false;if(xrDrag){buzz(12);setTimeout(()=>{xrDrag=null;G.dragging=false})}});
 ctrl.addEventListener('select',()=>{
-  if(G.mode!=='xr'||xrDrag)return;
+  if(G.mode!=='xr'||xrDrag||xrTwist||now()-twistEnd<.4)return;
   if(G.moving){G.drop=true;return}
   const h=xrPick();if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)});
 $('card').addEventListener('beforexrselect',e=>e.preventDefault());
@@ -781,7 +807,7 @@ async function start8w(){
   renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
   G.cv=cv;G.track='LIMITED';G.trackReason='INITIALIZING';
   X.XrController.configure({disableWorldTracking:false});
-  X.addCameraPipelineModules([X.GlTextureRenderer.pipelineModule(),X.Threejs.pipelineModule(),X.XrController.pipelineModule(),X.CanvasScreenshot.pipelineModule(),{
+  X.addCameraPipelineModules([X.GlTextureRenderer.pipelineModule(),X.Threejs.pipelineModule(),X.XrController.pipelineModule(),{
     name:'schatztruhe',
     onStart:()=>{
       const {scene:s8,camera:c8,renderer:r8}=X.Threejs.xrScene();
@@ -908,9 +934,10 @@ let camTy=.0,camOff=0,camDist=0;
 function frame3D(dt){
   const hf=2*Math.atan(Math.tan(d2r(camera.fov/2))*camera.aspect),H=innerHeight;
   let dist=Math.max(1.05,.38/Math.tan(hf/2)),off=0,ty=G.mode?(camera.aspect<.8?.06:.1):.12;
-  const scr=!G.mode&&[$('start'),$('outro')].find(e=>!e.hidden);
-  if(scr){const top=scr.querySelector('.panel').getBoundingClientRect().top,head=70,avail=Math.max(140,top-head-10);
-    off=H/2-(head+avail/2);dist=Math.max(dist,.36/(2*Math.tan(d2r(camera.fov)/2)*Math.min(.85,avail/H)))}
+  const scr=!G.mode&&[$('start'),$('outro')].find(e=>!e.hidden),sh=G.mode&&document.body.classList.contains('sheet')&&SHEETS.map($).find(e=>!e.hidden);
+  const pane=scr?scr.querySelector('.panel'):sh?sh.querySelector('.in'):null;
+  if(pane){const top=pane.getBoundingClientRect().top,head=scr?70:150,avail=Math.max(140,top-head-10);
+    off=H/2-(head+avail/2);dist=Math.max(dist,(scr?.36:.52)/(2*Math.tan(d2r(camera.fov)/2)*Math.min(.85,avail/H)))} // an open lid needs more room
   const k=camDist?Math.min(1,dt*3):1;camTy+=(ty-camTy)*k;camOff+=(off-camOff)*k;camDist+=(dist-camDist)*k;
   camera.position.set(0,camDist*.42,camDist);camera.lookAt(0,camTy,0);
   if(Math.abs(camOff)>.5)camera.setViewOffset(innerWidth,H,0,camOff,innerWidth,H);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
@@ -941,7 +968,7 @@ function tick(t,frame){
   // attention: only the lid rattles. The chest body never moves by itself (in AR that would look like a tracking error)
   if(G.phase==='seek'&&!G.moving&&now()-G.lastWig>7&&G.found.length===0){G.lastWig=now();G.wig=1;sfx.creak();setTimeout(sfx.creak,150)}
   G.wig=Math.max(0,G.wig-dt*1.6);if((G.phase==='seek'||G.phase==='lock')&&!G.opened)lidPivot.rotation.x=-Math.abs(Math.sin(t*26))*.07*G.wig;
-  base.visible=canDrag()&&chest.visible&&G.phase!=='lift';base.material.opacity+=((G.dragging?1:.7)-base.material.opacity)*Math.min(1,dt*10);
+  base.visible=canDrag()&&chest.visible&&G.phase!=='lift';base.material.opacity+=((G.dragging||G.twisting?1:.7)-base.material.opacity)*Math.min(1,dt*10);
   G.appear=Math.min(1,(G.appear??1)+dt/.3);rig.scale.setScalar(.82+.18*(1-(1-G.appear)**3));
   // heavy lid
   if(G.phase==='lift'&&!G.moving){
@@ -967,7 +994,7 @@ function tick(t,frame){
   if(DIAG&&(diagT-=dt)<=0){diagT=.25;diag()}
 }
 
-/* ---------- campaign: branding, reward, draw, photo, share, analytics ---------- */
+/* ---------- campaign: branding, reward, draw, share, analytics ---------- */
 const STAT='truhe-stats:';
 // where the visit came from (link parameters) and a random id for this page load; neither is stored
 function visitInfo(search,sid){const q=new URLSearchParams(search),o={};
@@ -1125,7 +1152,8 @@ function applyCfg(){
   if(d.enabled)legal.push({t:'Teilnahmebedingungen',url:L.terms});
   if(safeURL(L.privacy))legal.push({t:'Datenschutz',url:L.privacy});
   if(safeURL(L.imprint))legal.push({t:'Impressum',url:L.imprint});
-  linkLine($('legal'),legal);linkLine($('legal2'),legal.filter(p=>typeof p==='string'?p.startsWith('Veranstalter'):p.t!=='Teilnahmebedingungen'));
+  // start screen: links in one line, dates, organizer and licence behind „Mehr Infos“
+  linkLine($('legal'),legal.filter(p=>typeof p!=='string'));const more=legal.filter(p=>typeof p==='string');linkLine($('legalMore'),more);$('legalMore').hidden=!more.length;linkLine($('legal2'),legal.filter(p=>typeof p==='string'?p.startsWith('Veranstalter'):p.t!=='Teilnahmebedingungen'));
   const outroTitle=fill(CFG.copy.outroTitle),ctaText=fill(CFG.copy.ctaText);
   $('outroH').textContent=outroTitle;$('outroH').dataset.text=outroTitle;
   const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=ctaText;
@@ -1135,7 +1163,7 @@ function applyCfg(){
   document.fonts&&document.fonts.load(`800 40px ${FONTS[b.display]||FONTS.Archivo}`).then(drawEmblem).catch(()=>{})}
 
 /* sheets */
-const SHEETS=['win','form','thanks','photo','exit'];
+const SHEETS=['win','form','thanks','exit'];
 function showSheet(id){SHEETS.forEach(k=>{$(k).hidden=k!==id});document.body.classList.toggle('sheet',!!id);
   // keyboard players: focus moves into the sheet (the safe choice first) and back to the chest when it closes
   if(kbd)setTimeout(()=>{if(id){const el=$(id),vis=b=>b.offsetParent!==null;if(el.hidden||el.contains(document.activeElement))return;
@@ -1148,7 +1176,6 @@ function showWin(){
   $('ticket').hidden=!r.enabled;$('rwT').textContent=fill(r.title);$('rwS').textContent=fill(r.text);$('codeRow').hidden=!r.code;$('rwCode').textContent=r.code;
   const ctaU=safeURL(r.ctaUrl);$('ctaB').hidden=!r.enabled||!ctaU;$('ctaB').href=ctaU||'#';$('ctaB').textContent=fill(r.ctaText);
   $('enterB').hidden=!drawOpen()||G.entered;
-  $('snapB').hidden=G.mode==='xr';
   showSheet('win');track('reward_view')}
 function openForm(){
   const d=CFG.draw,L=CFG.legal;
@@ -1164,7 +1191,7 @@ function showThanks(){
   const live=!CFG.demo&&/^https:/.test(safeURL(CFG.draw.endpoint)),code=CFG.reward.enabled&&CFG.reward.code?` Dein Code ${CFG.reward.code} gilt schon jetzt.`:'';
   $('thxH').textContent=live?'Du bist dabei.':CFG.demo?'Demo: Deine Teilnahme wurde nicht gesendet.':'Deine Teilnahme wurde nicht gesendet.';
   $('thxP').textContent=((live?`Wir drücken dir die Daumen. Wer gewinnt, bekommt ${endDate()?`nach dem ${endText()}`:'nach Teilnahmeschluss'} eine E-Mail.`:CFG.demo?'':'Für diese Kampagne ist kein Empfänger eingestellt.')+code).trim();
-  $('snapB2').hidden=G.mode==='xr';showSheet('thanks')}
+  showSheet('thanks')}
 $('entry').addEventListener('submit',async e=>{
   e.preventDefault();const n=$('fName').value.trim(),m=$('fMail').value.trim(),er=$('fErr'),d=CFG.draw;
   ['fName','fMail'].forEach(k=>$(k).removeAttribute('aria-invalid'));
@@ -1185,42 +1212,7 @@ $('entry').addEventListener('submit',async e=>{
     btn.disabled=false;btn.textContent='Teilnehmen'}
   G.entered=true;$('entry').reset();track('lead',{newsletter:nl});showThanks()});
 
-/* photo with a brand frame */
-const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
-function cover(x,img,w,h){const iw=img.videoWidth||img.naturalWidth||img.width,ih=img.videoHeight||img.naturalHeight||img.height;if(!iw||!ih)return;const k=Math.max(w/iw,h/ih);x.drawImage(img,(w-iw*k)/2,(h-ih*k)/2,iw*k,ih*k)}
-async function snap(){
-  const back=SHEETS.find(k=>!$(k).hidden)||null;G.photoBack=back;
-  try{
-    const vw=innerWidth,vh=innerHeight,S=Math.min(2,1080/vw),out=document.createElement('canvas');out.width=Math.round(vw*S);out.height=Math.round(vh*S);
-    const x=out.getContext('2d'),W=out.width,H=out.height,css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
-    // the shot: the scene as seen, printed on a paper strip with a band for brand and hashtag (Fotostreifen)
-    const sc=document.createElement('canvas');sc.width=W;sc.height=H;const y=sc.getContext('2d');
-    if(G.mode==='8w'){const b64=await XR8.CanvasScreenshot.takeScreenshot();cover(y,await loadImg('data:image/jpeg;base64,'+b64),W,H)}
-    else{
-      const bgImg=G.mode==='cam'?$('cam'):null;
-      if(bgImg)cover(y,bgImg,W,H);else{y.fillStyle=css('--paper');y.fillRect(0,0,W,H);y.fillStyle=css('--paper-sunk');const st=Math.round(9*S),r=st*.3;for(let py=st/2;py<H;py+=st)for(let px=st/2;px<W;px+=st){y.beginPath();y.arc(px,py,r,0,PI*2);y.fill()}}
-      renderer.render(scene,camera);y.drawImage(canvas,0,0,W,H)}
-    const m=Math.round(W*.045),bh=Math.round(H*.1),pw=W-2*m,ph=H-m-bh;
-    x.fillStyle=css('--paper');x.fillRect(0,0,W,H);
-    {const k=Math.max(pw/W,ph/H),sw=pw/k,sh=ph/k;x.drawImage(sc,(W-sw)/2,(H-sh)/2,sw,sh,m,m,pw,ph)}
-    x.strokeStyle=css('--ink-soft');x.lineWidth=Math.max(1,S);x.strokeRect(m+.5,m+.5,pw-1,ph-1);
-    const pad=m,fam=FONTS[CFG.brand.display]||FONTS.Archivo,stretch=(CFG.brand.display||'Archivo')==='Archivo'?'condensed ':'';
-    const tag=CFG.share.hashtag||'',name=CFG.brand.placeholder?'Ihr Logo':CFG.brand.name,cy=H-bh/2;x.textBaseline='middle';
-    let ts=Math.round(bh*.22);const mono="'Courier Prime','Courier New',monospace";x.font=`400 ${ts}px ${mono}`;while(tag&&x.measureText(tag).width>W*.42&&ts>12){ts--;x.font=`400 ${ts}px ${mono}`}
-    const tagW=tag?x.measureText(tag).width+pad:0,room=W-2*pad-tagW;
-    if(tag){x.fillStyle=css('--ink-soft');x.textAlign='right';x.fillText(tag,W-pad,cy)}
-    x.fillStyle=css('--ink');
-    if(logoImg&&logoImg.naturalWidth){const lh=bh*.5,lw=Math.min(room,logoImg.naturalWidth*lh/logoImg.naturalHeight),lh2=lw*logoImg.naturalHeight/logoImg.naturalWidth;try{x.drawImage(logoImg,pad,cy-lh2/2,lw,lh2)}catch(e){}}
-    else{let ns=Math.round(bh*.4);const f=()=>{x.font=`${stretch}850 ${ns}px ${fam}`;try{x.fontStretch=stretch?'condensed':'normal'}catch(e){}};f();while(x.measureText(name).width>room&&ns>12){ns--;f()}x.textAlign='left';x.fillText(name,pad,cy)}
-    const blob=await new Promise(r=>out.toBlob(r,'image/jpeg',.9));if(!blob)throw new Error('blob');
-    if(G.shotURL)URL.revokeObjectURL(G.shotURL);G.shot=blob;G.shotURL=URL.createObjectURL(blob);$('shot').src=$('shotSave').href=G.shotURL;
-    showSheet('photo');track('photo',{mode:G.mode})}
-  catch(e){console.warn(e);toast('Das Foto ging nicht. Versuch es noch einmal.')}}
 const shareText=()=>fill(CFG.share.text)+(CFG.share.hashtag?' '+CFG.share.hashtag:'');
-async function shareShot(){
-  const f=new File([G.shot],'schatztruhe.jpg',{type:'image/jpeg'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()});track('share',{kind:'photo'})}catch(e){}}
-  else{$('shotSave').click();track('share',{kind:'download'})}}
 async function shareLink(){
   const url=safeURL(CFG.share.url)||location.href;
   if(navigator.share){try{await navigator.share({title:document.title,text:shareText(),url});track('share',{kind:'link'})}catch(e){}return}
@@ -1264,11 +1256,11 @@ $('formBack').onclick=showWin;
 $('peekB').onclick=()=>showSheet(null); // look at the open chest; the card's button brings the prize back
 $('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(CFG.reward.code);toast('Code kopiert')}catch(e){toast(`Dein Code: ${CFG.reward.code}`)}track('code_copy')};
 $('ctaB').onclick=()=>track('cta',{where:'reward'});$('ctaB2').onclick=()=>track('cta',{where:'thanks'});$('outroCta').onclick=()=>track('cta',{where:'outro'});
-$('snapB').onclick=$('snapB2').onclick=snap;
 $('shareB').onclick=$('shareB2').onclick=shareLink;
-$('shotShare').onclick=shareShot;
-$('shotClose').onclick=()=>showSheet(G.photoBack||null);
-$('shotSave').addEventListener('click',()=>track('photo_save'));
+// „Mehr Infos“ on the start screen: a tap, or scrolling to the end of the panel, shows the rest
+function openMore(){if(!$('moreT').hidden)return;$('moreT').hidden=false;$('moreB').setAttribute('aria-expanded','true');$('moreB').hidden=true}
+$('moreB').onclick=()=>{openMore();$('moreT').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('start').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop>0&&t.scrollTop+t.clientHeight>=t.scrollHeight-4)openMore()},{passive:true});
 
 /* keyboard: Escape goes back or ends; in 3D the arrows turn the chest, 1 to 3 turn the dials, Space or Enter held lifts the lid */
 const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1279,7 +1271,7 @@ addEventListener('keydown',e=>{
   if(!kbd&&!/^(Shift|Control|Alt|Meta)$/.test(e.key)){kbd=true;keysLine()}
   if(e.key==='Escape'){
     const sh=SHEETS.find(k=>!$(k).hidden);
-    if(sh==='exit')$('exitNo').click();else if(sh==='form')$('formBack').click();else if(sh==='photo')$('shotClose').click();
+    if(sh==='exit')$('exitNo').click();else if(sh==='form')$('formBack').click();
     else if(!sh&&G.mode)$('quit').click();else return;
     e.preventDefault();return}
   if(G.mode!=='3d'||document.body.classList.contains('sheet')||e.ctrlKey||e.metaKey||e.altKey)return;

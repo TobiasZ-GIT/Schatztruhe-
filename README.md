@@ -1,6 +1,6 @@
 # Die Schatztruhe
 
-Ein AR-Werbespiel im Browser für Marken. Man stellt eine Truhe mit dem Logo der Marke auf den Boden, findet drei Zeichen, stellt das Würfelschloss ein und stemmt den Deckel hoch. In der Truhe liegt ein Gutschein. Danach folgen eine Verlosung, ein Foto im Markenrahmen und ein Abschluss-Bildschirm.
+Ein AR-Werbespiel im Browser für Marken. Man stellt eine Truhe mit dem Logo der Marke auf den Boden, findet drei Zeichen, stellt das Würfelschloss ein und stemmt den Deckel hoch. In der Truhe liegt ein Gutschein. Danach folgen eine Verlosung und ein Abschluss-Bildschirm.
 
 Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 

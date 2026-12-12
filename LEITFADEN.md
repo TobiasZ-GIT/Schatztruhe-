@@ -30,7 +30,7 @@ Produktname: Immersive Ad Experience. Claim: Werbung, die im Raum steht.
 
 | Paket | Inhalt | Preis |
 |---|---|---|
-| **Basis** | Eine Vorlage im Branding der Marke, Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code, kurzer Gerätetest, Betrieb während der Laufzeit, Beratung | ab 500 € netto je Laufzeit |
+| **Basis** | Eine Vorlage im Branding der Marke, Gutschein und Verlosung, Link und QR-Code, kurzer Gerätetest, Betrieb während der Laufzeit, Beratung | ab 500 € netto je Laufzeit |
 | **Plus** | Alles aus Basis, dazu Anbindung an das CRM oder einen Formular-Dienst der Marke, Tag Manager und Funnel-Report, eigene Domain, Gerätetest auf Geräten der Zielgruppe | auf Anfrage |
 | **Eigenes Spiel** | Konzept, Prototyp und Entwicklung als Projekt, danach Laufzeit mit Basis oder Plus | nach Briefing |
 
