@@ -1,5 +1,5 @@
 # Review renders of the flowers (never saves the .blend).
-# blender -b modelle/blumen/Flowers_Master_v003.blend --python modelle/blumen_render.py -- [OUTDIR] [views] [wet_rgb] [wet_rough]
+# blender -b modelle/blumen/Flowers_Master_v004.blend --python modelle/blumen_render.py -- [OUTDIR] [views] [wet_rgb] [wet_rough]
 # views: comma list of front, ar, silhouette_front, silhouette_ar, flachlicht_ar, kopf_nah, erde_trocken_nass,
 #   erde_trocken_nass_spiellicht, erde_nah, beet_3x3_ar, beet_3x3_gemischt_ar, beet_3x3_gemischt_spiellicht_ar,
 #   lineup_front, lineup_ar, lineup_silhouette_front, lineup_silhouette_ar, lineup_graustufen_ar, lineup_flachlicht_ar,
@@ -333,13 +333,16 @@ if want('lineup_flachlicht_ar'):
 
 # mixed 3 x 3 bed, every cell watered: sunflowers on the diagonal, the others around them
 MIX = {(-1, 1): 0, (0, 0): 0, (1, -1): 0, (0, -1): 1, (-1, 0): 1, (0, 1): 2, (1, 0): 2, (-1, -1): 3, (1, 1): 3}
-for view, game in (('beet_3x3_mix_ar', False), ('beet_3x3_mix_spiellicht_ar', True)):
+# three daisies in the middle row (a daisy win), mixed plants around
+MIX_DAISY = {(-1, 0): 3, (0, 0): 3, (1, 0): 3, (-1, -1): 1, (0, -1): 2, (1, -1): 0, (-1, 1): 0, (0, 1): 1, (1, 1): 2}
+for view, game, mix in (('beet_3x3_mix_ar', False, MIX), ('beet_3x3_mix_spiellicht_ar', True, MIX),
+                        ('beet_3x3_margeriten_spiellicht_ar', True, MIX_DAISY)):
     if want(view):
         if game:
             game_light()
-        cells = tuple(MIX)
+        cells = tuple(mix)
         bed(cells, with_flower=False)
-        for (i, j), k in MIX.items():
+        for (i, j), k in mix.items():
             tmp_copy(FLOWERS[k], (i * .2, j * .2, 0))
         ar_cam(0.9, (0, 0, .05), lens=34)
         render(view)

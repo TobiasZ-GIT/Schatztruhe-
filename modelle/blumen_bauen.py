@@ -1,7 +1,7 @@
 # Builds the flowers of "Das Blumenbeet": FLW_Sunflower/Tulip/Bellflower/Daisy_Mesh and soil cell SOIL_Cell.
 # blender -b --python modelle/blumen_bauen.py   (or exec(open(...).read()) via --python-expr)
 # Metres, Z up, front faces -Y. Rebuilds everything from zero (fixed seeds), bakes the painted look
-# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v003.blend (v001/v002 = style sample).
+# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v004.blend (v001-v003 = earlier rounds).
 import bpy, bmesh, math, os, random, json
 import numpy as np
 from mathutils import Vector, Matrix
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() els
 OUT = os.path.join(HERE, 'blumen')
 TEX = os.path.join(OUT, 'textures')
 os.makedirs(TEX, exist_ok=True)
-BLEND = os.path.join(OUT, 'Flowers_Master_v003.blend')
+BLEND = os.path.join(OUT, 'Flowers_Master_v004.blend')
 ATLAS = 1024
 UV_MARGIN = 0.0085          # fraction of the atlas: 8.7 px at 1024
 CELL, FOOT = 0.20, 0.19
@@ -498,8 +498,23 @@ def blade(acc, rng, S, az, L, W, el, droop, fold, nrows, ncols, lobes=0, depth=0
     open_sheet(acc, [i / nrows for i in range(nrows)], ncols, fn, 0, 8, rnd, lambda p: UP)
 
 
-def clamp_ground(acc):
-    acc.v = [(x, y, max(z, 0.0)) for x, y, z in acc.v]
+def clamp_ground(acc, follow_mound=False):
+    # z >= 0; with follow_mound low leaves may lie on the soil hill: 6 mm above its slope (clear of the clumps)
+    def floor(x, y):
+        if not follow_mound:
+            return 0.0
+        q = min(math.hypot(x, y) / .092, 1.0)
+        return min(0.0, -H_EDGE * q * q * (3 - 2 * q) + .006)
+    acc.v = [(x, y, max(z, floor(x, y))) for x, y, z in acc.v]
+
+
+def rosette(acc, rng, n, L, W, lobes=0, depth=0.0, az0=0.0):
+    # basal leaves fanning out low and lying on the soil hill
+    for i in range(n):
+        az = az0 + 360 * i / n + rng.uniform(-12, 12)
+        r = math.radians(az)
+        blade(acc, rng, Vector((math.cos(r) * .0015, math.sin(r) * .0015, .003)), az, L * rng.uniform(.9, 1.08), W * rng.uniform(.92, 1.08), .32, .75, .18,
+              4 * lobes + 4 if lobes else 12, 4, lobes, depth)
 
 
 # ---------- tulip ----------
@@ -604,10 +619,10 @@ def build_tulip(mats):
 def build_bellflower(mats):
     rng = random.Random(41)
     acc = Acc()
-    SP = [Vector((0, 0, 0)), Vector((-.008, 0, .13)), Vector((.012, -.006, .275)), Vector((.080, -.014, .148))]
+    SP = [Vector((0, 0, 0)), Vector((-.012, 0, .13)), Vector((.010, -.006, .285)), Vector((.074, -.014, .150))]
     NR = 30
     ts = [i / (NR - 1) for i in range(NR)]
-    tube(acc, [bezier(*SP, t) for t in ts], [.0029 - .0013 * u + .0010 * (1 - smoothstep(0, .05, u)) for u in ts], 8, 0, 1, .5)
+    tube(acc, [bezier(*SP, t) for t in ts], [.0044 - .0019 * u + .0014 * (1 - smoothstep(0, .05, u)) for u in ts], 8, 0, 1, .5)
     NC = 30                                   # 5 lobes x 6 columns
     S_OUT = (0, .12, .26, .42, .58, .72, .83, .91, .96, 1.0)
     S_IN = (1.0, .93, .82, .62, .38)
@@ -622,8 +637,8 @@ def build_bellflower(mats):
         M = hd * math.cos(elev) - UP * math.sin(elev)          # bell axis, base -> mouth
         E = S - UP * plen + hd * plen * .35
         pp = [bezier(S, S - UP * plen * .4, E - M * plen * .4, E + M * .0018, x) for x in (0, .25, .5, .75, 1)]
-        tube(acc, pp, [.0013, .0011, .0010, .0010, .0011], 6, 0, 2, rnd, seam=hd)
-        Lb, Rm = .031 * sig, .0156 * sig
+        tube(acc, pp, [.0019, .0016, .0014, .0014, .0015], 6, 0, 2, rnd, seam=hd)
+        Lb, Rm = .040 * sig, .0200 * sig
         bx = M.cross(UP).normalized()
         by = M.cross(bx)
         th0 = rng.uniform(0, 2 * math.pi / 5)
@@ -667,9 +682,10 @@ def build_bellflower(mats):
             open_sheet(acc, (0, .35, .7), 2, fn, 0, 7, rnd, lambda p, rd=rd: rd)
     for args in BELLS:
         bell(*args)
-    for u, az, L, W in ((.06, 200, .050, .0068), (.15, -15, .046, .0064), (.25, 130, .040, .0058), (.34, -60, .034, .0052)):
+    rosette(acc, rng, 5, .056, .0105, az0=20)
+    for u, az, L, W in ((.10, 200, .050, .0090), (.19, -15, .046, .0085), (.28, 130, .040, .0078), (.36, -60, .034, .0068)):
         blade(acc, rng, bezier(*SP, u), az, L, W, .6, .55, .2, 10, 4)
-    clamp_ground(acc)
+    clamp_ground(acc, follow_mound=True)
     return make_object('FLW_Bellflower_Mesh', acc, mats, COLL['FLW_Bellflower'])
 
 
@@ -678,20 +694,21 @@ def build_bellflower(mats):
 def build_daisy(mats):
     rng = random.Random(51)
     acc = Acc()
-    el = math.radians(40)
+    el = math.radians(47)                     # disc faces the 45 deg AR camera
     n = Vector((0, -math.cos(el), math.sin(el)))
+    HS = 1.18                                 # head scale (round 2: more presence in the bed)
     xh = Vector((1, 0, 0))
     yh = n.cross(xh)
     MHd = Matrix((xh, yh, n)).transposed()
-    CD = Vector((-0.004, -0.012, 0.124))
+    CD = Vector((-0.004, -0.014, 0.138))
     HLd = lambda x, y, z: CD + MHd @ Vector((x, y, z))
-    B = CD - n * .007
+    B = CD - n * .007 * HS
     SP = [Vector((0, 0, 0)), Vector((0, 0, .05)), B - n * .03, B]
     ts = [i / 19 for i in range(20)]
     tube(acc, [bezier(*SP, t) for t in ts],
-         [.0024 - .0005 * u + .0010 * smoothstep(.88, 1, u) + .0008 * (1 - smoothstep(0, .06, u)) for u in ts], 8, 0, 1, .5)
+         [.0036 - .0008 * u + .0014 * smoothstep(.88, 1, u) + .0012 * (1 - smoothstep(0, .06, u)) for u in ts], 8, 0, 1, .5)
     # head: domed disc (planar UV) and green involucre cup, sharing the rim ring
-    Rc, Hd, NSG = .0092, .0045, 20
+    Rc, Hd, NSG = .0092 * HS, .0045 * HS, 20
     ks = [2 * math.pi * j / NSG for j in range(NSG + 1)]
     ring = lambda r, z: [HLd(r * math.cos(k), r * math.sin(k), z) for k in ks]
     front_q = (.25, .45, .62, .77, .89, 1.0)
@@ -706,16 +723,16 @@ def build_daisy(mats):
     rim_ids = [c[0] for c in front[-1]]
     front = [[(acc.vert(HLd(0, 0, Hd)), (0.0, 0.0), (.5, .5, 0.0))]] + front
     surf(acc, front, 1, 5, lambda p: p - (CD - n * .005))
-    back_prof = [(.0104, -.0012), (.0100, -.0036), (.0084, -.0058), (.0058, -.0074), (.0030, -.0083)]
+    back_prof = [(r * HS, z * HS) for r, z in ((.0104, -.0012), (.0100, -.0036), (.0084, -.0058), (.0058, -.0074), (.0030, -.0083))]
     Pb = [ring(Rc, 0.0)] + [ring(r, z) for r, z in back_prof]
     PAb = [[(i / len(Pb), j / NSG, .5) for j in range(NSG + 1)] for i in range(len(Pb))]
     back = corner_rows(acc, Pb, PAb, True, [rim_ids] + [[None] * (NSG + 1) for _ in back_prof])
-    back = add_apex(acc, back, HLd(0, 0, -.0086), (1.0, .5, .5), False)
+    back = add_apex(acc, back, HLd(0, 0, -.0086 * HS), (1.0, .5, .5), False)
     surf(acc, back, 0, 6, lambda p: p - CD)
     # 21 narrow rays, alternately a hair higher so neighbours never fight
     for i in range(21):
         phi = 2 * math.pi * i / 21 + rng.uniform(-.03, .03)
-        L, W = .026 * rng.uniform(.93, 1.07), .0021 * rng.uniform(.93, 1.07)
+        L, W = .026 * HS * rng.uniform(.93, 1.07), .0026 * rng.uniform(.93, 1.07)
         lift, droop = .10 * rng.uniform(.8, 1.2), .17 * rng.uniform(.85, 1.15)
         zb = .0001 + (.00035 if i % 2 else 0)
         twist, bend = rng.uniform(-.15, .15), rng.uniform(-.05, .05)
@@ -725,18 +742,19 @@ def build_daisy(mats):
         def fn(s, t, L=L, W=W, lift=lift, droop=droop, zb=zb, twist=twist, bend=bend, d=d, td=td):
             w = W * (.38 + .62 * math.sin(math.pi / 2 * min(s / .25, 1))) * max(1 - smoothstep(.78, 1, s) ** 2.5, 0) ** .5
             z = zb + L * (lift * s - droop * s * s) + .3 * w * abs(t) + twist * t * w
-            return HLd(*(d * (.0080 + s * L) + td * (t * w + bend * L * s * s) + Vector((0, 0, z))))
+            return HLd(*(d * (.0080 * HS + s * L) + td * (t * w + bend * L * s * s) + Vector((0, 0, z))))
         open_sheet(acc, (0, .12, .26, .42, .58, .72, .84, .92, .97), 2, fn, 1, 3, rng.random(), lambda p: n)
     # pinnate, narrow leaves along the lower stem
-    for u, az, L, W, lobes in ((.05, 205, .052, .0068, 5), (.12, -20, .049, .0064, 5), (.24, 115, .041, .0056, 4),
-                               (.40, -65, .031, .0046, 3), (.56, 160, .023, .0037, 3)):
+    rosette(acc, rng, 6, .058, .0105, 5, .45, az0=10)
+    for u, az, L, W, lobes in ((.16, 205, .048, .0090, 5), (.27, -20, .044, .0084, 4), (.38, 115, .038, .0074, 4),
+                               (.50, -65, .030, .0062, 3), (.62, 160, .023, .0050, 3)):
         blade(acc, rng, bezier(*SP, u), az, L, W, .45, .5, .15, 4 * lobes + 4, 4, lobes, .5)
-    clamp_ground(acc)
+    clamp_ground(acc, follow_mound=True)
     return make_object('FLW_Daisy_Mesh', acc, mats, COLL['FLW_Daisy'])
 
 
 TULIP_TILT = 14                               # cup axis, deg towards the viewer (see report)
-BELLS = ((.42, 1.0, -140, 40, .011), (.66, .84, -85, 45, .009), (.90, .70, -55, 50, .008), (.985, .5, -90, 70, .006))
+BELLS = ((.40, 1.0, -135, 40, .012), (.65, .74, -80, 45, .010), (.88, .62, -65, 50, .009), (.99, .45, -95, 70, .007))
 MATS2 = {k: (new_material(f'MAT_{k}_Plant'), new_material(f'MAT_{k}_Bloom')) for k in ('Tulip', 'Bellflower', 'Daisy')}
 tulip = build_tulip(list(MATS2['Tulip']))
 bellflower = build_bellflower(list(MATS2['Bellflower']))
