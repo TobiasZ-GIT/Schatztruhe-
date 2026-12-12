@@ -12,7 +12,7 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Einrichtung, D
 
 **Vorlagen:** Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Auf Flächen für Marken heißt es deshalb „eine Vorlage, heute die Schatztruhe“, nicht „die Schatztruhe“ als einziges Angebot.
 
-**Geschäftsmodell:** Admersive ist Dienstleister. Wir bauen die Kampagne für die Marke, aus einer Vorlage oder als eigenes Konzept. Die Marke liefert Logo, Farben, Texte und Gewinn. Es gibt keinen Self-Service: Der Baukasten ist unser internes Werkzeug.
+**Geschäftsmodell:** Admersive verkauft ein Produkt mit Laufzeit. Marken und Agenturen buchen ein AR-Werbespiel, aus einer Vorlage oder als eigenes Spiel, und setzen es in ihrer eigenen Kampagne ein. Admersive stellt das Spiel ein, betreibt es während der Laufzeit und berät beim Einsatz, plant und führt aber keine Kampagne. Die Marke liefert Logo, Farben, Texte und Gewinn. Es gibt keinen Self-Service: Der Baukasten ist unser internes Werkzeug. Verbindlich: LEITFADEN.md.
 
 **Zielkunden:**
 - Marketing-Teams von Konsumgütermarken, etwa Lebensmittel, Getränke, Kosmetik und Sport.
@@ -37,11 +37,13 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Einrichtung, D
 
 | Paket | Inhalt | Preis |
 |---|---|---|
-| **Start** | Eine Vorlage in Ihrem Branding, heute die Schatztruhe. Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code. Wir hosten die Kampagne. | auf Anfrage |
-| **Kampagne** | Alles aus Start, dazu Anbindung an Ihr CRM oder einen Formular-Dienst, Tag Manager und Funnel-Report, eigene Domain, Gerätetest. | auf Anfrage |
-| **Individuell** | Eigenes Konzept mit eigenem Objekt und eigener Mechanik, Konzept und Prototyp, Messung wie in den anderen Paketen. | nach Briefing |
+| **Basis** | Eine Vorlage in Ihrem Branding, heute die Schatztruhe. Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code. Betrieb während der Laufzeit, Beratung und Auswertung. | auf Anfrage |
+| **Plus** | Alles aus Basis, dazu Anbindung an Ihr CRM oder einen Formular-Dienst, Tag Manager und Funnel-Report, eigene Domain, Gerätetest. | auf Anfrage |
+| **Eigenes Spiel** | Ein Spiel nur für die Marke, mit eigenem Objekt und eigener Mechanik. Konzept, Prototyp und Entwicklung als Projekt, danach Laufzeit mit Basis oder Plus. | nach Briefing |
 
-Hosting: Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer Domain.
+Betrieb: Wir betreiben das Spiel während der Laufzeit, mit Plus unter der Domain der Marke. Auf Wunsch bekommt die Marke die Dateien für den eigenen Server.
+
+Pilot: Die ersten Partner buchen günstiger. Im Gegenzug werten wir die Zahlen gemeinsam aus und nennen sie als Referenz.
 
 **Ausbaustufen** sind in keinem Paket enthalten und nur nach Absprache möglich:
 - Sofortgewinn mit Kontingent
@@ -55,7 +57,7 @@ Hosting: Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer 
 |---|---|
 | `index.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
 | `studio.html` | Baukasten, intern. Vorlage wählen, einstellen, live im Handy prüfen, Link, QR-Code oder JSON erzeugen, Demo-Funnel ansehen. Nicht verlinkt, `noindex`. |
-| `marken.html` | Marken-Seite von Admersive: Vorlagen (Schatztruhe verfügbar, weitere in Arbeit), individuelle Konzepte, spielbare Demo, Pakete. Kontaktknöpfe erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
+| `marken.html` | Marken-Seite von Admersive: Ablauf, zwei Wege (Vorlage oder eigenes Spiel), Zusammenarbeit, spielbare Demo, Pakete, Pilot. Die Knöpfe „Pilot anfragen“ erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
 | `campaigns/*.json` | Eine Datei je Kampagne. Aufruf mit `index.html?c=ID`. Dazu die Beispielmarken Neutral, Röstwerk Kaffee, Sprintwerk und Lunea (alle fiktiv). |
 | `vertrieb/` | Vertriebsunterlagen, siehe „Vertrieb“. |
 | `assets/` | Schriften (lokal), Screenshots und das Vorschaubild für Social Media. |
@@ -72,7 +74,7 @@ Hosting: Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer 
    - „JSON speichern“, die Datei als `campaigns/ID.json` ablegen und den Demo-Modus ausschalten (`"demo": false`).
    - Den Empfänger für Teilnahmen eintragen.
    - Aufruf: `index.html?c=ID&utm_source=packung`. Die Quelle taucht in den Ereignissen auf, so lassen sich Packung, Plakat und Newsletter vergleichen.
-5. **Hosting:** Alles sind statische Dateien. Wir hosten sie. Im Paket Kampagne läuft sie unter der Domain der Marke, etwa `aktion.marke.de`. HTTPS ist Pflicht für Kamera und AR.
+5. **Hosting:** Alles sind statische Dateien. Wir betreiben sie. Im Paket Plus laufen sie unter der Domain der Marke, etwa `aktion.marke.de`. HTTPS ist Pflicht für Kamera und AR.
 
 ## Einstellungen (Auszug)
 
@@ -196,7 +198,7 @@ Eingetragene Werte bleiben im eigenen Browser gespeichert. Ein Pitch-Deck gibt e
 | „AR ist doch Spielerei.“ | Jeder Schritt wird gemessen, vom Aufruf bis zur Teilnahme. Sie sehen, wie weit Ihre Kundschaft kommt. |
 | „Unsere Kundschaft hat ältere Handys.“ | Ohne AR läuft dasselbe Spiel als 3D-Szene. Gutschein und Verlosung sind in jedem Modus gleich. |
 | „Datenschutz?“ | Das Spiel setzt keine Cookies. Teilnahmen gehen nur an Ihr System, mit Einwilligungsnachweis. (Aussagen zum Kamerabild erst nach dem Prüfpunkt unter „Recht und Datenschutz“.) |
-| „Zu aufwendig.“ | Wir bauen die Kampagne, Sie liefern Logo, Farben, Texte und Gewinn. Es braucht keine App und keinen App-Store. |
+| „Zu aufwendig.“ | Wir stellen das Spiel ein und betreiben es, Sie liefern Logo, Farben, Texte und Gewinn. Es braucht keine App und keinen App-Store. |
 | „Passt die Truhe zu uns?“ | Vier Holzarten, fünf Metalle, Ihre Farben und Ihr Logo auf dem Deckel. Ein eigenes 3D-Objekt ist eine Ausbaustufe. |
 
 ## Ehrliche Grenzen und nächste Schritte

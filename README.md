@@ -6,9 +6,9 @@ Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 
 ## Namen
 
-- **Admersive** ist die Firma. Sie baut die Kampagnen für die Marken.
-- **Immersive Ad Experience** ist das Produkt: AR-Werbespiele aus Vorlagen oder als eigenes Konzept.
-- **Die Schatztruhe** ist die erste Vorlage. Kampagne = Vorlage + Marke.
+- **Admersive** ist die Firma. Sie bietet das Spiel an; Marken und Agenturen buchen es für eine Laufzeit und setzen es in ihrer eigenen Kampagne ein. Was genau dazugehört: LEITFADEN.md.
+- **Immersive Ad Experience** ist das Produkt: AR-Werbespiele aus Vorlagen oder als eigenes Spiel.
+- **Die Schatztruhe** ist die erste Vorlage. Technisch heißt eine Spiel-Einstellung „Kampagne“ (Ordner `campaigns`): Vorlage + Marke. Nach außen meint „Kampagne“ nur die Werbekampagne der Marke.
 
 ## Seiten
 
@@ -16,7 +16,8 @@ Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 |---|---|
 | `index.html` | Das Spiel. `?c=ID` lädt `campaigns/ID.json`. |
 | `studio.html` | Baukasten, **intern**. Admersive stellt damit Kampagnen ein. Nicht verlinkt, für Suchmaschinen gesperrt (`noindex`). |
-| `marken.html` | Marken-Seite von Admersive: Vorlagen, individuelle Konzepte, spielbare Demo, Pakete. |
+| `marken.html` | Marken-Seite von Admersive: Ablauf, zwei Wege, Zusammenarbeit, spielbare Demo, Pakete, Pilot. |
+| `impressum.html` | Impressum nach österreichischem Recht, noch mit Platzhaltern. |
 | `vertrieb/` | Vertriebsunterlagen zum Drucken: One-Pager, Leitfaden (intern), Angebotsvorlage. |
 | `campaigns/` | Eine JSON-Datei je Kampagne, dazu vier fiktive Beispielmarken. |
 

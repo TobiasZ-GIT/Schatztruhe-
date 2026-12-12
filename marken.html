@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Admersive · Immersive Ad Experience</title>
-<meta name="description" content="Admersive ergänzt Kampagnen um AR-Werbespiele. Ein Code auf Plakat, Packung oder Post stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft, mit Gutschein am Ende. Aus einer Vorlage oder als eigenes Konzept.">
-<meta name="claude:search" content="Die Marken-Seite von Admersive: AR-Werbespiele für Marken, gebaut von Admersive. Mobil zuerst im Risodruck-Look, gegliedert in klar getrennte Bänder: Vorlagen (die Schatztruhe als erste, weitere in Arbeit), individuelle Konzepte, die Schatztruhe im Detail, Wirkung und Einsatz, Messung und Datenschutz, Pakete und Fragen. Mit Navigationsleiste am unteren Rand, Vollbild-Menü und spielbarer Demo.">
+<meta name="description" content="Admersive ergänzt Kampagnen um AR-Werbespiele. Ein Code auf Plakat, Packung oder Post stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft, mit Gutschein am Ende. Aus einer Vorlage oder als eigenes Spiel.">
+<meta name="claude:search" content="Die Marken-Seite von Admersive: ein AR-Werbespiel, das Marken und Agenturen für eine Laufzeit buchen und in ihre eigene Werbekampagne einbauen. Mobil zuerst im Risodruck-Look, in Bändern: Ablauf in vier Schritten, zwei Wege (Vorlage oder eigenes Spiel), Wirkung als zusätzliche Ebene der Kampagne, Zusammenarbeit (wer macht was), Messung und Datenschutz, Pakete Basis, Plus und Eigenes Spiel mit Pilot-Angebot, Fragen. Mit spielbarer Demo und Pilot-Anfrage.">
 <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1b20" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Admersive: Werbung, die im Raum steht">
-<meta property="og:description" content="AR-Werbespiele als zusätzliche Ebene Ihrer Kampagne: Ein Code führt in ein Spiel mit Ihrem Logo im Raum Ihrer Kundschaft. Aus einer Vorlage oder als eigenes Konzept.">
+<meta property="og:description" content="AR-Werbespiele als zusätzliche Ebene Ihrer Kampagne: Ein Code führt in ein Spiel mit Ihrem Logo im Raum Ihrer Kundschaft. Aus einer Vorlage oder als eigenes Spiel.">
 <meta property="og:image" content="assets/og-marken.jpg">
 <meta property="og:type" content="website">
 <style>
@@ -189,6 +189,9 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .plan h3{font-size:32px;font-stretch:74%}
 .plan ul{margin:0;padding:0;list-style:none;font-size:15px;display:grid}
 .plan li{padding:7px 0;border-top:1px solid var(--linie)}
+.pilot{margin-top:28px;padding:22px;gap:10px;max-width:640px;border:var(--strich) solid var(--ink)}
+.pilot h3{font-size:28px;font-stretch:74%}
+.pilot .cta{margin-top:4px}
 .plan .price{font:700 15px/1.2 var(--mono);margin-top:auto;padding-top:12px;border-top:1px dashed currentColor}
 
 .faq{border-top:var(--strich) solid var(--ink)}
@@ -326,7 +329,7 @@ footer a{color:var(--ink)}
 
 <header class="bar"><div class="wrap">
   <a class="mark" href="#top" aria-label="Admersive, zum Anfang"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
-  <ul aria-label="Abschnitte"><li><a href="#ablauf">Ablauf</a></li><li><a href="#wege">Zwei Wege</a></li><li><a href="#wirkung">Wirkung</a></li><li><a href="#sicher">Daten</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
+  <ul aria-label="Abschnitte"><li><a href="#ablauf">Ablauf</a></li><li><a href="#wege">Zwei Wege</a></li><li><a href="#wirkung">Wirkung</a></li><li><a href="#zusammen">Zusammenarbeit</a></li><li><a href="#sicher">Daten</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
   <a class="btn haupt nur-gross" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
   <button class="rund" id="auf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg></button>
 </div></header>
@@ -337,6 +340,7 @@ footer a{color:var(--ink)}
     <li><a href="#ablauf">Ablauf</a></li>
     <li><a href="#wege">Zwei Wege</a></li>
     <li><a href="#wirkung">Wirkung</a></li>
+    <li><a href="#zusammen">Zusammenarbeit</a></li>
     <li><a href="#sicher">Daten</a></li>
     <li><a href="#pakete">Pakete</a></li>
     <li><a href="#faq">Fragen</a></li>
@@ -353,7 +357,7 @@ footer a{color:var(--ink)}
     <p class="lead">Admersive ergänzt Ihre Kampagne um ein AR-Werbespiel. Ein Code auf Plakat, Packung oder Post stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft. Wer es löst, bekommt einen Gutschein. Im Browser, ohne App.</p>
     <div class="cta" id="heroCta">
       <a class="btn haupt" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
-      <a class="btn papier" href="#ablauf">Ablauf ansehen</a>
+      <a class="btn papier" data-kontakt hidden>Pilot anfragen</a>
     </div>
     <div class="qr nur-gross"><canvas id="qr" width="84" height="84" role="img" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen und die Schatztruhe in echtem AR auf den eigenen Boden stellen.</p></div>
   </div>
@@ -391,7 +395,7 @@ footer a{color:var(--ink)}
 <section class="band b-papier" id="wege" data-titel="Zwei Wege"><div class="wrap">
   <div class="kopf">
     <h2>Zwei Wege zu Ihrem Spiel.</h2>
-    <p>Mit einer Vorlage sind Sie schnell live. Ein individuelles Spiel entwickeln wir von Grund auf für Ihre Marke.</p>
+    <p>Mit einer Vorlage sind Sie schnell live. Ein eigenes Spiel entwickeln wir von Grund auf für Ihre Marke.</p>
   </div>
   <div class="wege">
     <article class="t pfad versatz">
@@ -404,28 +408,28 @@ footer a{color:var(--ink)}
       </ul>
       <dl class="fakten">
         <div><dt>Sie liefern</dt><dd>Logo, Farben, Texte und den Gewinn</dd></div>
-        <div><dt>Wir</dt><dd>passen die Vorlage an, testen und hosten die Kampagne</dd></div>
-        <div><dt>Pakete</dt><dd>Start oder Kampagne</dd></div>
+        <div><dt>Wir</dt><dd>stellen die Vorlage auf Ihre Marke ein und betreiben das Spiel während der Laufzeit</dd></div>
+        <div><dt>Pakete</dt><dd>Basis oder Plus</dd></div>
       </dl>
       <div class="cta"><a class="btn haupt klein" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a></div>
     </article>
     <article class="t pfad dunkel">
-      <span class="tag">Individuell</span>
+      <span class="tag">Eigenes Spiel</span>
       <h3>Ein Spiel nur für Ihre Marke</h3>
       <p>Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen steht im Raum, und die Spielidee passt zu Ihrer Botschaft.</p>
       <dl class="fakten">
         <div><dt>Sie liefern</dt><dd>Ziel und Zielgruppe. Eine Idee hilft, ist aber kein Muss.</dd></div>
-        <div><dt>Wir</dt><dd>entwickeln Objekt und Spielidee, bauen Prototyp und Kampagne</dd></div>
-        <div><dt>Paket</dt><dd>Individuell</dd></div>
+        <div><dt>Wir</dt><dd>entwickeln Objekt und Spielidee als Projekt, danach läuft es wie eine Vorlage</dd></div>
+        <div><dt>Paket</dt><dd>Eigenes Spiel</dd></div>
       </dl>
       <ol class="zeitstrahl" id="zeitstrahl" aria-label="So entsteht Ihr Spiel">
         <li><b>Briefing</b><span>Ziel, Zielgruppe, Zeitraum</span></li>
         <li><b>Konzept</b><span>Idee und Skizze</span></li>
         <li><b>Prototyp</b><span>Auf dem Handy testen</span></li>
-        <li><b>Live</b><span>Kampagne mit Messung</span></li>
+        <li><b>Live</b><span>Laufzeit mit Auswertung</span></li>
       </ol>
       <p class="idee"><span class="hand">zum Beispiel</span>Eine Teemarke stellt ihre Dose in den Raum. Wer drei Teeblätter findet, öffnet den Deckel.</p>
-      <div class="cta"><a class="btn haupt klein" data-kontakt hidden>Konzept anfragen</a></div>
+      <div class="cta"><a class="btn haupt klein" data-kontakt hidden>Pilot anfragen</a></div>
     </article>
   </div>
 
@@ -481,6 +485,34 @@ footer a{color:var(--ink)}
   <p class="src">Quelle zum zweiten Punkt: der IKEA-Effekt (Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012). Die Studie zeigt, dass Menschen selbst Geschaffenes höher bewerten. Über Markenerinnerung sagt sie nichts. Wie Ihre Kampagne wirkt, messen Sie mit den eingebauten Ereignissen.</p>
 </div></section>
 
+<section class="band b-tinte" id="zusammen" data-titel="Zusammenarbeit"><div class="wrap">
+  <div class="kopf">
+    <h2>Ihre Kampagne, unser Spiel.</h2>
+    <p class="soft">Sie behalten Ihre Kampagne in der Hand. Wir liefern das Spiel, betreiben es und helfen beim Einsatz.</p>
+  </div>
+  <div class="zwei">
+    <div>
+      <h3>Sie</h3>
+      <ul class="checks">
+        <li>planen und führen Ihre Kampagne</li>
+        <li>entscheiden, wo der Code hinkommt</li>
+        <li>liefern Logo, Farben, Texte und den Gewinn</li>
+        <li>bekommen die Teilnahmen in Ihr System</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Wir</h3>
+      <ul class="checks">
+        <li>stellen eine Vorlage auf Ihre Marke ein oder entwickeln ein eigenes Spiel</li>
+        <li>betreiben das Spiel während der Laufzeit, auf Wunsch unter Ihrer Domain</li>
+        <li>beraten beim Einsatz: Startgespräch, Leitfaden, QR-Codes und Texte für den Druck</li>
+        <li>werten am Ende der Laufzeit aus</li>
+      </ul>
+    </div>
+  </div>
+  <p class="klein soft" style="margin-top:28px">Lieber selbst hosten? Dann bekommen Sie die Dateien für Ihren eigenen Server.</p>
+</div></section>
+
 <section class="band b-papier" id="sicher" data-titel="Daten"><div class="wrap">
   <div class="kopf">
     <h2>Messung und Datenschutz.</h2>
@@ -505,7 +537,7 @@ footer a{color:var(--ink)}
       <ul class="checks">
         <li>Keine Drittanbieter beim Laden</li>
         <li>Das Kamerabild bleibt auf dem Handy</li>
-        <li>Teilnahmen gehen nur an Ihr System</li>
+        <li>Teilnahmen gehen an Ihr System</li>
         <li>Newsletter getrennt und freiwillig</li>
         <li>Pflichtangaben werden vor dem Start geprüft</li>
         <li>Demo-Modus, der nichts sendet</li>
@@ -518,15 +550,20 @@ footer a{color:var(--ink)}
 <section class="band b-grau" id="pakete" data-titel="Pakete"><div class="wrap">
   <div class="kopf">
     <h2>Pakete.</h2>
-    <p>Wir hosten die Kampagne. Mit dem Paket Kampagne läuft sie unter Ihrer Domain.</p>
+    <p>Sie buchen das Spiel für eine Laufzeit. Wir betreiben es und beraten beim Einsatz.</p>
   </div>
   <div class="wisch" id="paketeWisch">
-    <div class="t plan"><h3>Start</h3><ul><li>Eine Vorlage in Ihrem Branding, heute die Schatztruhe</li><li>Gutschein und Verlosung</li><li>Foto zum Teilen</li><li>Link und QR-Code</li><li>Wir hosten die Kampagne</li></ul><p class="price">Preis auf Anfrage</p></div>
-    <div class="t plan"><h3>Kampagne</h3><ul><li>Alles aus Start</li><li>Anbindung an Ihr CRM oder einen Formular-Dienst</li><li>Tag Manager und Funnel-Report</li><li>Eigene Domain</li><li>Gerätetest</li></ul><p class="price">Preis auf Anfrage</p></div>
-    <div class="t plan pink versatz"><h3>Individuell</h3><ul><li>Eigenes Konzept mit eigenem Objekt und eigener Mechanik</li><li>Konzept und Prototyp</li><li>Messung wie in den anderen Paketen</li></ul><p class="price">Preis nach Briefing</p></div>
+    <div class="t plan"><h3>Basis</h3><ul><li>Eine Vorlage in Ihrem Branding, heute die Schatztruhe</li><li>Gutschein und Verlosung</li><li>Foto zum Teilen</li><li>Link und QR-Code</li><li>Betrieb während der Laufzeit</li><li>Beratung und Auswertung</li></ul><p class="price">Preis auf Anfrage</p></div>
+    <div class="t plan"><h3>Plus</h3><ul><li>Alles aus Basis</li><li>Anbindung an Ihr CRM oder einen Formular-Dienst</li><li>Tag Manager und Funnel-Report</li><li>Eigene Domain</li><li>Gerätetest</li></ul><p class="price">Preis auf Anfrage</p></div>
+    <div class="t plan pink versatz"><h3>Eigenes Spiel</h3><ul><li>Ein Spiel nur für Ihre Marke, mit eigenem Objekt und eigener Mechanik</li><li>Konzept, Prototyp und Entwicklung als Projekt</li><li>Danach Laufzeit mit Basis oder Plus</li></ul><p class="price">Preis nach Briefing</p></div>
   </div>
   <div class="punkte" data-fuer="paketeWisch" aria-hidden="true"></div>
-  <p class="klein">Ausbaustufen, in keinem Paket enthalten, nach Absprache: Sofortgewinn mit Kontingent, Code von der Verpackung, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit.</p>
+  <p class="klein">Ausbaustufen, in keinem Paket enthalten, nach Absprache: Sofortgewinn mit Kontingent, Code von der Verpackung, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit, Sammeln der Teilnahmen durch uns.</p>
+  <div class="t pilot versatz">
+    <h3>Pilotpartner gesucht.</h3>
+    <p>Die ersten Marken und Agenturen bekommen einen günstigeren Preis. Im Gegenzug werten wir die Zahlen gemeinsam aus und nennen Sie als Referenz.</p>
+    <div class="cta"><a class="btn haupt klein" data-kontakt hidden>Pilot anfragen</a></div>
+  </div>
 </div></section>
 
 <section class="band b-papier" id="faq" data-titel="Fragen"><div class="wrap">
@@ -534,20 +571,21 @@ footer a{color:var(--ink)}
     <h2>Häufige Fragen.</h2>
   </div>
   <div class="faq">
-    <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein individuelles Konzept.</p></details>
+    <details><summary>Plant Admersive unsere Kampagne?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Ihre Kampagne planen und führen Sie oder Ihre Agentur. Wir liefern das Spiel, betreiben es während der Laufzeit und beraten beim Einsatz.</p></details>
+    <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein eigenes Spiel.</p></details>
     <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Jedes Spiel ist eine Webseite. Link oder QR-Code öffnen, Kamera erlauben, spielen.</p></details>
     <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Wo AR nicht geht oder die Kamera abgelehnt wird, spielt man dasselbe Spiel ohne Kamera in 3D.</p></details>
-    <details><summary>Was kostet ein individuelles Konzept?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das hängt von Objekt, Mechanik und Umfang ab. Nach dem Briefing erhalten Sie ein Angebot mit klaren Schritten.</p></details>
-    <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Formular sendet jede Teilnahme als JSON an eine Adresse Ihrer Wahl: Ihr CRM, einen Formular-Dienst oder einen eigenen Server, mit den Zustimmungen samt Wortlaut und Zeitpunkt.</p></details>
-    <details><summary>Läuft die Kampagne unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Mit dem Paket Kampagne ja, etwa unter aktion.ihre-marke.de. Sonst hosten wir die Kampagne für Sie.</p></details>
+    <details><summary>Was kostet ein eigenes Spiel?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das hängt von Objekt, Mechanik und Umfang ab. Nach dem Briefing erhalten Sie ein Angebot für die Entwicklung und die Laufzeit.</p></details>
+    <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Formular sendet jede Teilnahme als JSON an eine Adresse Ihrer Wahl: Ihr CRM, einen Formular-Dienst oder einen eigenen Server, mit den Zustimmungen samt Wortlaut und Zeitpunkt. Ohne eigenes System sammeln wir die Teilnahmen auf Anfrage für Sie.</p></details>
+    <details><summary>Läuft das Spiel unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Mit dem Paket Plus ja, etwa unter aktion.ihre-marke.de. Sonst betreiben wir es unter unserer Adresse. Auf Wunsch bekommen Sie die Dateien für Ihren eigenen Server.</p></details>
   </div>
 </div></section>
 
 <section class="band b-gelb closing"><div class="wrap">
   <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
-  <p style="font-size:18px;max-width:40ch">Spielen Sie die Demo auf Ihrem Handy, am besten im eigenen Raum.</p>
+  <p style="font-size:18px;max-width:40ch">Wir suchen die ersten Pilotpartner. Spielen Sie die Demo auf Ihrem Handy, dann schreiben Sie uns.</p>
   <div class="cta">
-    <a class="btn haupt" data-kontakt hidden>Konzept anfragen</a>
+    <a class="btn haupt" data-kontakt hidden>Pilot anfragen</a>
     <a class="btn papier" href="index.html"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
   </div>
 </div></section>
@@ -565,7 +603,7 @@ footer a{color:var(--ink)}
     <div class="wort">Ad·mer·sive</div>
     <p>aus engl. ad und immersive: Werbung, die man im eigenen Raum spielt.</p>
   </div>
-  <div><p>Admersive · Immersive Ad Experience. Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken.</p>
+  <div><p>Admersive · Immersive Ad Experience. Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken. <a href="impressum.html">Impressum</a></p>
   <p style="margin-top:10px">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte im Ordner <code>external</code> und <code>assets/fonts</code>.</p></div>
 </div></footer>
 
@@ -573,9 +611,10 @@ footer a{color:var(--ink)}
 <script>
 {
 // contact address for the calls to action; leave empty to hide those buttons
-const CONTACT='';
+// PLATZHALTER: echte Adresse eintragen
+const CONTACT='pilot@admersive.example';
 const $=id=>document.getElementById(id);
-if(CONTACT)document.querySelectorAll('[data-kontakt]').forEach(a=>{a.href=`mailto:${CONTACT}?subject=${encodeURIComponent('Admersive für unsere Marke')}`;a.hidden=false});
+if(CONTACT)document.querySelectorAll('[data-kontakt]').forEach(a=>{a.href=`mailto:${CONTACT}?subject=${encodeURIComponent('Pilot mit Admersive')}`;a.hidden=false});
 
 // large screens: the real game in a frame, loaded only when the frame is shown
 const gross=matchMedia('(min-width:640px)'),scr=$('scr'),live=$('live');

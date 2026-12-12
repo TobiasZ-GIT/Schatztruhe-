@@ -13,7 +13,7 @@ const PAGES = [
 ];
 const STYLES = [...PAGES, 'vertrieb/vertrieb.css'];
 const CAMPAIGNS = ['campaigns/lunea.json', 'campaigns/neutral.json', 'campaigns/roestwerk.json', 'campaigns/sprintwerk.json'];
-const DOCS = ['README.md', 'MARKETING.md', 'GAME_DESIGN.md'];
+const DOCS = ['README.md', 'MARKETING.md', 'GAME_DESIGN.md', 'LEITFADEN.md'];
 
 function findAll(files, re) {
   const hits = [];
@@ -34,6 +34,7 @@ const rules = [
   ['Lautmalerei', [...PAGES, ...CAMPAIGNS], /Klick!|Wow|Klack/],
   ['Versalien mit Sperrung', STYLES, /text-transform\s*:\s*uppercase/],
   ['keine Abwertung anderer Werbung', [...PAGES, ...DOCS], /statt einer Anzeige|statt Klick|vorbeizuscrollen|statt durchgeklickt/],
+  ['Kampagne meint nur die Werbekampagne der Marke', [...PAGES, ...DOCS.filter((f) => f !== 'LEITFADEN.md')], /hosten die Kampagne|bauen die Kampagne|baut die Kampagnen|Paket Kampagne|Start, Kampagne|Konzept anfragen|bauen Prototyp und Kampagne/],
   ['kein Foto-Modus mehr', [...PAGES, ...DOCS], /Foto als Boden|Foto wählen/],
   ['Augenbrauen-Zeilen', STYLES, /class="[^"]*\b(kicker|eyebrow)\b/],
 ];
@@ -82,4 +83,16 @@ test('Spielstart hat genau zwei Knöpfe', () => {
   const html = read('index.html');
   const btns = html.slice(html.indexOf('<div class="btns">'), html.indexOf('<p id="note"'));
   assert.deepEqual([...btns.matchAll(/<button[^>]*>([^<]+)</g)].map((m) => m[1]), ['Mit Kamera spielen', 'Ohne Kamera spielen']);
+});
+
+test('Marken-Seite verlinkt das Impressum', () => {
+  assert.match(read('marken.html'), /href="impressum\.html"/);
+  assert.match(read('impressum.html'), /§ 25 Mediengesetz/);
+});
+
+test('Angebot: jedes Paket hat ein Preisfeld, das das Skript findet', () => {
+  const html = read('vertrieb/angebot.html');
+  for (const [, v] of html.matchAll(/name="paket" value="([^"]+)"/g)) {
+    assert.match(html, new RegExp(`data-keep="preis-${v.toLowerCase().replace(/ /g, '-')}"`), v);
+  }
 });

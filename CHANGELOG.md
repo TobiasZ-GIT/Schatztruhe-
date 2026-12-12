@@ -2,6 +2,14 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 13 (12. Dezember 2026): klares Angebot
+
+- **Leitfaden:** LEITFADEN.md legt fest, was Admersive anbietet. Ein Produkt mit Laufzeit, das Marken und Agenturen in ihre eigene Kampagne einbauen. Admersive stellt ein, betreibt und berät, plant aber keine Kampagne.
+- **Pakete** heißen Basis, Plus und Eigenes Spiel. „Kampagne“ meint nur noch die Werbekampagne der Marke.
+- **Marken-Seite:** neuer Abschnitt „Ihre Kampagne, unser Spiel.“ (Sie und Wir), Pilot-Angebot bei den Paketen, „Pilot anfragen“ als Kontakt (Adresse noch Platzhalter), neue Fragen zu Kampagne und Domain.
+- **Impressum** nach österreichischem Recht, mit Platzhaltern.
+- **Vertrieb:** One-Pager, Angebot und Verkaufsleitfaden auf die neuen Pakete und Rollen umgestellt.
+
 ## Version 12 (11. Dezember 2026): Ergänzung statt Ersatz
 
 - **Positionierung:** Das Spiel ergänzt die Kampagne der Marke um eine Ebene im Raum, es ersetzt nichts. Keine Vergleiche mehr, die andere Werbung schlechtreden. Neuer Wirkung-Abschnitt mit zwei Ebenen: Kampagne trägt den Code, das Spiel steht im Raum.

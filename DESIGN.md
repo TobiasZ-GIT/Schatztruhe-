@@ -96,7 +96,7 @@ Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem l
 - Sätze statt Parolen. Kein Ausrufezeichen, außer einem einzigen Mal, wenn der Deckel aufgeht.
 - Keine Lautmalerei („Klack“, „Wow“, „Klick!“) und keine Umgangssprache („aufkriegen“). Höchstens ein Wortspiel je Kampagne, und das liefert die Marke.
 - Knöpfe nennen die Handlung mit Verb, höchstens drei Wörter, ohne „Jetzt“.
-- Ein Label je Absicht: Demo öffnen heißt „Demo spielen“, Kontakt heißt „Konzept anfragen“, der Gutschein-Knopf heißt „Code einlösen“.
+- Ein Label je Absicht: Demo öffnen heißt „Demo spielen“, Kontakt heißt „Pilot anfragen“, der Gutschein-Knopf heißt „Code einlösen“.
 - Zahlen als Ziffern, Daten ausgeschrieben („30. Juni 2027“).
 - Ehrlich über Grenzen: „Ohne AR-Tracking wird der Boden geschätzt.“ statt Versprechen.
 - „im Browser, ohne App“ höchstens einmal je Fläche.
@@ -130,6 +130,9 @@ Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem l
 | Gutschein | Sofort-Gewinn, Sofort-Gutschein |
 | Verlosung (im Spiel) | Gewinnspiel als Knopftext |
 | Sofortgewinn mit Kontingent | ohne den Zusatz „Ausbaustufe“ |
+| Spiel, Laufzeit, „Wir betreiben das Spiel“ | „Wir hosten die Kampagne“, „Wir bauen Ihre Kampagne“ |
+| Basis, Plus, Eigenes Spiel | Start, Kampagne, Individuell als Paketnamen |
+| Pilot anfragen | Konzept anfragen, Kontakt aufnehmen |
 
 ### Beispiele
 
@@ -144,7 +147,7 @@ Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem l
 ## Je Fläche
 
 - **Spiel**: Kamerabild randlos, darüber nur Zeichenleiste, Werkzeug-Chips und ein Bogen unten. Start, Gewinn, Formular und Abschluss sind Bögen. Der Hauptknopf ist immer unten, mit dem Daumen erreichbar.
-- **Marken-Seite**: Bänder über die volle Breite, im Wechsel auf `paper`, `paper-sunk` und `ink`, am Ende ein gelbes Band. Je Band eine laute Sache. Keine Kicker über den Überschriften, Icons nur mit Funktion. Bei den Paketen keine hervorgehobene Mitte. Reihenfolge: Start mit dem Spiel live im Rahmen, Ablauf in vier Schritten, zwei Wege (Vorlage oder individuell, gleich aufgebaut: Sie liefern, Wir, Paket), Wirkung, Daten, Pakete, Fragen. Screenshots sind echte Aufnahmen des Spiels.
+- **Marken-Seite**: Bänder über die volle Breite, im Wechsel auf `paper`, `paper-sunk` und `ink`, am Ende ein gelbes Band. Je Band eine laute Sache. Keine Kicker über den Überschriften, Icons nur mit Funktion. Bei den Paketen keine hervorgehobene Mitte. Reihenfolge: Start mit dem Spiel live im Rahmen, Ablauf in vier Schritten, zwei Wege (Vorlage oder eigenes Spiel, gleich aufgebaut: Sie liefern, Wir, Paket), Wirkung, Zusammenarbeit (Sie und Wir), Daten, Pakete mit Pilot, Fragen. Screenshots sind echte Aufnahmen des Spiels.
 - **Baukasten**: internes Werkzeug von Admersive, nicht verlinkt und `noindex`. Werkbank-Optik: links Formular-Bögen mit `etikett` und `tr-feld`, rechts das Handy mit der Vorschau. Zahlen im Funnel stehen in `zahl`. Kontrastwarnungen sind Stempel, keine roten Banner.
 - **Dokumente** (README, MARKETING.md und die anderen): kurze Absätze, Tabellen, wo verglichen wird, keine Emoji-Überschriften, keine Füllsätze.
 
