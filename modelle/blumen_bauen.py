@@ -1,7 +1,7 @@
-# Builds the style sample of "Das Blumenbeet": sunflower FLW_Sunflower_Mesh and soil cell SOIL_Cell.
+# Builds the flowers of "Das Blumenbeet": FLW_Sunflower/Tulip/Bellflower/Daisy_Mesh and soil cell SOIL_Cell.
 # blender -b --python modelle/blumen_bauen.py   (or exec(open(...).read()) via --python-expr)
 # Metres, Z up, front faces -Y. Rebuilds everything from zero (fixed seeds), bakes the painted look
-# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v002.blend (v001 = first style sample).
+# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v003.blend (v001/v002 = style sample).
 import bpy, bmesh, math, os, random, json
 import numpy as np
 from mathutils import Vector, Matrix
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() els
 OUT = os.path.join(HERE, 'blumen')
 TEX = os.path.join(OUT, 'textures')
 os.makedirs(TEX, exist_ok=True)
-BLEND = os.path.join(OUT, 'Flowers_Master_v002.blend')
+BLEND = os.path.join(OUT, 'Flowers_Master_v003.blend')
 ATLAS = 1024
 UV_MARGIN = 0.0085          # fraction of the atlas: 8.7 px at 1024
 CELL, FOOT = 0.20, 0.19
@@ -392,6 +392,359 @@ sharp.data.foreach_set('value', [e.vertices[0] in top_verts and e.vertices[1] in
 pack_uvs(soil)
 
 
+# ======================= phase 2: tulip, bellflower, daisy =======================
+# each species: own random stream, own collection, one mesh, MAT_<Name>_Plant / _Bloom, one 1024 atlas
+for _n in ('FLW_Tulip', 'FLW_Bellflower', 'FLW_Daisy'):
+    COLL[_n] = bpy.data.collections.new(_n)
+    sc.collection.children.link(COLL[_n])
+UP = Vector((0, 0, 1))
+
+
+def surf(acc, rows, mat, part, out_dir):
+    """Faces between consecutive corner rows (a row of length 1 is an apex). The whole surface gets one
+    winding, chosen so the normals agree with out_dir(p) on average."""
+    faces = []
+    for a, b in zip(rows, rows[1:]):
+        if len(a) == 1:
+            faces += [[a[0], b[k + 1], b[k]] for k in range(len(b) - 1)]
+        elif len(b) == 1:
+            faces += [[a[k], a[k + 1], b[0]] for k in range(len(a) - 1)]
+        else:
+            faces += [[a[k], a[k + 1], b[k + 1], b[k]] for k in range(len(a) - 1)]
+    score = 0.0
+    for f in faces:
+        p = [Vector(acc.v[c[0]]) for c in f]
+        n = (p[2] - p[0]).cross(p[3] - p[1]) if len(p) == 4 else (p[1] - p[0]).cross(p[2] - p[0])
+        score += n.dot(out_dir(sum(p, Vector()) / len(p)))
+    for f in faces:
+        acc.face(f[::-1] if score < 0 else f, mat, part)
+
+
+def grid_uv(P, closed):
+    """Metric unwrap of a grid of positions: v along the rows, u across (closed rows: around)."""
+    n = len(P[0])
+    mid = n // 2
+    out, v = [], 0.0
+    for i, row in enumerate(P):
+        if i:
+            if closed:
+                v += sum((row[j] - P[i - 1][j]).length for j in range(n - 1)) / (n - 1)
+            else:
+                v += (row[mid] - P[i - 1][mid]).length
+        u = [0.0] * n
+        if closed:
+            for j in range(1, n):
+                u[j] = u[j - 1] + (row[j] - row[j - 1]).length
+            u = [x - u[-1] / 2 for x in u]
+        else:
+            for j in range(mid + 1, n):
+                u[j] = u[j - 1] + (row[j] - row[j - 1]).length
+            for j in range(mid - 1, -1, -1):
+                u[j] = u[j + 1] - (row[j + 1] - row[j]).length
+        out.append([(x, v) for x in u])
+    return out
+
+
+def corner_rows(acc, P, PA, closed, reuse=None):
+    UV = grid_uv(P, closed)
+    rows = []
+    for i, prow in enumerate(P):
+        r = []
+        for j, p in enumerate(prow):
+            if closed and j == len(prow) - 1:
+                vi = r[0][0]
+            elif reuse is not None and reuse[i][j] is not None:
+                vi = reuse[i][j]
+            else:
+                vi = acc.vert(p)
+            r.append((vi, UV[i][j], PA[i][j]))
+        rows.append(r)
+    return rows
+
+
+def add_apex(acc, rows, p, pa, at_start, vi=None):
+    ref = rows[0] if at_start else rows[-1]
+    cen = sum((Vector(acc.v[c[0]]) for c in ref), Vector()) / len(ref)
+    d = (Vector(p) - cen).length
+    us = [c[1][0] for c in ref]
+    uv = ((min(us) + max(us)) / 2, ref[0][1][1] + (-d if at_start else d))
+    apex = [(acc.vert(p) if vi is None else vi, uv, pa)]
+    return [apex] + rows if at_start else rows + [apex]
+
+
+def open_sheet(acc, rows_s, ncols, fn, mat, part, rnd, out_dir):
+    """Open strip from the base row to a single tip vertex, fn(s, t) -> position."""
+    ts = [-1 + 2 * j / ncols for j in range(ncols + 1)]
+    P = [[fn(s, t) for t in ts] for s in rows_s]
+    PA = [[(s, (t + 1) / 2, rnd) for t in ts] for s in rows_s]
+    rows = add_apex(acc, corner_rows(acc, P, PA, False), fn(1.0, 0.0), (1.0, .5, rnd), False)
+    surf(acc, rows, mat, part, out_dir)
+
+
+def blade(acc, rng, S, az, L, W, el, droop, fold, nrows, ncols, lobes=0, depth=0.0):
+    """Narrow leaf from the stem axis point S; lobes > 0 cuts pinnate notches into both margins."""
+    az = math.radians(az)
+    dh = Vector((math.cos(az), math.sin(az), 0))
+    side = Vector((-math.sin(az), math.cos(az), 0))
+    twist, wave, rnd = rng.uniform(-.12, .12), rng.uniform(.0003, .0007), rng.random()
+
+    def fn(s, t):
+        w = W * math.sin(math.pi * (.1 + .9 * s)) ** .6 * (1 + .12 * (1 - s))
+        if lobes:
+            w *= 1 - depth * (0.5 + 0.5 * math.cos(2 * math.pi * (lobes * s + .5))) ** 3 * smoothstep(.04, .16, s)
+        x = w * t
+        z = L * (el * s - droop * s * s) + fold * abs(x) + wave * math.sin(5 * math.pi * s) * t * t + twist * x * s
+        return S + dh * (L * s) + side * x + UP * z
+    open_sheet(acc, [i / nrows for i in range(nrows)], ncols, fn, 0, 8, rnd, lambda p: UP)
+
+
+def clamp_ground(acc):
+    acc.v = [(x, y, max(z, 0.0)) for x, y, z in acc.v]
+
+
+# ---------- tulip ----------
+# part ids: 1 stem, 3 outer petals outside, 6 inner petals outside, 4 petal insides, 5 pistil, 8 leaf
+def build_tulip(mats):
+    rng = random.Random(31)
+    acc = Acc()
+    A = Vector((math.sin(math.radians(4)), -math.sin(math.radians(TULIP_TILT)), math.cos(math.radians(TULIP_TILT)))).normalized()
+    ex = (Vector((1, 0, 0)) - A * A.x).normalized()
+    ey = A.cross(ex)
+    Q = Vector((0.004, -0.010, 0.124))        # cup base
+    HC = 0.060                                # cup height
+    SP = [Vector((0, 0, 0)), Vector((0, 0, 0.05)), Q - A * 0.045, Q + A * 0.003]
+    ts = [i / 17 for i in range(18)]
+    tube(acc, [bezier(*SP, t) for t in ts],
+         [0.0036 - 0.0008 * u + 0.0034 * smoothstep(.86, 1, u) + 0.0010 * (1 - smoothstep(0, .06, u)) for u in ts], 8, 0, 1, .5)
+
+    def cup_r(s):                             # egg profile
+        if s < .45:                           # narrow base sits inside the stem bulb
+            return .0040 + .0166 * math.sin(math.pi / 2 * s / .45) ** .75
+        return .0206 - .0092 * smoothstep(.45, 1.0, s) ** 1.25
+
+    def radial(p):
+        d = p - Q
+        return d - A * d.dot(A)
+    S_ROWS = (0, .05, .11, .18, .26, .35, .45, .55, .65, .74, .82, .89, .95)
+    NCP = 10
+    tcols = [-1 + 2 * j / NCP for j in range(NCP + 1)]
+
+    def petal(phi, inner):
+        Hk = (.965 if inner else 1.0) * rng.uniform(.96, 1.04)
+        HW = math.radians(55 if inner else 58) * rng.uniform(.95, 1.05)
+        k = .905 if inner else 1.0
+        phi += math.radians(rng.uniform(-3, 3))
+        flare = (.0004 if inner else .0016) * rng.uniform(.8, 1.2)
+        lean = rng.uniform(-.05, .05)
+        rnd = rng.random()
+
+        def fn(s, t):
+            hw = HW * (.55 + .45 * math.sin(math.pi / 2 * min(s / .4, 1))) * math.sqrt(max(1 - smoothstep(.6, 1, s) ** 2, 0))
+            a = phi + t * hw + lean * s * s
+            r = k * cup_r(s) * (1 + .07 * (1 - t * t)) + flare * smoothstep(.8, 1, s) ** 2
+            return Q + A * (-.0012 + Hk * HC * s) + (ex * math.cos(a) + ey * math.sin(a)) * r
+
+        def thick(s, t):
+            return .045 * cup_r(s) * math.sqrt(max(1 - t * t, 0)) * smoothstep(0, .12, s) * (1 - smoothstep(.85, 1, s))
+        edge = lambda i, j: i == 0 or j in (0, NCP)
+        Po = [[fn(s, t) for t in tcols] for s in S_ROWS]
+        PA = [[(s, (t + 1) / 2, rnd) for t in tcols] for s in S_ROWS]
+        Pi = [[p if edge(i, j) else p - radial(p).normalized() * thick(S_ROWS[i], tcols[j]) for j, p in enumerate(row)]
+              for i, row in enumerate(Po)]
+        outer = corner_rows(acc, Po, PA, False)
+        reuse = [[c[0] if edge(i, j) else None for j, c in enumerate(row)] for i, row in enumerate(outer)]
+        inside = corner_rows(acc, Pi, PA, False, reuse)
+        outer = add_apex(acc, outer, fn(1.0, 0.0), (1.0, .5, rnd), False)
+        inside = add_apex(acc, inside, fn(1.0, 0.0), (1.0, .5, rnd), False, vi=outer[-1][0][0])
+        surf(acc, outer, 1, 6 if inner else 3, radial)
+        surf(acc, inside, 1, 4, lambda p: -radial(p))
+    for i in range(3):
+        petal(2 * math.pi * (i + .5) / 3 + .3, True)
+    for i in range(3):
+        petal(2 * math.pi * i / 3 + .3, False)
+    # pistil with a fat stigma, just visible through the opening
+    tube(acc, [Q + A * (0.002 + 0.02 * x) for x in (0, .25, .5, .75, .9, 1.0)],
+         [.0017, .0015, .0013, .0014, .0024, .0018], 6, 1, 5, .5, seam=ex)
+
+    # two long, broad leaves clasping the stem base, arching out, slightly wavy
+    def leaf(az, L, W, lean0, lean1, wave):
+        rnd = rng.random()
+        az = math.radians(az)
+        dh = Vector((math.cos(az), math.sin(az), 0))
+        side = Vector((-math.sin(az), math.cos(az), 0))
+        R0, NS = .0042, 80
+        ang = [lean0 + (lean1 - lean0) * (i / NS) ** 1.6 for i in range(NS + 1)]
+        cl = [dh * R0 + UP * .0008]
+        for i in range(NS):
+            a = (ang[i] + ang[i + 1]) / 2
+            cl.append(cl[-1] + (dh * math.sin(a) + UP * math.cos(a)) * L / NS)
+        twist = rng.uniform(-.1, .1)
+
+        def fn(s, t):
+            i = min(int(s * NS), NS - 1)
+            f = s * NS - i
+            c = cl[i].lerp(cl[i + 1], f)
+            a = ang[i] + (ang[i + 1] - ang[i]) * f
+            nad = -dh * math.cos(a) + UP * math.sin(a)          # upper (inner) face of the leaf
+            w = W * (.48 + .52 * math.sin(math.pi / 2 * min(s / .3, 1))) * math.sqrt(max(1 - smoothstep(.55, 1, s) ** 2, 0))
+            x = w * t
+            kap = (1 / R0) * (1 - smoothstep(0, .3, s)) + 16 * smoothstep(0, .3, s)   # wraps the stem, then a soft U
+            p = c + side * (math.sin(kap * x) / kap) + nad * ((1 - math.cos(kap * x)) / kap)
+            return p + nad * (wave * math.sin(2 * math.pi * 3.2 * s) * t * t * smoothstep(.1, .3, s) + twist * x * s)
+        open_sheet(acc, (0, .04, .09, .15, .22, .3, .38, .46, .54, .62, .7, .78, .85, .91, .96), 6, fn, 0, 8, rnd,
+                   lambda p: UP - dh)
+    leaf(160, .118, .0135, math.radians(10), math.radians(78), .0012)
+    leaf(-28, .100, .0125, math.radians(8), math.radians(70), .0010)
+    clamp_ground(acc)
+    return make_object('FLW_Tulip_Mesh', acc, mats, COLL['FLW_Tulip'])
+
+
+# ---------- bellflower ----------
+# part ids: 1 stem, 2 pedicel, 3 bell outside, 4 bell inside, 7 sepal, 8 leaf
+def build_bellflower(mats):
+    rng = random.Random(41)
+    acc = Acc()
+    SP = [Vector((0, 0, 0)), Vector((-.008, 0, .13)), Vector((.012, -.006, .275)), Vector((.080, -.014, .148))]
+    NR = 30
+    ts = [i / (NR - 1) for i in range(NR)]
+    tube(acc, [bezier(*SP, t) for t in ts], [.0029 - .0013 * u + .0010 * (1 - smoothstep(0, .05, u)) for u in ts], 8, 0, 1, .5)
+    NC = 30                                   # 5 lobes x 6 columns
+    S_OUT = (0, .12, .26, .42, .58, .72, .83, .91, .96, 1.0)
+    S_IN = (1.0, .93, .82, .62, .38)
+    ks = [2 * math.pi * j / NC for j in range(NC + 1)]
+
+    def bell(u, sig, az, elev, plen):
+        rnd = rng.random()
+        S = bezier(*SP, u)
+        az = math.radians(az + rng.uniform(-6, 6))
+        elev = math.radians(elev + rng.uniform(-4, 4))
+        hd = Vector((math.cos(az), math.sin(az), 0))
+        M = hd * math.cos(elev) - UP * math.sin(elev)          # bell axis, base -> mouth
+        E = S - UP * plen + hd * plen * .35
+        pp = [bezier(S, S - UP * plen * .4, E - M * plen * .4, E + M * .0018, x) for x in (0, .25, .5, .75, 1)]
+        tube(acc, pp, [.0013, .0011, .0010, .0010, .0011], 6, 0, 2, rnd, seam=hd)
+        Lb, Rm = .031 * sig, .0156 * sig
+        bx = M.cross(UP).normalized()
+        by = M.cross(bx)
+        th0 = rng.uniform(0, 2 * math.pi / 5)
+
+        def P(s, k):                          # k: angle from a lobe tip
+            lam = (.5 + .5 * math.cos(5 * k)) ** 1.5
+            ax = Lb * (s - .26 * (1 - lam) * smoothstep(.5, 1, s) * s) - Lb * .10 * smoothstep(.82, 1, s) ** 2 * lam
+            r = Rm * (.2 + .8 * math.sin(math.pi / 2 * s) ** 1.1) + Rm * .45 * smoothstep(.7, 1, s) ** 2 * (.5 + .5 * lam)
+            return E + M * ax + (bx * math.cos(k + th0) + by * math.sin(k + th0)) * r
+
+        def radial(p):
+            d = p - E
+            return d - M * d.dot(M)
+        e = 1e-4
+        sgn = 1 if (P(.52, 0) - P(.48, 0)).cross(P(.5, e) - P(.5, -e)).dot(radial(P(.5, 0))) > 0 else -1
+
+        def normal(s, k):
+            return (P(min(s + e, 1), k) - P(max(s - e, 0), k)).cross(P(s, k + e) - P(s, k - e)).normalized() * sgn
+        thick = lambda s: .0008 * sig * smoothstep(1.0, .92, s)
+        Po = [[P(s, k) for k in ks] for s in S_OUT]
+        outer = corner_rows(acc, Po, [[(s, j / NC, rnd) for j in range(NC + 1)] for s in S_OUT], True)
+        outer = add_apex(acc, outer, E - M * .0008, (0.0, .5, rnd), True)
+        Pi = [[P(s, k) - normal(s, k) * thick(s) for k in ks] for s in S_IN]
+        reuse = [[c[0] for c in outer[-1]]] + [[None] * (NC + 1) for _ in S_IN[1:]]
+        inside = corner_rows(acc, Pi, [[(s, j / NC, rnd) for j in range(NC + 1)] for s in S_IN], True, reuse)
+        inside = add_apex(acc, inside, E + M * Lb * .22, (.2, .5, rnd), False)
+        surf(acc, outer, 1, 3, radial)
+        surf(acc, inside, 1, 4, lambda p: -radial(p))
+        # five small sepals between the lobes, bent back over the bell top
+        for i in range(5):
+            k = math.pi / 5 + 2 * math.pi * i / 5 + rng.uniform(-.1, .1)
+            rd = bx * math.cos(k + th0) + by * math.sin(k + th0)
+            d = (rd * .55 + M * .45).normalized()
+            side = M.cross(rd).normalized()
+            base = P(.06, k) - rd * .0006
+            Ls, Ws = .0062 * sig, .0019 * sig
+
+            def fn(s, t, base=base, d=d, side=side, rd=rd, Ls=Ls, Ws=Ws):
+                w = Ws * math.sqrt(max(1 - s * s, 0)) * (.75 + .25 * math.sin(math.pi * s))
+                return base + d * (Ls * s) + side * (w * t) + rd * (Ls * .25 * s * s)
+            open_sheet(acc, (0, .35, .7), 2, fn, 0, 7, rnd, lambda p, rd=rd: rd)
+    for args in BELLS:
+        bell(*args)
+    for u, az, L, W in ((.06, 200, .050, .0068), (.15, -15, .046, .0064), (.25, 130, .040, .0058), (.34, -60, .034, .0052)):
+        blade(acc, rng, bezier(*SP, u), az, L, W, .6, .55, .2, 10, 4)
+    clamp_ground(acc)
+    return make_object('FLW_Bellflower_Mesh', acc, mats, COLL['FLW_Bellflower'])
+
+
+# ---------- daisy ----------
+# part ids: 1 stem, 3 ray, 5 disc, 6 involucre (head back), 8 leaf
+def build_daisy(mats):
+    rng = random.Random(51)
+    acc = Acc()
+    el = math.radians(40)
+    n = Vector((0, -math.cos(el), math.sin(el)))
+    xh = Vector((1, 0, 0))
+    yh = n.cross(xh)
+    MHd = Matrix((xh, yh, n)).transposed()
+    CD = Vector((-0.004, -0.012, 0.124))
+    HLd = lambda x, y, z: CD + MHd @ Vector((x, y, z))
+    B = CD - n * .007
+    SP = [Vector((0, 0, 0)), Vector((0, 0, .05)), B - n * .03, B]
+    ts = [i / 19 for i in range(20)]
+    tube(acc, [bezier(*SP, t) for t in ts],
+         [.0024 - .0005 * u + .0010 * smoothstep(.88, 1, u) + .0008 * (1 - smoothstep(0, .06, u)) for u in ts], 8, 0, 1, .5)
+    # head: domed disc (planar UV) and green involucre cup, sharing the rim ring
+    Rc, Hd, NSG = .0092, .0045, 20
+    ks = [2 * math.pi * j / NSG for j in range(NSG + 1)]
+    ring = lambda r, z: [HLd(r * math.cos(k), r * math.sin(k), z) for k in ks]
+    front_q = (.25, .45, .62, .77, .89, 1.0)
+    front = []
+    for q in front_q:
+        row = []
+        for j, k in enumerate(ks):
+            x, y = Rc * q * math.cos(k), Rc * q * math.sin(k)
+            vi = row[0][0] if j == NSG else acc.vert(HLd(x, y, Hd * (1 - q * q) ** .8))
+            row.append((vi, (x, y), ((q * math.cos(k) + 1) / 2, (q * math.sin(k) + 1) / 2, 0.0)))
+        front.append(row)
+    rim_ids = [c[0] for c in front[-1]]
+    front = [[(acc.vert(HLd(0, 0, Hd)), (0.0, 0.0), (.5, .5, 0.0))]] + front
+    surf(acc, front, 1, 5, lambda p: p - (CD - n * .005))
+    back_prof = [(.0104, -.0012), (.0100, -.0036), (.0084, -.0058), (.0058, -.0074), (.0030, -.0083)]
+    Pb = [ring(Rc, 0.0)] + [ring(r, z) for r, z in back_prof]
+    PAb = [[(i / len(Pb), j / NSG, .5) for j in range(NSG + 1)] for i in range(len(Pb))]
+    back = corner_rows(acc, Pb, PAb, True, [rim_ids] + [[None] * (NSG + 1) for _ in back_prof])
+    back = add_apex(acc, back, HLd(0, 0, -.0086), (1.0, .5, .5), False)
+    surf(acc, back, 0, 6, lambda p: p - CD)
+    # 21 narrow rays, alternately a hair higher so neighbours never fight
+    for i in range(21):
+        phi = 2 * math.pi * i / 21 + rng.uniform(-.03, .03)
+        L, W = .026 * rng.uniform(.93, 1.07), .0021 * rng.uniform(.93, 1.07)
+        lift, droop = .10 * rng.uniform(.8, 1.2), .17 * rng.uniform(.85, 1.15)
+        zb = .0001 + (.00035 if i % 2 else 0)
+        twist, bend = rng.uniform(-.15, .15), rng.uniform(-.05, .05)
+        d = Vector((math.cos(phi), math.sin(phi), 0))
+        td = Vector((-math.sin(phi), math.cos(phi), 0))
+
+        def fn(s, t, L=L, W=W, lift=lift, droop=droop, zb=zb, twist=twist, bend=bend, d=d, td=td):
+            w = W * (.38 + .62 * math.sin(math.pi / 2 * min(s / .25, 1))) * max(1 - smoothstep(.78, 1, s) ** 2.5, 0) ** .5
+            z = zb + L * (lift * s - droop * s * s) + .3 * w * abs(t) + twist * t * w
+            return HLd(*(d * (.0080 + s * L) + td * (t * w + bend * L * s * s) + Vector((0, 0, z))))
+        open_sheet(acc, (0, .12, .26, .42, .58, .72, .84, .92, .97), 2, fn, 1, 3, rng.random(), lambda p: n)
+    # pinnate, narrow leaves along the lower stem
+    for u, az, L, W, lobes in ((.05, 205, .052, .0068, 5), (.12, -20, .049, .0064, 5), (.24, 115, .041, .0056, 4),
+                               (.40, -65, .031, .0046, 3), (.56, 160, .023, .0037, 3)):
+        blade(acc, rng, bezier(*SP, u), az, L, W, .45, .5, .15, 4 * lobes + 4, 4, lobes, .5)
+    clamp_ground(acc)
+    return make_object('FLW_Daisy_Mesh', acc, mats, COLL['FLW_Daisy'])
+
+
+TULIP_TILT = 14                               # cup axis, deg towards the viewer (see report)
+BELLS = ((.42, 1.0, -140, 40, .011), (.66, .84, -85, 45, .009), (.90, .70, -55, 50, .008), (.985, .5, -90, 70, .006))
+MATS2 = {k: (new_material(f'MAT_{k}_Plant'), new_material(f'MAT_{k}_Bloom')) for k in ('Tulip', 'Bellflower', 'Daisy')}
+tulip = build_tulip(list(MATS2['Tulip']))
+bellflower = build_bellflower(list(MATS2['Bellflower']))
+daisy = build_daisy(list(MATS2['Daisy']))
+for _o in (tulip, bellflower, daisy):
+    pack_uvs(_o)
+
+
 # ---------- bake: paint attributes + AO from Cycles, colour composed in numpy ----------
 world = bpy.data.worlds.new('WRL_Studio')
 sc.world = world
@@ -587,6 +940,102 @@ g = apply_ao(g, SAO, .15)
 img_soil = save_png('T_Soil_BaseColor', g)
 
 
+# ---------- phase 2 paint ----------
+def paint_setup(PA, PB, base):
+    part = np.rint(PB[:, :, 0] * 10).astype(int)
+    tt = PA[:, :, 1] * 2 - 1
+    return PA[:, :, 0], tt, np.abs(tt), PA[:, :, 2], part, np.zeros(PA.shape, np.float32) + hexc(base)
+
+
+def put(col, m, g):
+    col[m] = g[m]
+
+
+def paint_tulip(PA, PB):
+    s, tt, at, rnd, part, col = paint_setup(PA, PB, '#4f7a48')
+    g = lerp(hexc('#355c34'), hexc('#6c9a5c'), sstep(0, 1, s))
+    put(col, part == 1, g * (1 - .05 * (0.5 + 0.5 * np.cos(2 * np.pi * 4 * tt)) ** 4)[..., None])
+    # glaucous blue-green leaves: lighter than the red cup in grey, cool against warm
+    k = np.clip(.6 * s + .4 * at, 0, 1)
+    g = lerp(hexc('#355a3a'), hexc('#557d55'), sstep(0, .6, k))
+    g = lerp(g, hexc('#7a9a70'), sstep(.6, 1.05, k) * .55)
+    g = lerp(g, hexc('#8aab80'), np.exp(-(tt / .07) ** 2) * (1 - .5 * s) * .45)
+    g = g * (1 - .045 * (0.5 + 0.5 * np.cos(2 * np.pi * 4.5 * tt)) ** 6)[..., None] * (.96 + .08 * rnd)[..., None]
+    put(col, part == 8, g)
+    for pid, dark in ((3, 1.0), (6, .88)):
+        g = lerp(hexc('#5a0a17'), hexc('#b8141f'), sstep(0, .3, s))
+        g = lerp(g, hexc('#d9222a'), sstep(.25, .6, s))
+        g = lerp(g, hexc('#ee4a33'), sstep(.6, 1, s))
+        g = lerp(g, hexc('#f4673f'), sstep(.7, 1, at) * sstep(.45, .95, s) * .35)
+        g = g * (1 - .06 * (0.5 + 0.5 * np.cos(2 * np.pi * 5 * tt)) ** 6 * sstep(.05, .3, s))[..., None]
+        put(col, part == pid, g * (dark * (.96 + .08 * rnd))[..., None])
+    g = lerp(hexc('#f2c33c'), hexc('#e3642a'), sstep(.1, .3, s))           # a hint of yellow deep inside
+    put(col, part == 4, lerp(g, hexc('#c41c27'), sstep(.26, .55, s)))
+    put(col, part == 5, lerp(hexc('#b9b56a'), hexc('#e8e29a'), sstep(.3, 1, s)))
+    return col
+
+
+def paint_green(col, s, tt, at, rnd, part, stem_ids=(1, 2)):
+    m = np.isin(part, stem_ids)
+    put(col, m, lerp(hexc('#2c5a1d'), hexc('#5f9536'), sstep(0, 1, s)))
+    k = np.clip(.55 * s + .45 * at, 0, 1)
+    g = lerp(hexc('#285619'), hexc('#3f7d27'), sstep(0, .55, k))
+    g = lerp(g, hexc('#6ea53c'), sstep(.55, 1.05, k))
+    g = lerp(g, hexc('#a5cf6a'), np.exp(-(tt / .09) ** 2) * (1 - .6 * s) * .7)
+    put(col, part == 8, g * (.95 + .1 * rnd)[..., None])
+
+
+def paint_bellflower(PA, PB):
+    s, tt, at, rnd, part, col = paint_setup(PA, PB, '#4c7f2c')
+    paint_green(col, s, tt, at, rnd, part)
+    put(col, part == 7, lerp(hexc('#356a20'), hexc('#7fb446'), sstep(0, 1, s)))
+    lobe = 0.5 + 0.5 * np.cos(2 * np.pi * 5 * PA[:, :, 1])
+    g = lerp(hexc('#2c2170'), hexc('#4a3db0'), sstep(0, .3, s))
+    g = lerp(g, hexc('#6b5bd4'), sstep(.25, .75, s))
+    g = lerp(g, hexc('#b3a3ef'), sstep(.74, 1, s) * (.55 + .45 * lobe))   # light lilac rims
+    g = g * (1 - .10 * lobe ** 40 * sstep(.1, .3, s) - .12 * (1 - lobe) ** 40 * sstep(.05, .5, s))[..., None]
+    put(col, part == 3, g * (.95 + .1 * rnd)[..., None])
+    g = lerp(hexc('#22185a'), hexc('#46389e'), sstep(.3, .85, s))
+    g = lerp(g, hexc('#7c6cd0'), lobe ** 30 * sstep(.4, .9, s) * .5)
+    put(col, part == 4, lerp(g, hexc('#a391e2'), sstep(.88, 1, s)))
+    return col
+
+
+def paint_daisy(PA, PB):
+    s, tt, at, rnd, part, col = paint_setup(PA, PB, '#3c7426')
+    paint_green(col, s, tt, at, rnd, part)
+    # rays: white with a cool blue-grey shadow at the base, never above ~0.85
+    g = lerp(hexc('#9aa5b6'), hexc('#c5cbd4'), sstep(0, .35, s))
+    g = lerp(g, hexc('#d9d7cf'), sstep(.3, .85, s))
+    g = g * (1 - .05 * np.exp(-(tt / .15) ** 2) * sstep(.1, .4, s))[..., None] * (.97 + .03 * rnd)[..., None]
+    put(col, part == 3, np.minimum(g, .851))
+    x, y = PA[:, :, 0] * 2 - 1, PA[:, :, 1] * 2 - 1
+    rr, th = np.sqrt(x * x + y * y), np.arctan2(y, x)
+    lr = np.log(np.maximum(rr, .02))
+    flor = (0.5 + 0.5 * np.cos(13 * (th + 1.3 * lr))) * (0.5 + 0.5 * np.cos(21 * (th - .8 * lr)))
+    g = lerp(hexc('#c98a08'), hexc('#e9ad12'), sstep(1.0, .55, rr))
+    g = lerp(g, hexc('#f5c829'), sstep(.7, .15, rr) * .6)
+    g = lerp(g, hexc('#b9a51e'), sstep(.16, .02, rr) * .45)
+    g = lerp(g, hexc('#f8d64a'), sstep(.35, .75, flor) * sstep(.12, .25, rr) * .35)
+    put(col, part == 5, g * (1 - .1 * sstep(.4, 0, flor) * sstep(.12, .25, rr))[..., None])
+    g = lerp(hexc('#5f9a3c'), hexc('#2f5c20'), sstep(0, 1, s))
+    put(col, part == 6, g * (1 - .1 * (0.5 + 0.5 * np.cos(2 * np.pi * 16 * PA[:, :, 1])) ** 3)[..., None])
+    return col
+
+
+def bake_paint(ob, mats, paint, tex):
+    world.light_settings.distance = 0.025
+    pa = bake(ob, mats, 'EMIT', 'PA')
+    pb = bake(ob, mats, 'EMIT', 'PB')
+    ao = bake(ob, mats, 'AO', samples=128)[:, :, 0]
+    return save_png(tex, apply_ao(paint(pa, pb), ao, .18))
+
+
+IMG2 = {'Tulip': bake_paint(tulip, MATS2['Tulip'], paint_tulip, 'T_Tulip_BaseColor'),
+        'Bellflower': bake_paint(bellflower, MATS2['Bellflower'], paint_bellflower, 'T_Bellflower_BaseColor'),
+        'Daisy': bake_paint(daisy, MATS2['Daisy'], paint_daisy, 'T_Daisy_BaseColor')}
+
+
 # ---------- final export-ready materials: image + fixed values only ----------
 def final_material(m, img, rough):
     nt = m.node_tree
@@ -612,6 +1061,13 @@ for ob in (flower, soil):
     for a in ('PA', 'PB'):
         ob.data.attributes.remove(ob.data.attributes[a])
     ob.hide_render = False
+for k, rough in (('Tulip', .55), ('Bellflower', .60), ('Daisy', .65)):
+    final_material(MATS2[k][0], IMG2[k], 0.65)
+    final_material(MATS2[k][1], IMG2[k], rough)
+for ob in (tulip, bellflower, daisy):
+    for a in ('PA', 'PB'):
+        ob.data.attributes.remove(ob.data.attributes[a])
+    ob.hide_render = True                     # all four stand at the origin: only the sunflower renders by default
 
 # ---------- reference, lights, cameras, preview look ----------
 def ref_square(name, half):
@@ -692,6 +1148,8 @@ sc.render.film_transparent = False
 sc.view_settings.view_transform = 'Standard'   # the game renders without tone mapping
 sc.view_settings.look = 'None'
 select([flower])
+for _n in ('FLW_Tulip', 'FLW_Bellflower', 'FLW_Daisy'):
+    bpy.context.view_layer.layer_collection.children[_n].hide_viewport = True
 bpy.ops.wm.save_as_mainfile(filepath=BLEND, relative_remap=True)
 
 
@@ -827,7 +1285,8 @@ def validate(ob, foot=None):
 
 
 report = {'blender': bpy.app.version_string, 'fps': sc.render.fps, 'units': sc.unit_settings.system,
-          'flower': validate(flower, FOOT), 'soil': validate(soil),
+          'flower': validate(flower, FOOT), 'soil': validate(soil), 'tulip': validate(tulip, FOOT),
+          'bellflower': validate(bellflower, FOOT), 'daisy': validate(daisy, FOOT),
           'textures': {i.name: list(i.size) for i in bpy.data.images}}
 zs = np.array([v.co.z for v in soil.data.vertices])
 report['soil']['z_centre'] = round(min(abs(v.co.z) for v in soil.data.vertices if abs(v.co.x) < 1e-6 and abs(v.co.y) < 1e-6), 6)

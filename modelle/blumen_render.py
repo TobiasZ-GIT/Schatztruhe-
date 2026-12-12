@@ -1,9 +1,12 @@
-# Review renders of the flower style sample (never saves the .blend).
-# blender -b modelle/blumen/Flowers_Master_v002.blend --python modelle/blumen_render.py -- [OUTDIR] [views] [wet_rgb] [wet_rough]
+# Review renders of the flowers (never saves the .blend).
+# blender -b modelle/blumen/Flowers_Master_v003.blend --python modelle/blumen_render.py -- [OUTDIR] [views] [wet_rgb] [wet_rough]
 # views: comma list of front, ar, silhouette_front, silhouette_ar, flachlicht_ar, kopf_nah, erde_trocken_nass,
-#   erde_trocken_nass_spiellicht, erde_nah, beet_3x3_ar, beet_3x3_gemischt_ar, beet_3x3_gemischt_spiellicht_ar
+#   erde_trocken_nass_spiellicht, erde_nah, beet_3x3_ar, beet_3x3_gemischt_ar, beet_3x3_gemischt_spiellicht_ar,
+#   lineup_front, lineup_ar, lineup_silhouette_front, lineup_silhouette_ar, lineup_graustufen_ar, lineup_flachlicht_ar,
+#   beet_3x3_mix_ar, beet_3x3_mix_spiellicht_ar, tulpe_nah, glocke_nah, margerite_nah
 # "spiellicht" = close to the game: one directional light + hemisphere light, no environment reflection (Cycles)
 import bpy, math, os, sys
+import numpy as np
 from mathutils import Vector
 
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -17,6 +20,7 @@ sc = bpy.context.scene
 flower = bpy.data.objects['FLW_Sunflower_Mesh']
 soil = bpy.data.objects['SOIL_Cell']
 lights = [bpy.data.objects[n] for n in ('Key', 'Fill', 'Rim')]
+FLOWERS = [bpy.data.objects[n] for n in ('FLW_Sunflower_Mesh', 'FLW_Tulip_Mesh', 'FLW_Bellflower_Mesh', 'FLW_Daisy_Mesh')]
 temp = []
 
 
@@ -90,6 +94,9 @@ def want(n):
 def reset():
     clear_temp()
     flower.hide_render = soil.hide_render = False
+    for f in FLOWERS[1:]:
+        f.hide_render = True
+    sc.render.resolution_x = sc.render.resolution_y = 1080
     for l in lights:
         l.hide_render = False
     bg_cam.inputs['Color'].default_value, bg_light.inputs['Color'].default_value, bg_light.inputs['Strength'].default_value = base_world
@@ -232,6 +239,135 @@ for view, cells, game in (('beet_3x3_ar', (), False), ('beet_3x3_gemischt_ar', W
         bed(cells)
         render(view)
         reset()
+
+
+# ---------- phase 2: all four species ----------
+def black_override():
+    blk = bpy.data.materials.get('preview_black')
+    if blk is None:
+        blk = bpy.data.materials.new('preview_black')
+        blk.use_nodes = True
+        nt = blk.node_tree
+        nt.nodes.clear()
+        em = nt.nodes.new('ShaderNodeEmission')
+        em.inputs['Color'].default_value = (0, 0, 0, 1)
+        nt.links.new(em.outputs[0], nt.nodes.new('ShaderNodeOutputMaterial').inputs['Surface'])
+    bpy.context.view_layer.material_override = blk
+    for l in lights:
+        l.hide_render = True
+    bg_cam.inputs['Color'].default_value = (1, 1, 1, 1)
+    bg_light.inputs['Strength'].default_value = 0
+
+
+def flat_light():
+    for l in lights:
+        l.hide_render = True
+    bg_light.inputs['Color'].default_value = (.62, .62, .62, 1)
+    bg_light.inputs['Strength'].default_value = 1.6
+
+
+def lineup(with_soil=True):
+    # sunflower, tulip, bellflower, daisy side by side, each on its own (dry) cell, same scale
+    flower.hide_render = soil.hide_render = True
+    for x, f in zip((-.3, -.1, .1, .3), FLOWERS):
+        tmp_copy(f, (x, 0, 0))
+        if with_soil:
+            tmp_copy(soil, (x, 0, 0))
+    sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+
+
+def lineup_front_cam():
+    camera('review_lineup_front', (0, -1.2, .13), (0, 0, .12), 50)
+
+
+def lineup_ar_cam():
+    ar_cam(1.0, (0, 0, .05), lens=40)
+
+
+def desaturate(src, dst):
+    img = bpy.data.images.load(src)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(-1, 4)
+    lin = np.where(px[:, :3] <= .04045, px[:, :3] / 12.92, ((px[:, :3] + .055) / 1.055) ** 2.4)
+    y = lin @ np.array([.2126, .7152, .0722], np.float32)
+    v = np.where(y <= .0031308, y * 12.92, 1.055 * np.power(np.maximum(y, 0), 1 / 2.4) - .055)
+    px[:, :3] = v[:, None]
+    out_img = bpy.data.images.new('preview_grey', w, h, alpha=False)
+    out_img.pixels.foreach_set(px.ravel())
+    out_img.filepath_raw = dst
+    out_img.file_format = 'PNG'
+    out_img.save()
+    bpy.data.images.remove(out_img)
+    bpy.data.images.remove(img)
+    print('RENDER', dst)
+
+
+for view in ('lineup_front', 'lineup_ar', 'lineup_graustufen_ar'):
+    if want(view):
+        lineup()
+        lineup_front_cam() if view == 'lineup_front' else lineup_ar_cam()
+        if view == 'lineup_graustufen_ar':
+            tmp = os.path.join(out, '_tmp_lineup_ar.png')
+            sc.render.filepath = tmp
+            bpy.ops.render.render(write_still=True)
+            desaturate(tmp, os.path.join(out, view + '.png'))
+            os.remove(tmp)
+        else:
+            render(view)
+        reset()
+for view in ('lineup_silhouette_front', 'lineup_silhouette_ar'):
+    if want(view):
+        lineup(with_soil=False)
+        black_override()
+        lineup_front_cam() if view.endswith('front') else lineup_ar_cam()
+        render(view)
+        reset()
+if want('lineup_flachlicht_ar'):
+    lineup()
+    flat_light()
+    lineup_ar_cam()
+    render('lineup_flachlicht_ar')
+    reset()
+
+# mixed 3 x 3 bed, every cell watered: sunflowers on the diagonal, the others around them
+MIX = {(-1, 1): 0, (0, 0): 0, (1, -1): 0, (0, -1): 1, (-1, 0): 1, (0, 1): 2, (1, 0): 2, (-1, -1): 3, (1, 1): 3}
+for view, game in (('beet_3x3_mix_ar', False), ('beet_3x3_mix_spiellicht_ar', True)):
+    if want(view):
+        if game:
+            game_light()
+        cells = tuple(MIX)
+        bed(cells, with_flower=False)
+        for (i, j), k in MIX.items():
+            tmp_copy(FLOWERS[k], (i * .2, j * .2, 0))
+        ar_cam(0.9, (0, 0, .05), lens=34)
+        render(view)
+        reset()
+
+
+def bloom_box(ob):
+    me = ob.data
+    ids = {v for p in me.polygons if p.material_index == 1 for v in p.vertices}
+    co = np.array([me.vertices[i].co[:] for i in ids])
+    return Vector(co.min(0)), Vector(co.max(0))
+
+
+# close-ups: one plant on a watered cell, camera 30 deg above, framed on the blossoms
+for view, k in (('tulpe_nah', 1), ('glocke_nah', 2), ('margerite_nah', 3)):
+    if want(view):
+        flower.hide_render = soil.hide_render = True
+        tmp_copy(FLOWERS[k], (0, 0, 0))
+        tmp_copy(soil, (0, 0, 0), wet_material())
+        lo, hi = bloom_box(FLOWERS[k])
+        c, size = (lo + hi) / 2, max(hi - lo)
+        c.z -= size * .25
+        d = max(size * 4.2, .2)
+        a = math.radians(30)
+        camera('review_close', (c.x, c.y - d * math.cos(a), c.z + d * math.sin(a)), c, 60)
+        render(view)
+        reset()
+
 for m in [m for m in bpy.data.materials if m.name.startswith('preview_soil_wet')]:
     bpy.data.materials.remove(m)
 print('ENGINE', sc.render.engine, 'WET', WET_COLOR, WET_ROUGH)
