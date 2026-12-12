@@ -10,6 +10,7 @@ Nach einer Durchsicht aus Sicht von Marken und Agenturen.
 - **Spiel:** Links mit `#cfg=` wirken nur noch in Demos. Am Laptop ein QR-Code fürs Handy statt der AR-Engine. Ganz per Tastatur spielbar. Quelle aus dem Link und eine Sitzungs-Kennung an jedem Ereignis und jeder Teilnahme, neues Ereignis `truhe_ar_fail`. White-Label-Option, auch im Baukasten. Klarere Hinweise, wenn AR ausfällt.
 - **Vertrieb:** Österreichische Umsatzsteuer (20 %, Reverse Charge), Pilot-Nachlass im Angebot, Zusagen und Bedingungen im Verkaufsleitfaden, keine Links auf interne Unterlagen in One-Pager und Angebot.
 - **Recht:** Checkliste zuerst für Österreich, Deutschland als Zusatz. Datenschutzerklärung.
+- **Bilder:** Startbild und Ablaufschritte 2 bis 4 zeigen die Truhe in einem echten Wohnzimmer (Stockfoto von Pexels, Quelle im Footer).
 
 ## Version 13 (12. Dezember 2026): klares Angebot
 

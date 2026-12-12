@@ -116,3 +116,7 @@ test('safeURL: Pfade mit ./ gehen, bloße Domains nicht', () => {
   assert.equal(safeURL('javascript:alert(1)'), '');
   assert.equal(safeURL('logo.png', true), 'logo.png');
 });
+
+test('Stockfoto in den Ablaufbildern ist im Footer nachgewiesen', () => {
+  assert.match(read('marken.html'), /Robert Gutierrez auf <a href="https:\/\/www\.pexels\.com\/photo\/[^"]+15034529\/">Pexels<\/a>/);
+});
