@@ -63,7 +63,7 @@ Nicht jede Marke will Zine. Jede Kampagne wählt eine Stufe (`brand.hand`), gese
 | 1, Druck | Marken, die den Druck-Look wollen | alles wie in diesem Leitfaden |
 | 2, Zine | Jugendmarken, Events, Streetwear | Versatz `misreg-stark` (4px), stärkeres Korn |
 
-Die Vorlage ohne Marke (Neutral) und Lunea laufen auf Stufe 0, Röstwerk Kaffee auf Stufe 1, Sprintwerk auf Stufe 2. Die Vorlage nutzt Inter und neutrale Farben, damit sie nach der Marke aussieht und nicht nach Admersive.
+Die Vorlage ohne Marke und alle Beispielmarken (Röstwerk Kaffee, Sprintwerk, Lunea) laufen auf Stufe 0, jede mit eigenen Farben und Schriften, keine mit Archivo. Der Risodruck ist der Auftritt von Admersive (Marken-Seite, Baukasten, Vertrieb), nicht der Auftritt der Spiele. Stufe 1 und 2 bleiben nur für Marken, die diesen Look ausdrücklich wollen.
 
 ## Formen, Kanten, Abstände
 

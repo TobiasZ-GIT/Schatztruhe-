@@ -7,12 +7,12 @@
     "logo": "",
     "url": "",
     "color": "#ff6c2f",
-    "bg": "#eeede7",
-    "ink": "#1f1d1b",
-    "font": "Archivo",
-    "display": "Archivo",
+    "bg": "#f7f2ea",
+    "ink": "#2b1d14",
+    "font": "Inter",
+    "display": "Montserrat",
     "color2": "#407060",
-    "hand": 1
+    "hand": 0
   },
   "chest": {
     "wood": "eiche",

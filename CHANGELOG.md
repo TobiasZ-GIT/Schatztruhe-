@@ -2,6 +2,13 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 17 (12. Dezember 2026): Beispielmarken ohne Admersive-Look
+
+- **Beispiele:** Röstwerk Kaffee und Sprintwerk laufen wie Lunea im ruhigen Druckbild, jede Marke mit eigenen Schriften (Montserrat, Inter, Fraunces) statt Archivo. Röstwerk bekommt einen warmen Cremeton statt des Admersive-Papiers.
+- **Bilder:** Kaffeepackung im Scan-Bild in der Gestaltung von Röstwerk, Startbilder und Ablaufbilder neu aufgenommen.
+- **Spiel:** Text im Preisfeld folgt der Tintenfarbe, damit er auch auf dunklem Grund lesbar bleibt.
+- **Marken-Seite:** Bildunterschriften und Anpassungsliste ohne Druck-Begriffe.
+
 ## Version 16 (12. Dezember 2026): die neue Truhe im Spiel
 
 - **Truhe:** das Modell aus Blender ersetzt die Truhe aus Grundformen. Holz unregelmäßiger (dunklere Streifen, Äste), gebacken in eine Textur, Münzberg für schnelles Laden vereinfacht. Logoschild als helle Emaille-Fläche, Holz- und Metallvarianten wie bisher. Fällt das Modell aus, bleibt die alte Truhe.

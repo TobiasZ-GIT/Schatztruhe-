@@ -127,7 +127,7 @@ test('Tastatur im 3D-Modus', () => {
 });
 
 test('Versionsnummer', () => {
-  assert.match(html, /<span id="verNo">Version 16<\/span>/);
+  assert.match(html, /<span id="verNo">Version 17<\/span>/);
 });
 
 test('HUD: Ton und Beenden als Icons mit Namen, kein Verschieben-Knopf', () => {
@@ -159,5 +159,12 @@ test('Vorlage ohne Marke: ruhiges Druckbild, neutrale Farben', () => {
   assert.equal(DEF.brand.font, 'Inter');
   for (const k of ['color', 'color2', 'bg', 'ink']) assert.doesNotMatch(DEF.brand[k], /ff48b0|3255a4|ffe800/i, k);
   assert.match(html, /\[data-hand="0"\]\{--versatz:0px;--korn:0;--r:18px;--rb:12px\}/);
+  assert.match(html, /'--on-spot-3':hand\?'#1f1d1b':ink/, 'Preisfeld: Text in der Tintenfarbe, auch auf dunklem Grund');
+  for (const id of ['roestwerk', 'sprintwerk', 'lunea']) {
+    const c = JSON.parse(read(`campaigns/${id}.json`));
+    assert.equal(c.brand.hand, 0, `${id}: ruhiges Druckbild`);
+    assert.notEqual(c.brand.font, 'Archivo', `${id}: nicht die Hausschrift von Admersive`);
+    assert.notEqual(c.brand.display, 'Archivo', `${id}: nicht die Hausschrift von Admersive`);
+  }
   assert.match(html, /\[data-hand="0"\] \.passer,\[data-hand="0"\] #handNote\{display:none\}/);
 });

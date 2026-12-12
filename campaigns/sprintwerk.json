@@ -9,10 +9,10 @@
     "color": "#ff5a36",
     "bg": "#16171b",
     "ink": "#f4f4f0",
-    "font": "Archivo",
-    "display": "Montserrat",
+    "font": "Inter",
+    "display": "Inter",
     "color2": "#5ec8e5",
-    "hand": 2
+    "hand": 0
   },
   "chest": {
     "wood": "nacht",

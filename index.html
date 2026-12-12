@@ -223,7 +223,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     </div>
     <p id="note" role="status"></p>
     <p class="legal" id="legal"></p>
-    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 16</span></p>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 17</span></p>
   </div>
 </section>
 
@@ -1104,7 +1104,7 @@ function applyCfg(){
   const s1=col(b.color,DEF.brand.color),s2=col(b.color2,dark?'#7b98e6':DEF.brand.color2),s2ok=contrast(s2,paper)>=4.5&&contrast(s2,sunk)>=4.5;
   const fe=dark?'#ff8a8f':'#b42a2f';
   const vars={'--paper':paper,'--paper-sunk':sunk,'--ink':ink,'--ink-soft':soft,'--spot-1':s1,'--on-spot-1':onColor(s1),'--spot-2':s2,'--on-spot-2':onColor(s2),'--spot-2-text':s2ok?s2:ink,
-    '--spot-3':hand?(dark?'#ffe24a':'#ffe800'):mixHex(paper,s1,dark?.22:.14),'--fehler':contrast(fe,sunk)>=4.5?fe:ink,'--focus':contrast(s2,paper)>=3?s2:ink,
+    '--spot-3':hand?(dark?'#ffe24a':'#ffe800'):mixHex(paper,s1,dark?.22:.14),'--on-spot-3':hand?'#1f1d1b':ink,'--fehler':contrast(fe,sunk)>=4.5?fe:ink,'--focus':contrast(s2,paper)>=3?s2:ink,
     '--font':FONTS[b.font]||FONTS.Archivo,'--display':FONTS[b.display]||FONTS.Archivo,'--display-stretch':(b.display||'Archivo')==='Archivo'?'75%':'100%'};
   for(const k in vars)st.setProperty(k,vars[k]);
   R.dataset.theme=dark?'dark':'light';R.dataset.hand=String(hand);
