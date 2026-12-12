@@ -2,6 +2,13 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 20 (12. Dezember 2026): nie wieder alte Stände aus dem Cache
+
+- **Ursache:** GitHub Pages lässt Browser jede Datei 10 Minuten behalten. Nach einem Update traf eine Seite aus dem Cache auf frische Kampagnendaten, oder eine neue Seite auf alte Bilder. So blitzte kurz der alte Stand auf.
+- **Kennungen:** Jeder Link auf Bilder, Modell, Holz, Schriften und Skripte trägt eine Kennung aus dem Inhalt (`?v=…`, gesetzt von `tools/stempel.mjs`). Eine neue Seite bekommt immer die neuen Dateien.
+- **Frischeprüfung:** Das Spiel fragt beim Start `version.json` ohne Cache ab. Ist die Seite älter, lädt sie sich neu, solange noch nichts sichtbar ist. Höchstens einmal, ohne Schleife.
+- Die Meldung an den Baukasten, dass die Vorschau bereit ist, kommt jetzt sofort und nicht erst nach dem Laden der Truhe.
+
 ## Version 19 (12. Dezember 2026): kein Aufblitzen beim Laden
 
 - **Laden:** Das Spiel bleibt unsichtbar, bis Marke, Schriften und Truhe bereit sind (höchstens 3 Sekunden, ohne Skript nach 10 Sekunden). Vorher war kurz der alte Druck-Look zu sehen.

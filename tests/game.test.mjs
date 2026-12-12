@@ -100,7 +100,7 @@ test('Laptop: QR-Code statt Kamera-Knopf, nur lokal geladen', () => {
   assert.match(html, /camMode=framed\|\|!MOBILE\?'':/);
   assert.match(html, /id="qrBox"[^>]*hidden/);
   assert.ok(html.includes('Mit Kamera: auf dem Handy öffnen'));
-  assert.ok(html.includes("sc.src='external/qrcode/qrcode.js'"));
+  assert.match(html, /sc\.src='external\/qrcode\/qrcode\.js\?v=[0-9a-f]{8}'/);
   assert.doesNotMatch(html, /<script[^>]+src="https?:/);
 });
 
@@ -127,7 +127,7 @@ test('Tastatur im 3D-Modus', () => {
 });
 
 test('Versionsnummer', () => {
-  assert.match(html, /<span id="verNo">Version 19<\/span>/);
+  assert.match(html, /<span id="verNo">Version 20<\/span>/);
 });
 
 test('HUD: Ton und Beenden als Icons mit Namen, kein Verschieben-Knopf', () => {
@@ -183,8 +183,8 @@ test('Kein Aufblitzen des alten Looks oder der einfachen Truhe', () => {
   assert.match(root, /--paper:#f4f4f2;/, 'Grundwerte = Vorlage ohne Marke');
   assert.match(root, /--font:Inter,/);
   assert.doesNotMatch(root, /Archivo|#eeede7|#ff48b0|#ffe800/, 'kein Admersive-Look als Grundwert');
-  assert.match(html, /applyCfg\(\);track\('view'\);[\s\S]{0,200}Promise\.race\(\[Promise\.all\(\[modelReady,/);
-  assert.match(html, /classList\.remove\('boot'\)/);
+  assert.match(html, /applyCfg\(\);track\('view'\);[\s\S]{0,400}Promise\.race\(\[Promise\.all\(\[modelReady,/);
+  assert.match(html, /if\(!leaving\)requestAnimationFrame\(\(\)=>document\.documentElement\.classList\.remove\('boot'\)\)/);
   assert.doesNotMatch(html, /showRig/, 'die einfache Truhe erscheint nicht mehr nach Zeit');
 });
 

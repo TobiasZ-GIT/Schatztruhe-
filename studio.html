@@ -14,10 +14,10 @@
    COLOUR house inks, because this is a product surface: paper, ink, pink fill for the one main action, blue for focus and data, no yellow
    TYPE Archivo condensed for headings, Archivo for text, Courier Prime for numbers, codes and links
    LAYOUT laptop: form sheet | proof board | hand-off sheets; 1180px: form beside proof, hand-off below; phone: proof first, then form */
-@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2?v=e3a28ead) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2?v=5717f370) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2?v=f09844e1) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2?v=5c7ae1cc) format('woff2')}
 :root{color-scheme:light;--paper:#eeede7;--paper-sunk:#e0ded5;--ink:#1f1d1b;--ink-soft:#57534d;--spot-1:#ff48b0;--on-spot-1:#1f1d1b;--spot-2:#3255a4;--on-spot-2:#eeede7;--fehler:#b42a2f;--mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--fein:1.5px;
   --font:Archivo,system-ui,sans-serif;--mono:'Courier Prime','Courier New',monospace;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
@@ -167,7 +167,7 @@ body.waehlt{overflow:hidden}
     <p>Wählen Sie eine Vorlage. Marke, Texte und Gewinne stellen Sie danach ein.</p>
     <div class="karten">
       <button type="button" class="karte frei" data-vorlage="schatztruhe">
-        <span class="bild"><img src="assets/shots/neutral-play.webp" alt="" width="780" height="1688"></span>
+        <span class="bild"><img src="assets/shots/neutral-play.webp?v=34a15e52" alt="" width="780" height="1688"></span>
         <span class="txt"><span class="tag yes">Verfügbar</span><b>Die Schatztruhe</b><span>Zeichen finden, Schloss einstellen, Deckel heben. Mit Gutschein, Verlosung und Link zum Teilen.</span><span class="los"><span>Schatztruhe wählen</span></span></span>
       </button>
       <div class="karte zu" aria-disabled="true">
@@ -306,7 +306,7 @@ body.waehlt{overflow:hidden}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="external/qrcode/qrcode.js"></script>
+<script src="external/qrcode/qrcode.js?v=55427af1"></script>
 <script>
 {
 const $=id=>document.getElementById(id),pv=$('pv');

@@ -39,6 +39,15 @@ python -m http.server 8000
 
 Dann `http://localhost:8000/index.html` öffnen. Am Rechner reicht das. Auf dem Handy brauchen Kamera und AR **HTTPS**, also die Seiten über einen HTTPS-Server oder einen Tunnel aufrufen.
 
+## Neue Version veröffentlichen
+
+GitHub Pages lässt Browser jede Datei 10 Minuten zwischenspeichern. Damit nach einem Update nie Altes aufblitzt:
+
+1. Nach jeder Änderung an Bildern, Modell oder Schriften `node tools/stempel.mjs` ausführen. Es hängt an jeden Datei-Link eine Kennung aus dem Inhalt (`?v=…`).
+2. Bei jeder neuen Version die Nummer in `index.html` (`verNo`) und in `version.json` gleich erhöhen. Ein Spiel aus dem Browser-Cache sieht dann die neuere Nummer und lädt sich unsichtbar neu.
+
+Die Tests prüfen beides.
+
 ## Test
 
 ```sh
@@ -57,6 +66,7 @@ node --test tests/*.test.mjs
 | [GAME_DESIGN.md](GAME_DESIGN.md) | Spielidee, Rätsel, Modi, kritische Selbstprüfung |
 | [DESIGN.md](DESIGN.md) | Gestaltungsregeln: Risodruck, Farben, Schrift, Text und Ton |
 | [CHANGELOG.md](CHANGELOG.md) | Versionsgeschichte |
+| [tools/stempel.mjs](tools/stempel.mjs) | Setzt die Kennungen `?v=…` an alle Datei-Links der Seiten |
 | [modelle/](modelle/) | Truhe in Blender: `truhe_bauen.py` baut sie, `truhe_render.py` rendert Ansichten, `truhe_export.py` backt das Holz und schreibt `assets/truhe/` |
 
 **Vor dem ersten bezahlten Auftrag:** Die Lizenz der AR-Engine schränkt kommerzielle Nutzung ein. Details in MARKETING.md, Abschnitt „Lizenz“.
