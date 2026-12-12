@@ -1,6 +1,8 @@
 # Review renders of the flower style sample (never saves the .blend).
-# blender -b modelle/blumen/Flowers_Master_v001.blend --python modelle/blumen_render.py -- [OUTDIR] [views] [wet_color] [wet_rough]
-# views: comma list of front, ar, silhouette_front, silhouette_ar, flachlicht_ar, erde_trocken_nass, beet_3x3_ar, kopf_nah
+# blender -b modelle/blumen/Flowers_Master_v002.blend --python modelle/blumen_render.py -- [OUTDIR] [views] [wet_rgb] [wet_rough]
+# views: comma list of front, ar, silhouette_front, silhouette_ar, flachlicht_ar, kopf_nah, erde_trocken_nass,
+#   erde_trocken_nass_spiellicht, erde_nah, beet_3x3_ar, beet_3x3_gemischt_ar, beet_3x3_gemischt_spiellicht_ar
+# "spiellicht" = close to the game: one directional light + hemisphere light, no environment reflection (Cycles)
 import bpy, math, os, sys
 from mathutils import Vector
 
@@ -8,8 +10,8 @@ args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 HERE = os.path.dirname(os.path.dirname(bpy.data.filepath))
 out = args[0] if args and args[0] else os.path.join(HERE, 'vorschau', 'blumen')
 only = args[1].split(',') if len(args) > 1 and args[1] else None
-WET_COLOR = float(args[2]) if len(args) > 2 else 0.50     # engine: base colour * factor
-WET_ROUGH = float(args[3]) if len(args) > 3 else 0.75     # engine: roughness * factor (0.75 -> 0.56)
+WET_COLOR = ([float(v) for v in (args[2] if len(args) > 2 and args[2] else '0.42,0.37,0.32').split(',')] * 3)[:3]  # base colour * rgb
+WET_ROUGH = float(args[3]) if len(args) > 3 else 0.65     # engine: roughness * factor
 os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene
 flower = bpy.data.objects['FLW_Sunflower_Mesh']
@@ -44,7 +46,7 @@ def wet_material():
     mul = nt.nodes.new('ShaderNodeMix')
     mul.data_type, mul.blend_type = 'RGBA', 'MULTIPLY'
     mul.inputs['Factor'].default_value = 1
-    mul.inputs[7].default_value = (WET_COLOR, WET_COLOR, WET_COLOR, 1)
+    mul.inputs[7].default_value = (*WET_COLOR, 1)
     nt.links.new(tex.outputs['Color'], mul.inputs[6])
     nt.links.new(mul.outputs[2], b.inputs['Base Color'])
     b.inputs['Roughness'].default_value *= WET_ROUGH
@@ -70,6 +72,7 @@ def ar_cam(dist, target, lens=26, deg=45):
 
 
 world = sc.world
+ENGINE = sc.render.engine
 bg_cam, bg_light = world.node_tree.nodes['BG_Camera'], world.node_tree.nodes['BG_Light']
 base_world = (tuple(bg_cam.inputs['Color'].default_value), tuple(bg_light.inputs['Color'].default_value), bg_light.inputs['Strength'].default_value)
 
@@ -92,6 +95,66 @@ def reset():
     bg_cam.inputs['Color'].default_value, bg_light.inputs['Color'].default_value, bg_light.inputs['Strength'].default_value = base_world
     bpy.context.view_layer.material_override = None
     sc.view_settings.view_transform = 'Standard'
+    sc.render.engine = ENGINE
+    sc.world = world
+
+
+def game_light():
+    # three.js: DirectionalLight 0xfff0d6 x1.25 from (.8, 1.6, 1.1) (y up), HemisphereLight 0xffe9c8 / 0x40200f x.55,
+    # no environment map, no tone mapping. Cycles so glossy rays can be kept from seeing the sky.
+    for l in lights:
+        l.hide_render = True
+    sd = bpy.data.lights.new('review_sun', 'SUN')
+    sd.energy = 1.25 * math.pi                 # Blender sun = irradiance; three.js legacy light = albedo * intensity
+    sd.color = (1, .941, .839)
+    sd.angle = math.radians(1)
+    sun = bpy.data.objects.new('review_sun', sd)
+    sun.rotation_euler = (-Vector((.8, -1.1, 1.6))).to_track_quat('-Z', 'Y').to_euler()
+    sc.collection.objects.link(sun)
+    temp.append(sun)
+    w = bpy.data.worlds.get('preview_game') or bpy.data.worlds.new('preview_game')
+    w.use_nodes = True
+    nt = w.node_tree
+    nt.nodes.clear()
+    tc, sep = nt.nodes.new('ShaderNodeTexCoord'), nt.nodes.new('ShaderNodeSeparateXYZ')
+    mr = nt.nodes.new('ShaderNodeMapRange')
+    mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = -1, 1
+    grad = nt.nodes.new('ShaderNodeMix')
+    grad.data_type = 'RGBA'
+    grad.inputs[6].default_value = (.251, .125, .059, 1)
+    grad.inputs[7].default_value = (1, .914, .784, 1)
+    hemi, cam_bg, black = (nt.nodes.new('ShaderNodeBackground') for _ in range(3))
+    hemi.inputs['Strength'].default_value = .55
+    cam_bg.inputs['Color'].default_value = (.62, .62, .62, 1)
+    black.inputs['Color'].default_value = (0, 0, 0, 1)
+    lp = nt.nodes.new('ShaderNodeLightPath')
+    m1, m2 = nt.nodes.new('ShaderNodeMixShader'), nt.nodes.new('ShaderNodeMixShader')
+    out_w = nt.nodes.new('ShaderNodeOutputWorld')
+    nt.links.new(tc.outputs['Generated'], sep.inputs[0])
+    nt.links.new(sep.outputs['Z'], mr.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], grad.inputs['Factor'])
+    nt.links.new(grad.outputs[2], hemi.inputs['Color'])
+    nt.links.new(lp.outputs['Is Glossy Ray'], m1.inputs['Fac'])
+    nt.links.new(hemi.outputs[0], m1.inputs[1])
+    nt.links.new(black.outputs[0], m1.inputs[2])
+    nt.links.new(lp.outputs['Is Camera Ray'], m2.inputs['Fac'])
+    nt.links.new(m1.outputs[0], m2.inputs[1])
+    nt.links.new(cam_bg.outputs[0], m2.inputs[2])
+    nt.links.new(m2.outputs[0], out_w.inputs['Surface'])
+    sc.world = w
+    sc.render.engine = 'CYCLES'
+    sc.cycles.samples = 96
+    sc.cycles.use_denoising = True
+
+
+def bed(wet_cells=(), with_flower=True):
+    flower.hide_render = not with_flower
+    soil.hide_render = True
+    wet = wet_material() if wet_cells else None
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            tmp_copy(soil, (i * 0.2, j * 0.2, 0), wet if (i, j) in wet_cells else None)
+    ar_cam(0.85, (0, 0, 0.03))
 
 
 reset()
@@ -138,24 +201,37 @@ if want('flachlicht_ar'):
     render('flachlicht_ar')
     reset()
 
-# soil dry (left) and wet (right)
-if want('erde_trocken_nass'):
-    flower.hide_render = soil.hide_render = True
-    wet = wet_material()
-    tmp_copy(soil, (-0.105, 0, 0))
-    tmp_copy(soil, (0.105, 0, 0), wet)
-    ar_cam(0.42, (0, 0.0, -0.012))
-    render('erde_trocken_nass')
-    reset()
-    bpy.data.materials.remove(wet)
+# soil dry (left) and wet (right), studio and game-like light
+for view in ('erde_trocken_nass', 'erde_trocken_nass_spiellicht'):
+    if want(view):
+        flower.hide_render = soil.hide_render = True
+        if view.endswith('spiellicht'):
+            game_light()
+        wet = wet_material()
+        tmp_copy(soil, (-0.105, 0, 0))
+        tmp_copy(soil, (0.105, 0, 0), wet)
+        ar_cam(0.42, (0, 0.0, -0.012))
+        render(view)
+        reset()
+        bpy.data.materials.remove(wet)
 
-# 3 x 3 bed with the sunflower in the middle, AR view
-if want('beet_3x3_ar'):
-    soil.hide_render = True
-    for i in (-1, 0, 1):
-        for j in (-1, 0, 1):
-            tmp_copy(soil, (i * 0.2, j * 0.2, 0))
-    ar_cam(0.85, (0, 0, 0.03))
-    render('beet_3x3_ar')
+# one dry cell, close AR view
+if want('erde_nah'):
+    flower.hide_render = True
+    ar_cam(0.27, (0, 0, -0.008))
+    render('erde_nah')
     reset()
+
+# 3 x 3 bed with the sunflower in the middle; mixed: four watered cells (centre included)
+WET_CELLS = ((0, 0), (1, 0), (-1, -1), (0, 1))
+for view, cells, game in (('beet_3x3_ar', (), False), ('beet_3x3_gemischt_ar', WET_CELLS, False),
+                          ('beet_3x3_gemischt_spiellicht_ar', WET_CELLS, True)):
+    if want(view):
+        if game:
+            game_light()
+        bed(cells)
+        render(view)
+        reset()
+for m in [m for m in bpy.data.materials if m.name.startswith('preview_soil_wet')]:
+    bpy.data.materials.remove(m)
 print('ENGINE', sc.render.engine, 'WET', WET_COLOR, WET_ROUGH)

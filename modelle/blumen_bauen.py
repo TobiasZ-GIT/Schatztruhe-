@@ -1,7 +1,7 @@
 # Builds the style sample of "Das Blumenbeet": sunflower FLW_Sunflower_Mesh and soil cell SOIL_Cell.
 # blender -b --python modelle/blumen_bauen.py   (or exec(open(...).read()) via --python-expr)
 # Metres, Z up, front faces -Y. Rebuilds everything from zero (fixed seeds), bakes the painted look
-# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v001.blend.
+# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v002.blend (v001 = first style sample).
 import bpy, bmesh, math, os, random, json
 import numpy as np
 from mathutils import Vector, Matrix
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() els
 OUT = os.path.join(HERE, 'blumen')
 TEX = os.path.join(OUT, 'textures')
 os.makedirs(TEX, exist_ok=True)
-BLEND = os.path.join(OUT, 'Flowers_Master_v001.blend')
+BLEND = os.path.join(OUT, 'Flowers_Master_v002.blend')
 ATLAS = 1024
 UV_MARGIN = 0.0085          # fraction of the atlas: 8.7 px at 1024
 CELL, FOOT = 0.20, 0.19
@@ -324,31 +324,35 @@ pack_uvs(flower)
 
 
 # ---------- soil cell ----------
+# a soft, slightly irregular earth hill; the border is a flat furrow bottom (zero slope), so nine cells
+# side by side read as nine hills with soft furrows between them
 sacc = Acc()
+srng = random.Random(21)                      # own stream: the sunflower stays bit-identical
 GN = 24
 H_EDGE, H_SKIRT = 0.024, 0.030
-clods = []
-for _ in range(42):
+A1, A2 = srng.uniform(0, 6.3), srng.uniform(0, 6.3)
+bumps = []
+for k in range(26):
+    big = k < 7
     while True:
-        cx, cy = random.uniform(-.088, .088), random.uniform(-.088, .088)
-        if math.hypot(cx, cy) > .028:
+        ang, rad = srng.uniform(0, 6.3), srng.uniform(.03, .075)
+        cx, cy = rad * math.cos(ang), rad * math.sin(ang)
+        if all(math.hypot(cx - b[0], cy - b[1]) > (.03 if big else .016) for b in bumps):
             break
-    clods.append((cx, cy, random.uniform(.0018, .0034), random.uniform(.0062, .0105)))
+    bumps.append((cx, cy, srng.uniform(.0022, .0034) if big else srng.uniform(.0011, .0019),
+                  srng.uniform(.012, .017) if big else srng.uniform(.0085, .011)))
 
 
 def mound(x, y):
-    # rounded hill: superellipse distance, every border point at -H_EDGE so cells tile
-    q = min(((abs(x) / .1) ** 2.6 + (abs(y) / .1) ** 2.6) ** (1 / 2.6), 1.0)
-    return -H_EDGE * q ** 1.5, 1 - q
+    r, th = math.hypot(x, y), math.atan2(y, x)
+    q = min(r * (1 + .045 * math.cos(2 * th + A1) + .03 * math.cos(3 * th + A2)) / .092, 1.0)
+    return -H_EDGE * q * q * (3 - 2 * q), q   # smoothstep: round top, flat furrow at the border
 
 
 def soil_height(x, y):
-    zm, p = mound(x, y)
-    bump = 0.0
-    for cx, cy, a, sg in clods:
-        a *= min(1.0, abs(mound(cx, cy)[0]) / 0.008)       # small clods near the top, nothing above z = 0
-        bump += a * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * sg * sg))
-    bump *= min(1.0, p * 6) * smoothstep(.012, .03, math.hypot(x, y))
+    zm, q = mound(x, y)
+    bump = sum(a * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * sg * sg)) for cx, cy, a, sg in bumps)
+    bump *= smoothstep(1.0, .72, q) * smoothstep(.12, .32, q)
     return zm + bump, bump
 
 
@@ -358,7 +362,7 @@ for i in range(GN + 1):
         x, y = -.1 + CELL * i / GN, -.1 + CELL * j / GN
         z, bump = soil_height(x, y)
         z = 0.0 if (i, j) == (GN // 2, GN // 2) else min(z, -0.0004)   # centre exactly 0, the rest below
-        grid[i, j] = (sacc.vert((x, y, z)), (x, y), (x / CELL + .5, y / CELL + .5, min(bump / .0035, 1.0)))
+        grid[i, j] = (sacc.vert((x, y, z)), (x, y), (x / CELL + .5, y / CELL + .5, min(max(-z / H_EDGE, 0.0), 1.0)))
 for i in range(GN):
     for j in range(GN):
         sacc.face([grid[i, j], grid[i + 1, j], grid[i + 1, j + 1], grid[i, j + 1]], 0, 1)
@@ -379,6 +383,12 @@ for si, side in enumerate(sides):
     for k in range(GN):
         sacc.face([top[k], bot[k], bot[k + 1], top[k + 1]], 0, 2)
 soil = make_object('SOIL_Cell', sacc, [M_SOIL], COLL['SOIL'])
+# skirt flat and its top edge sharp: border normals stay straight up, so neighbouring cells shade seamlessly
+sm = soil.data
+sm.polygons.foreach_set('use_smooth', [i < GN * GN for i in range(len(sm.polygons))])
+top_verts = {v for p in sm.polygons[GN * GN:] for v in p.vertices if sm.vertices[v].co.z > -H_SKIRT + 1e-5}
+sharp = sm.attributes.new('sharp_edge', 'BOOLEAN', 'EDGE')
+sharp.data.foreach_set('value', [e.vertices[0] in top_verts and e.vertices[1] in top_verts for e in sm.edges])
 pack_uvs(soil)
 
 
@@ -533,64 +543,47 @@ SPA = bake(soil, [M_SOIL], 'EMIT', 'PA')
 SPB = bake(soil, [M_SOIL], 'EMIT', 'PB')
 world.light_settings.distance = 0.02
 SAO = bake(soil, [M_SOIL], 'AO', samples=128)[:, :, 0]
-F = 1024
+F = 1024                                      # paint field over one cell, periodic so cells tile
 yy, xx = np.mgrid[0:F, 0:F].astype(np.float32) / F
-crng = random.Random(5)
+prng = random.Random(5)
+# loose garden soil: rounded clumps and crumbs in three sizes, lit from the front right like the game's sun,
+# each with a soft shadow on its far side (relief, no outlines)
+LD = np.array([.8, -1.1]) / math.hypot(.8, -1.1)
+paint = lerp(hexc('#624732'), hexc('#6f513a'), (0.5 + 0.25 * np.sin(2 * np.pi * (xx + .3)) * np.cos(2 * np.pi * 2 * yy)
+                                                + 0.25 * np.sin(2 * np.pi * (2 * xx - yy + .1))))
+LAYERS = [(90, .03, .05, '#73553b', .24), (450, .013, .023, '#7b5a3e', .17), (700, .0055, .010, '#846344', .10)]
+for count, rmin, rmax, body_c, shadow in LAYERS:
+    bc = hexc(body_c)
+    for _ in range(count):
+        cx, cy, r = prng.random(), prng.random(), prng.uniform(rmin, rmax)
+        jit = prng.uniform(.92, 1.08)
+        p1, p2, el, rot = prng.uniform(0, 6.3), prng.uniform(0, 6.3), prng.uniform(.72, 1.0), prng.uniform(0, 3.14)
+        x0, x1, y0, y1 = int((cx - 1.8 * r) * F), int((cx + 1.8 * r) * F) + 1, int((cy - 1.8 * r) * F), int((cy + 1.8 * r) * F) + 1
+        sub = np.ix_(np.arange(y0, y1) % F, np.arange(x0, x1) % F)
+        dx = (np.arange(x0, x1) / F - cx)[None, :]
+        dy = (np.arange(y0, y1) / F - cy)[:, None]
 
-
-def worley(G, seed, X, Y):
-    """Periodic Voronoi on the unit square: nearest distance, edge distance, cell hash, offset to centre."""
-    r = random.Random(seed)
-    xx, yy = X % 1.0, Y % 1.0
-    jit = np.array([[(r.uniform(.15, .85), r.uniform(.15, .85), r.random()) for _ in range(G)] for _ in range(G)], np.float32)
-    ci, cj = np.floor(xx * G).astype(int), np.floor(yy * G).astype(int)
-    f1, f2 = np.full((F, F), 9.0, np.float32), np.full((F, F), 9.0, np.float32)
-    hid, ox, oy = np.zeros((F, F), np.float32), np.zeros((F, F), np.float32), np.zeros((F, F), np.float32)
-    for di in (-1, 0, 1):
-        for dj in (-1, 0, 1):
-            ni, nj = ci + di, cj + dj
-            j = jit[nj % G, ni % G]
-            px, py = (ni + j[..., 0]) / G, (nj + j[..., 1]) / G
-            dx, dy = xx - px, yy - py
-            d = np.sqrt(dx * dx + dy * dy) * G
-            closer = d < f1
-            f2 = np.where(closer, f1, np.minimum(f2, d))
-            hid = np.where(closer, j[..., 2], hid)
-            ox, oy = np.where(closer, dx * G, ox), np.where(closer, dy * G, oy)
-            f1 = np.where(closer, d, f1)
-    return f1, f2 - f1, hid, ox, oy
-
-
-# painted clods: lighter crowns, dark crevices, a hint of top-left light, tone per clod
-wx = xx + .014 * np.sin(2 * np.pi * 3 * yy) + .009 * np.sin(2 * np.pi * (5 * xx + 2 * yy))
-wy = yy + .014 * np.sin(2 * np.pi * 2 * xx) + .009 * np.cos(2 * np.pi * (3 * xx - 4 * yy))
-f1, edge, hid, ox, oy = worley(15, 3, wx, wy)
-crown = np.clip(1 - f1 * 1.1, 0, 1) + np.clip(-(ox - oy) * .25, -.12, .12)
-crev = (1 - sstep(0.0, 0.42, edge)) * (.35 + .65 * hid)        # some gaps deep, some shallow
-tone = .84 + .3 * hid
-f1b, _, hidb, _, _ = worley(5, 8, wx, wy)
-tone *= .93 + .14 * hidb
-crumbs = np.zeros((F, F), np.float32)
-for _ in range(280):
-    cx, cy, r = crng.random(), crng.random(), crng.uniform(.004, .008)
-    x0, x1, y0, y1 = int((cx - 2 * r) * F), int((cx + 2 * r) * F) + 1, int((cy - 2 * r) * F), int((cy + 2 * r) * F) + 1
-    ix, iy = np.arange(x0, x1) % F, np.arange(y0, y1) % F
-    dx = (np.arange(x0, x1) / F - cx)[None, :]
-    dy = (np.arange(y0, y1) / F - cy)[:, None]
-    sub = np.ix_(iy, ix)
-    crumbs[sub] = np.maximum(crumbs[sub], sstep(1.0, .6, np.sqrt(dx * dx + dy * dy) / r))
+        def dist(ox, oy):
+            ux, uy = dx - ox, dy - oy
+            u, v = ux * math.cos(rot) + uy * math.sin(rot), (-ux * math.sin(rot) + uy * math.cos(rot)) / el
+            th = np.arctan2(v, u)
+            return np.sqrt(u * u + v * v) / r * (1 + .06 * np.cos(3 * th + p1) + .04 * np.cos(5 * th + p2))
+        d = dist(0, 0)
+        ds = dist(-LD[0] * .38 * r, -LD[1] * .38 * r)
+        body = sstep(1.0, .55, d)
+        halo = sstep(1.3, .75, ds) * (1 - body)
+        lit = np.clip((dx * LD[0] + dy * LD[1]) / r, -1, 1)
+        col_b = bc[None, None, :] * (jit * (1 + .13 * lit + .07 * np.clip(1 - d, 0, 1)))[..., None]
+        paint[sub] = lerp(paint[sub] * (1 - shadow * halo)[..., None], col_b, body)
 sx = np.clip((SPA[:, :, 0] * F).astype(int), 0, F - 1)
 sy = np.clip((SPA[:, :, 1] * F).astype(int), 0, F - 1)
+h = SPA[:, :, 2]                              # 0 hill top .. 1 furrow
 spart = np.rint(SPB[:, :, 0] * 10).astype(int)
-cw, cv, tn, cm = crown[sy, sx], crev[sy, sx], tone[sy, sx], crumbs[sy, sx]
-bump = SPA[:, :, 2]
-g = lerp(hexc('#36271b'), hexc('#533a27'), sstep(0, .9, cw) ** .7) * tn[..., None]
-g = lerp(g, hexc('#65482f'), sstep(.55, 1, cw) * .4)
-g = lerp(g, hexc('#261a12'), cv * .55)
-g = lerp(g, hexc('#7a5837'), cm * .45)
-g = g * (1 + .06 * sstep(0, 1, bump))[..., None]
-g = np.where((spart == 2)[..., None], hexc('#35241a'), g)
-g = apply_ao(g, SAO, .2)
+g = paint[sy, sx]
+g = g * (1.05 - .2 * sstep(.55, 1, h))[..., None]                     # sun-dried top, darker furrow
+g = lerp(g, g * np.array([.9, .93, 1.0], np.float32), sstep(.6, 1, h))  # furrow slightly cooler
+g = np.where((spart == 2)[..., None], hexc('#47321f'), g)
+g = apply_ao(g, SAO, .15)
 img_soil = save_png('T_Soil_BaseColor', g)
 
 
