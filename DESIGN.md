@@ -96,7 +96,7 @@ Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem l
 - Sätze statt Parolen. Kein Ausrufezeichen, außer einem einzigen Mal, wenn der Deckel aufgeht.
 - Keine Lautmalerei („Klack“, „Wow“, „Klick!“) und keine Umgangssprache („aufkriegen“). Höchstens ein Wortspiel je Kampagne, und das liefert die Marke.
 - Knöpfe nennen die Handlung mit Verb, höchstens drei Wörter, ohne „Jetzt“.
-- Ein Label je Absicht: Demo öffnen heißt „Demo spielen“, Kontakt heißt „Pilot anfragen“, der Gutschein-Knopf heißt „Code einlösen“.
+- Ein Label je Absicht: Demo öffnen heißt „Demo spielen“, Kontakt heißt „Pilot anfragen“, der Gutschein-Knopf heißt „Einlösen“.
 - Zahlen als Ziffern, Daten ausgeschrieben („30. Juni 2027“).
 - Ehrlich über Grenzen: „Ohne AR-Tracking wird der Boden geschätzt.“ statt Versprechen.
 - „im Browser, ohne App“ höchstens einmal je Fläche.
@@ -140,7 +140,7 @@ Verspielt und handgemacht, aber markentauglich: freundlich, klar und mit einem l
 | --- | --- |
 | An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel. | Finde die drei Zeichen, knack das Schloss und öffne die Truhe. Darin wartet dein Gewinn. |
 | Die Truhe ist offen! | Geschafft! |
-| Code einlösen | Jetzt einlösen |
+| Einlösen | Jetzt einlösen |
 | Zu {brand} | Zur Website |
 | Ich habe die Schatztruhe von {brand} geöffnet. | Ich habe die Schatztruhe von {brand} geknackt! |
 

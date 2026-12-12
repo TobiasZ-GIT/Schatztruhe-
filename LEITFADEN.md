@@ -12,7 +12,7 @@ Produktname: Immersive Ad Experience. Claim: Werbung, die im Raum steht.
 
 | | Marke oder Agentur | Admersive |
 |---|---|---|
-| Kampagne | plant und führt sie, entscheidet, wo der Code hinkommt | plant keine Medien, betreibt keine Kampagne |
+| Kampagne | plant und führt sie, entscheidet, wo der QR-Code hinkommt | plant keine Medien, betreibt keine Kampagne |
 | Spiel | liefert Logo, Farben, Texte und den Gewinn | stellt eine Vorlage auf die Marke ein oder entwickelt ein eigenes Spiel |
 | Betrieb | hostet auf Wunsch selbst | betreibt das Spiel während der Laufzeit, auf Wunsch unter der Domain der Marke |
 | Beratung | | Startgespräch, Einsatz-Leitfaden, QR-Codes und Texte für den Druck, Auswertung am Ende der Laufzeit |
@@ -34,9 +34,9 @@ Produktname: Immersive Ad Experience. Claim: Werbung, die im Raum steht.
 | **Plus** | Alles aus Basis, dazu Anbindung an das CRM oder einen Formular-Dienst der Marke, Tag Manager und Funnel-Report, eigene Domain, Gerätetest auf Geräten der Zielgruppe | auf Anfrage |
 | **Eigenes Spiel** | Konzept, Prototyp und Entwicklung als Projekt, danach Laufzeit mit Basis oder Plus | nach Briefing |
 
-Ausbaustufen nach Absprache, in keinem Paket enthalten: Sofortgewinn mit Kontingent, Einmal-Codes und Codes von der Verpackung (Premium), eigene Rätselzeichen und eigener Ton, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit, Sammeln der Teilnahmen durch Admersive.
+Ausbaustufen nach Absprache, in keinem Paket enthalten: Sofortgewinn mit Kontingent, Gutscheincodes je Person oder von der Verpackung (Premium), eigene Rätselzeichen und eigener Ton, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit, Sammeln der Teilnahmen durch Admersive.
 
-Standard ist ein Gutschein-Code für alle, wie ein üblicher Rabattcode. Tipp für Marken: eine Spiel-Einstellung je Kanal mit eigenem Code macht Einlösungen je Kanal sichtbar.
+Standard ist ein Gutscheincode für alle, wie ein üblicher Rabattcode. Tipp für Marken: eine Spiel-Einstellung je Kanal mit eigenem Gutscheincode macht Einlösungen je Kanal sichtbar.
 
 ## Vorlauf, Betrieb, danach
 

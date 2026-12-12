@@ -72,7 +72,7 @@ iOS Safari unterstützt WebXR-AR nicht. AR auf dem iPhone gibt es deshalb nur mi
 
 **Verschieben:** In allen Kamera-Modi liegt ein heller Ring mit vier Pfeilen unter der Truhe. Wer ihn greift und zieht, schiebt die Truhe über den Boden (0,6 bis 4,5 m vom Handy), der Spielstand bleibt. Ein Griff an die Truhe selbst dreht sie oder die Würfel wie bisher. Zwei Finger drehen die Truhe auf der Stelle, im Uhrzeigersinn auf dem Bildschirm heißt im Uhrzeigersinn von oben gesehen; das geht auch in WebXR (zwei Berührungen als zwei Strahlen). In WebXR kommt die Berührung als Strahl, der Anker wird um die Verschiebung mitgeführt. Nach dem Öffnen und beim Deckelheben ist der Ring weg.
 
-**Kleingedrucktes und Gewinn:** Auf dem Start stehen nur Teilnahmebedingungen, Datenschutz und Impressum. Teilnahmeschluss, Veranstalter und Lizenzhinweis kommen mit „Mehr Infos“ oder wenn man bis ans Ende scrollt. Das Gewinn-Fenster bleibt unter Logo, Knöpfen und Zeichenleiste; je zwei Knöpfe stehen nebeneinander (Code einlösen und Link teilen, Noch mal spielen und Beenden). Ein Foto gibt es nicht mehr. Ton und Beenden sind Icon-Knöpfe oben rechts (mit Namen für Screenreader). `#diag` zeigt Bildrate, Tracking, Bodenmessung und Anker.
+**Kleingedrucktes und Gewinn:** Auf dem Start stehen nur Teilnahmebedingungen, Datenschutz und Impressum. Teilnahmeschluss, Veranstalter und Lizenzhinweis kommen mit „Mehr Infos“ oder wenn man bis ans Ende scrollt. Das Gewinn-Fenster bleibt unter Logo, Knöpfen und Zeichenleiste; je zwei Knöpfe stehen nebeneinander (Einlösen und Link teilen, Noch mal spielen und Beenden). Ein Foto gibt es nicht mehr. Ton und Beenden sind Icon-Knöpfe oben rechts (mit Namen für Screenreader). `#diag` zeigt Bildrate, Tracking, Bodenmessung und Anker.
 
 **Grenzen:**
 - Die Größe stimmt nur, wenn man beim Start ungefähr auf Brusthöhe hält. Im Sitzen wirkt die Truhe größer.
@@ -90,7 +90,7 @@ iOS Safari unterstützt WebXR-AR nicht. AR auf dem iPhone gibt es deshalb nur mi
 
 ## Kampagnen-Optionen und Messung
 - **White Label** (`whiteLabel: true`, im Baukasten „Ohne Admersive-Hinweis“): blendet „Admersive · Immersive Ad Experience“ im Kleingedruckten aus. Der Lizenzhinweis der 8th-Wall-Engine und die Versionsnummer bleiben, sie sind Pflicht.
-- **Link-Konfiguration** (`#cfg=`): wirkt nur, wenn Kampagnen-Datei und Standard im Demo-Modus sind, und kann den Demo-Modus nie abschalten. Eine Live-Kampagne (`?c=ID` mit `demo: false`) lässt sich über den Link also nicht umleiten (Empfänger, Code, Rechtstexte).
+- **Link-Konfiguration** (`#cfg=`): wirkt nur, wenn Kampagnen-Datei und Standard im Demo-Modus sind, und kann den Demo-Modus nie abschalten. Eine Live-Kampagne (`?c=ID` mit `demo: false`) lässt sich über den Link also nicht umleiten (Empfänger, Gutscheincode, Rechtstexte).
 - **Jedes Ereignis und jede Teilnahme** tragen `utm_source` (sonst `src`), `utm_medium`, `utm_campaign`, `utm_content` aus dem Link und `session`, eine Zufalls-ID je Seitenaufruf, die nirgends gespeichert wird.
 - **`truhe_ar_fail`** meldet, wenn AR oder Kamera nicht starten oder ausfallen: `mode` (8w, xr, cam) und `reason` (zum Beispiel load, permission, unsupported, camera oder der Fehlername des Browsers).
 - Im Demo-Modus geht weiterhin nichts nach außen.

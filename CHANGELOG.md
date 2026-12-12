@@ -2,6 +2,12 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 21 (12. Dezember 2026): ein Wort, eine Bedeutung
+
+- **Sprache:** „Code“ stand für zwei Dinge. Jetzt heißt der Weg ins Spiel überall „QR-Code“ (oder Link), der Gewinn überall „Gutscheincode“. Gilt für Spiel, Marken-Seite, Baukasten, Vertrieb, Unterlagen und Beispielmarken.
+- **Spiel:** Der Shop-Knopf am Gutschein heißt kurz „Einlösen“. Passt eine Beschriftung nicht neben „Link teilen“, bekommt der Knopf eine eigene Zeile, statt umzubrechen.
+- **Tests:** Ein Sprachtest verhindert, dass die alten Formulierungen zurückkommen.
+
 ## Version 20 (12. Dezember 2026): nie wieder alte Stände aus dem Cache
 
 - **Ursache:** GitHub Pages lässt Browser jede Datei 10 Minuten behalten. Nach einem Update traf eine Seite aus dem Cache auf frische Kampagnendaten, oder eine neue Seite auf alte Bilder. So blitzte kurz der alte Stand auf.

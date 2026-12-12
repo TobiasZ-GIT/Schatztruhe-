@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Die Schatztruhe</title>
-<meta name="claude:search" content="Ein AR-Werbespiel als Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, stellt das Würfelschloss ein und öffnet den Deckel. Darin liegt ein Gutschein mit Code, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
+<meta name="claude:search" content="Ein AR-Werbespiel als Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, stellt das Würfelschloss ein und öffnet den Deckel. Darin liegt ein Gutscheincode, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
 <meta name="theme-color" content="#eeede7">
 <style>
 /* nothing shows until brand, fonts and chest are ready; CSS lets go after 10 s even if the script never runs */
@@ -190,8 +190,8 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
 #win .code{padding:8px 14px 10px}
 #win .code span{font-size:20px;padding:6px 10px}
 #win .btns,#thanks .btns{gap:10px}
-.duo{display:flex;gap:12px}
-.duo>*{flex:1 1 0}
+.duo{display:flex;flex-wrap:wrap;gap:10px 12px}
+.duo>*{flex:1 1 auto} /* side by side while both labels fit, else one per row */
 .duo .link{min-height:40px}
 /* Meldung */
 #toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 40px));background:var(--ink);color:var(--paper);font:640 15px/1.3 var(--font);padding:12px 16px;box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-1);transition:transform .12s ease-out;z-index:9;pointer-events:none;max-width:calc(100% - 32px)}
@@ -244,7 +244,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <p id="note" role="status"></p>
     <div class="fine"><p class="legal" id="legal"></p><button class="link more" id="moreB" type="button" aria-expanded="false" aria-controls="moreT">Mehr Infos</button></div>
     <div id="moreT" hidden><p class="legal" id="legalMore"></p>
-    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 20</span></p></div>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 21</span></p></div>
   </div>
 </section>
 
@@ -267,7 +267,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
   <div class="ticket" id="ticket"><div class="tp"><div class="tk">Dein Gutschein</div><div class="tt" id="rwT"></div><div class="ts" id="rwS"></div></div><div class="code" id="codeRow"><span id="rwCode"></span><button type="button" id="copyB">Kopieren</button></div></div>
   <div class="btns">
     <button class="primary" id="enterB" type="button">An Verlosung teilnehmen</button>
-    <div class="duo"><a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Code einlösen</a><button class="ghost" id="shareB" type="button">Link teilen</button></div>
+    <div class="duo"><a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Einlösen</a><button class="ghost" id="shareB" type="button">Link teilen</button></div>
     <div class="duo"><button class="link" id="againB" type="button">Noch mal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
   </div>
 </div></div>
@@ -333,7 +333,7 @@ const DEF={id:'neutral',demo:true,whiteLabel:false,
   brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#1f2328',color2:'#3d5a80',bg:'#f4f4f2',ink:'#1f2328',font:'Inter',display:'Inter',hand:0},
   chest:{wood:'eiche',metal:'gold',emblem:true},
   copy:{title:'Die Schatztruhe',intro:'An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
-  reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'TRUHE10',ctaText:'Code einlösen',ctaUrl:''},
+  reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'TRUHE10',ctaText:'Einlösen',ctaUrl:''},
   draw:{enabled:true,prize:'ein Wochenende für zwei',text:'Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.',end:'2027-06-30',minAge:18,newsletter:true,newsletterText:'Ja, {brand} darf mir per E-Mail Angebote und Neuigkeiten schicken. Abmeldung jederzeit möglich.',endpoint:''},
   legal:{organizer:'',terms:'',privacy:'',imprint:''},
   share:{text:'Ich habe die Schatztruhe von {brand} geöffnet.',hashtag:'#Schatztruhe',url:''},
@@ -1192,7 +1192,7 @@ function openForm(){
   $('demoNote').textContent=CFG.demo?'Demo-Modus: Es werden keine Daten gesendet.':'Kein Empfänger eingestellt: Es werden keine Daten gesendet.';
   $('fErr').textContent='';showSheet('form');track('form_open');setTimeout(()=>{try{$('fName').focus({preventScroll:true})}catch(e){}},350)}
 function showThanks(){
-  const live=!CFG.demo&&/^https:/.test(safeURL(CFG.draw.endpoint)),code=CFG.reward.enabled&&CFG.reward.code?` Dein Code ${CFG.reward.code} gilt schon jetzt.`:'';
+  const live=!CFG.demo&&/^https:/.test(safeURL(CFG.draw.endpoint)),code=CFG.reward.enabled&&CFG.reward.code?` Dein Gutscheincode ${CFG.reward.code} gilt schon jetzt.`:'';
   $('thxH').textContent=live?'Du bist dabei.':CFG.demo?'Demo: Deine Teilnahme wurde nicht gesendet.':'Deine Teilnahme wurde nicht gesendet.';
   $('thxP').textContent=((live?`Wir drücken dir die Daumen. Wer gewinnt, bekommt ${endDate()?`nach dem ${endText()}`:'nach Teilnahmeschluss'} eine E-Mail.`:CFG.demo?'':'Für diese Kampagne ist kein Empfänger eingestellt.')+code).trim();
   showSheet('thanks')}
@@ -1232,7 +1232,7 @@ function teardown(){
 function quitGame(){track('quit',{phase:G.phase,mode:G.mode||''});teardown();showOutro()}
 function showOutro(){
   showSheet(null);$('start').hidden=true;$('hud').classList.remove('play');
-  const code=G.wonCode;$('outroP').textContent=fill(CFG.copy.outroText)+(code?` Dein Code ${code} ist gespeichert, solange diese Seite offen ist.`:'');
+  const code=G.wonCode;$('outroP').textContent=fill(CFG.copy.outroText)+(code?` Dein Gutscheincode ${code} ist gespeichert, solange diese Seite offen ist.`:'');
   $('outro').hidden=false;track('outro');
   last=0;camDist=0;ownLoop(performance.now(),null);renderer.setAnimationLoop(null)} // one still frame of the chest, then the loop rests
 function resumeLoop(){renderer.setAnimationLoop(ownLoop)}
@@ -1258,7 +1258,7 @@ $('againB').onclick=$('againB2').onclick=()=>{ac();showSheet(null);newGame();tra
 $('enterB').onclick=openForm;
 $('formBack').onclick=showWin;
 $('peekB').onclick=()=>showSheet(null); // look at the open chest; the card's button brings the prize back
-$('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(CFG.reward.code);toast('Code kopiert')}catch(e){toast(`Dein Code: ${CFG.reward.code}`)}track('code_copy')};
+$('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(CFG.reward.code);toast('Gutscheincode kopiert')}catch(e){toast(`Dein Gutscheincode: ${CFG.reward.code}`)}track('code_copy')};
 $('ctaB').onclick=()=>track('cta',{where:'reward'});$('ctaB2').onclick=()=>track('cta',{where:'thanks'});$('outroCta').onclick=()=>track('cta',{where:'outro'});
 $('shareB').onclick=$('shareB2').onclick=shareLink;
 // „Mehr Infos“ on the start screen: a tap, or scrolling to the end of the panel, shows the rest

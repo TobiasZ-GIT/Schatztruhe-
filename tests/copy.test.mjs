@@ -37,6 +37,9 @@ const rules = [
   ['Kampagne meint nur die Werbekampagne der Marke', [...PAGES, ...DOCS.filter((f) => f !== 'LEITFADEN.md')], /hosten die Kampagne|bauen die Kampagne|baut die Kampagnen|Paket Kampagne|Start, Kampagne|Konzept anfragen|bauen Prototyp und Kampagne/],
   ['kein Foto-Modus mehr', [...PAGES, ...DOCS], /Foto als Boden|Foto wählen/],
   ['kein Foto zum Teilen mehr', [...PAGES, ...DOCS], /Foto zum Teilen|Foto mit Truhe|Foto mit Logo|Fotostreifen|Markenrahmen/],
+  // "Code" means one thing only: the way into the game is a QR-Code, the prize a Gutscheincode
+  ['QR-Code heißt QR-Code', [...PAGES, ...DOCS, ...CAMPAIGNS], /(?<!QR-)\bCode (scannen|auf Plakat|steht auf|darauf|zum Spiel|hinkommt|führt)|den Code, das Spiel/],
+  ['Gutscheincode heißt Gutscheincode', [...PAGES, ...DOCS, ...CAMPAIGNS], /Gutschein-Code|Einmal-Codes|Code einlösen|(?<![\w-])Codes?( für alle| je Kanal| von der| und Shop-Link)/],
   ['Augenbrauen-Zeilen', STYLES, /class="[^"]*\b(kicker|eyebrow)\b/],
 ];
 

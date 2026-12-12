@@ -8,7 +8,7 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Zusammenarbeit
 
 **Claim** (einziger, überall gleich): Werbung, die im Raum steht.
 
-**Rolle in der Kampagne:** Das Spiel ergänzt die Kampagne der Marke, es ersetzt keinen Kanal. Plakat, Packung, Spot oder Post tragen den Code, das Spiel ist die Ebene dahinter. Andere Werbeformen reden wir nicht schlecht.
+**Rolle in der Kampagne:** Das Spiel ergänzt die Kampagne der Marke, es ersetzt keinen Kanal. Plakat, Packung, Spot oder Post tragen den QR-Code, das Spiel ist die Ebene dahinter. Andere Werbeformen reden wir nicht schlecht.
 
 **Vorlagen:** Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Auf Flächen für Marken heißt es deshalb „eine Vorlage, heute die Schatztruhe“, nicht „die Schatztruhe“ als einziges Angebot.
 
@@ -25,7 +25,7 @@ Dieses Dokument ist intern. Es beschreibt Positionierung, Pakete, Zusammenarbeit
 | Punkt | Was das Spiel tut |
 |---|---|
 | Spielzeit am Logo | Die Spielenden lösen drei Rätselschritte an einer Truhe mit dem Logo der Marke. |
-| Gutschein als Belohnung | Der Gutschein liegt in der Truhe, die man selbst geöffnet hat, mit dem Knopf „Code einlösen“ zum Shop. Hintergrund ist der IKEA-Effekt: Was man selbst geschafft hat, ist einem mehr wert (Norton, Mochon & Ariely, 2012). Eine Aussage über Markenerinnerung folgt daraus nicht. |
+| Gutschein als Belohnung | Der Gutschein liegt in der Truhe, die man selbst geöffnet hat, mit dem Knopf „Einlösen“ zum Shop. Hintergrund ist der IKEA-Effekt: Was man selbst geschafft hat, ist einem mehr wert (Norton, Mochon & Ariely, 2012). Eine Aussage über Markenerinnerung folgt daraus nicht. |
 | Teilnahmen mit Einwilligung | Teilnahmen gehen direkt an das System der Marke. Der Wortlaut der Einwilligung wird mitgeschickt. |
 | Link zum Teilen | Link mit Teilen-Text und Hashtag, mit einem Tipp geteilt. |
 | Messung | Jeder Schritt wird als Ereignis gemeldet. Das Spiel selbst setzt keine Cookies. Ein angebundener Tag Manager kann welche setzen, das liegt dann bei der Marke. |
@@ -45,10 +45,10 @@ Pilot: Die ersten Partner bekommen 50 % auf den Paketpreis. Im Gegenzug werten w
 
 **Ausbaustufen** sind in keinem Paket enthalten und nur nach Absprache möglich:
 - Sofortgewinn mit Kontingent
-- Code von der Verpackung
+- Gutscheincode von der Verpackung
 - eigenes 3D-Objekt in der Vorlage
 - Mehrsprachigkeit
-- Einmal-Codes
+- Gutscheincodes je Person
 - Sammeln der Teilnahmen durch Admersive
 
 ## Zusammenarbeit
@@ -63,7 +63,7 @@ Gilt gleich für One-Pager, Angebot und Verkaufsleitfaden.
 | Support | Während der Laufzeit ist der Inhaber direkt per E-Mail erreichbar. Keine Reaktionszeiten, kein SLA. |
 | Nach der Laufzeit | Der Link zeigt eine Abschlussseite (im Spiel: „Die Verlosung ist vorbei. Der Gutschein gilt weiter.“). Wie lange sie online bleibt, steht im Angebot. Mit Plus läuft das Spiel unter der Domain der Marke, sie bestimmt also, wohin der Link später zeigt. Auf Wunsch bekommt die Marke die Dateien für den eigenen Server und ist damit unabhängig von Admersive. Wichtig für Packungen, die monatelang im Regal stehen. |
 | Verlosung | Die Marke ist Veranstalterin, zieht und benachrichtigt die Gewinner. Admersive gibt nur die Teilnahmen an ihr System weiter, Sammeln durch Admersive nur auf Anfrage. |
-| Gutschein | Standard ist ein Code für alle, wie ein normaler Rabattcode. Einmal-Codes und Codes von der Packung sind Ausbaustufen. Was heute geht: je Kanal eine eigene Kampagnen-Datei mit eigenem Code, dann sind Einlösungen je Kanal messbar. |
+| Gutschein | Standard ist ein Gutscheincode für alle, wie ein normaler Rabattcode. Gutscheincodes je Person oder von der Packung sind Ausbaustufen. Was heute geht: je Kanal eine eigene Kampagnen-Datei mit eigenem Gutscheincode, dann sind Einlösungen je Kanal messbar. |
 | Agenturen | White Label möglich: Der Hinweis auf Admersive im Spiel lässt sich abschalten, der Lizenzhinweis der AR-Engine bleibt. Kundenschutz: Admersive spricht Kunden der Agentur nicht direkt an. Die Agentur bleibt Ansprechpartnerin der Marke. Agenturkonditionen auf Anfrage. |
 | Firma | Ein-Personen-Unternehmen in Österreich, [Name]. |
 
@@ -81,7 +81,7 @@ Gilt gleich für One-Pager, Angebot und Verkaufsleitfaden.
 
 ## Eine Kampagne einrichten (interner Ablauf)
 
-1. **Briefing:** Die Marke liefert Logo (Datei oder https-Adresse), Farben, Texte, Gewinn und Gutschein-Code, dazu Veranstalter, Teilnahmeschluss und die Links zu Teilnahmebedingungen, Datenschutz und Impressum.
+1. **Briefing:** Die Marke liefert Logo (Datei oder https-Adresse), Farben, Texte, Gewinn und Gutscheincode, dazu Veranstalter, Teilnahmeschluss und die Links zu Teilnahmebedingungen, Datenschutz und Impressum.
 2. **Einstellen:** `studio.html` öffnen und die Vorlage wählen (`studio.html?vorlage=schatztruhe` springt direkt hinein). Unter „Beispiel“ eine Beispielmarke laden oder neutral beginnen.
    - Marke, Truhe, Texte, Gutschein, Verlosung, Rechtliches und Teilen ausfüllen.
    - Der Baukasten prüft die Farben mit denselben Regeln wie das Spiel und stempelt jede Prüfung: „passt“, „ersetzt“ (das Spiel weicht auf Schwarz aus), „nur Fläche“ (Zweitfarbe zu hell für Text) oder „zu wenig“. Fehlen Pflichtangaben, steht dort „fehlt“.
@@ -99,7 +99,7 @@ Gilt gleich für One-Pager, Angebot und Verkaufsleitfaden.
 | `brand` | `name`, `logo`, `url`, `color`, `color2`, `bg`, `ink`, `font`, `display`, `hand`, `placeholder` | Markenname, Logo (https-Adresse oder Datei), Website. `color` ist die Hauptfarbe (Knöpfe, Flächen), `color2` die Zweitfarbe (Versatz, Links, Markierungen), `bg` das Papier, `ink` die Schrift. Dunkles Papier schaltet auf Nachtdruck. `font`/`display`: Archivo, Inter, Fraunces, Montserrat, Nunito, Pirata One (nur Überschriften). `hand`: Druckbild 0 ruhig, 1 Druck, 2 Zine. `placeholder: true` zeigt „Ihr Logo“. |
 | `chest` | `wood` (eiche, nacht, hell, weiss), `metal` (gold, silber, kupfer, schwarz, marke), `emblem` | Holz und Beschläge der Truhe, Logo-Plakette auf dem Deckel |
 | `copy` | `title`, `intro`, `winTitle`, `winText`, `outroTitle`, `outroText`, `ctaText` | Texte von Start, Gewinn und Abschluss |
-| `reward` | `enabled`, `title`, `text`, `code`, `ctaText`, `ctaUrl` | Gutschein in der Truhe. Der Knopf heißt standardmäßig „Code einlösen“. |
+| `reward` | `enabled`, `title`, `text`, `code`, `ctaText`, `ctaUrl` | Gutschein in der Truhe. Der Knopf heißt standardmäßig „Einlösen“. |
 | `draw` | `enabled`, `prize`, `text`, `end` (JJJJ-MM-TT), `minAge`, `newsletter`, `newsletterText`, `endpoint` | Verlosung mit Formular. Nach dem Teilnahmeschluss schließt das Formular von selbst. |
 | `legal` | `organizer`, `terms`, `privacy`, `imprint` | Veranstalter und Links zu den Rechtstexten |
 | `share` | `text`, `hashtag`, `url` | Teilen-Text, Hashtag, geteilter Link |
@@ -152,7 +152,7 @@ Jedes Ereignis und jede Teilnahme trägt `campaign`, die Quelle aus dem Link (`u
 | `truhe_placed` | Truhe steht auf dem Boden |
 | `truhe_rune`, `truhe_unlocked` | Zeichen gefunden, Schloss offen |
 | `truhe_opened` | Truhe offen (`seconds` Spielzeit) |
-| `truhe_reward_view`, `truhe_code_copy`, `truhe_cta` | Gutschein gesehen, Code kopiert, Shop-Knopf (`where`: reward, thanks, outro) |
+| `truhe_reward_view`, `truhe_code_copy`, `truhe_cta` | Gutschein gesehen, Gutscheincode kopiert, Shop-Knopf (`where`: reward, thanks, outro) |
 | `truhe_form_open`, `truhe_lead` | Formular geöffnet, Teilnahme abgeschickt (`newsletter` ja/nein) |
 | `truhe_share` | geteilt (`kind`: link, copy) |
 | `truhe_quit`, `truhe_outro` | Beendet (mit Phase), Abschluss-Bildschirm |
@@ -164,7 +164,7 @@ Links mit `#cfg=…` sind nur für Demos: Bei einem Spiel mit `demo:false` ignor
 ## Recht und Datenschutz (Österreich, keine Rechtsberatung)
 
 - [ ] **Teilnahmebedingungen.** Sie enthalten Veranstalter und Zeitraum, wer teilnehmen darf (Alter, Wohnsitz, Ausschluss von Mitarbeitenden), die Preise, wie gewonnen und benachrichtigt wird, Barauszahlung und Rechtsweg.
-- [ ] **Gewinnspiel:** Eine Verlosung ohne Kaufzwang und ohne Einsatz ist der sichere Fall, dann steht „Teilnahme kostenlos“ im Spiel. Hängt die Teilnahme an einem Kauf (etwa Code von der Packung), vorher prüfen lassen, ob das Glücksspielgesetz (GSpG) greift.
+- [ ] **Gewinnspiel:** Eine Verlosung ohne Kaufzwang und ohne Einsatz ist der sichere Fall, dann steht „Teilnahme kostenlos“ im Spiel. Hängt die Teilnahme an einem Kauf (etwa Gutscheincode von der Packung), vorher prüfen lassen, ob das Glücksspielgesetz (GSpG) greift.
 - [ ] **Datenschutzhinweise nach Art. 13 DSGVO**, ergänzt durch das österreichische DSG: Zweck und Rechtsgrundlage, Empfänger, Speicherdauer, Rechte der Betroffenen.
 - [ ] **Impressum** nach § 5 ECG, Offenlegung nach § 25 Mediengesetz.
 - [ ] **Kopplungsverbot:** Der Newsletter ist getrennt, freiwillig und nie vorangekreuzt. Das Spiel macht das schon so.
@@ -172,7 +172,7 @@ Links mit `#cfg=…` sind nur für Demos: Bei einem Spiel mit `demo:false` ignor
 - [ ] **Mindestalter und Teilnahmeschluss** gesetzt.
 - [ ] **Speichern am Gerät** (§ 165 Abs. 3 TKG 2021): Der Demo-Zähler nutzt `localStorage` nur im Demo-Modus. Live-Kampagnen speichern nichts im Browser. Das Spiel setzt keine Cookies. Ein angebundener Tag Manager kann Cookies setzen und braucht dann die Einwilligungslösung der Marke.
 - [ ] **Kampagnen, die sich an Deutschland richten**, brauchen zusätzlich Impressum nach § 5 DDG und für das Speichern am Gerät § 25 TDDDG.
-- [ ] **Gutschein-Codes** stehen in der Konfiguration und sind damit öffentlich lesbar. Das ist in Ordnung für allgemeine Codes (gleicher Code für alle). Einmal-Codes brauchen einen Server (Ausbaustufe).
+- [ ] **Gutscheincodes** stehen in der Konfiguration und sind damit öffentlich lesbar. Das ist in Ordnung für allgemeine Gutscheincodes (gleicher Gutscheincode für alle). Gutscheincodes je Person brauchen einen Server (Ausbaustufe).
 - [ ] **Laden ohne Drittanbieter (offener Prüfpunkt):** Schriften, three.js und AR-Engine liegen auf dem eigenen Server. Die Engine-Dateien in `external/xr/` enthalten aber Adressen von `cdn.8thwall.com` und `nianticspatial.com`. Ob sie zur Laufzeit aufgerufen werden, ist ungeprüft. Vor dem ersten Auftrag im Netzwerk-Tab der Browser-Entwicklertools eine AR-Runde mitschneiden. Erst danach gilt auch die Aussage, dass das Kamerabild das Gerät nicht verlässt.
 
 ## Lizenz der AR-Engine
@@ -231,5 +231,5 @@ One-Pager und Angebot gehen an Kunden. Sie verlinken weder den Leitfaden noch di
 | Netzwerk | Laufzeit-Aufrufe der Engine an Niantic-Server ungeprüft, siehe „Recht und Datenschutz“. |
 | Sprache | Bisher nur Deutsch. |
 | Auswertung | Kein Admin-Bereich. Ausgewertet wird im Tag Manager oder beim eigenen Empfänger. |
-| Sofortgewinn mit Kontingent, Einmal-Codes, Codes von der Packung | brauchen einen Server (Ausbaustufe). Standard ist ein Code für alle. |
+| Sofortgewinn mit Kontingent, Gutscheincodes je Person oder von der Packung | brauchen einen Server (Ausbaustufe). Standard ist ein Gutscheincode für alle. |
 | Ziehung | Die Marke zieht und benachrichtigt die Gewinner, außerhalb des Spiels. |
