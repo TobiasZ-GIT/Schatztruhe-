@@ -97,8 +97,8 @@ def wood_material(name, dark, mid, light):
     nt.links.new(mix.outputs['Result'], cr.inputs['Fac'])
     # per-plank tint so neighbouring boards differ a little
     tint = n.new('ShaderNodeMapRange')
-    tint.inputs['To Min'].default_value = .68
-    tint.inputs['To Max'].default_value = 1.15
+    tint.inputs['To Min'].default_value = .62
+    tint.inputs['To Max'].default_value = 1.2
     nt.links.new(oi.outputs['Random'], tint.inputs['Value'])
     mul = n.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
     mul.inputs['Factor'].default_value = 1
@@ -111,7 +111,39 @@ def wood_material(name, dark, mid, light):
     ao.inputs['Distance'].default_value = .012
     aom = n.new('ShaderNodeMix'); aom.data_type = 'RGBA'; aom.blend_type = 'MULTIPLY'
     aom.inputs['Factor'].default_value = .85
-    nt.links.new(mul.outputs[2], aom.inputs[6])
+    # irregular wood: broad darker streaks along the grain and a few knots
+    st = n.new('ShaderNodeTexNoise'); st.inputs['Scale'].default_value = .12; st.inputs['Detail'].default_value = 2
+    nt.links.new(off.outputs['Vector'], st.inputs['Vector'])
+    stv = n.new('ShaderNodeMapRange')
+    stv.inputs['From Min'].default_value, stv.inputs['From Max'].default_value = .3, .7
+    stv.inputs['To Min'].default_value, stv.inputs['To Max'].default_value = .68, 1.1
+    nt.links.new(st.outputs['Fac'], stv.inputs['Value'])
+    km_map = n.new('ShaderNodeMapping'); km_map.inputs['Scale'].default_value = (5, 12, 12)
+    km_off = n.new('ShaderNodeVectorMath'); km_off.operation = 'ADD'
+    nt.links.new(tc.outputs['Object'], km_map.inputs['Vector'])
+    nt.links.new(km_map.outputs['Vector'], km_off.inputs[0]); nt.links.new(rs.outputs['Vector'], km_off.inputs[1])
+    vo = n.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 1.0
+    nt.links.new(km_off.outputs['Vector'], vo.inputs['Vector'])
+    kd = n.new('ShaderNodeMapRange'); kd.interpolation_type = 'SMOOTHSTEP'
+    kd.inputs['From Min'].default_value, kd.inputs['From Max'].default_value = .02, .13
+    kd.inputs['To Min'].default_value, kd.inputs['To Max'].default_value = 1, 0
+    nt.links.new(vo.outputs['Distance'], kd.inputs['Value'])
+    sep = n.new('ShaderNodeSeparateColor'); nt.links.new(vo.outputs['Color'], sep.inputs[0])
+    gt = n.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = .72
+    nt.links.new(sep.outputs[0], gt.inputs[0])
+    km = n.new('ShaderNodeMath'); km.operation = 'MULTIPLY'
+    nt.links.new(kd.outputs['Result'], km.inputs[0]); nt.links.new(gt.outputs[0], km.inputs[1])
+    kf = n.new('ShaderNodeMath'); kf.operation = 'MULTIPLY_ADD'; kf.inputs[1].default_value = -.6; kf.inputs[2].default_value = 1
+    nt.links.new(km.outputs[0], kf.inputs[0])
+    tot = n.new('ShaderNodeMath'); tot.operation = 'MULTIPLY'
+    nt.links.new(stv.outputs['Result'], tot.inputs[0]); nt.links.new(kf.outputs[0], tot.inputs[1])
+    c2 = n.new('ShaderNodeCombineColor')
+    for i in range(3):
+        nt.links.new(tot.outputs[0], c2.inputs[i])
+    mul2 = n.new('ShaderNodeMix'); mul2.data_type = 'RGBA'; mul2.blend_type = 'MULTIPLY'
+    mul2.inputs['Factor'].default_value = 1
+    nt.links.new(mul.outputs[2], mul2.inputs[6]); nt.links.new(c2.outputs['Color'], mul2.inputs[7])
+    nt.links.new(mul2.outputs[2], aom.inputs[6])
     nt.links.new(ao.outputs['AO'], aom.inputs[7])
     nt.links.new(aom.outputs[2], b.inputs['Base Color'])
     rr = n.new('ShaderNodeMapRange')
@@ -190,7 +222,7 @@ def box(name, size, loc, mat, coll, rot=(0, 0, 0), bev=.002, seg=2):
 
 def rivet(name, loc, normal, coll, r=.0042, mat=None):
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=6, radius=r)
+    bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=4, radius=r)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-5], context='VERTS')
     bmesh.ops.scale(bm, vec=(1, 1, .55), verts=bm.verts)
     ob = new_obj(name, bm, mat or M_IRON, coll)
@@ -376,7 +408,12 @@ p0, p1 = ell(math.pi * i / N_ST), ell(math.pi * (i + 1) / N_ST)
 d = p1 - p0; n = Vector((-d.y, d.x)).normalized(); c = (p0 + p1) / 2
 ang = math.atan2(d.y, d.x)
 to_lid(box('Logoschild_Rahmen', (.18, .054, .004), (0, c.x + n.x * .002, c.y + n.y * .002), M_BRASS, C_LID, rot=(ang, 0, 0), bev=.0018, seg=3))
-logo = box('Logoschild', (.164, .040, .002), (0, c.x + n.x * .0042, c.y + n.y * .0042), M_LOGO, C_LID, rot=(ang, 0, 0), bev=0)
+bm = bmesh.new()   # a flat face with UVs: the game draws the logo onto it
+bm.loops.layers.uv.new('UVMap')
+bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=.5, calc_uvs=True)
+bmesh.ops.scale(bm, vec=(.164, .040, 1), verts=bm.verts)
+logo = new_obj('Logoschild', bm, M_LOGO, C_LID, smooth=False)
+logo.location = (0, c.x + n.x * .0042, c.y + n.y * .0042); logo.rotation_euler = (ang, 0, 0)
 to_lid(logo)
 for sx in (-1, 1):
     to_lid(rivet(f'Niete_logo{sx:+d}', (sx * .084, c.x + n.x * .0042, c.y + n.y * .0042), (0, n.x, n.y), C_LID, r=.0028, mat=M_BRASS))
@@ -447,7 +484,7 @@ for i in range(nx):
 new_obj('Muenzberg_Kern', bm, M_GOLD, C_INNER)
 
 bm = bmesh.new()
-for k in range(460):
+for k in range(230):
     x, y = random.uniform(-IX, IX), random.uniform(-IY, IY)
     z = mound(x, y) - random.uniform(0, .006)
     eps = .01
@@ -456,7 +493,7 @@ for k in range(460):
     nrm = Vector((-gx, -gy, 1)).normalized()
     rot = Vector((0, 0, 1)).rotation_difference(nrm).to_matrix().to_4x4()
     jit = Euler((random.uniform(-.45, .45), random.uniform(-.45, .45), random.uniform(0, 6.3))).to_matrix().to_4x4()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=18, radius1=.0155, radius2=.0155, depth=.0034,
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=.0155, radius2=.0155, depth=.0034,
                           matrix=Matrix.Translation((x, y, z)) @ rot @ jit)
 coins = new_obj('Muenzen', bm, M_GOLD, C_INNER)
 try:
@@ -500,7 +537,7 @@ for k in range(34):
     x = -.12 + .2 * t
     y = -.06 + .05 * math.sin(t * math.pi * 1.2) - .02 * t
     z = mound(x, y) + .004
-    bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=.0048, matrix=Matrix.Translation((x, y, z)))
+    bmesh.ops.create_uvsphere(bm, u_segments=6, v_segments=4, radius=.0048, matrix=Matrix.Translation((x, y, z)))
 new_obj('Perlenkette', bm, M_PEARL, C_INNER)
 
 result = {'objects': len(bpy.data.objects), 'tris_est': sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH')}

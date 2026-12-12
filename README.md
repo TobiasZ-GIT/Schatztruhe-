@@ -42,8 +42,10 @@ Dann `http://localhost:8000/index.html` öffnen. Am Rechner reicht das. Auf dem 
 ## Test
 
 ```sh
-node --test tests/
+node --test tests/*.test.mjs
 ```
+
+`tests/model.test.mjs` liest das Truhenmodell (`assets/truhe/truhe.glb`) und prüft Drehpunkt des Deckels, Lage der Würfel, Logoschild, Materialnamen und Dateigrößen.
 
 `tests/copy.test.mjs` prüft Benennung und Ton (verbotene Wörter, alte Produktnamen, „Jetzt“ in Knöpfen, Versalien, Kicker), dass der Baukasten nicht verlinkt und `noindex` ist, den Claim und die Kampagnen-JSONs.
 
@@ -55,6 +57,7 @@ node --test tests/
 | [GAME_DESIGN.md](GAME_DESIGN.md) | Spielidee, Rätsel, Modi, kritische Selbstprüfung |
 | [DESIGN.md](DESIGN.md) | Gestaltungsregeln: Risodruck, Farben, Schrift, Text und Ton |
 | [CHANGELOG.md](CHANGELOG.md) | Versionsgeschichte |
+| [modelle/](modelle/) | Truhe in Blender: `truhe_bauen.py` baut sie, `truhe_render.py` rendert Ansichten, `truhe_export.py` backt das Holz und schreibt `assets/truhe/` |
 
 **Vor dem ersten bezahlten Auftrag:** Die Lizenz der AR-Engine schränkt kommerzielle Nutzung ein. Details in MARKETING.md, Abschnitt „Lizenz“.
 

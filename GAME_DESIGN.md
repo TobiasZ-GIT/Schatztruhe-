@@ -34,6 +34,12 @@ Was AR besser kann als ein Bildschirm: **den eigenen Körper als Controller benu
 
 Solange noch kein Zeichen gefunden ist, wackelt und knarzt der Deckel alle 7 s. Die Truhe selbst bewegt sich nie von allein, ein hüpfender Körper sähe in AR wie ein Tracking-Fehler aus.
 
+## Die Truhe
+
+Modelliert in Blender (`modelle/truhe_bauen.py`, Maße in Metern wie im Spiel: 44 × 30 cm, Korpus 22 cm hoch). Bretter mit Fugen, gewölbter Deckel aus sieben Dauben, Eisenbänder mit Nieten, Eckwinkel, Scharniere, Messing-Schlossplatte mit drei Würfeln auf einer Achse, Überfalle, Logoschild. Innen Samt, im Deckel mit Knöpfen, darin Münzberg, Goldbarren, Edelsteine und eine Perlenkette.
+
+`modelle/truhe_export.py` backt das prozedurale Holz samt Kontaktschatten in eine Textur (`assets/truhe/holz.webp`, 2048 px), fasst die Teile pro Material zusammen und schreibt `assets/truhe/truhe.glb` (rund 20.000 Dreiecke, 700 KB). Das Spiel liest die Datei mit einem kleinen eigenen GLB-Leser, setzt eigene Materialien nach Namen ein und färbt das Holz für die Varianten (nacht, hell, weiß) aus der Eiche um. Würfel, Logoschild und Deckel-Drehpunkt behalten ihre Namen, damit Würfeldrehen, Logo und Deckel weiter funktionieren. Lädt das Modell nicht, bleibt die einfache Truhe aus Grundformen.
+
 ## Modi
 
 Auf dem Start stehen nur zwei Knöpfe: „Mit Kamera spielen“ wählt den besten Modus von oben nach unten, „Ohne Kamera spielen“ startet die 3D-Szene.

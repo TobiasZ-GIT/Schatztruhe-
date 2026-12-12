@@ -2,11 +2,16 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 16 (12. Dezember 2026): die neue Truhe im Spiel
+
+- **Truhe:** das Modell aus Blender ersetzt die Truhe aus Grundformen. Holz unregelmäßiger (dunklere Streifen, Äste), gebacken in eine Textur, Münzberg für schnelles Laden vereinfacht. Logoschild als helle Emaille-Fläche, Holz- und Metallvarianten wie bisher. Fällt das Modell aus, bleibt die alte Truhe.
+- **Bilder:** Startbilder, Spielbild im Baukasten und Ablaufbilder neu aufgenommen.
+
 ## Version 15 (12. Dezember 2026): schlichtere Vorlage
 
 - **Vorlage ohne Marke:** ruhiges Druckbild als Standard. Neutrale Farben, Inter, runde Ecken, kein Korn, keine Rasterpunkte, keine Handnotiz. Der Druck-Look bleibt als Stufe 1 und 2 für Marken, die ihn wollen.
 - **Spiel:** Ton und Beenden als Icon-Knöpfe oben rechts. Der Knopf „Verschieben“ ist weg. Stattdessen liegt in AR und im Kamerabild ein Ring unter der Truhe, an dem man sie über den Boden zieht.
-- **Truhe:** neues Modell in Blender (`modelle/`), noch nicht im Spiel.
+- **Truhe:** neues Modell in Blender (`modelle/`), ab Version 16 im Spiel.
 
 ## Version 14 (12. Dezember 2026): was Marken und Agenturen fragen
 

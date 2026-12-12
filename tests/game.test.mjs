@@ -127,7 +127,7 @@ test('Tastatur im 3D-Modus', () => {
 });
 
 test('Versionsnummer', () => {
-  assert.match(html, /<span id="verNo">Version 15<\/span>/);
+  assert.match(html, /<span id="verNo">Version 16<\/span>/);
 });
 
 test('HUD: Ton und Beenden als Icons mit Namen, kein Verschieben-Knopf', () => {
