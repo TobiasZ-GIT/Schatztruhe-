@@ -65,6 +65,6 @@ test('Handyfreundlich: Dateigrößen und Dreiecke', () => {
 });
 
 test('Fällt das Modell aus, bleibt die einfache Truhe', () => {
-  assert.match(html, /\.catch\(\(\)=>\{clearTimeout\(showRig\);rig\.visible=true\}\)/);
-  assert.match(html, /const showRig=setTimeout\(\(\)=>\{rig\.visible=true\},2500\)/);
+  assert.match(html, /\.then\(\(\[buf,img\]\)=>installModel\(readGLB\(buf\),img\)\)\.catch\(\(\)=>\{rig\.visible=true\}\)/);
+  assert.match(html, /^rig\.visible=false;/m, 'bis dahin keine Truhe, auch nicht die einfache');
 });

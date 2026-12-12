@@ -2,6 +2,13 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 19 (12. Dezember 2026): kein Aufblitzen beim Laden
+
+- **Laden:** Das Spiel bleibt unsichtbar, bis Marke, Schriften und Truhe bereit sind (höchstens 3 Sekunden, ohne Skript nach 10 Sekunden). Vorher war kurz der alte Druck-Look zu sehen.
+- **Grundwerte:** Ohne Marke gelten jetzt die Farben und Schriften der neutralen Vorlage statt des Admersive-Looks.
+- **Truhe:** Die einfache Ersatz-Truhe erscheint nur noch, wenn das Modell nicht laden kann, nicht mehr nach 2,5 Sekunden Wartezeit.
+- Betrifft auch die Live-Demo auf der Marken-Seite und die Vorschau im Baukasten.
+
 ## Version 18 (12. Dezember 2026): drehen mit zwei Fingern, weniger Text im Bild
 
 - **Drehen:** Zwei Finger drehen die Truhe auf der Stelle, auch in WebXR. Der Ring zum Verschieben bleibt wie er ist.

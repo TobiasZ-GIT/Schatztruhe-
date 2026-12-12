@@ -127,7 +127,7 @@ test('Tastatur im 3D-Modus', () => {
 });
 
 test('Versionsnummer', () => {
-  assert.match(html, /<span id="verNo">Version 18<\/span>/);
+  assert.match(html, /<span id="verNo">Version 19<\/span>/);
 });
 
 test('HUD: Ton und Beenden als Icons mit Namen, kein Verschieben-Knopf', () => {
@@ -174,6 +174,18 @@ test('Start: Links in einer Zeile, der Rest hinter „Mehr Infos“', () => {
   assert.match(html, /<button class="link more" id="moreB"[^>]*aria-controls="moreT">Mehr Infos<\/button>/);
   assert.match(html, /<div id="moreT" hidden><p class="legal" id="legalMore"><\/p>\s*<p class="ver">/);
   assert.match(html, /linkLine\(\$\('legal'\),legal\.filter\(p=>typeof p!=='string'\)\)/);
+});
+
+test('Kein Aufblitzen des alten Looks oder der einfachen Truhe', () => {
+  assert.match(html, /<html lang="de" class="boot" data-hand="0">/, 'vor der Marke: ruhiges Druckbild');
+  assert.match(html, /html\.boot body>\*\{visibility:hidden;animation:unboot 0s 10s forwards\}/, 'ohne JS nach 10 s sichtbar');
+  const root = html.match(/:root\{[^}]*\}/)[0];
+  assert.match(root, /--paper:#f4f4f2;/, 'Grundwerte = Vorlage ohne Marke');
+  assert.match(root, /--font:Inter,/);
+  assert.doesNotMatch(root, /Archivo|#eeede7|#ff48b0|#ffe800/, 'kein Admersive-Look als Grundwert');
+  assert.match(html, /applyCfg\(\);track\('view'\);[\s\S]{0,200}Promise\.race\(\[Promise\.all\(\[modelReady,/);
+  assert.match(html, /classList\.remove\('boot'\)/);
+  assert.doesNotMatch(html, /showRig/, 'die einfache Truhe erscheint nicht mehr nach Zeit');
 });
 
 test('Vorlage ohne Marke: ruhiges Druckbild, neutrale Farben', () => {
