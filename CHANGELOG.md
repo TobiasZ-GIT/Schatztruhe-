@@ -2,6 +2,12 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 15 (12. Dezember 2026): schlichtere Vorlage
+
+- **Vorlage ohne Marke:** ruhiges Druckbild als Standard. Neutrale Farben, Inter, runde Ecken, kein Korn, keine Rasterpunkte, keine Handnotiz. Der Druck-Look bleibt als Stufe 1 und 2 für Marken, die ihn wollen.
+- **Spiel:** Ton und Beenden als Icon-Knöpfe oben rechts. Der Knopf „Verschieben“ ist weg. Stattdessen liegt in AR und im Kamerabild ein Ring unter der Truhe, an dem man sie über den Boden zieht.
+- **Truhe:** neues Modell in Blender (`modelle/`), noch nicht im Spiel.
+
 ## Version 14 (12. Dezember 2026): was Marken und Agenturen fragen
 
 Nach einer Durchsicht aus Sicht von Marken und Agenturen.

@@ -60,11 +60,11 @@ iOS Safari unterstützt WebXR-AR nicht. AR auf dem iPhone gibt es deshalb nur mi
 - Danach folgt die Truhe geglättet einem WebXR-Anker. Bei Tracking-Verlust wird sie ausgeblendet.
 - Findet ARCore nach 6 s keinen Boden, stellt man ihn selbst ein („Tiefer“, „Höher“). Ein Doppeltipp stellt die Truhe auch auf eine abgelehnte Fläche.
 
-**Kamera:** Ohne Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Die Truhe lässt sich per Finger verschieben, bleibt beim Herumgehen aber nicht verankert.
+**Kamera:** Ohne Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Die Truhe bleibt beim Herumgehen nicht verankert.
 
 **Tastatur (3D):** Die Pfeiltasten drehen die Truhe um je 22,5°, die Tasten 1, 2 und 3 drehen den linken, mittleren und rechten Würfel, Leertaste oder Enter gedrückt halten hebt den Deckel. Escape geht einen Schritt zurück (Formular, Foto, Beenden-Frage) oder fragt, ob das Spiel enden soll. Die Szene bekommt einen sichtbaren Fokusring, Bögen holen den Fokus auf ihren Hauptknopf (bei „Spiel beenden?“ auf „Weiterspielen“). Eine Zeile „Tastatur: …“ erscheint nur, wenn jemand die Tastatur benutzt oder das Gerät eine Maus hat. Gefundene Zeichen und gedrehte Würfel werden über die Live-Region der Spielkarte für Screenreader angesagt. Maus und Touch bleiben unverändert.
 
-**Verschieben** geht jederzeit über den Knopf, ohne den Spielstand zu verlieren. `#diag` zeigt Bildrate, Tracking, Bodenmessung und Anker.
+**Verschieben:** In allen Kamera-Modi liegt ein heller Ring mit vier Pfeilen unter der Truhe. Wer ihn greift und zieht, schiebt die Truhe über den Boden (0,6 bis 4,5 m vom Handy), der Spielstand bleibt. Ein Griff an die Truhe selbst dreht sie oder die Würfel wie bisher. In WebXR kommt die Berührung als Strahl, der Anker wird um die Verschiebung mitgeführt. Nach dem Öffnen und beim Deckelheben ist der Ring weg. Ton und Beenden sind Icon-Knöpfe oben rechts (mit Namen für Screenreader). `#diag` zeigt Bildrate, Tracking, Bodenmessung und Anker.
 
 **Grenzen:**
 - Die Größe stimmt nur, wenn man beim Start ungefähr auf Brusthöhe hält. Im Sitzen wirkt die Truhe größer.

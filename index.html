@@ -30,10 +30,10 @@
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(assets/fonts/nunito-latin-800-normal.woff2) format('woff2')}
 :root{color-scheme:light;--paper:#eeede7;--paper-sunk:#e0ded5;--ink:#1f1d1b;--ink-soft:#57534d;--spot-1:#ff48b0;--on-spot-1:#1f1d1b;--spot-2:#3255a4;--on-spot-2:#eeede7;--spot-2-text:#3255a4;--spot-3:#ffe800;--on-spot-3:#1f1d1b;--fehler:#b42a2f;--focus:#3255a4;
   --font:Archivo,system-ui,sans-serif;--display:Archivo,'Arial Narrow',sans-serif;--display-stretch:75%;--hand:'Gochi Hand','Segoe Print',cursive;--mono:'Courier Prime','Courier New',monospace;
-  --mix:multiply;--versatz:2px;--korn:.14;--strich:2px;
+  --mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--r:0px;--rb:3px;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 [data-theme=dark]{color-scheme:dark;--mix:screen}
-[data-hand="0"]{--versatz:0px;--korn:0}
+[data-hand="0"]{--versatz:0px;--korn:0;--r:18px;--rb:12px}
 [data-hand="2"]{--versatz:4px;--korn:.22}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -53,24 +53,28 @@ a{color:inherit}
 .logo{display:inline-flex;align-items:center;min-height:36px;max-width:min(52vw,220px);font:850 22px/1 var(--display);font-stretch:var(--display-stretch);color:var(--ink)}
 .logo img{display:block;height:40px;width:auto;max-width:min(52vw,220px);object-fit:contain;object-position:left center}
 .logo.ph{border:var(--strich) solid var(--spot-2);border-radius:3px;padding:6px 12px;font:760 14px/1 var(--font);color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);min-height:0}
-#start>.logo,#outro>.logo,#hud .logo{background:var(--paper);padding:6px 10px}
+#start>.logo,#outro>.logo,#hud .logo{background:var(--paper);padding:6px 10px;border-radius:var(--rb)}
 #start>.logo.ph,#outro>.logo.ph,#hud .logo.ph{padding:6px 12px}
 .logo .fake{flex:none;margin-left:10px;border:var(--strich) solid var(--spot-2);border-radius:3px;padding:4px 8px;font:760 14px/1 var(--font);font-stretch:100%;color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);white-space:nowrap}
 
 /* in-game HUD */
 #hud{position:fixed;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #hud.play{display:flex}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%;pointer-events:auto}
-.tools button{min-height:40px;font:640 14px/1 var(--font);padding:0 12px;border-radius:3px;white-space:nowrap;background:var(--paper);color:var(--ink);box-shadow:none}
-.tools button[aria-pressed=false]{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:2px}
-#slots{display:flex;gap:6px;background:var(--paper);padding:6px;box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
+.top>.logo{justify-self:start}
+.tools{grid-column:2;grid-row:1;display:flex;gap:8px;pointer-events:auto}
+.tools button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--paper);background:color-mix(in srgb,var(--paper) 86%,transparent);color:var(--ink);box-shadow:0 1px 6px #0003;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tools svg{width:22px;height:22px;display:block}
+#mute .off,#mute[aria-pressed=false] .on{display:none}
+#mute[aria-pressed=false] .off{display:block}
+#slots{grid-column:1/-1;justify-self:center;display:flex;gap:6px;background:var(--paper);padding:6px;border-radius:var(--r);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
 .slot{width:44px;height:54px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--ink-soft);font:700 18px var(--mono);
   background-image:linear-gradient(90deg,var(--ink-soft) 50%,transparent 50%),linear-gradient(90deg,var(--ink-soft) 50%,transparent 50%),linear-gradient(0deg,var(--ink-soft) 50%,transparent 50%),linear-gradient(0deg,var(--ink-soft) 50%,transparent 50%);
   background-size:8px 2px,8px 2px,2px 8px,2px 8px;background-position:0 0,0 100%,0 0,100% 0;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y}
 .slot img{width:30px;height:30px;display:block}
 .slot b{color:inherit;font:700 13px/1 var(--mono);letter-spacing:1px}
 .slot.on{background:var(--spot-3);color:var(--on-spot-3)}
+[data-hand="0"] .slot{background-image:none}
 .slot.new{animation:pop .3s ease-out}
 .card{align-self:center;width:100%;max-width:540px;background:var(--paper);color:var(--ink);padding:16px 20px 18px;pointer-events:auto}
 .card h2{font:800 26px/1.05 var(--display);font-stretch:85%;margin:0 0 4px;color:var(--ink)}
@@ -86,10 +90,24 @@ body.sheet #card{display:none}
 #gl:focus-visible{outline:3px solid var(--focus);outline-offset:-8px}
 
 /* buttons: Knopf */
-button,.btn{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-radius:3px;border:0;cursor:pointer;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s;position:relative}
+button,.btn{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-radius:var(--rb);border:0;cursor:pointer;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s;position:relative}
 .primary{background:var(--spot-1);color:var(--on-spot-1);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
 .primary:active{transform:translate(var(--versatz),var(--versatz));box-shadow:0 0 0 0 var(--spot-2)}
-[data-hand="0"] .primary{box-shadow:inset 0 0 0 var(--strich) var(--ink)}
+[data-hand="0"] .primary{box-shadow:none}
+[data-hand="0"] .ghost,[data-hand="0"] .peek{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
+[data-hand="0"] .card{border-radius:var(--r);box-shadow:0 8px 28px #0000002e}
+[data-hand="0"] .screen>.panel,[data-hand="0"] .sheet>.in{border-radius:var(--r)}
+[data-hand="0"] .prize,[data-hand="0"] .ticket,[data-hand="0"] #shot{border-radius:var(--rb)}
+[data-hand="0"] .ticket{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
+[data-hand="0"] .code{border-top-width:1.5px}
+[data-hand="0"] .code span,[data-hand="0"] #meter,[data-hand="0"] #meter i,[data-hand="0"] #toast{border-radius:8px}
+[data-hand="0"] #meter{box-shadow:none}
+[data-hand="0"] .slot{background:var(--paper-sunk);border-radius:10px}
+[data-hand="0"] .slot.on{background:var(--spot-3)}
+[data-hand="0"] .passer,[data-hand="0"] #handNote{display:none}
+[data-hand="0"] #stage:not(.live){background-image:none}
+[data-hand="0"] .logo.ph,[data-hand="0"] .logo .fake{transform:none;border-width:1.5px;border-style:dashed;mix-blend-mode:normal}
+[data-hand="0"] .screen h1,[data-hand="0"] .sheet h2,[data-hand="0"] .card h2{letter-spacing:-.02em}
 .ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 var(--strich) var(--ink)}
 .ghost:active{background:var(--paper-sunk)}
 .link{background:none;color:var(--ink);min-height:44px;font-size:16px;text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:5px;padding:0 4px}
@@ -174,7 +192,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
   <div class="top">
     <div class="logo" data-logo></div>
     <div id="slots" aria-label="Gefundene Zeichen"></div>
-    <div class="tools"><button class="ghost" id="quit" type="button">Beenden</button><button class="ghost" id="moveB" type="button" hidden>Verschieben</button><button class="ghost" id="mute" type="button" aria-pressed="true">Ton</button></div>
+    <div class="tools"><button id="mute" type="button" aria-pressed="true" aria-label="Ton"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="quit" type="button" aria-label="Beenden"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
   </div>
   <div id="diag"></div>
   <div class="card grain" id="card" aria-live="polite">
@@ -205,7 +223,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     </div>
     <p id="note" role="status"></p>
     <p class="legal" id="legal"></p>
-    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 14</span></p>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 15</span></p>
   </div>
 </section>
 
@@ -299,7 +317,7 @@ const MOBILE=location.hash==='#debug'||isMobile(navigator,matchMedia('(pointer:c
 /* ---------- campaign config: everything a brand changes lives here ---------- */
 const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
 const DEF={id:'neutral',demo:true,whiteLabel:false,
-  brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#ff48b0',color2:'#3255a4',bg:'#eeede7',ink:'#1f1d1b',font:'Archivo',display:'Archivo',hand:1},
+  brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#1f2328',color2:'#3d5a80',bg:'#f4f4f2',ink:'#1f2328',font:'Inter',display:'Inter',hand:0},
   chest:{wood:'eiche',metal:'gold',emblem:true},
   copy:{title:'Die Schatztruhe',intro:'An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
   reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'TRUHE10',ctaText:'Code einlösen',ctaUrl:''},
@@ -451,6 +469,10 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMat
 {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(W+.22,D+.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));blob.rotation.x=-PI/2;blob.position.y=.001;chest.add(blob)}
 const ghost=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W,H+.1,D).translate(0,(H+.1)/2,0)),new THREE.LineBasicMaterial({color:0xf2b632,transparent:true,opacity:.85}));ghost.visible=false;scene.add(ghost);
+const base=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:tex((()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.translate(128,128);
+  const ring=(w,s)=>{x.lineWidth=w;x.strokeStyle=s;x.beginPath();x.arc(0,0,104,0,2*PI);x.stroke()};ring(11,'rgba(0,0,0,.28)');ring(5,'#fff');
+  for(let k=0;k<4;k++){x.save();x.rotate(k*PI/2);x.beginPath();x.moveTo(0,-125);x.lineTo(-12,-111);x.lineTo(12,-111);x.closePath();x.fillStyle='rgba(0,0,0,.28)';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.28)';x.stroke();x.fillStyle='#fff';x.fill();x.restore()}return c})()),transparent:true,depthWrite:false,opacity:.7}));
+base.position.y=.004;base.renderOrder=2;base.visible=false;chest.add(base);
 const reticle=new THREE.Mesh(new THREE.RingGeometry(.13,.16,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xf2b632}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
 const dustP=new Float32Array(240*3);for(let i=0;i<240;i++){dustP[i*3]=(rnd()-.5)*2.4;dustP[i*3+1]=rnd()*1.2;dustP[i*3+2]=(rnd()-.5)*2}
 const dustG=new THREE.BufferGeometry();dustG.setAttribute('position',new THREE.BufferAttribute(dustP,3));
@@ -471,7 +493,7 @@ const sfx={
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- game state ---------- */
-const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:'',moving:false,drop:false,floorMsg:'',prevPos:new V(),anchorTok:0};
+const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:'',moving:false,drop:false,floorMsg:'',anchorTok:0};
 const CAM_H=1.3; // Kamera-Modus: angenommene Handyhöhe über dem Boden in Metern
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const move=()=>G.mode==='xr'||G.mode==='8w'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Finger';
@@ -485,10 +507,9 @@ function setCard(){
     lift:['Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
     opening:['Der Deckel geht auf.',''],
     won:[fill(CFG.copy.winTitle),`Die Truhe ist offen. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
-  if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'||G.mode==='8w'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
-  const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';manualUI();keysLine();
+  manualUI();keysLine();
 }
 function hint(t){const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'}
 function progress(){G.prog=now();G.hint=0;hint('')}
@@ -534,37 +555,34 @@ function hints(t){
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),tmpM=new THREE.Matrix4();
 function pick(){ray.camera=camera;return ray.intersectObject(rig,true).find(h=>h.object.isMesh&&h.object.visible)}
 function pickScreen(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return pick()}
+// the ring on the floor is the handle: whoever grabs it (and not the chest itself) moves the chest
+const canDrag=()=>(G.mode==='cam'||G.mode==='8w'||G.mode==='xr')&&!G.moving&&!G.opened&&G.phase!=='idle';
+function onBase(){ray.camera=camera;const h=ray.intersectObjects([rig,base],true).find(h=>h.object.isMesh&&h.object.visible);return !!h&&h.object===base}
 
 let pd=null,kbd=false,keyHold=false; // kbd: the player uses the keyboard
 function bindPointer(el){
 el.addEventListener('pointerdown',e=>{
   if(!G.mode||G.mode==='xr')return;ac();try{el.setPointerCapture(e.pointerId)}catch(_){}
   pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false,move:false};
-  if(G.moving&&G.mode!=='8w'){pd.move=true;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}
+  if(canDrag()){pickScreen(e);if(onBase()){pd.move=true;G.dragging=true;G.holding=false;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}}
   if(G.phase==='lift'&&pickScreen(e)){G.holding=true;pd.hold=true}});
 el.addEventListener('pointermove',e=>{
   if(!pd)return;if(pd.move){slideTo(e);return}const dx=e.clientX-pd.lx;pd.lx=e.clientX;
   if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>8)pd.moved=true;
   if(!pd.hold&&pd.moved&&G.mode!=='8w'){G.userYaw+=dx*.009;G.spin=dx*.009}});
-const up=e=>{if(!pd)return;if(pd.move){pd=null;return}
+const up=e=>{if(!pd)return;if(pd.move){pd=null;G.dragging=false;buzz(12);return}
   if(G.moving&&G.mode==='8w'){if(!pd.moved)G.drop=true;pd=null;return}
   if(pd.hold)G.holding=false;
   else if(!pd.moved&&now()-pd.t<.5){G.spin=0;const h=pickScreen(e);if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)}
   pd=null};
-el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{if(pd&&pd.hold)G.holding=false;pd=null})}
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{if(pd&&pd.hold)G.holding=false;pd=null;G.dragging=false})}
 bindPointer(canvas);
 
-// moving the chest across the floor plane (camera / 3D / photo)
+// moving the chest across its own floor height, never closer than 0.6 m or farther than 4.5 m
 const grab=new V(),fp=new V(),floorPlane=new THREE.Plane(new V(0,1,0),0);
-function floorPoint(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);floorPlane.constant=G.mode==='cam'?CAM_H:0;return ray.ray.intersectPlane(floorPlane,fp)?fp:null}
-function slideTo(e){const h=floorPoint(e);if(!h)return;const x=h.x+grab.x,z=h.z+grab.z;
-  if(G.mode==='cam'){const d=Math.hypot(x,z);if(d<.7||d>4)return;chest.position.set(x,-CAM_H,z)}
-  else{const d=Math.hypot(x,z),k=d>.35?.35/d:1;chest.position.set(x*k,0,z*k)}}
-function toggleMove(){
-  if(!G.mode||G.phase==='place')return;
-  if(!G.moving){G.moving=true;G.holding=false;G.placeStart=now();G.prevPos.copy(chest.position);setCard();return}
-  if(G.mode==='xr'||G.mode==='8w'){if(hasCand){G.drop=true;return}chest.position.copy(G.prevPos);chest.visible=true;reticle.visible=false;setMeter(0)}
-  G.moving=false;sfx.thump();G.appear=0;setCard();progress()}
+function floorPoint(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);floorPlane.constant=-chest.position.y;return ray.ray.intersectPlane(floorPlane,fp)?fp:null}
+function slideTo(e){const h=floorPoint(e);if(h)slideXZ(h.x+grab.x,h.z+grab.z)}
+function slideXZ(x,z){const c=camera.position,d=Math.hypot(x-c.x,z-c.z);if(d<.6||d>4.5)return false;chest.position.x=x;chest.position.z=z;return true}
 
 /* ---------- WebXR: robust floor placement ---------- */
 /*FLOOR*/
@@ -611,7 +629,7 @@ function xrFrame(frame,dt){
   if(lostT>.25)setStatus('');lostT=0;
   if(G.moving&&G.manual&&fy!=null&&Floor.stable){G.manual=false;hasCand=false} // ARCore found the floor after all: back to automatic
   if(G.moving&&G.manual)placingManual(frame,ref,dt,vp,cp);
-  else if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else holdInPlace(frame,ref,dt,fy)}
+  else if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else{if(xrDrag)xrDragStep();holdInPlace(frame,ref,dt,fy)}}
 
 
 // ARCore plane detection (if the phone offers it): the floor is the lowest LARGE horizontal plane.
@@ -664,7 +682,7 @@ function finishDrop(){
   G.drop=false;dwell=0;hasCand=false;forceT=-9;setMeter(0);
   G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
   if(G.phase==='place'){G.phase='seek';G.t0=now()}
-  setCard();progress();track('placed',{mode:G.mode})}
+  setCard();progress();hint('Am Ring unter der Truhe kannst du sie verschieben.');track('placed',{mode:G.mode})}
 
 // Manual floor: for phones whose ARCore finds no surfaces. Movement tracking still works,
 // so once the player sets the floor height by eye, the chest stays where it was put.
@@ -701,11 +719,19 @@ function holdInPlace(frame,ref,dt,fy){
     if(d>.25)chest.position.copy(tgt);else if(d>.004)chest.position.lerp(tgt,1-Math.exp(-dt*8))}
   else if(!anchor&&fy!=null&&Floor.stable&&!G.forced){const e=fy-chest.position.y;if(Math.abs(e)<.08)chest.position.y+=e*(1-Math.exp(-dt*2))}}
 const ctrl=renderer.xr.getController(0);scene.add(ctrl);
-function xrPick(){tmpM.identity().extractRotation(ctrl.matrixWorld);ray.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM);return pick()}
-ctrl.addEventListener('selectstart',()=>{if(G.mode==='xr'&&!G.moving&&G.phase==='lift'&&xrPick())G.holding=true});
-ctrl.addEventListener('selectend',()=>{G.holding=false});
+function ctrlRay(){tmpM.identity().extractRotation(ctrl.matrixWorld);ray.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM)}
+function xrPick(){ctrlRay();return pick()}
+// WebXR has no pointer events: the screen touch arrives as a controller ray, so the drag runs per frame
+let xrDrag=null;
+function xrDragStep(){ctrlRay();floorPlane.constant=-chest.position.y;if(!ray.ray.intersectPlane(floorPlane,fp))return;
+  if(!xrDrag.off){xrDrag.off=new V(chest.position.x-fp.x,0,chest.position.z-fp.z);return}
+  const x0=chest.position.x,z0=chest.position.z;if(slideXZ(fp.x+xrDrag.off.x,fp.z+xrDrag.off.z)){anchorOff.x+=chest.position.x-x0;anchorOff.z+=chest.position.z-z0}}
+ctrl.addEventListener('selectstart',()=>{if(G.mode!=='xr'||G.moving)return;
+  if(canDrag()){ctrlRay();if(onBase()){xrDrag={off:null};G.dragging=true;return}}
+  if(G.phase==='lift'&&xrPick())G.holding=true});
+ctrl.addEventListener('selectend',()=>{G.holding=false;if(xrDrag){buzz(12);setTimeout(()=>{xrDrag=null;G.dragging=false})}});
 ctrl.addEventListener('select',()=>{
-  if(G.mode!=='xr')return;
+  if(G.mode!=='xr'||xrDrag)return;
   if(G.moving){G.drop=true;return}
   const h=xrPick();if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)});
 $('card').addEventListener('beforexrselect',e=>e.preventDefault());
@@ -848,7 +874,7 @@ async function startCam(){
   G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
   camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
   window.addEventListener('deviceorientation',onOri);enterPlay();
-  hint('Ohne AR-Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Steht die Truhe falsch: „Verschieben“.')}
+  hint('Ohne AR-Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Steht die Truhe falsch: am Ring unter ihr ziehen.')}
 function placeCam(f){const h=new V(f.x,0,f.z);if(h.lengthSq()<1e-4)h.set(0,0,-1);h.normalize();let d=1.6;if(f.y<-.15)d=Math.min(3,Math.max(.8,CAM_H*Math.hypot(f.x,f.z)/-f.y));chest.position.copy(h).multiplyScalar(d);chest.position.y=-CAM_H;G.baseYaw=Math.atan2(-h.x,-h.z)}
 const eul=new THREE.Euler(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),zee=new V(0,0,1),d2r=THREE.MathUtils.degToRad;
 function onOri(e){
@@ -867,7 +893,6 @@ $('bGo').onclick=()=>({'8w':start8w,xr:startXR,cam:startCam})[camMode]();
 $('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.floorMsg='';manualUI()};
 $('lowerB').onclick=()=>{G.manualY-=.05};
 $('higherB').onclick=()=>{G.manualY+=.05};
-$('moveB').onclick=()=>{ac();toggleMove()};
 $('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(!muted))};
 
 /* ---------- loop ---------- */
@@ -916,6 +941,7 @@ function tick(t,frame){
   // attention: only the lid rattles. The chest body never moves by itself (in AR that would look like a tracking error)
   if(G.phase==='seek'&&!G.moving&&now()-G.lastWig>7&&G.found.length===0){G.lastWig=now();G.wig=1;sfx.creak();setTimeout(sfx.creak,150)}
   G.wig=Math.max(0,G.wig-dt*1.6);if((G.phase==='seek'||G.phase==='lock')&&!G.opened)lidPivot.rotation.x=-Math.abs(Math.sin(t*26))*.07*G.wig;
+  base.visible=canDrag()&&chest.visible&&G.phase!=='lift';base.material.opacity+=((G.dragging?1:.7)-base.material.opacity)*Math.min(1,dt*10);
   G.appear=Math.min(1,(G.appear??1)+dt/.3);rig.scale.setScalar(.82+.18*(1-(1-G.appear)**3));
   // heavy lid
   if(G.phase==='lift'&&!G.moving){
@@ -1019,16 +1045,16 @@ function drawQR(){
 function applyCfg(){
   const b=CFG.brand,R=document.documentElement,st=R.style;
   // risograph inks: paper, ink, spot-1 (brand main), spot-2 (brand second), yellow; every text pair checked for contrast
-  const paper=col(b.bg,DEF.brand.bg),dark=lum(paper)<.4;let ink=col(b.ink,DEF.brand.ink);
+  const paper=col(b.bg,DEF.brand.bg),dark=lum(paper)<.4,hand=Math.max(0,Math.min(2,Math.round(+b.hand||0)));let ink=col(b.ink,DEF.brand.ink);
   if(contrast(ink,paper)<7)ink=dark?'#efece4':'#1f1d1b';
   const sunk=mixHex(paper,ink,dark?.09:.06);let t=.32,soft=mixHex(ink,paper,t);while(contrast(soft,sunk)<4.6&&t>0){t-=.04;soft=mixHex(ink,paper,t)}
   const s1=col(b.color,DEF.brand.color),s2=col(b.color2,dark?'#7b98e6':DEF.brand.color2),s2ok=contrast(s2,paper)>=4.5&&contrast(s2,sunk)>=4.5;
   const fe=dark?'#ff8a8f':'#b42a2f';
   const vars={'--paper':paper,'--paper-sunk':sunk,'--ink':ink,'--ink-soft':soft,'--spot-1':s1,'--on-spot-1':onColor(s1),'--spot-2':s2,'--on-spot-2':onColor(s2),'--spot-2-text':s2ok?s2:ink,
-    '--spot-3':dark?'#ffe24a':'#ffe800','--fehler':contrast(fe,sunk)>=4.5?fe:ink,'--focus':contrast(s2,paper)>=3?s2:ink,
+    '--spot-3':hand?(dark?'#ffe24a':'#ffe800'):mixHex(paper,s1,dark?.22:.14),'--fehler':contrast(fe,sunk)>=4.5?fe:ink,'--focus':contrast(s2,paper)>=3?s2:ink,
     '--font':FONTS[b.font]||FONTS.Archivo,'--display':FONTS[b.display]||FONTS.Archivo,'--display-stretch':(b.display||'Archivo')==='Archivo'?'75%':'100%'};
   for(const k in vars)st.setProperty(k,vars[k]);
-  R.dataset.theme=dark?'dark':'light';R.dataset.hand=String(Math.max(0,Math.min(2,Math.round(+b.hand||0))));
+  R.dataset.theme=dark?'dark':'light';R.dataset.hand=String(hand);
   document.querySelector('meta[name=theme-color]').content=paper;$('credit').hidden=CFG.whiteLabel;
   const title=fill(CFG.copy.title);
   document.title=`${title} · ${b.name}`;

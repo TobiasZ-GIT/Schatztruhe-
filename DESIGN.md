@@ -59,11 +59,11 @@ Nicht jede Marke will Zine. Jede Kampagne wählt eine Stufe (`brand.hand`), gese
 
 | Stufe | für | was passiert |
 | --- | --- | --- |
-| 0, ruhig | Premium, Finanzen, Pharma | kein Versatz, kein Korn, Notizen werden Textzeilen, der Hauptknopf bekommt einen Rand in `ink` |
-| 1, Druck (Standard) | die meisten Marken | alles wie in diesem Leitfaden |
+| 0, ruhig (Standard der Vorlage) | Vorlage ohne Marke, Premium, Finanzen, Pharma | kein Versatz, kein Korn, kein Rasterpunkt im Hintergrund, keine Handnotiz, runde Ecken (Flächen 18px, Knöpfe 12px), feine Ränder, Preisfeld in einem hellen Ton der Markenfarbe statt Gelb |
+| 1, Druck | Marken, die den Druck-Look wollen | alles wie in diesem Leitfaden |
 | 2, Zine | Jugendmarken, Events, Streetwear | Versatz `misreg-stark` (4px), stärkeres Korn |
 
-Die Beispielmarke Lunea läuft auf Stufe 0, Sprintwerk auf Stufe 2, Röstwerk Kaffee und Neutral auf Stufe 1.
+Die Vorlage ohne Marke (Neutral) und Lunea laufen auf Stufe 0, Röstwerk Kaffee auf Stufe 1, Sprintwerk auf Stufe 2. Die Vorlage nutzt Inter und neutrale Farben, damit sie nach der Marke aussieht und nicht nach Admersive.
 
 ## Formen, Kanten, Abstände
 

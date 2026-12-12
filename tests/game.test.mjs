@@ -127,5 +127,37 @@ test('Tastatur im 3D-Modus', () => {
 });
 
 test('Versionsnummer', () => {
-  assert.match(html, /<span id="verNo">Version 14<\/span>/);
+  assert.match(html, /<span id="verNo">Version 15<\/span>/);
+});
+
+test('HUD: Ton und Beenden als Icons mit Namen, kein Verschieben-Knopf', () => {
+  const tools = html.match(/<div class="tools">[\s\S]*?<\/div>/)[0];
+  assert.match(tools, /<button id="mute" type="button" aria-pressed="true" aria-label="Ton"><svg/);
+  assert.match(tools, /<button id="quit" type="button" aria-label="Beenden"><svg/);
+  assert.doesNotMatch(tools, />\s*(Ton|Beenden)\s*</);
+  assert.doesNotMatch(html, /moveB|toggleMove|Verschieben“/);
+});
+
+test('Verschieben über den Ring am Boden, in allen Kamera-Modi', () => {
+  const canDrag = new Function('G', `return (${html.match(/const canDrag=(\(\)=>[^;]+);/)[1]})();`);
+  const g = (o) => ({ mode: 'cam', moving: false, opened: false, phase: 'seek', ...o });
+  for (const mode of ['cam', '8w', 'xr']) assert.equal(canDrag(g({ mode })), true, mode);
+  assert.equal(canDrag(g({ mode: '3d' })), false);
+  assert.equal(canDrag(g({ moving: true })), false, 'beim ersten Abstellen nicht');
+  assert.equal(canDrag(g({ opened: true })), false, 'nach dem Öffnen nicht');
+  const slideXZ = new Function('camera', 'chest', `${extract(html, 'function slideXZ(')}
+return slideXZ;`);
+  const chest = { position: { x: 0, z: -1 } }, f = slideXZ({ position: { x: 0, z: 0 } }, chest);
+  assert.equal(f(0, -2), true); assert.equal(chest.position.z, -2);
+  assert.equal(f(0, -.3), false, 'zu nah'); assert.equal(f(0, -6), false, 'zu weit'); assert.equal(chest.position.z, -2);
+  assert.match(html, /if\(xrDrag\)xrDragStep\(\);holdInPlace/);
+  assert.match(html, /anchorOff\.x\+=chest\.position\.x-x0/);
+});
+
+test('Vorlage ohne Marke: ruhiges Druckbild, neutrale Farben', () => {
+  assert.equal(DEF.brand.hand, 0);
+  assert.equal(DEF.brand.font, 'Inter');
+  for (const k of ['color', 'color2', 'bg', 'ink']) assert.doesNotMatch(DEF.brand[k], /ff48b0|3255a4|ffe800/i, k);
+  assert.match(html, /\[data-hand="0"\]\{--versatz:0px;--korn:0;--r:18px;--rb:12px\}/);
+  assert.match(html, /\[data-hand="0"\] \.passer,\[data-hand="0"\] #handNote\{display:none\}/);
 });
