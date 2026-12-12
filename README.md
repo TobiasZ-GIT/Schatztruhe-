@@ -64,6 +64,7 @@ node --test tests/*.test.mjs
 |---|---|
 | [MARKETING.md](MARKETING.md) | Positionierung, Pakete, Einrichtung, Datenformat, Ereignisse, Recht, Lizenz, Vertrieb |
 | [GAME_DESIGN.md](GAME_DESIGN.md) | Spielidee, Rätsel, Modi, kritische Selbstprüfung |
+| [BLUMENBEET.md](BLUMENBEET.md) | Konzept der zweiten Vorlage „Das Blumenbeet“: Regel, Ergebnislogik, Assets, Entscheidungen |
 | [DESIGN.md](DESIGN.md) | Gestaltungsregeln: Risodruck, Farben, Schrift, Text und Ton |
 | [CHANGELOG.md](CHANGELOG.md) | Versionsgeschichte |
 | [tools/stempel.mjs](tools/stempel.mjs) | Setzt die Kennungen `?v=…` an alle Datei-Links der Seiten |
