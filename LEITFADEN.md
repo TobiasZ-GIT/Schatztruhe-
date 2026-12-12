@@ -16,7 +16,9 @@ Produktname: Immersive Ad Experience. Claim: Werbung, die im Raum steht.
 | Spiel | liefert Logo, Farben, Texte und den Gewinn | stellt eine Vorlage auf die Marke ein oder entwickelt ein eigenes Spiel |
 | Betrieb | hostet auf Wunsch selbst | betreibt das Spiel während der Laufzeit, auf Wunsch unter der Domain der Marke |
 | Beratung | | Startgespräch, Einsatz-Leitfaden, QR-Codes und Texte für den Druck, Auswertung am Ende der Laufzeit |
+| Verlosung | ist Veranstalter, zieht und benachrichtigt die Gewinner | gibt die Teilnahmen weiter |
 | Teilnahmen | bekommt sie in ihr eigenes System | sammelt sie auf Anfrage für Marken ohne eigenes System (Auftragsverarbeitung, technisch noch nicht gebaut) |
+| Erreichbarkeit | | direkt per E-Mail während der Laufzeit, ohne zugesagte Reaktionszeit |
 
 ## Produkt
 
@@ -28,15 +30,28 @@ Produktname: Immersive Ad Experience. Claim: Werbung, die im Raum steht.
 
 | Paket | Inhalt | Preis |
 |---|---|---|
-| **Basis** | Eine Vorlage im Branding der Marke, Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code, Betrieb während der Laufzeit, Beratung | auf Anfrage |
-| **Plus** | Alles aus Basis, dazu Anbindung an das CRM oder einen Formular-Dienst der Marke, Tag Manager und Funnel-Report, eigene Domain | auf Anfrage |
+| **Basis** | Eine Vorlage im Branding der Marke, Gutschein und Verlosung, Foto zum Teilen, Link und QR-Code, kurzer Gerätetest, Betrieb während der Laufzeit, Beratung | ab 500 € netto je Laufzeit |
+| **Plus** | Alles aus Basis, dazu Anbindung an das CRM oder einen Formular-Dienst der Marke, Tag Manager und Funnel-Report, eigene Domain, Gerätetest auf Geräten der Zielgruppe | auf Anfrage |
 | **Eigenes Spiel** | Konzept, Prototyp und Entwicklung als Projekt, danach Laufzeit mit Basis oder Plus | nach Briefing |
 
-Ausbaustufen nach Absprache, in keinem Paket enthalten: Sofortgewinn mit Kontingent, Code von der Verpackung, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit, Sammeln der Teilnahmen durch Admersive.
+Ausbaustufen nach Absprache, in keinem Paket enthalten: Sofortgewinn mit Kontingent, Einmal-Codes und Codes von der Verpackung (Premium), eigene Rätselzeichen und eigener Ton, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit, Sammeln der Teilnahmen durch Admersive.
+
+Standard ist ein Gutschein-Code für alle, wie ein üblicher Rabattcode. Tipp für Marken: eine Spiel-Einstellung je Kanal mit eigenem Code macht Einlösungen je Kanal sichtbar.
+
+## Vorlauf, Betrieb, danach
+
+- **Vorlauf:** etwa drei Wochen ab vollständigem Material. Link und QR-Code stehen nach dem Startgespräch fest, der Druck kann früher los.
+- **Ausfälle:** Fällt AR aus, läuft das Spiel mit Kamerabild weiter, ohne Kamera in 3D. Am Laptop zeigt es einen QR-Code fürs Handy.
+- **Nach der Laufzeit:** Der Link zeigt eine Abschlussseite. Wie lange, steht im Angebot. Mit Plus läuft der Link über die Domain der Marke. Auf Wunsch bekommt die Marke die Dateien für den eigenen Server, sie ist also nicht von Admersive abhängig.
+- **Lizenz der AR-Engine:** Einschätzung des Inhabers: Die kommerzielle Nutzung im eigenen Betrieb ist in Ordnung, solange der Baukasten nicht an Kunden gegeben wird. Der Baukasten bleibt intern.
+
+## Agenturen
+
+White Label: Der Admersive-Hinweis im Spiel lässt sich abschalten, der Lizenzhinweis der AR-Engine bleibt. Die Agentur bleibt Ansprechpartner ihrer Kunden, Admersive spricht diese nicht direkt an. Eine Agentur kann als Pilotpartner selbst die Referenz sein. Agenturkonditionen auf Anfrage.
 
 ## Pilot
 
-Die ersten Partner bekommen einen günstigeren Preis. Im Gegenzug darf Admersive die Zahlen der Auswertung nutzen und die Marke als Referenz nennen. Ziel der Marken-Seite ist im Moment, solche Pilotpartner zu finden.
+Die ersten Partner zahlen den halben Paketpreis. Im Gegenzug werten wir die Zahlen gemeinsam aus. Geteilt werden nur zusammengefasste Zahlen (Aufrufe, gelöste Spiele, Teilnahmen), nie Daten von Teilnehmenden. Als Referenz genannt wird der Partner nur mit seiner Freigabe. Ziel der Marken-Seite ist im Moment, solche Pilotpartner zu finden.
 
 ## Zielkunden
 
@@ -53,6 +68,8 @@ Marken und Agenturen gleichermaßen, mit derselben Seite und denselben Paketen. 
 ## Offen
 
 - Kontakt-Adresse: auf der Seite steht ein Platzhalter (`CONTACT` in marken.html).
+- Ansprechpartner auf der Marken-Seite: Name und ein Satz zum Hintergrund fehlen noch.
+- Wie lange eine Laufzeit beim Basis-Preis dauert, ist noch nicht festgelegt.
 - Impressum: impressum.html nach österreichischem Recht, mit Platzhaltern in eckigen Klammern.
 - datenschutz.html steht, Angaben in eckigen Klammern fehlen noch. Vor dem Livegang rechtlich prüfen lassen.
 - Sammeln der Teilnahmen durch Admersive: braucht Server, Speicherung und einen Vertrag zur Auftragsverarbeitung.

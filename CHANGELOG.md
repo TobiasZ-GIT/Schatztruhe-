@@ -2,6 +2,15 @@
 
 Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht in README.md, GAME_DESIGN.md, MARKETING.md und DESIGN.md.
 
+## Version 14 (12. Dezember 2026): was Marken und Agenturen fragen
+
+Nach einer Durchsicht aus Sicht von Marken und Agenturen.
+
+- **Marken-Seite:** Basis ab 500 € netto je Laufzeit, Pilot zum halben Preis mit klaren Bedingungen, Vorlauf etwa drei Wochen, Gerätetest auch in Basis. Neu: „Für Agenturen“ (White Label, Kundenschutz), Ansprechpartner (noch Platzhalter), Fragen zu Ausfällen, Vorlauf, Codes, Verlosung und der Zeit nach der Laufzeit.
+- **Spiel:** Links mit `#cfg=` wirken nur noch in Demos. Am Laptop ein QR-Code fürs Handy statt der AR-Engine. Ganz per Tastatur spielbar. Quelle aus dem Link und eine Sitzungs-Kennung an jedem Ereignis und jeder Teilnahme, neues Ereignis `truhe_ar_fail`. White-Label-Option, auch im Baukasten. Klarere Hinweise, wenn AR ausfällt.
+- **Vertrieb:** Österreichische Umsatzsteuer (20 %, Reverse Charge), Pilot-Nachlass im Angebot, Zusagen und Bedingungen im Verkaufsleitfaden, keine Links auf interne Unterlagen in One-Pager und Angebot.
+- **Recht:** Checkliste zuerst für Österreich, Deutschland als Zusatz. Datenschutzerklärung.
+
 ## Version 13 (12. Dezember 2026): klares Angebot
 
 - **Leitfaden:** LEITFADEN.md legt fest, was Admersive anbietet. Ein Produkt mit Laufzeit, das Marken und Agenturen in ihre eigene Kampagne einbauen. Admersive stellt ein, betreibt und berät, plant aber keine Kampagne.

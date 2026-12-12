@@ -81,6 +81,9 @@ body.sheet #card{display:none}
 #meter{height:12px;background:var(--paper-sunk);box-shadow:inset 0 0 0 var(--strich) var(--ink);margin-top:12px;overflow:hidden;display:none}
 #meter i{display:block;height:100%;width:0;background:var(--spot-1)}
 #again,#manualB,#manualRow{margin-top:12px;width:100%}
+#card #keys{margin-top:8px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#gl:focus-visible{outline:3px solid var(--focus);outline-offset:-8px}
 
 /* buttons: Knopf */
 button,.btn{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-radius:3px;border:0;cursor:pointer;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s;position:relative}
@@ -111,6 +114,8 @@ button:disabled{background:var(--paper-sunk);color:var(--ink-soft);box-shadow:no
 .hand svg{width:40px;height:30px;flex:none}
 [data-hand="0"] .hand{font:600 14px/1.4 var(--font);color:var(--ink-soft);transform:none;margin:0}
 [data-hand="0"] .hand svg{display:none}
+.qr{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink)}
+.qr canvas{width:88px;height:88px;flex:none;image-rendering:pixelated}
 #note{font-size:15px;color:var(--ink-soft);margin:10px 0 0;min-height:1em}
 #note:empty{margin:0}
 .legal,.ver{font-size:14px;color:var(--ink-soft);margin:10px 0 0;line-height:1.45}
@@ -176,6 +181,8 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <h2 id="cardH">Drei Zeichen suchen</h2>
     <p id="cardP"></p>
     <div id="hint"></div>
+    <p id="keys" hidden></p>
+    <span class="sr" id="say"></span>
     <div id="meter"><i></i></div>
     <button class="primary" id="manualB" type="button" hidden>Boden selbst einstellen</button>
     <div class="row" id="manualRow" hidden><button class="ghost" id="lowerB" type="button">Tiefer</button><button class="ghost" id="higherB" type="button">Höher</button></div>
@@ -194,10 +201,11 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
       <button class="primary" id="bGo" type="button" hidden>Mit Kamera spielen</button>
       <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
       <span class="hand" id="handNote"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>klappt auch am Laptop</span>
+      <div class="qr" id="qrBox" hidden><canvas id="qrC" aria-hidden="true"></canvas><span>Mit Kamera: auf dem Handy öffnen</span></div>
     </div>
     <p id="note" role="status"></p>
     <p class="legal" id="legal"></p>
-    <p class="ver">Admersive · Immersive Ad Experience<br>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 12</span></p>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 14</span></p>
   </div>
 </section>
 
@@ -283,10 +291,14 @@ const TREASURE=['den Kompass der Kapitänin','eine Krone aus Meergold','drei Rub
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const framed=(()=>{try{return self!==top}catch(e){return true}})();
 const PREVIEW=new URLSearchParams(location.search).has('preview');
+// phones and tablets; a laptop gets a QR code instead of the camera button (the AR engine only runs on mobile devices). iPadOS says Macintosh
+function isMobile(n,touchOnly){const ua=n.userAgent||'';
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&n.maxTouchPoints>1)||!!(n.userAgentData&&n.userAgentData.mobile)||(!!touchOnly&&n.maxTouchPoints>0)}
+const MOBILE=location.hash==='#debug'||isMobile(navigator,matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches);
 
 /* ---------- campaign config: everything a brand changes lives here ---------- */
 const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
-const DEF={id:'neutral',demo:true,
+const DEF={id:'neutral',demo:true,whiteLabel:false,
   brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#ff48b0',color2:'#3255a4',bg:'#eeede7',ink:'#1f1d1b',font:'Archivo',display:'Archivo',hand:1},
   chest:{wood:'eiche',metal:'gold',emblem:true},
   copy:{title:'Die Schatztruhe',intro:'An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
@@ -303,6 +315,8 @@ const MAXLOGO=600000;
 function merge(a,b){const o={...a};if(!isObj(b))return o;for(const k of Object.keys(a)){if(!(k in b))continue;const v=b[k];
   if(isObj(a[k]))o[k]=merge(a[k],v);else if(typeof v===typeof a[k])o[k]=typeof v!=='string'?v:k==='logo'&&v.startsWith('data:')?(v.length<=MAXLOGO?v:''):v.slice(0,600)}return o}
 let CFG=merge(DEF,{});
+// a link (#cfg=) may only dress up a demo: a live campaign file ignores it, and a link can never switch the demo off (lead and tracking endpoints)
+function cfgFromHash(base,hash){return base.demo?{...merge(base,hash),demo:true}:base}
 const HEX=/^#[0-9a-f]{6}$/i,col=(v,d)=>HEX.test(v||'')?v:d;
 function safeURL(u,img){u=String(u||'').trim();if(!u)return'';
   if(/^https:\/\//i.test(u)||(!img&&/^(http:\/\/|mailto:)/i.test(u)))return u;
@@ -474,7 +488,7 @@ function setCard(){
   if(G.moving&&G.phase!=='place')P=['Truhe verschieben',G.mode==='xr'||G.mode==='8w'?'Zeig auf eine freie Stelle am Fußboden. Halte kurz still oder tippe.':'Zieh die Truhe mit dem Finger über den Boden. Danach auf „Fertig“ tippen.'];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
-  const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';manualUI();
+  const mb=$('moveB');mb.hidden=!G.mode||G.phase==='place';mb.textContent=G.moving?'Fertig':'Verschieben';manualUI();keysLine();
 }
 function hint(t){const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'}
 function progress(){G.prog=now();G.hint=0;hint('')}
@@ -494,6 +508,7 @@ function newGame(){
 }
 function found(r){
   r.found=true;G.found.push(r);sfx.chime();buzz(30);renderSlots(true);progress();track('rune',{n:G.found.length});
+  say(`Zeichen gefunden: ${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}.`);
   if(G.found.length===3&&!G.unlocked){G.phase='lock';setCard()}}
 function turnDial(i){
   if(G.unlocked||G.moving||G.phase==='place'||G.phase==='idle')return;
@@ -520,7 +535,7 @@ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),tmpM=new THREE.Matrix4()
 function pick(){ray.camera=camera;return ray.intersectObject(rig,true).find(h=>h.object.isMesh&&h.object.visible)}
 function pickScreen(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return pick()}
 
-let pd=null;
+let pd=null,kbd=false,keyHold=false; // kbd: the player uses the keyboard
 function bindPointer(el){
 el.addEventListener('pointerdown',e=>{
   if(!G.mode||G.mode==='xr')return;ac();try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -734,7 +749,7 @@ async function start8w(){
   for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&typeof E.requestPermission==='function')asks.push(E.requestPermission().catch(()=>'denied'));
   note('AR-Engine wird geladen (ca. 6 MB, nur beim ersten Mal) …');$('bGo').disabled=true;
   let X;
-  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('bGo').disabled=false;camMode='cam';note('Die AR-Engine konnte nicht geladen werden. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.');return}
+  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('bGo').disabled=false;camMode='cam';arFail('8w','load');note('Die AR-Engine konnte nicht geladen werden. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.');return}
   $('bGo').disabled=false;note('');
   const cv=document.createElement('canvas');cv.id='xr8';$('stage').appendChild(cv);sizeXR(cv);$('stage').classList.add('live');
   renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
@@ -749,8 +764,9 @@ async function start8w(){
       c8.position.set(0,CAM_H8,0);X.XrController.updateCameraProjectionMatrix({origin:c8.position,facing:c8.quaternion});
       scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
     onUpdate:()=>{tick(performance.now()/1000,null)},
-    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e);setTimeout(toStart,0);camMode='cam';note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':/device|supported|browser/i.test(m)?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.':'AR ist ausgefallen. Lade die Seite neu oder spiel ohne Kamera.')},
-    onCameraStatusChange:st=>{const status=st.status;if(status==='failed'){console.warn('XR8 camera',JSON.stringify(st));}if(status==='failed'){note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen.');setTimeout(toStart,0)}},
+    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e),dev=/device|supported|browser/i.test(m);setTimeout(toStart,0);camMode='cam';
+      arFail('8w',e&&e.type==='permission'?'permission':dev?'unsupported':'error');note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':dev?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.':'AR ist ausgefallen. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')},
+    onCameraStatusChange:st=>{if(st.status!=='failed')return;console.warn('XR8 camera',JSON.stringify(st));arFail('8w','camera');note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen und tippe noch einmal auf „Mit Kamera spielen“, oder spiel ohne Kamera.');setTimeout(toStart,0)},
     listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
   X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
 // the engine renders at the canvas' own pixel size, so keep it at full window size
@@ -787,6 +803,7 @@ function w8Frame(dt){
 /* ---------- modes ---------- */
 let stream=null;
 function note(t){$('note').textContent=t}
+const arFail=(mode,reason)=>track('ar_fail',{mode,reason:String(reason||'error').slice(0,40)});
 function enterPlay(){camera.clearViewOffset();camOff=0;G.userYaw=.35;G.spin=0;G.lastMode=G.mode;track('start',{mode:G.mode});$('start').hidden=true;$('outro').hidden=true;showSheet(null);$('hud').classList.add('play');resize();newGame()}
 function toStart(){resetToIdle();showStart();resumeLoop()}
 function showStart(){$('outro').hidden=true;$('start').hidden=false;$('hud').classList.remove('play')}
@@ -800,12 +817,13 @@ function resetToIdle(){
   Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false,manual:false,offerManual:false});manualUI();
   chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
   lidPivot.rotation.x=0;glowL.intensity=0;glowS.material.opacity=0;hideBurst();
+  canvas.removeAttribute('tabindex');canvas.removeAttribute('role');canvas.removeAttribute('aria-label');say('');
   showSheet(null);$('hud').classList.remove('play');resize()}
 
 async function startXR(){
-  ac();
+  ac();let s=null;
   try{
-    const s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors','plane-detection','light-estimation'],domOverlay:{root:$('hud')}});
+    s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors','plane-detection','light-estimation'],domOverlay:{root:$('hud')}});
     renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
     G.feat=s.enabledFeatures?[...s.enabledFeatures].join(', '):'unbekannt';G.planesOn=G.feat.includes('plane-detection');
     lightProbe=null;lux=null;if(G.feat.includes('light-estimation')&&s.requestLightProbe)s.requestLightProbe().then(l=>{lightProbe=l}).catch(()=>{});
@@ -816,7 +834,8 @@ async function startXR(){
     // five rays (centre + a cross) sample the floor five times faster than one
     const vs=await s.requestReferenceSpace('viewer');
     for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
-  }catch(e){camMode='cam';note('AR konnte nicht starten. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')}}
+  }catch(e){camMode='cam';arFail('xr',e&&e.name);if(s)try{s.end().catch(()=>{})}catch(_){} // a half-started session (no floor rays) would leave the player stuck
+    note('AR konnte nicht starten. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')}}
 
 async function startCam(){
   ac();
@@ -824,7 +843,8 @@ async function startCam(){
   try{
     const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
     const v=$('cam');v.srcObject=st;stream=st;await v.play();v.style.display='block';
-  }catch(e){note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder spiel ohne Kamera.':'Kein Kamerazugriff. Erlaube die Kamera oder spiel ohne.');if(stream)toStart();return}
+  }catch(e){const n=e&&e.name||'';arFail('cam',framed?'framed':n);
+    note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder spiel ohne Kamera.':/NotFound|Overconstrained/.test(n)?'Keine Kamera gefunden. Spiel ohne Kamera, die Truhe steht dann in 3D vor dir.':'Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen oder spiel ohne Kamera.');if(stream)toStart();return}
   G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
   camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
   window.addEventListener('deviceorientation',onOri);enterPlay();
@@ -839,7 +859,8 @@ function onOri(e){
 
 function start3D(){
   ac();G.mode='3d';chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=true;
-  enterPlay()}
+  canvas.tabIndex=0;canvas.setAttribute('role','application');canvas.setAttribute('aria-label','Truhe. Pfeiltasten drehen sie, die Tasten 1 bis 3 drehen die Würfel am Schloss, Leertaste halten hebt den Deckel, Escape beendet.');
+  enterPlay();if(kbd)canvas.focus({preventScroll:true})}
 
 $('b3D').onclick=()=>start3D();
 $('bGo').onclick=()=>({'8w':start8w,xr:startXR,cam:startCam})[camMode]();
@@ -889,6 +910,7 @@ function tick(t,frame){
   if(!G.mode||G.mode==='3d')frame3D(dt);
   if(!G.mode)G.userYaw+=dt*.3;
   if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}
+  if(G.keyTurn){const k=G.mode!=='3d'?G.keyTurn:Math.sign(G.keyTurn)*Math.min(Math.abs(G.keyTurn),dt*2);G.userYaw+=k;G.keyTurn-=k} // arrow keys: a steady turn, whatever the frame rate
   chest.rotation.y=G.baseYaw+G.userYaw;
   dials.forEach((g,i)=>{g.rotation.x+=(G.ang[i]-g.rotation.x)*Math.min(1,dt*14)});
   // attention: only the lid rattles. The chest body never moves by itself (in AR that would look like a tracking error)
@@ -921,8 +943,14 @@ function tick(t,frame){
 
 /* ---------- campaign: branding, reward, draw, photo, share, analytics ---------- */
 const STAT='truhe-stats:';
+// where the visit came from (link parameters) and a random id for this page load; neither is stored
+function visitInfo(search,sid){const q=new URLSearchParams(search),o={};
+  for(const k of['utm_source','utm_medium','utm_campaign','utm_content'])o[k]=(q.get(k)||'').slice(0,100);
+  if(!o.utm_source)o.utm_source=(q.get('src')||'').slice(0,100);o.session=sid;return o}
+function newSid(c){try{if(c.randomUUID)return c.randomUUID();return Array.from(c.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}}
+const VISIT=visitInfo(location.search,newSid(window.crypto||{}));
 function track(ev,props={}){
-  const data={event:'truhe_'+ev,campaign:CFG.id,...props};
+  const data={event:'truhe_'+ev,campaign:CFG.id,...VISIT,...props};
   // demo mode sends nothing out; the local counter and the studio message below still run
   if(!CFG.demo){
     try{if(CFG.analytics.dataLayer)(window.dataLayer=window.dataLayer||[]).push(data)}catch(e){}
@@ -974,8 +1002,19 @@ let xrOK=false,camMode='';
 // one camera button: 8th Wall where configured, else WebXR, else the plain camera image
 function updateModes(){
   const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),e=CFG.ar.engine;
-  camMode=framed?'':e==='8thwall'&&gum?'8w':e!=='none'&&xrOK?'xr':gum?'cam':'';
-  $('bGo').hidden=!camMode;$('b3D').className=camMode?'ghost':'primary'}
+  camMode=framed||!MOBILE?'':e==='8thwall'&&gum?'8w':e!=='none'&&xrOK?'xr':gum?'cam':'';
+  $('bGo').hidden=!camMode;$('b3D').className=camMode?'ghost':'primary';
+  const qr=!framed&&!MOBILE;$('handNote').hidden=qr;$('qrBox').hidden=!qr;if(qr)drawQR()}
+// QR code to this very page (with its link parameters), drawn in ink on paper; the generator is only loaded on laptops
+let qrLoad=null;
+function drawQR(){
+  qrLoad=qrLoad||new Promise((res,rej)=>{if(window.qrcode)return res();const sc=document.createElement('script');sc.src='external/qrcode/qrcode.js';sc.onload=res;sc.onerror=()=>{qrLoad=null;rej(new Error('load'))};document.head.appendChild(sc)});
+  qrLoad.then(()=>{
+    const q=qrcode(0,'L');q.addData(location.href);q.make();
+    const m=q.getModuleCount(),n=m+8,k=Math.max(2,Math.ceil(88*Math.min(devicePixelRatio||1,2)/n)),c=$('qrC'),x=c.getContext('2d'),R=document.documentElement,css=v=>getComputedStyle(R).getPropertyValue(v).trim(),dark=R.dataset.theme==='dark';
+    c.width=c.height=n*k;x.fillStyle=dark?'#eeede7':css('--paper');x.fillRect(0,0,n*k,n*k);x.fillStyle=dark?'#1f1d1b':css('--ink');
+    for(let r=0;r<m;r++)for(let i=0;i<m;i++)if(q.isDark(r,i))x.fillRect((i+4)*k,(r+4)*k,k,k);c.hidden=false})
+  .catch(()=>{$('qrC').hidden=true})}
 
 function applyCfg(){
   const b=CFG.brand,R=document.documentElement,st=R.style;
@@ -990,7 +1029,7 @@ function applyCfg(){
     '--font':FONTS[b.font]||FONTS.Archivo,'--display':FONTS[b.display]||FONTS.Archivo,'--display-stretch':(b.display||'Archivo')==='Archivo'?'75%':'100%'};
   for(const k in vars)st.setProperty(k,vars[k]);
   R.dataset.theme=dark?'dark':'light';R.dataset.hand=String(Math.max(0,Math.min(2,Math.round(+b.hand||0))));
-  document.querySelector('meta[name=theme-color]').content=paper;
+  document.querySelector('meta[name=theme-color]').content=paper;$('credit').hidden=CFG.whiteLabel;
   const title=fill(CFG.copy.title);
   document.title=`${title} · ${b.name}`;
   document.querySelectorAll('[data-logo]').forEach(renderLogo);
@@ -1018,7 +1057,11 @@ function applyCfg(){
 
 /* sheets */
 const SHEETS=['win','form','thanks','photo','exit'];
-function showSheet(id){SHEETS.forEach(k=>{$(k).hidden=k!==id});document.body.classList.toggle('sheet',!!id)}
+function showSheet(id){SHEETS.forEach(k=>{$(k).hidden=k!==id});document.body.classList.toggle('sheet',!!id);
+  // keyboard players: focus moves into the sheet (the safe choice first) and back to the chest when it closes
+  if(kbd)setTimeout(()=>{if(id){const el=$(id),vis=b=>b.offsetParent!==null;if(el.hidden||el.contains(document.activeElement))return;
+      const b=id==='exit'?$('exitNo'):[...el.querySelectorAll('.primary')].find(vis)||[...el.querySelectorAll('button,a[href]')].find(vis);if(b)b.focus({preventScroll:true})}
+    else if(G.mode==='3d'&&!document.body.classList.contains('sheet'))canvas.focus({preventScroll:true})},60)}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 function showWin(){
   const r=CFG.reward,d=CFG.draw;
@@ -1054,7 +1097,7 @@ $('entry').addEventListener('submit',async e=>{
   const nl=!!d.newsletter&&$('fNews').checked;
   // the consent texts travel with the entry, as proof of what the person agreed to
   const payload={campaign:CFG.id,firstName:n,email:m,newsletter:nl,newsletterText:nl?fill(d.newsletterText):'',ageConfirmed:d.minAge?d.minAge:null,termsAccepted:true,termsUrl:safeURL(CFG.legal.terms),
-    reward:CFG.reward.enabled?CFG.reward.code:'',playSeconds:Math.round(G.time),mode:G.lastMode||'',submittedAt:new Date().toISOString(),page:location.origin+location.pathname};
+    reward:CFG.reward.enabled?CFG.reward.code:'',playSeconds:Math.round(G.time),mode:G.lastMode||'',submittedAt:new Date().toISOString(),page:location.origin+location.pathname,...VISIT};
   const ep=safeURL(d.endpoint),btn=$('sendB');
   if(!CFG.demo&&/^https:/.test(ep)){
     btn.disabled=true;btn.textContent='Wird gesendet …';
@@ -1148,6 +1191,29 @@ $('shotShare').onclick=shareShot;
 $('shotClose').onclick=()=>showSheet(G.photoBack||null);
 $('shotSave').addEventListener('click',()=>track('photo_save'));
 
+/* keyboard: Escape goes back or ends; in 3D the arrows turn the chest, 1 to 3 turn the dials, Space or Enter held lifts the lid */
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const KEYS={seek:'Tastatur: Pfeiltasten drehen die Truhe.',lock:'Tastatur: Die Tasten 1, 2 und 3 drehen die Würfel.',lift:'Tastatur: Leertaste gedrückt halten.'};
+function keysLine(){const t=G.mode==='3d'&&(kbd||finePointer)&&!G.moving&&KEYS[G.phase]||'',k=$('keys');if(k.textContent!==t)k.textContent=t;k.hidden=!t}
+function say(t){$('say').textContent=t}
+addEventListener('keydown',e=>{
+  if(!kbd&&!/^(Shift|Control|Alt|Meta)$/.test(e.key)){kbd=true;keysLine()}
+  if(e.key==='Escape'){
+    const sh=SHEETS.find(k=>!$(k).hidden);
+    if(sh==='exit')$('exitNo').click();else if(sh==='form')$('formBack').click();else if(sh==='photo')$('shotClose').click();
+    else if(!sh&&G.mode)$('quit').click();else return;
+    e.preventDefault();return}
+  if(G.mode!=='3d'||document.body.classList.contains('sheet')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const ctl=e.target&&e.target.closest&&e.target.closest('button,a,input,textarea,select');
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')G.keyTurn=Math.max(-PI/6,Math.min(PI/6,(G.keyTurn||0)+(e.key==='ArrowLeft'?-1:1)*PI/8));
+  else if(/^[123]$/.test(e.key)){if(e.repeat)return;const i=+e.key-1,b=G.dials[i];turnDial(i);if(G.dials[i]!==b)say(`${['Linker','Mittlerer','Rechter'][i]} Würfel: ${SYM_DE[G.dials[i]]}`)}
+  else if((e.key===' '||e.key==='Enter')&&!ctl){if(G.phase==='lift'&&!G.moving){ac();G.holding=keyHold=true}}
+  else return;
+  e.preventDefault()});
+const keyUp=()=>{if(keyHold){G.holding=keyHold=false}};
+addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')keyUp()});addEventListener('blur',keyUp);
+addEventListener('pointerdown',()=>{kbd=false});
+
 addEventListener('message',e=>{
   if(e.origin!==location.origin||!isObj(e.data))return;
   if(e.data.type==='truhe-cfg'){CFG=merge(DEF,e.data.cfg);applyCfg()}
@@ -1157,7 +1223,7 @@ addEventListener('message',e=>{
   const q=new URLSearchParams(location.search),c=q.get('c');let file={},hash={};
   if(c&&/^[a-z0-9-]{1,40}$/.test(c)){try{const r=await fetch(`campaigns/${c}.json`,{cache:'no-cache'});if(r.ok)file=await r.json()}catch(e){}}
   const h=/cfg=([\w-]+)/.exec(location.hash);if(h){try{hash=JSON.parse(b64dec(h[1]))}catch(e){}}
-  CFG=merge(merge(DEF,file),hash);applyCfg();track('view',{source:q.get('utm_source')||q.get('src')||''});
+  CFG=cfgFromHash(merge(DEF,file),hash);applyCfg();track('view');
   if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{xrOK=ok;updateModes()}).catch(()=>{});
   if(framed)try{parent.postMessage({type:'truhe-ready',def:DEF,cfg:CFG},location.origin)}catch(e){}
 })();

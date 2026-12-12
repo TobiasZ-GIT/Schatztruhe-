@@ -18,7 +18,8 @@
 
   // form controls keep their values too
   for (const el of document.querySelectorAll('[data-keep]')) {
-    const v = read(el.dataset.keep);
+    let v = read(el.dataset.keep);
+    if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === v)) v = null; // an option that no longer exists (old 19 %) keeps the default
     if (v !== null) { if (el.type === 'checkbox' || el.type === 'radio') el.checked = v === '1'; else el.value = v; }
     el.addEventListener('input', () => write(el.dataset.keep, el.type === 'checkbox' || el.type === 'radio' ? (el.checked ? '1' : '0') : el.value));
     el.addEventListener('change', () => write(el.dataset.keep, el.type === 'checkbox' || el.type === 'radio' ? (el.checked ? '1' : '0') : el.value));

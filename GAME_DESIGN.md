@@ -38,6 +38,10 @@ Solange noch kein Zeichen gefunden ist, wackelt und knarzt der Deckel alle 7 s. 
 
 Auf dem Start stehen nur zwei Knöpfe: „Mit Kamera spielen“ wählt den besten Modus von oben nach unten, „Ohne Kamera spielen“ startet die 3D-Szene.
 
+Am Laptop oder Desktop gibt es keinen Kamera-Knopf, denn die AR-Engine läuft nur auf Handy und Tablet. Dort ist „Ohne Kamera spielen“ der Hauptknopf, darunter steht ein kleiner QR-Code zur selben Seite (mit allen Link-Parametern): „Mit Kamera: auf dem Handy öffnen“. Erkannt wird das Handy am User-Agent (auch iPadOS, das sich als Mac ausgibt), an `userAgentData.mobile` oder an einem reinen Touch-Bildschirm. `#debug` erzwingt den Kamera-Knopf. In der Vorschau im Rahmen (Baukasten, Marken-Seite) ändert sich nichts.
+
+Startet ein Modus nicht, landet man mit einer Meldung wieder auf dem Start, die sagt, wie es weitergeht: noch einmal tippen (dann mit dem Kamerabild ohne Boden-Erkennung) oder ohne Kamera in 3D spielen. Ein halb gestarteter WebXR-Modus wird dabei beendet.
+
 | Modus | Gerät | Was passiert | Qualität |
 |---|---|---|---|
 | **8th-Wall-AR** (Standard) | iPhone (Safari) und Android (Chrome), über HTTPS | eigenes SLAM der Engine im Browser, braucht weder ARKit noch ARCore. Auf dem iPhone getestet. | echtes AR (6DoF) |
@@ -58,6 +62,8 @@ iOS Safari unterstützt WebXR-AR nicht. AR auf dem iPhone gibt es deshalb nur mi
 
 **Kamera:** Ohne Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Die Truhe lässt sich per Finger verschieben, bleibt beim Herumgehen aber nicht verankert.
 
+**Tastatur (3D):** Die Pfeiltasten drehen die Truhe um je 22,5°, die Tasten 1, 2 und 3 drehen den linken, mittleren und rechten Würfel, Leertaste oder Enter gedrückt halten hebt den Deckel. Escape geht einen Schritt zurück (Formular, Foto, Beenden-Frage) oder fragt, ob das Spiel enden soll. Die Szene bekommt einen sichtbaren Fokusring, Bögen holen den Fokus auf ihren Hauptknopf (bei „Spiel beenden?“ auf „Weiterspielen“). Eine Zeile „Tastatur: …“ erscheint nur, wenn jemand die Tastatur benutzt oder das Gerät eine Maus hat. Gefundene Zeichen und gedrehte Würfel werden über die Live-Region der Spielkarte für Screenreader angesagt. Maus und Touch bleiben unverändert.
+
 **Verschieben** geht jederzeit über den Knopf, ohne den Spielstand zu verlieren. `#diag` zeigt Bildrate, Tracking, Bodenmessung und Anker.
 
 **Grenzen:**
@@ -72,7 +78,14 @@ iOS Safari unterstützt WebXR-AR nicht. AR auf dem iPhone gibt es deshalb nur mi
 4. **Glimmen beim Hinschauen ist unsichtbar, bis man es einmal erlebt.** Die Zeichen sind deshalb immer schwach sichtbar, und der Deckel wackelt, solange nichts gefunden ist. *Muss im Playtest bestätigt werden.*
 5. **Prozedurale Grafik:** Die Truhe ist aus Grundformen gebaut. Für Kampagnen mit hohem Anspruch bräuchte es ein echtes 3D-Modell (glTF) mit PBR-Texturen.
 6. **Halten in WebXR:** Bildschirm-Berührungen in AR kommen als `selectstart`/`selectend`. In Chrome funktioniert das, auf Android-Geräten ist es noch nicht bestätigt.
-7. **Barrierefreiheit:** Die Zeichen unterscheiden sich in der Form, nicht in der Farbe. Der Ton ist abschaltbar. Haptik gibt es nur auf Android.
+7. **Barrierefreiheit:** Die Zeichen unterscheiden sich in der Form, nicht in der Farbe. Der Ton ist abschaltbar. Haptik gibt es nur auf Android. Der 3D-Modus ist ganz mit der Tastatur spielbar, die AR-Modi nicht.
+
+## Kampagnen-Optionen und Messung
+- **White Label** (`whiteLabel: true`, im Baukasten „Ohne Admersive-Hinweis“): blendet „Admersive · Immersive Ad Experience“ im Kleingedruckten aus. Der Lizenzhinweis der 8th-Wall-Engine und die Versionsnummer bleiben, sie sind Pflicht.
+- **Link-Konfiguration** (`#cfg=`): wirkt nur, wenn Kampagnen-Datei und Standard im Demo-Modus sind, und kann den Demo-Modus nie abschalten. Eine Live-Kampagne (`?c=ID` mit `demo: false`) lässt sich über den Link also nicht umleiten (Empfänger, Code, Rechtstexte).
+- **Jedes Ereignis und jede Teilnahme** tragen `utm_source` (sonst `src`), `utm_medium`, `utm_campaign`, `utm_content` aus dem Link und `session`, eine Zufalls-ID je Seitenaufruf, die nirgends gespeichert wird.
+- **`truhe_ar_fail`** meldet, wenn AR oder Kamera nicht starten oder ausfallen: `mode` (8w, xr, cam) und `reason` (zum Beispiel load, permission, unsupported, camera oder der Fehlername des Browsers).
+- Im Demo-Modus geht weiterhin nichts nach außen.
 
 ## Bewusst weggelassen
 Punkte, Highscore, Login, mehrere Level und Erzählertexte. Für den Playtest zählt nur: Macht das Herumgehen und Entdecken Spaß?
