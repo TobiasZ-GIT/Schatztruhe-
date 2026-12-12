@@ -54,5 +54,5 @@ Marken und Agenturen gleichermaßen, mit derselben Seite und denselben Paketen. 
 
 - Kontakt-Adresse: auf der Seite steht ein Platzhalter (`CONTACT` in marken.html).
 - Impressum: impressum.html nach österreichischem Recht, mit Platzhaltern in eckigen Klammern.
-- Datenschutzerklärung für die Marken-Seite fehlt noch.
+- datenschutz.html steht, Angaben in eckigen Klammern fehlen noch. Vor dem Livegang rechtlich prüfen lassen.
 - Sammeln der Teilnahmen durch Admersive: braucht Server, Speicherung und einen Vertrag zur Auftragsverarbeitung.

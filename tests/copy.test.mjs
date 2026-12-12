@@ -96,3 +96,23 @@ test('Angebot: jedes Paket hat ein Preisfeld, das das Skript findet', () => {
     assert.match(html, new RegExp(`data-keep="preis-${v.toLowerCase().replace(/ /g, '-')}"`), v);
   }
 });
+
+test('Datenschutzerklärung existiert und ist verlinkt', () => {
+  const ds = read('datenschutz.html');
+  assert.match(ds, /Datenschutzbehörde/);
+  assert.match(read('marken.html'), /href="datenschutz\.html"/);
+  assert.match(read('impressum.html'), /href="datenschutz\.html"/);
+  assert.match(read('index.html'), /privacy:CFG\.legal\.privacy\|\|'\.\/datenschutz\.html'/);
+});
+
+test('safeURL: Pfade mit ./ gehen, bloße Domains nicht', () => {
+  const src = read('index.html').match(/function safeURL[\s\S]*?return''\}/)[0];
+  const safeURL = new Function(`${src};return safeURL`)();
+  assert.equal(safeURL('./datenschutz.html'), './datenschutz.html');
+  assert.equal(safeURL('legal/agb.html'), 'legal/agb.html');
+  assert.equal(safeURL('https://marke.de/x'), 'https://marke.de/x');
+  assert.equal(safeURL('www.marke.de'), '');
+  assert.equal(safeURL('./../geheim.html'), '');
+  assert.equal(safeURL('javascript:alert(1)'), '');
+  assert.equal(safeURL('logo.png', true), 'logo.png');
+});

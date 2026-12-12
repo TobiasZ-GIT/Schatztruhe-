@@ -307,8 +307,8 @@ const HEX=/^#[0-9a-f]{6}$/i,col=(v,d)=>HEX.test(v||'')?v:d;
 function safeURL(u,img){u=String(u||'').trim();if(!u)return'';
   if(/^https:\/\//i.test(u)||(!img&&/^(http:\/\/|mailto:)/i.test(u)))return u;
   if(img&&/^data:image\/(png|jpe?g|webp|gif);base64,[\w+/=]+$/i.test(u))return u;
-  // relative paths; an image may also be a bare file name like logo.png, a link may not (www.marke.de is no path)
-  if((img?/^(\.\/)?[\w.-]+(\/[\w.-]+)*$/:/^(\.\/)?[\w-]+(\/[\w.-]+)*$/).test(u)&&!u.includes('..'))return u;return''}
+  // relative paths; an image may also be a bare file name like logo.png, a link only with ./ (www.marke.de is no path)
+  if((img?/^(\.\/)?[\w.-]+(\/[\w.-]+)*$/:/^(\.\/[\w.-]+|[\w-]+)(\/[\w.-]+)*$/).test(u)&&!u.includes('..'))return u;return''}
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
@@ -1000,7 +1000,8 @@ function applyCfg(){
   if(d.enabled&&drawOpen()){pk.textContent='Zu gewinnen';$('prizeT').textContent=d.prize.charAt(0).toUpperCase()+d.prize.slice(1);$('prizeS').textContent=r.enabled?`Sofort für alle, die die Truhe öffnen: ${fill(r.title)}`:''}
   else if(r.enabled){pk.textContent='In der Truhe liegt';$('prizeT').textContent=fill(r.title);$('prizeS').textContent=d.enabled?'Die Verlosung ist vorbei. Der Gutschein in der Truhe gilt weiter.':fill(r.text)}
   else{pk.textContent='';$('prizeT').textContent='Die Verlosung ist vorbei.';$('prizeS').textContent=''}
-  const L=CFG.legal,legal=[];
+  // the demo runs on our own site, so our pages apply unless the config names others
+  const L=CFG.demo?{...CFG.legal,privacy:CFG.legal.privacy||'./datenschutz.html',imprint:CFG.legal.imprint||'./impressum.html'}:CFG.legal,legal=[];
   if(d.enabled){if(endDate())legal.push(`Teilnahme bis ${endText()}`);if(d.minAge)legal.push(`ab ${d.minAge} Jahren`);legal.push('Teilnahme kostenlos')}
   if(L.organizer)legal.push(`Veranstalter: ${L.organizer}`);
   if(d.enabled)legal.push({t:'Teilnahmebedingungen',url:L.terms});

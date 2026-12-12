@@ -8,6 +8,7 @@ Versionsgeschichte der Schatztruhe und von Admersive. Der aktuelle Stand steht i
 - **Pakete** heißen Basis, Plus und Eigenes Spiel. „Kampagne“ meint nur noch die Werbekampagne der Marke.
 - **Marken-Seite:** neuer Abschnitt „Ihre Kampagne, unser Spiel.“ (Sie und Wir), Pilot-Angebot bei den Paketen, „Pilot anfragen“ als Kontakt (Adresse noch Platzhalter), neue Fragen zu Kampagne und Domain.
 - **Impressum** nach österreichischem Recht, mit Platzhaltern.
+- **Datenschutzerklärung** für Seiten und Demo, mit Platzhaltern. Die Demo verlinkt Datenschutz und Impressum, solange die Einstellung keine eigenen nennt.
 - **Vertrieb:** One-Pager, Angebot und Verkaufsleitfaden auf die neuen Pakete und Rollen umgestellt.
 
 ## Version 12 (11. Dezember 2026): Ergänzung statt Ersatz

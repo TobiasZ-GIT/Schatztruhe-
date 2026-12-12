@@ -18,6 +18,7 @@ Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 | `studio.html` | Baukasten, **intern**. Admersive stellt damit Kampagnen ein. Nicht verlinkt, für Suchmaschinen gesperrt (`noindex`). |
 | `marken.html` | Marken-Seite von Admersive: Ablauf, zwei Wege, Zusammenarbeit, spielbare Demo, Pakete, Pilot. |
 | `impressum.html` | Impressum nach österreichischem Recht, noch mit Platzhaltern. |
+| `datenschutz.html` | Datenschutzerklärung für die Seiten und die Demo, noch mit Platzhaltern. Die Demo verlinkt sie automatisch. |
 | `vertrieb/` | Vertriebsunterlagen zum Drucken: One-Pager, Leitfaden (intern), Angebotsvorlage. |
 | `campaigns/` | Eine JSON-Datei je Kampagne, dazu vier fiktive Beispielmarken. |
 
