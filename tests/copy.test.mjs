@@ -118,5 +118,8 @@ test('safeURL: Pfade mit ./ gehen, bloße Domains nicht', () => {
 });
 
 test('Stockfoto in den Ablaufbildern ist im Footer nachgewiesen', () => {
-  assert.match(read('marken.html'), /Robert Gutierrez auf <a href="https:\/\/www\.pexels\.com\/photo\/[^"]+15034529\/">Pexels<\/a>/);
+  const m = read('marken.html');
+  assert.match(m, /Robert Gutierrez und Max Vakhtbovych auf Pexels/);
+  assert.match(m, /pexels\.com\/photo\/[^"]+15034529\//);
+  assert.match(m, /pexels\.com\/photo\/[^"]+7031723\//);
 });
