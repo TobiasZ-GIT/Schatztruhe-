@@ -1,6 +1,6 @@
 # Das Blumenbeet: Konzept der zweiten Vorlage
 
-Stand: Spielseite `blumenbeet.html` gebaut und in 3D am Rechner geprüft, AR auf einem echten Handy noch nicht. Auf Marken-Seite, Vertrieb und im Studio erscheint die Vorlage erst danach. Quelle sind zwei Prompts von Tobias (Game Design und Blender, 12. Dezember 2026). Übernommen ist nur, was eine zweite Vorlage in Admersive braucht. Was wir bewusst anders machen, steht unter „Abweichungen von den Prompts“.
+Stand: Spielseite `blumenbeet.html` gebaut, in 3D am Rechner geprüft und von Tobias am 13. Dezember 2026 auf dem Handy mit Kamera getestet: läuft. Noch nicht auf Marken-Seite, Vertrieb und im Studio. Quelle sind zwei Prompts von Tobias (Game Design und Blender, 12. Dezember 2026). Übernommen ist nur, was eine zweite Vorlage in Admersive braucht. Was wir bewusst anders machen, steht unter „Abweichungen von den Prompts“.
 
 ## Spielidee
 
