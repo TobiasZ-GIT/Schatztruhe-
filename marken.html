@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Admersive · Immersive Ad Experience</title>
 <meta name="description" content="Admersive ergänzt Kampagnen um AR-Werbespiele. Ein QR-Code auf Plakat, Packung oder Post stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft, mit Gutschein am Ende. Aus einer Vorlage oder als eigenes Spiel.">
-<meta name="claude:search" content="Die Marken-Seite von Admersive: ein AR-Werbespiel, das Marken und Agenturen für eine Laufzeit buchen und in ihre eigene Werbekampagne einbauen. Mobil zuerst im Risodruck-Look, in Bändern: Ablauf in vier Schritten, zwei Wege (Vorlage oder eigenes Spiel), Wirkung als zusätzliche Ebene der Kampagne, Zusammenarbeit (wer macht was, für Agenturen, Ansprechpartner), Messung und Datenschutz, Pakete Basis ab 500 € netto, Plus und Eigenes Spiel mit Pilot zum halben Preis, Fragen zu Vorlauf, Ausfällen, Gutscheincodes, Verlosung und der Zeit nach der Laufzeit. Mit spielbarer Demo und Pilot-Anfrage.">
+<meta name="claude:search" content="Die Marken-Seite von Admersive: ein AR-Werbespiel, das Marken und Agenturen für eine Laufzeit buchen und in ihre eigene Werbekampagne einbauen. Mobil zuerst im Risodruck-Look, in Bändern: Ablauf in vier Schritten, zwei Wege (Vorlage wie Schatztruhe oder Blumenbeet, oder eigenes Spiel), Wirkung als zusätzliche Ebene der Kampagne, Zusammenarbeit (wer macht was, für Agenturen, Ansprechpartner), Messung und Datenschutz, Pakete Basis ab 500 € netto, Plus und Eigenes Spiel mit Pilot zum halben Preis, Fragen zu Vorlauf, Ausfällen, Gutscheincodes, Verlosung und der Zeit nach der Laufzeit. Mit spielbarer Demo und Pilot-Anfrage.">
 <meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1b20" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Admersive: Werbung, die im Raum steht">
@@ -251,7 +251,7 @@ footer a{color:var(--ink)}
 .pfad.dunkel .hand{color:var(--spot-1)}
 .vorlagen{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
 .vorlagen li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:var(--paper-sunk)}
-.vorlagen li+li{background:none;outline:1px dashed var(--ink-soft);outline-offset:-1px;color:var(--ink-soft)}
+.vorlagen li.next{background:none;outline:1px dashed var(--ink-soft);outline-offset:-1px;color:var(--ink-soft)}
 .vorlagen b{font-size:16px}
 
 /* campaign + game as two print layers */
@@ -402,10 +402,11 @@ footer a{color:var(--ink)}
     <article class="t pfad versatz">
       <span class="tag yes">Vorlage</span>
       <h3>Eine Vorlage in Ihrem Branding</h3>
-      <p>Ein fertiges Spiel, das wir auf Ihre Marke einstellen. Die Schatztruhe ist die erste, weitere Vorlagen folgen.</p>
+      <p>Ein fertiges Spiel, das wir auf Ihre Marke einstellen. Heute gibt es zwei, weitere Vorlagen folgen.</p>
       <ul class="vorlagen">
-        <li><b>Die Schatztruhe</b><span class="tag yes">Verfügbar</span></li>
-        <li><b>Weitere Vorlagen</b><span class="tag next">In Arbeit</span></li>
+        <li><a href="index.html" target="_blank" rel="noopener"><b>Die Schatztruhe</b></a><span class="tag yes">Verfügbar</span></li>
+        <li><a href="blumenbeet.html" target="_blank" rel="noopener"><b>Das Blumenbeet</b></a><span class="tag yes">Verfügbar</span></li>
+        <li class="next"><b>Weitere Vorlagen</b><span class="tag next">In Arbeit</span></li>
       </ul>
       <dl class="fakten">
         <div><dt>Sie liefern</dt><dd>Logo, Farben, Texte und den Gewinn</dd></div>
@@ -578,7 +579,7 @@ footer a{color:var(--ink)}
     <p>Sie buchen das Spiel für eine Laufzeit. Wir betreiben es und beraten beim Einsatz. Live in etwa drei Wochen ab vollständigem Material.</p>
   </div>
   <div class="wisch" id="paketeWisch">
-    <div class="t plan"><h3>Basis</h3><ul><li>Eine Vorlage in Ihrem Branding, heute die Schatztruhe</li><li>Gutschein und Verlosung</li><li>Link und QR-Code</li><li>Kurzer Gerätetest</li><li>Betrieb während der Laufzeit</li><li>Beratung und Auswertung</li></ul><p class="price">ab 500 € netto</p></div>
+    <div class="t plan"><h3>Basis</h3><ul><li>Eine Vorlage in Ihrem Branding, heute Schatztruhe oder Blumenbeet</li><li>Gutschein und Verlosung</li><li>Link und QR-Code</li><li>Kurzer Gerätetest</li><li>Betrieb während der Laufzeit</li><li>Beratung und Auswertung</li></ul><p class="price">ab 500 € netto</p></div>
     <div class="t plan"><h3>Plus</h3><ul><li>Alles aus Basis</li><li>Anbindung an Ihr CRM oder einen Formular-Dienst</li><li>Tag Manager und Funnel-Report</li><li>Eigene Domain</li><li>Gerätetest auf Geräten Ihrer Zielgruppe</li></ul><p class="price">Preis auf Anfrage</p></div>
     <div class="t plan pink versatz"><h3>Eigenes Spiel</h3><ul><li>Ein Spiel nur für Ihre Marke, mit eigenem Objekt und eigener Mechanik</li><li>Konzept, Prototyp und Entwicklung als Projekt</li><li>Danach Laufzeit mit Basis oder Plus</li></ul><p class="price">Preis nach Briefing</p></div>
   </div>
@@ -597,7 +598,7 @@ footer a{color:var(--ink)}
   </div>
   <div class="faq">
     <details><summary>Plant Admersive unsere Kampagne?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Ihre Kampagne planen und führen Sie oder Ihre Agentur. Wir liefern das Spiel, betreiben es während der Laufzeit und beraten beim Einsatz.</p></details>
-    <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein eigenes Spiel.</p></details>
+    <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe, bei der man drei Zeichen findet und das Schloss öffnet, und das Blumenbeet, bei dem drei gleiche Blumen den Gewinn bestimmen. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein eigenes Spiel.</p></details>
     <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Jedes Spiel ist eine Webseite. Link oder QR-Code öffnen, Kamera erlauben, spielen.</p></details>
     <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Am Laptop zeigt das Spiel einen QR-Code fürs Handy oder läuft ohne Kamera in 3D, auch mit der Tastatur.</p></details>
     <details><summary>Was, wenn AR auf einem Handy nicht klappt?<svg class="i"><use href="#i-plus"/></svg></summary><p>Dann läuft das Spiel trotzdem. Fällt AR aus, spielt man mit dem Kamerabild weiter. Wird die Kamera abgelehnt, geht es in 3D weiter. Gutschein und Verlosung funktionieren in jedem Fall.</p></details>
@@ -635,7 +636,7 @@ footer a{color:var(--ink)}
     <div class="wort">Ad·mer·sive</div>
     <p>aus engl. ad und immersive: Werbung, die man im eigenen Raum spielt.</p>
   </div>
-  <div><p>Admersive · Immersive Ad Experience. Die Schatztruhe ist die erste Vorlage, weitere sind in Arbeit. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken. Die Truhe in den Ablaufbildern stammt aus dem Spiel, die Räume sind Fotos von Robert Gutierrez und Max Vakhtbovych auf Pexels (<a href="https://www.pexels.com/photo/interior-design-of-living-room-in-house-15034529/">Wohnzimmer</a>, <a href="https://www.pexels.com/photo/interior-of-modern-apartment-with-kitchen-and-living-room-7031723/">Küche</a>). <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  <div><p>Admersive · Immersive Ad Experience. Schatztruhe und Blumenbeet sind die ersten Vorlagen, weitere sind in Arbeit. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken. Die Truhe in den Ablaufbildern stammt aus dem Spiel, die Räume sind Fotos von Robert Gutierrez und Max Vakhtbovych auf Pexels (<a href="https://www.pexels.com/photo/interior-design-of-living-room-in-house-15034529/">Wohnzimmer</a>, <a href="https://www.pexels.com/photo/interior-of-modern-apartment-with-kitchen-and-living-room-7031723/">Küche</a>). <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
   <p style="margin-top:10px">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte im Ordner <code>external</code> und <code>assets/fonts</code>.</p></div>
 </div></footer>
 

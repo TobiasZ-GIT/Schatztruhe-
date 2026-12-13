@@ -135,3 +135,9 @@ test('keine Reste der Truhe', () => {
 test('Studio zeigt das Blumenbeet noch als „In Arbeit“', () => {
   assert.match(read('studio.html'), /<span class="tag next">In Arbeit<\/span>/);
 });
+
+test('Marken-Seite führt das Blumenbeet als verfügbare Vorlage', () => {
+  const m = read('marken.html');
+  assert.match(m, /<a href="blumenbeet\.html"[^>]*><b>Das Blumenbeet<\/b><\/a><span class="tag yes">Verfügbar<\/span>/);
+  assert.match(m, /<li class="next"><b>Weitere Vorlagen<\/b><span class="tag next">In Arbeit<\/span>/);
+});
