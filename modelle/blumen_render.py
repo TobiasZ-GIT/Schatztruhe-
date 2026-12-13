@@ -373,6 +373,99 @@ for view, k in (('tulpe_nah', 1), ('glocke_nah', 2), ('margerite_nah', 3)):
         render(view)
         reset()
 
+
+
+# ---------- phase 3: sunflower animation (needs Flowers_Master_v006.blend) ----------
+CLIPS = (('Grow', 'Sunflower_Grow', (0, 8, 15, 22, 30, 38, 45, 52, 60), 5),
+         ('Idle', 'Sunflower_Idle', (0, 12, 24, 36, 48, 60, 72, 84), 4),
+         ('Win', 'Sunflower_Win', (0, 7, 12, 16, 22, 30, 38, 54), 4))
+
+
+def play(act, f):
+    adt = bpy.data.objects['FLW_Sunflower_Rig'].animation_data
+    adt.use_nla = False
+    adt.action = act
+    adt.action_slot = act.slots[0]
+    sc.frame_set(f)
+
+
+def stop_play():
+    adt = bpy.data.objects['FLW_Sunflower_Rig'].animation_data
+    adt.action = None
+    adt.use_nla = True
+    sc.frame_set(0)
+
+
+def contact_sheet(files, cols, dst):
+    imgs = [bpy.data.images.load(f) for f in files]
+    w, h = imgs[0].size
+    rows = (len(imgs) + cols - 1) // cols
+    sheet = np.ones((rows * h, cols * w, 4), np.float32)
+    sheet[:, :, :3] = .8
+    for i, img in enumerate(imgs):
+        px = np.empty(w * h * 4, np.float32)
+        img.pixels.foreach_get(px)
+        r, c = i // cols, i % cols
+        y0 = (rows - 1 - r) * h                  # blender images start at the bottom row
+        sheet[y0:y0 + h, c * w:(c + 1) * w] = px.reshape(h, w, 4)
+        bpy.data.images.remove(img)
+    out_img = bpy.data.images.new('preview_sheet', cols * w, rows * h, alpha=False)
+    out_img.pixels.foreach_set(sheet.ravel())
+    out_img.filepath_raw = dst
+    out_img.file_format = 'PNG'
+    out_img.save()
+    bpy.data.images.remove(out_img)
+    print('RENDER', dst)
+
+
+def anim_setup(res, samples):
+    game_light()
+    sc.cycles.samples = samples
+    soil.hide_render = True
+    tmp_copy(soil, (0, 0, 0), wet_material())
+    sc.render.resolution_x = sc.render.resolution_y = res
+
+
+# every frame of every clip at 540 px (game light, AR camera), contact sheets, GIFs via ffmpeg
+if want('anim'):
+    import shutil, subprocess
+    anim_setup(540, 24)
+    ar_cam(0.56, (0, -0.01, 0.11), lens=50)
+    for clip, aname, picks, cols in CLIPS:
+        act = bpy.data.actions[aname]
+        n = int(round(act.frame_range[1]))
+        d = os.path.join(out, 'anim', clip.lower())
+        os.makedirs(d, exist_ok=True)
+        for f in range(n + 1):
+            play(act, f)
+            sc.render.filepath = os.path.join(d, f'f{f:03d}.png')
+            bpy.ops.render.render(write_still=True)
+        contact_sheet([os.path.join(d, f'f{f:03d}.png') for f in picks], cols, os.path.join(out, clip.lower() + '_kontakt.png'))
+        ff = shutil.which('ffmpeg')
+        if ff:
+            gif = os.path.join(out, clip.lower() + '.gif')
+            subprocess.run([ff, '-y', '-loglevel', 'error', '-framerate', '30', '-i', os.path.join(d, 'f%03d.png'),
+                            '-vf', 'split[a][b];[a]palettegen=max_colors=192[p];[b][p]paletteuse=dither=bayer:bayer_scale=3',
+                            '-loop', '0', gif], check=True)
+            print('RENDER', gif)
+        else:
+            print('NO_FFMPEG frames in', d)
+    stop_play()
+    reset()
+
+# close-ups of the extreme poses (check deformation at leaf joints and the head)
+if want('anim_extrem'):
+    anim_setup(1080, 48)
+    for clip, f, cam in (('Sunflower_Grow', 20, ((0.06, -0.30, 0.22), (0, -0.01, 0.10))),
+                         ('Sunflower_Grow', 38, ((0.05, -0.22, 0.30), (0, -0.01, 0.18))),
+                         ('Sunflower_Win', 16, ((0.05, -0.30, 0.36), (0, -0.01, 0.20))),
+                         ('Sunflower_Win', 7, ((0.20, -0.24, 0.16), (0, 0, 0.10)))):
+        play(bpy.data.actions[clip], f)
+        camera('review_extrem', cam[0], cam[1], 50)
+        render(f'extrem_{clip.split("_")[1].lower()}_{f:03d}')
+    stop_play()
+    reset()
+
 for m in [m for m in bpy.data.materials if m.name.startswith('preview_soil_wet')]:
     bpy.data.materials.remove(m)
 print('ENGINE', sc.render.engine, 'WET', WET_COLOR, WET_ROUGH)
