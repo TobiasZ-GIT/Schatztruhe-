@@ -376,7 +376,7 @@ for view, k in (('tulpe_nah', 1), ('glocke_nah', 2), ('margerite_nah', 3)):
 
 
 # ---------- phase 3: sunflower animation (needs Flowers_Master_v006.blend) ----------
-CLIPS = (('Grow', 'Sunflower_Grow', (0, 8, 15, 22, 30, 38, 45, 52, 60), 5),
+CLIPS = (('Grow', 'Sunflower_Grow', (0, 3, 8, 15, 22, 30, 38, 45, 52, 60), 5),
          ('Idle', 'Sunflower_Idle', (0, 12, 24, 36, 48, 60, 72, 84), 4),
          ('Win', 'Sunflower_Win', (0, 7, 12, 16, 22, 30, 38, 54), 4))
 
@@ -426,12 +426,14 @@ def anim_setup(res, samples):
     sc.render.resolution_x = sc.render.resolution_y = res
 
 
-# every frame of every clip at 540 px (game light, AR camera), contact sheets, GIFs via ffmpeg
-if want('anim'):
+# every frame of a clip at 540 px (game light, AR camera), contact sheet, GIF via ffmpeg
+# views: anim (all clips) or anim_grow / anim_idle / anim_win
+ANIM_CLIPS = [c for c in CLIPS if want('anim') or want('anim_' + c[0].lower())]
+if ANIM_CLIPS:
     import shutil, subprocess
     anim_setup(540, 24)
     ar_cam(0.56, (0, -0.01, 0.11), lens=50)
-    for clip, aname, picks, cols in CLIPS:
+    for clip, aname, picks, cols in ANIM_CLIPS:
         act = bpy.data.actions[aname]
         n = int(round(act.frame_range[1]))
         d = os.path.join(out, 'anim', clip.lower())
@@ -450,6 +452,21 @@ if want('anim'):
             print('RENDER', gif)
         else:
             print('NO_FFMPEG frames in', d)
+    stop_play()
+    reset()
+
+# close-up of the head while the bud opens (AR direction, closer)
+if want('grow_nah'):
+    anim_setup(540, 32)
+    ar_cam(0.30, (0.0, -0.02, 0.20), lens=50)
+    d = os.path.join(out, 'anim', 'grow_nah')
+    os.makedirs(d, exist_ok=True)
+    picks = list(range(26, 55, 4))
+    for f in picks:
+        play(bpy.data.actions['Sunflower_Grow'], f)
+        sc.render.filepath = os.path.join(d, f'f{f:03d}.png')
+        bpy.ops.render.render(write_still=True)
+    contact_sheet([os.path.join(d, f'f{f:03d}.png') for f in picks], 4, os.path.join(out, 'grow_nah_kontakt.png'))
     stop_play()
     reset()
 
