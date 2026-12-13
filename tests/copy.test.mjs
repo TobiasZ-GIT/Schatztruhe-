@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + f, 'utf8');
 
 const PAGES = [
-  'index.html', 'marken.html', 'studio.html',
+  'index.html', 'blumenbeet.html', 'marken.html', 'studio.html',
   'vertrieb/index.html', 'vertrieb/onepager.html', 'vertrieb/leitfaden.html', 'vertrieb/angebot.html',
 ];
 const STYLES = [...PAGES, 'vertrieb/vertrieb.css'];

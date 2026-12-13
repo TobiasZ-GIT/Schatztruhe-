@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="de" class="boot" data-hand="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Das Blumenbeet</title>
+<meta name="claude:search" content="Ein AR-Werbespiel als Vorlage für Marken: Ein Beet mit neun Erdfeldern steht auf dem echten Fußboden. Man gießt ein Feld nach dem anderen, auf jedem wächst eine Blume (Sonnenblume, Tulpe, Glockenblume, Margerite). Drei gleiche Blumen bestimmen den Gewinn, jede Blume kann für eine eigene Gewinnstufe stehen. Danach folgen Gutscheincode, Teilnahme an einer Verlosung mit Einwilligungen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
+<meta name="theme-color" content="#eeede7">
+<style>
+/* nothing shows until brand, fonts and bed are ready; CSS lets go after 10 s even if the script never runs */
+html.boot body>*{visibility:hidden;animation:unboot 0s 10s forwards}
+@keyframes unboot{to{visibility:visible}}
+/* VOICE occasion: a two-minute brand moment that ends with a prize; friendly, clear, never loud
+   IDEA risograph print: paper, two spot inks that slip out of register, grain, one handwritten note
+   PICTURE the live 3D flower bed on camera feed or plain paper
+   COLOUR paper + ink + spot-1 (brand main) + spot-2 (brand second) + yellow once; dark paper when the brand is dark
+   TYPE Archivo (condensed for the poster line, normal for text), Gochi Hand for one note, Courier Prime for codes; brands may swap the display face
+   LAYOUT full-bleed stage; logo top left; one cut paper sheet at the bottom at a time; no shadows, no blur */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2?v=e3a28ead) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2?v=5717f370) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Gochi Hand';font-weight:400;font-display:swap;src:url(assets/fonts/gochi-hand-latin-400-normal.woff2?v=8851738d) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2?v=f09844e1) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2?v=5c7ae1cc) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2?v=8909904a) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2?v=f9a06e79) format('woff2')}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(assets/fonts/inter-latin-800-normal.woff2?v=a7d0a50f) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(assets/fonts/fraunces-latin-600-normal.woff2?v=3a1de771) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:800;font-display:swap;src:url(assets/fonts/fraunces-latin-800-normal.woff2?v=daf58e75) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2?v=d857325c) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-latin-800-normal.woff2?v=ba826fb8) format('woff2')}
+@font-face{font-family:'Pirata One';font-weight:400;font-display:swap;src:url(assets/fonts/pirata-one-latin-400-normal.woff2?v=44b3b229) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(assets/fonts/nunito-latin-400-normal.woff2?v=a5906e15) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(assets/fonts/nunito-latin-800-normal.woff2?v=2363d3ed) format('woff2')}
+/* defaults are the neutral template, so a page that is slow to brand itself never shows another look */
+:root{color-scheme:light;--paper:#f4f4f2;--paper-sunk:#e7e7e6;--ink:#1f2328;--ink-soft:#636669;--spot-1:#1f2328;--on-spot-1:#ffffff;--spot-2:#3d5a80;--on-spot-2:#ffffff;--spot-2-text:#3d5a80;--spot-3:#d6d7d6;--on-spot-3:#1f2328;--fehler:#b42a2f;--focus:#3d5a80;
+  --font:Inter,system-ui,sans-serif;--display:Inter,system-ui,sans-serif;--display-stretch:100%;--hand:'Gochi Hand','Segoe Print',cursive;--mono:'Courier Prime','Courier New',monospace;
+  --mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--r:0px;--rb:3px;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-theme=dark]{color-scheme:dark;--mix:screen}
+[data-hand="0"]{--versatz:0px;--korn:0;--r:18px;--rb:12px}
+[data-hand="2"]{--versatz:4px;--korn:.22}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
+input,textarea{-webkit-user-select:text;user-select:text}
+a{color:inherit}
+#stage{position:fixed;inset:0;background-color:var(--paper);background-image:radial-gradient(circle,var(--paper-sunk) 30%,transparent 33%);background-size:9px 9px;background-position:center}
+#stage.live{background:#000}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#gl,#xr8{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:3}
+[data-theme=dark] .grain::after{filter:invert(1)}
+.passer{position:absolute;top:8px;right:8px;width:14px;height:14px;color:var(--ink-soft)}
+
+/* logo: image, wordmark or the neutral placeholder stamp */
+.logo{display:inline-flex;align-items:center;min-height:36px;max-width:min(52vw,220px);font:850 22px/1 var(--display);font-stretch:var(--display-stretch);color:var(--ink)}
+.logo img{display:block;height:40px;width:auto;max-width:min(52vw,220px);object-fit:contain;object-position:left center}
+.logo.ph{border:var(--strich) solid var(--spot-2);border-radius:3px;padding:6px 12px;font:760 14px/1 var(--font);color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);min-height:0}
+#start>.logo,#outro>.logo,#hud .logo{background:var(--paper);padding:6px 10px;border-radius:var(--rb)}
+#start>.logo.ph,#outro>.logo.ph,#hud .logo.ph{padding:6px 12px}
+.logo .fake{flex:none;margin-left:10px;border:var(--strich) solid var(--spot-2);border-radius:3px;padding:4px 8px;font:760 14px/1 var(--font);font-stretch:100%;color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);white-space:nowrap}
+
+/* in-game HUD */
+#hud{position:fixed;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#hud.play{display:flex}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
+.top>.logo{justify-self:start}
+.tools{grid-column:2;grid-row:1;display:flex;gap:8px;pointer-events:auto}
+.tools button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--paper);background:color-mix(in srgb,var(--paper) 86%,transparent);color:var(--ink);box-shadow:0 1px 6px #0003;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tools svg{width:22px;height:22px;display:block}
+#mute .off,#mute[aria-pressed=false] .on{display:none}
+#mute[aria-pressed=false] .off{display:block}
+#bar{grid-column:1/-1;justify-self:center;display:flex;gap:6px;background:var(--paper);padding:6px;border-radius:var(--r);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
+.fl{width:54px;height:56px;display:grid;place-items:center;align-content:center;gap:4px;color:var(--ink);background:var(--paper-sunk);border-radius:max(3px,calc(var(--r) - 8px))}
+.fl .ic{width:30px;height:30px}
+.fl b{display:flex;gap:4px}
+.fl i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
+.fl i.f{background:currentColor;box-shadow:none}
+.fl.on{background:var(--spot-3);color:var(--on-spot-3)}
+.fl.new{animation:pop .3s ease-out}
+.fl.two i.f{animation:pop .3s ease-out}
+/* flower silhouettes as masks, so they take the text colour of every theme */
+.ic{display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.tiers{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:14px;font-weight:600}
+.tiers li{display:flex;align-items:center;gap:8px}
+.card{align-self:center;width:100%;max-width:540px;background:var(--paper);color:var(--ink);padding:16px 20px 18px;pointer-events:auto}
+.card h2{font:800 26px/1.05 var(--display);font-stretch:85%;margin:0 0 4px;color:var(--ink)}
+.card p{margin:0;color:var(--ink-soft)}
+body.sheet #card{display:none}
+#diag{position:fixed;left:max(16px,env(safe-area-inset-left));top:42%;background:#000b;color:#9f9;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;white-space:pre;pointer-events:none;display:none}
+#hint{margin-top:8px;color:var(--spot-2-text);font-weight:650;font-size:16px;display:none}
+#meter{height:12px;background:var(--paper-sunk);box-shadow:inset 0 0 0 var(--strich) var(--ink);margin-top:12px;overflow:hidden;display:none}
+#meter i{display:block;height:100%;width:0;background:var(--spot-1)}
+#again,#manualB,#manualRow{margin-top:12px;width:100%}
+#card #keys{margin-top:8px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#gl:focus-visible{outline:3px solid var(--focus);outline-offset:-8px}
+
+/* buttons: Knopf */
+button,.btn{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-radius:var(--rb);border:0;cursor:pointer;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s;position:relative}
+.primary{background:var(--spot-1);color:var(--on-spot-1);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
+.primary:active{transform:translate(var(--versatz),var(--versatz));box-shadow:0 0 0 0 var(--spot-2)}
+[data-hand="0"] .primary{box-shadow:none}
+[data-hand="0"] .ghost,[data-hand="0"] .peek{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
+[data-hand="0"] .card{border-radius:var(--r);box-shadow:0 8px 28px #0000002e}
+[data-hand="0"] .screen>.panel,[data-hand="0"] .sheet>.in{border-radius:var(--r)}
+[data-hand="0"] .prize,[data-hand="0"] .ticket
+[data-hand="0"] .ticket{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
+[data-hand="0"] .code{border-top-width:1.5px}
+[data-hand="0"] .code span,[data-hand="0"] #meter,[data-hand="0"] #meter i,[data-hand="0"] #toast{border-radius:8px}
+[data-hand="0"] #meter{box-shadow:none}
+[data-hand="0"] .passer,[data-hand="0"] #handNote{display:none}
+[data-hand="0"] #stage:not(.live){background-image:none}
+[data-hand="0"] .logo.ph,[data-hand="0"] .logo .fake{transform:none;border-width:1.5px;border-style:dashed;mix-blend-mode:normal}
+[data-hand="0"] .screen h1,[data-hand="0"] .sheet h2,[data-hand="0"] .card h2{letter-spacing:-.02em}
+.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 var(--strich) var(--ink)}
+.ghost:active{background:var(--paper-sunk)}
+.link{background:none;color:var(--ink);min-height:44px;font-size:16px;text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:5px;padding:0 4px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,label.chk input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{background:var(--paper-sunk);color:var(--ink-soft);box-shadow:none;cursor:default;transform:none}
+.btns{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+
+/* start + outro screens: one paper sheet at the bottom */
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-y:auto}
+.screen>.logo{align-self:flex-start}
+.screen>.panel{width:100%;max-width:520px;align-self:center;background:var(--paper);padding:22px 22px 18px}
+.screen h1{position:relative;isolation:isolate;font:850 clamp(40px,12vw,62px)/.92 var(--display);font-stretch:var(--display-stretch);letter-spacing:-.01em;margin:0;color:var(--ink)}
+.screen h1::before{content:attr(data-text);content:attr(data-text) / "";position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
+[data-hand="0"] .screen h1::before{content:none}
+.screen .lead{margin:12px 0 16px;max-width:44ch;color:var(--ink)}
+.prize{display:grid;gap:2px;padding:12px 16px 14px;margin:0 0 18px;background:var(--spot-3);color:var(--on-spot-3)}
+.prize .pk{font:640 13px/1.3 var(--font)}
+.prize b{font:800 22px/1.1 var(--display);font-stretch:85%}
+.prize .ps{font-size:15px;font-weight:600}
+.hand{display:inline-flex;align-items:flex-end;gap:4px;font:400 21px/1.1 var(--hand);color:var(--spot-2-text);transform:rotate(-3deg);transform-origin:left bottom;margin:2px 0 0 6px;pointer-events:none}
+.hand svg{width:40px;height:30px;flex:none}
+[data-hand="0"] .hand{font:600 14px/1.4 var(--font);color:var(--ink-soft);transform:none;margin:0}
+[data-hand="0"] .hand svg{display:none}
+.qr{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink)}
+.qr canvas{width:88px;height:88px;flex:none;image-rendering:pixelated}
+#note{font-size:15px;color:var(--ink-soft);margin:10px 0 0;min-height:1em}
+#note:empty{margin:0}
+.fine{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:10px}
+.fine .legal{margin:0}
+.more{min-height:32px;font-size:13px;padding:0 2px;color:var(--ink-soft)}
+#moreT .legal{margin-top:4px}
+.legal,.ver{font-size:14px;color:var(--ink-soft);margin:10px 0 0;line-height:1.45}
+.legal a,.ver a{color:var(--ink);text-decoration-color:var(--spot-2);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ver{font-size:13px}
+
+/* bottom sheets: Bogen */
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;display:flex;justify-content:center;padding:0 max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));animation:up .2s ease-out}
+.sheet>.in{width:100%;max-width:520px;background:var(--paper);color:var(--ink);padding:22px 22px 18px}
+.sheet h2{font:800 32px/1 var(--display);font-stretch:85%;margin:0 0 8px}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.peek{min-height:36px;font:640 14px/1 var(--font);padding:0 12px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 var(--strich) var(--ink);flex:none}
+.sheet p{margin:0 0 14px;color:var(--ink)}
+.sheet .btns{margin-top:4px}
+/* Gewinnschein */
+.ticket{margin:0 0 16px;box-shadow:inset 0 0 0 var(--strich) var(--ink);overflow:hidden}
+.ticket .tp{position:relative;background:var(--spot-3);color:var(--on-spot-3);padding:16px 18px 14px;overflow:hidden}
+.ticket .tp::before{content:'';position:absolute;inset:0 0 0 64%;background:radial-gradient(circle,var(--spot-1) 30%,transparent 32%) 0 0/6px 6px;mix-blend-mode:var(--mix);opacity:.9}
+[data-hand="0"] .ticket .tp::before{display:none}
+.ticket .tk{position:relative;font:640 13px/1.3 var(--font)}
+.ticket .tt{position:relative;font:850 44px/.95 var(--display);font-stretch:var(--display-stretch);margin:6px 0 4px}
+.ticket .ts{position:relative;font-size:16px;font-weight:600}
+.code{display:flex;align-items:center;gap:10px;margin:0;padding:12px 18px 14px;border-top:var(--strich) dashed var(--ink);background:var(--paper)}
+.code span{flex:1;font:700 24px/1.2 var(--mono);letter-spacing:.04em;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;background:var(--paper-sunk);padding:8px 12px}
+.code button{min-height:44px;font-size:16px;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:5px;padding:0 4px}
+/* Formular */
+form label{display:block;font:640 13px/1.3 var(--font);margin:14px 0 6px}
+form input[type=text],form input[type=email]{width:100%;font:400 17px var(--font);min-height:48px;padding:0 12px;border:0;border-bottom:var(--strich) solid var(--ink);border-radius:3px 3px 0 0;background:var(--paper-sunk);color:var(--ink)}
+form input[aria-invalid=true]{border-bottom:3px solid var(--fehler)}
+form label.chk{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;font:400 15px/1.4 var(--font);margin:14px 0 0;color:var(--ink);cursor:pointer}
+label.chk input{position:absolute;opacity:0;width:1px;height:1px}
+label.chk .box{position:relative;width:22px;height:22px;margin-top:1px;box-shadow:inset 0 0 0 var(--strich) var(--ink);border-radius:2px;background:var(--paper)}
+label.chk .box svg{pointer-events:none;position:absolute;left:-2px;top:-9px;width:32px;height:32px;color:var(--spot-2);stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .25s ease-out}
+label.chk input:checked+.box svg{stroke-dashoffset:0}
+.small{font-size:14px;color:var(--ink-soft);margin:10px 0 0!important}
+.small a{color:var(--ink)}
+.err{color:var(--fehler);font-weight:600;font-size:15px;margin:12px 0 0!important;min-height:0}
+#form .btns{margin-top:16px}
+/* win and thanks stay below the HUD (logo, sound, quit, symbols) */
+#win,#thanks{max-height:calc(100% - 150px - env(safe-area-inset-top))}
+#win .in,#thanks .in{padding:16px 18px 12px}
+#win h2,#thanks h2{font-size:28px}
+#win .ticket{margin-bottom:12px}
+#win .ticket .tp{padding:12px 16px 10px}
+#win .ticket .tt{font-size:32px;margin:4px 0 2px}
+#win .code{padding:8px 14px 10px}
+#win .code span{font-size:20px;padding:6px 10px}
+#win .btns,#thanks .btns{gap:10px}
+.duo{display:flex;flex-wrap:wrap;gap:10px 12px}
+.duo>*{flex:1 1 auto} /* side by side while both labels fit, else one per row */
+.duo .link{min-height:40px}
+/* Meldung */
+#toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 40px));background:var(--ink);color:var(--paper);font:640 15px/1.3 var(--font);padding:12px 16px;box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-1);transition:transform .12s ease-out;z-index:9;pointer-events:none;max-width:calc(100% - 32px)}
+#toast.on{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+@keyframes up{from{transform:translateY(24px)}to{transform:none}}
+@media(max-width:400px){.fl{width:48px;height:52px}.fl .ic{width:26px;height:26px}.row{grid-template-columns:1fr}.ticket .tt{font-size:38px}.screen>.panel,.sheet>.in{padding:18px 18px 16px}}
+@media(min-width:700px){.screen>.panel,.sheet>.in{padding:28px 32px 24px}}
+@media(max-height:900px){#start .panel{padding-top:18px;padding-bottom:14px}#start .lead{font-size:16px;margin:8px 0 12px}#start .prize{padding:10px 14px 11px;margin-bottom:14px}#start .prize b{font-size:20px}#start .prize .ps{font-size:14px}#start .btns{gap:10px}#start button{min-height:46px}#start .legal{font-size:13px;margin-top:8px}#start .ver{font-size:12px;margin-top:4px;line-height:1.35}#start .hand{font-size:19px;margin-top:-2px}}
+@media(prefers-reduced-motion:reduce){.fl.new,.fl.two i.f,.sheet{animation:none}button,#toast,label.chk .box svg{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"><video id="cam" playsinline muted></video><canvas id="gl"></canvas></div>
+
+<div id="hud">
+  <div class="top">
+    <div class="logo" data-logo></div>
+    <div id="bar" role="group" aria-label="Gesammelte Blumen"></div>
+    <div class="tools"><button id="mute" type="button" aria-pressed="true" aria-label="Ton"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="quit" type="button" aria-label="Beenden"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+  </div>
+  <div id="diag"></div>
+  <div class="card grain" id="card" aria-live="polite">
+    <h2 id="cardH">Gieß ein Feld.</h2>
+    <p id="cardP"></p>
+    <div id="hint"></div>
+    <p id="keys" hidden></p>
+    <span class="sr" id="say"></span>
+    <div id="meter"><i></i></div>
+    <button class="primary" id="manualB" type="button" hidden>Boden selbst einstellen</button>
+    <div class="row" id="manualRow" hidden><button class="ghost" id="lowerB" type="button">Tiefer</button><button class="ghost" id="higherB" type="button">Höher</button></div>
+    <button class="primary" id="again" type="button" hidden>Gewinn ansehen</button>
+  </div>
+</div>
+
+<section id="start" class="screen">
+  <div class="logo" data-logo></div>
+  <div class="panel grain">
+    <svg class="passer" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 0v14M0 7h14" stroke="currentColor" stroke-width="1.2"/></svg>
+    <h1 id="title" data-text="Das Blumenbeet">Das Blumenbeet</h1>
+    <p class="lead" id="intro">Gieß die Erde, Feld für Feld. Drei gleiche Blumen bestimmen deinen Gewinn.</p>
+    <div class="prize" id="prizeBox"><span class="pk">Zu gewinnen</span><b id="prizeT"></b><span class="ps" id="prizeS"></span><ul class="tiers" id="tierList" hidden></ul></div>
+    <div class="btns">
+      <button class="primary" id="bGo" type="button" hidden>Mit Kamera spielen</button>
+      <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
+      <span class="hand" id="handNote"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>klappt auch am Laptop</span>
+      <div class="qr" id="qrBox" hidden><canvas id="qrC" aria-hidden="true"></canvas><span>Mit Kamera: auf dem Handy öffnen</span></div>
+    </div>
+    <p id="note" role="status"></p>
+    <div class="fine"><p class="legal" id="legal"></p><button class="link more" id="moreB" type="button" aria-expanded="false" aria-controls="moreT">Mehr Infos</button></div>
+    <div id="moreT" hidden><p class="legal" id="legalMore"></p>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 21</span></p></div>
+  </div>
+</section>
+
+<section id="outro" class="screen" hidden>
+  <div class="logo" data-logo></div>
+  <div class="panel grain">
+    <h1 id="outroH" data-text="Danke fürs Mitspielen.">Danke fürs Mitspielen.</h1>
+    <p class="lead" id="outroP"></p>
+    <div class="btns">
+      <a class="primary btn" id="outroCta" target="_blank" rel="noopener">Zu Musterfirma</a>
+      <button class="ghost" id="outroAgain" type="button">Zurück zum Start</button>
+    </div>
+    <p class="legal" id="legal2"></p>
+  </div>
+</section>
+
+<div class="sheet" id="win" hidden><div class="in grain">
+  <div class="sh"><h2 id="winH">Drei gleiche Blumen!</h2><button class="peek" id="peekB" type="button">Beet ansehen</button></div>
+  <p id="winP"></p>
+  <div class="ticket" id="ticket"><div class="tp"><div class="tk">Dein Gutschein</div><div class="tt" id="rwT"></div><div class="ts" id="rwS"></div></div><div class="code" id="codeRow"><span id="rwCode"></span><button type="button" id="copyB">Kopieren</button></div></div>
+  <div class="btns">
+    <button class="primary" id="enterB" type="button">An Verlosung teilnehmen</button>
+    <div class="duo"><a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Einlösen</a><button class="ghost" id="shareB" type="button">Link teilen</button></div>
+    <div class="duo"><button class="link" id="againB" type="button">Noch mal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
+  </div>
+</div></div>
+
+<div class="sheet" id="form" hidden><div class="in grain">
+  <form id="entry" novalidate>
+    <h2>An der Verlosung teilnehmen</h2>
+    <p id="formP"></p>
+    <label for="fName">Vorname</label><input type="text" id="fName" autocomplete="given-name" maxlength="60" required>
+    <label for="fMail">E-Mail-Adresse</label><input type="email" id="fMail" autocomplete="email" maxlength="120" required>
+    <label class="chk" id="ageRow"><input type="checkbox" id="fAge"><span class="box"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l7 7L29 3"/></svg></span><span id="ageT"></span></label>
+    <label class="chk"><input type="checkbox" id="fTerms"><span class="box"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l7 7L29 3"/></svg></span><span id="termsT"></span></label>
+    <label class="chk" id="nlRow"><input type="checkbox" id="fNews"><span class="box"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l7 7L29 3"/></svg></span><span id="nlT"></span></label>
+    <p class="small" id="nlNote">Die Teilnahme hängt nicht von der Newsletter-Anmeldung ab.</p>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="btns"><button class="primary" type="submit" id="sendB">Teilnehmen</button><button class="link" type="button" id="formBack">Zurück</button></div>
+    <p class="small" id="demoNote">Demo-Modus: Es werden keine Daten gesendet.</p>
+  </form>
+</div></div>
+
+<div class="sheet" id="thanks" hidden><div class="in grain">
+  <h2 id="thxH">Du bist dabei.</h2>
+  <p id="thxP"></p>
+  <div class="btns">
+    <div class="duo"><a class="primary btn" id="ctaB2" target="_blank" rel="noopener">Zu Musterfirma</a><button class="ghost" id="shareB2" type="button">Link teilen</button></div>
+    <div class="duo"><button class="link" id="againB2" type="button">Noch mal spielen</button><button class="link" id="endB2" type="button">Beenden</button></div>
+  </div>
+</div></div>
+
+<div class="sheet" id="exit" hidden><div class="in grain">
+  <h2>Spiel beenden?</h2>
+  <p id="exitP">Dein Fortschritt in dieser Runde geht verloren.</p>
+  <div class="row"><button class="ghost" id="exitNo" type="button">Weiterspielen</button><button class="primary" id="exitYes" type="button">Beenden</button></div>
+</div></div>
+
+<div id="toast" role="status"></div>
+
+<script>
+// keep every camera stream we (or the AR engine) open, so "Beenden" can always switch the camera off
+(()=>{const P=window.MediaDevices&&MediaDevices.prototype;window.__camStreams=[];if(!P||!P.getUserMedia)return;const g=P.getUserMedia;P.getUserMedia=function(c){return g.call(this,c).then(s=>{window.__camStreams.push(s);return s})}})();
+</script>
+<script src="external/three/three.min.js?v=7ae04663"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PI=Math.PI,rnd=Math.random,V=THREE.Vector3;
+const now=()=>performance.now()/1000;
+const FLW=['Sunflower','Tulip','Bellflower','Daisy'];
+const FLW_DE=['Sonnenblume','Tulpe','Glockenblume','Margerite'],FLW_PL=['Sonnenblumen','Tulpen','Glockenblumen','Margeriten'];
+const GRID=.2; // field pitch in metres (assets/beet/ASSET_SPEC.md)
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const framed=(()=>{try{return self!==top}catch(e){return true}})();
+const PREVIEW=new URLSearchParams(location.search).has('preview');
+// phones and tablets; a laptop gets a QR code instead of the camera button (the AR engine only runs on mobile devices). iPadOS says Macintosh
+function isMobile(n,touchOnly){const ua=n.userAgent||'';
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&n.maxTouchPoints>1)||!!(n.userAgentData&&n.userAgentData.mobile)||(!!touchOnly&&n.maxTouchPoints>0)}
+const MOBILE=location.hash==='#debug'||isMobile(navigator,matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches);
+
+/* ---------- campaign config: everything a brand changes lives here ---------- */
+const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
+const DEF={id:'neutral',demo:true,whiteLabel:false,
+  brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#1f2328',color2:'#3d5a80',bg:'#f4f4f2',ink:'#1f2328',font:'Inter',display:'Inter',hand:0},
+  copy:{title:'Das Blumenbeet',intro:'Gieß die Erde, Feld für Feld. Drei gleiche Blumen bestimmen deinen Gewinn.',winTitle:'Drei gleiche Blumen!',winText:'Dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du mitgegossen hast.',ctaText:'Zu {brand}'},
+  // tiers: four entries {title,text,code,weight}, one per flower (Sonnenblume, Tulpe, Glockenblume, Margerite); empty = one voucher for every flower
+  reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'BEET10',ctaText:'Einlösen',ctaUrl:'',tiers:[]},
+  draw:{enabled:true,prize:'ein Wochenende für zwei',text:'Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.',end:'2027-06-30',minAge:18,newsletter:true,newsletterText:'Ja, {brand} darf mir per E-Mail Angebote und Neuigkeiten schicken. Abmeldung jederzeit möglich.',endpoint:''},
+  legal:{organizer:'',terms:'',privacy:'',imprint:''},
+  share:{text:'Ich habe im Blumenbeet von {brand} gewonnen.',hashtag:'#Blumenbeet',url:''},
+  ar:{engine:'8thwall'},
+  analytics:{dataLayer:true,endpoint:''}};
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+// deep merge that only accepts known keys with the same type as the default (config may come from a link);
+// texts are capped at 600 characters, an uploaded logo (data URL) may be longer but is never cut: cut, it would decode as a sliver
+const MAXLOGO=600000;
+function merge(a,b){const o={...a};if(!isObj(b))return o;for(const k of Object.keys(a)){if(!(k in b))continue;const v=b[k];
+  if(isObj(a[k]))o[k]=merge(a[k],v);else if(typeof v===typeof a[k])o[k]=typeof v!=='string'?v:k==='logo'&&v.startsWith('data:')?(v.length<=MAXLOGO?v:''):v.slice(0,600)}return o}
+let CFG=merge(DEF,{});
+// a link (#cfg=) may only dress up a demo: a live campaign file ignores it, and a link can never switch the demo off (lead and tracking endpoints)
+function cfgFromHash(base,hash){return base.demo?{...merge(base,hash),demo:true}:base}
+const HEX=/^#[0-9a-f]{6}$/i,col=(v,d)=>HEX.test(v||'')?v:d;
+function safeURL(u,img){u=String(u||'').trim();if(!u)return'';
+  if(/^https:\/\//i.test(u)||(!img&&/^(http:\/\/|mailto:)/i.test(u)))return u;
+  if(img&&/^data:image\/(png|jpe?g|webp|gif);base64,[\w+/=]+$/i.test(u))return u;
+  // relative paths; an image may also be a bare file name like logo.png, a link only with ./ (www.marke.de is no path)
+  if((img?/^(\.\/)?[\w.-]+(\/[\w.-]+)*$/:/^(\.\/[\w.-]+|[\w-]+)(\/[\w.-]+)*$/).test(u)&&!u.includes('..'))return u;return''}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const onColor=h=>contrast(h,'#1f1d1b')>=contrast(h,'#ffffff')?'#1f1d1b':'#ffffff';
+const mixHex=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const rgba=(h,a)=>`rgba(${rgb(h).join(',')},${a})`;
+const endDate=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(CFG.draw.end||'');return m?new Date(+m[1],m[2]-1,+m[3],23,59,59):null};
+const endText=()=>{const d=endDate();return d?d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):'siehe Teilnahmebedingungen'};
+const drawOpen=()=>{const d=endDate();return CFG.draw.enabled&&(!d||new Date()<=d)};
+const fill=s=>String(s||'').replace(/\{brand\}/g,CFG.brand.name).replace(/\{prize\}/g,CFG.draw.prize).replace(/\{end\}/g,endText());
+const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+// small helper: text with optional links, built from DOM nodes (config text never becomes markup)
+function linkLine(el,parts){el.textContent='';parts.filter(Boolean).forEach((p,i)=>{if(i)el.append(' · ');if(typeof p==='string')el.append(p);else{const u=safeURL(p.url);if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=p.t;el.append(a)}else el.append(p.t)}})}
+
+/* ---------- drawing helpers ---------- */
+// flower silhouettes for the collection bar: each one recognisable by shape alone, never by colour
+function flowerIcon(i,px){
+  const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d'),s=px/2;
+  x.translate(s,s);x.fillStyle=x.strokeStyle='#000';x.lineCap=x.lineJoin='round';
+  if(i===0){for(let k=0;k<12;k++){x.save();x.rotate(k*PI/6);x.beginPath();x.moveTo(-s*.17,-s*.36);x.lineTo(0,-s*.96);x.lineTo(s*.17,-s*.36);x.fill();x.restore()}
+    x.beginPath();x.arc(0,0,s*.44,0,PI*2);x.fill()}
+  else if(i===1){x.beginPath();x.moveTo(-s*.62,-s*.55);x.lineTo(-s*.31,-s*.2);x.lineTo(0,-s*.72);x.lineTo(s*.31,-s*.2);x.lineTo(s*.62,-s*.55);
+    x.bezierCurveTo(s*.72,s*.15,s*.4,s*.5,0,s*.5);x.bezierCurveTo(-s*.4,s*.5,-s*.72,s*.15,-s*.62,-s*.55);x.fill();x.fillRect(-s*.07,s*.45,s*.14,s*.5)}
+  else if(i===2){x.lineWidth=s*.13;x.beginPath();x.moveTo(0,-s*.56);x.quadraticCurveTo(0,-s*.95,-s*.6,-s*.88);x.stroke();
+    x.beginPath();x.moveTo(0,-s*.62);x.bezierCurveTo(-s*.4,-s*.62,-s*.3,-s*.02,-s*.66,s*.4);
+    for(let k=0;k<5;k++){const x0=-s*.66+k*s*.264;x.lineTo(x0+s*.132,s*.64);x.lineTo(x0+s*.264,s*.4)}
+    x.bezierCurveTo(s*.3,-s*.02,s*.4,-s*.62,0,-s*.62);x.fill()}
+  else{for(let k=0;k<16;k++){x.save();x.rotate(k*PI/8);x.beginPath();x.ellipse(0,-s*.6,s*.1,s*.34,0,0,PI*2);x.fill();x.restore()}
+    x.globalCompositeOperation='destination-out';x.beginPath();x.arc(0,0,s*.3,0,PI*2);x.fill();x.globalCompositeOperation='source-over';x.beginPath();x.arc(0,0,s*.2,0,PI*2);x.fill()}
+  return c}
+function woodCanvas(tone=[22,46,27]){
+  const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
+  for(let p=0;p<4;p++){const y=p*64;x.fillStyle=`hsl(${tone[0]+rnd()*5},${tone[1]+rnd()*8}%,${tone[2]+rnd()*8}%)`;x.fillRect(0,y,512,64);
+    for(let i=0;i<26;i++){x.strokeStyle=`rgba(40,16,5,${.08+rnd()*.16})`;x.lineWidth=.6+rnd()*1.6;x.beginPath();const yy=y+rnd()*64;x.moveTo(0,yy);for(let xx=0;xx<=512;xx+=32)x.lineTo(xx,yy+Math.sin(xx*.02+i)*2.5+(rnd()-.5)*1.4);x.stroke()}
+    if(rnd()<.6){x.fillStyle='rgba(35,14,4,.4)';x.beginPath();x.ellipse(60+rnd()*390,y+20+rnd()*24,14,5,0,0,PI*2);x.fill()}
+    x.fillStyle='rgba(18,7,2,.8)';x.fillRect(0,y,512,3);x.fillStyle='rgba(255,220,170,.12)';x.fillRect(0,y+3,512,2)}
+  return c}
+const tex=c=>{const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+const iconURL=FLW.map((_,i)=>flowerIcon(i,96).toDataURL());
+
+/* ---------- renderer & scene ---------- */
+const canvas=$('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.setClearColor(0,0);
+const scene0=new THREE.Scene(),camera0=new THREE.PerspectiveCamera(42,1,.01,50);
+let scene=scene0,camera=camera0;
+function makeEnv(r){ // warm environment for metal reflections (built per renderer: GL textures are per context)
+  const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#fff4dc');g.addColorStop(.45,'#e0925a');g.addColorStop(1,'#2a120a');x.fillStyle=g;x.fillRect(0,0,4,128);
+  const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(5,32,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.BackSide})));
+  const lamp=new THREE.Mesh(new THREE.PlaneGeometry(3,1.5),new THREE.MeshBasicMaterial({color:0xffffff}));lamp.position.set(1.5,3,2);lamp.lookAt(0,0,0);es.add(lamp);
+  const pm=new THREE.PMREMGenerator(r),tx=pm.fromScene(es,.02).texture;pm.dispose();
+  r.getContext().useProgram(null);r.state.reset(); // never leave a deleted program bound (the AR engine restores GL state)
+  return tx}
+scene.environment=makeEnv(renderer);
+const hemi=new THREE.HemisphereLight(0xffe9c8,0x40200f,.55);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff0d6,1.25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+{const sc=sun.shadow.camera;sc.left=sc.bottom=-.7;sc.right=sc.top=.7;sc.near=.1;sc.far=4}
+sun.shadow.bias=-.0008;scene.add(sun,sun.target);
+
+/* ---------- the bed: 3 x 3 soil fields in a wooden frame ---------- */
+// chest and rig are the placed object and its content; the names are shared with the placement code of the Schatztruhe
+const chest=new THREE.Group();scene.add(chest);
+const rig=new THREE.Group();chest.add(rig);
+const BED=3*GRID,W=BED+.06,D=BED+.06,H=.06,SOIL_Y=.03; // the soil surface of a field sits 3 cm above the floor
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mFrame=new THREE.MeshStandardMaterial({map:tex(woodCanvas([26,40,30])),roughness:.78});
+const box=(w,h,d,m,x,y,z,p=rig)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+for(const s of[-1,1]){box(W,.045,.03,mFrame,0,.0225,s*(BED/2+.015));box(.03,.045,BED,mFrame,s*(BED/2+.015),.0225,0)}
+// fields: soil, a light square frame for touch feedback, keyboard focus and the winners, later one flower
+const frameG=new THREE.RingGeometry(.124,.14,4,1,PI/4).rotateX(-PI/2);
+const cells=[...Array(9)].map((_,i)=>{
+  const g=new THREE.Group();g.position.set((i%3-1)*GRID,SOIL_Y,(Math.floor(i/3)-1)*GRID);g.userData.cell=i;rig.add(g);
+  const fr=new THREE.Mesh(frameG,new THREE.MeshBasicMaterial({color:0xfff6d8,transparent:true,opacity:0,depthWrite:false}));fr.position.y=-.012;fr.renderOrder=3;g.add(fr);
+  return{i,g,fr,sm:[],flower:null,mats:[],type:null,pour:null,wet:0,flash:0,nod:0,dim:0,pop:null,bloomed:false,won:false,last:false,mixer:null,act:null}});
+
+// water drops (an arc from the front left, like a watering can) and the petal rain of the win
+const dm=new THREE.Object3D(),hideAt=i=>{dm.position.set(0,-1,0);dm.scale.setScalar(0);dm.updateMatrix();return dm.matrix};
+const NDROP=48,drops=new THREE.InstancedMesh(new THREE.SphereGeometry(.0045,8,6),new THREE.MeshStandardMaterial({color:0x8cc4ee,roughness:.15}),NDROP);
+drops.instanceMatrix.setUsage(THREE.DynamicDrawUsage);drops.raycast=()=>{};drops.frustumCulled=false;rig.add(drops);
+const DR=Array.from({length:NDROP},()=>({on:false,p:new V(),v:new V(),d:0}));let dropI=0;
+function spawnDrops(c){for(let k=0;k<12;k++){const d=DR[dropI++%NDROP];d.on=true;d.d=k*.022;
+  d.p.set(c.g.position.x-.07+(rnd()-.5)*.03,SOIL_Y+.28+rnd()*.03,c.g.position.z+.06+(rnd()-.5)*.03);d.v.set(.15+(rnd()-.5)*.04,.08+rnd()*.06,-.13+(rnd()-.5)*.04)}}
+const PETAL=[0xf2b632,0xe0352b,0x8a7cf0,0xffffff];
+const NPET=60,petM=new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide,roughness:.7});
+const petals=new THREE.InstancedMesh(new THREE.PlaneGeometry(.016,.008),petM,NPET);petals.instanceMatrix.setUsage(THREE.DynamicDrawUsage);petals.raycast=()=>{};petals.frustumCulled=false;rig.add(petals);
+const PT=Array.from({length:NPET},()=>({on:false,p:new V(),r:new V(),w:new V(),t:0,ph:0}));
+function spawnPetals(){petM.color.setHex(PETAL[G.tier]);PT.forEach((p,k)=>{const c=G.win[k%G.win.length];p.on=true;p.t=-(k/NPET)*.5;p.ph=rnd()*6;
+  p.p.set(c.g.position.x+(rnd()-.5)*.22,SOIL_Y+.36+rnd()*.14,c.g.position.z+(rnd()-.5)*.22);p.r.set(rnd()*6,rnd()*6,rnd()*6);p.w.set(rnd()*6-3,rnd()*6-3,rnd()*6-3)})}
+function hideFx(){DR.forEach(d=>d.on=false);PT.forEach(p=>p.on=false);for(let i=0;i<NDROP;i++)drops.setMatrixAt(i,hideAt());for(let i=0;i<NPET;i++)petals.setMatrixAt(i,hideAt());drops.instanceMatrix.needsUpdate=petals.instanceMatrix.needsUpdate=true}
+hideFx();
+
+// ground shadow, AR reticle, dust
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMaterial({opacity:.5}));ground.rotation.x=-PI/2;ground.receiveShadow=true;chest.add(ground);
+{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+  const blob=new THREE.Mesh(new THREE.PlaneGeometry(W+.22,D+.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));blob.rotation.x=-PI/2;blob.position.y=.001;chest.add(blob)}
+const ghost=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W,H+.1,D).translate(0,(H+.1)/2,0)),new THREE.LineBasicMaterial({color:0xf2b632,transparent:true,opacity:.85}));ghost.visible=false;scene.add(ghost);
+const base=new THREE.Mesh(new THREE.PlaneGeometry(1.3,1.3).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:tex((()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.translate(128,128);
+  const ring=(w,s)=>{x.lineWidth=w;x.strokeStyle=s;x.beginPath();x.arc(0,0,104,0,2*PI);x.stroke()};ring(11,'rgba(0,0,0,.28)');ring(5,'#fff');
+  for(let k=0;k<4;k++){x.save();x.rotate(k*PI/2);x.beginPath();x.moveTo(0,-125);x.lineTo(-12,-111);x.lineTo(12,-111);x.closePath();x.fillStyle='rgba(0,0,0,.28)';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.28)';x.stroke();x.fillStyle='#fff';x.fill();x.restore()}return c})()),transparent:true,depthWrite:false,opacity:.7}));
+base.position.y=.004;base.renderOrder=2;base.visible=false;chest.add(base);
+const reticle=new THREE.Mesh(new THREE.RingGeometry(.13,.16,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xf2b632}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
+const dustP=new Float32Array(240*3);for(let i=0;i<240;i++){dustP[i*3]=(rnd()-.5)*2.4;dustP[i*3+1]=rnd()*1.2;dustP[i*3+2]=(rnd()-.5)*2}
+const dustG=new THREE.BufferGeometry();dustG.setAttribute('position',new THREE.BufferAttribute(dustP,3));
+const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:0xffd9a0,size:.006,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
+
+/* ---------- sound & haptics ---------- */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,d,type,v,f2){const a=ac();if(!a||muted)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d)}
+function noise(d,v,f){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d|0,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(rnd()*2-1)*(1-i/ch.length);const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=f;const g=a.createGain();g.gain.value=v;s.connect(fl).connect(g).connect(a.destination);s.start()}
+const sfx={
+  pour(k){noise(.32,.1,1600);tone(392*Math.pow(2,(k-1)/12),.22,'sine',.08)}, // one semitone higher with every field
+  bloom(t){const f=[659,523,784,880][t];tone(f,.35,'triangle',.09);setTimeout(()=>tone(f*1.5,.3,'sine',.06),70)},
+  nod(){tone(520,.08,'sine',.05)},
+  thump(){noise(.1,.25,300);tone(90,.15,'sine',.25,50)},
+  win(){[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,.6,'triangle',.1),i*90))}};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- game state ---------- */
+const G={mode:null,phase:'idle',placed:false,userYaw:0,baseYaw:0,spin:0,gyro:false,time:0,moving:false,drop:false,floorMsg:'',anchorTok:0,
+  tier:0,n:3,order:[],k:0,count:[0,0,0,0],busy:0,sel:4,win:[],resT:0,t0:0,prog:0,hint:0};
+const CAM_H=1.3; // Kamera-Modus: angenommene Handyhöhe über dem Boden in Metern
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+// The result is fixed when the round starts: flower type (= prize tier) and the step n (3 to 9) on which
+// the third flower of that type blooms. Which field the player waters decides where a flower grows, never which.
+// up to four prize tiers, one per flower; without them every flower wins the same voucher
+function tiersOf(r){const t=Array.isArray(r&&r.tiers)?r.tiers:[];if(t.length!==4||!t.every(isObj))return null;
+  return t.map(x=>({title:String(x.title||'').slice(0,600),text:String(x.text||'').slice(0,600),code:String(x.code||'').slice(0,600),weight:Math.max(0,+x.weight||0)}))}
+function drawTier(ts,r){const w=ts?ts.map(t=>t.weight):[1,1,1,1],sum=w.reduce((a,b)=>a+b,0);if(!(sum>0))return r()*4|0;
+  let x=r()*sum;for(let i=0;i<4;i++){x-=w[i];if(x<0)return i}return w.findLastIndex?w.findLastIndex(v=>v>0):3}
+// n does not depend on the tier, so a long round tells nothing about the prize; the middle wins because suspense needs pairs
+const NDIST=[[3,8],[4,14],[5,18],[6,20],[7,18],[8,14],[9,8]];
+function drawN(r){let x=r()*100;for(const [n,p] of NDIST){x-=p;if(x<0)return n}return 9}
+// the k-th watered field shows the k-th flower: no type three times before step n, the winner's third at step n
+function revealOrder(tier,n,r){
+  const others=[0,1,2,3].filter(t=>t!==tier),cnt=[0,0,0,0],seq=[tier,tier];let left=n-3;
+  while(left>0){const t=others[r()*3|0];if(cnt[t]<2){cnt[t]++;seq.push(t);left--}}
+  for(let i=seq.length-1;i>0;i--){const j=r()*(i+1)|0;[seq[i],seq[j]]=[seq[j],seq[i]]}
+  seq.push(tier);return seq}
+function prize(){const ts=tiersOf(CFG.reward),t=ts&&ts[G.tier];return t||{title:CFG.reward.title,text:CFG.reward.text,code:CFG.reward.code}}
+
+function renderBar(pop,two){
+  $('bar').innerHTML=FLW.map((_,i)=>{const c=G.count[i];
+    return `<div class="fl${c>=3&&G.barLit?' on':''}${pop===i?' new':''}${two===i?' two':''}"><span class="ic" style="--ic:url(${iconURL[i]})"></span><b aria-hidden="true">${[0,1,2].map(k=>`<i${k<c?' class="f"':''}></i>`).join('')}</b><span class="sr">${FLW_DE[i]}: ${c} von 3</span></div>`}).join('')}
+function setCard(){
+  const P={place:['Platz auf dem Boden suchen',G.mode==='8w'?'Halte das Handy auf Brusthöhe und zeig auf eine freie Stelle am Boden. Halte kurz still oder tippe, dann steht das Beet dort fest.':'Zeig auf den Fußboden und schwenk das Handy langsam hin und her. Sobald der Boden sicher erkannt ist, stellt sich das Beet von selbst ab.'],
+    water:['Gieß ein Feld.','Drei gleiche Blumen gewinnen.'],
+    result:[`Drei ${FLW_PL[G.tier]}!`,G.n===3?'Gleich beim ersten Versuch!':''],
+    won:[`Drei ${FLW_PL[G.tier]}!`,CFG.reward.enabled?`Dein Gewinn: ${fill(prize().title)}.`:'']}[G.phase]||['',''];
+  $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
+  $('meter').style.display='none';$('again').hidden=G.phase!=='won'||G.moving;
+  manualUI();keysLine();
+}
+function hint(t){const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'}
+function progress(){G.prog=now();G.hint=0;hint('')}
+
+function newGame(){
+  const ts=tiersOf(CFG.reward);G.tier=drawTier(ts,rnd);G.n=drawN(rnd);G.order=revealOrder(G.tier,G.n,rnd);
+  Object.assign(G,{k:0,count:[0,0,0,0],busy:0,win:[],resT:0,barLit:false,petalsOn:false,t0:now()});
+  clearBed();showSheet(null);G.wonCode='';
+  G.phase=(G.mode==='xr'||G.mode==='8w')&&!G.placed?'place':'water';G.moving=G.phase==='place';G.placeStart=now();
+  renderBar();setCard();progress();
+}
+// a tap on a field: water it, or, if something grows there already, the flower nods
+function water(i){
+  const c=cells[i];if(!c||G.phase!=='water'||G.moving||G.k>=G.n)return;
+  c.flash=1;
+  if(c.type!=null){c.nod=1;sfx.nod();return}
+  if(now()<G.busy)return;
+  c.type=G.order[G.k++];c.pour=0;c.last=G.k===G.n;G.busy=now()+.6;
+  if(!RM)spawnDrops(c);sfx.pour(G.k);buzz(15);progress();track('water',{n:G.k});
+  say('Feld gegossen.')}
+function bloomed(c){G.count[c.type]++;const n=G.count[c.type];sfx.bloom(c.type);buzz(12);renderBar(c.type,n===2?c.type:-1);say(`${FLW_DE[c.type]}: ${n} von 3.`)}
+function startResult(){
+  G.phase='result';G.resT=0;G.time=now()-G.t0;G.win=cells.filter(c=>c.type===G.tier);
+  sfx.win();buzz([40,30,80]);setCard();say(`Drei ${FLW_PL[G.tier]}.`);track('result',{flower:FLW[G.tier].toLowerCase(),n:G.n,seconds:Math.round(G.time),mode:G.mode})}
+
+function hints(t){
+  if(G.moving||G.phase!=='water')return;
+  const idle=t-G.prog;
+  if(idle>10&&G.k===0&&G.hint<1){G.hint=1;hint('Tipp: Tippe auf ein Erdfeld.')}
+  if(idle>15&&G.k>0&&G.k<G.n&&G.hint<1){G.hint=1;hint('Tipp: Tippe auf das nächste trockene Feld.')}
+}
+
+/* ---------- picking ---------- */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),tmpM=new THREE.Matrix4();
+// which field the ray points at: a flower (in its full-grown pose) or the soil; -1 for the frame or nothing
+function pick(){ray.camera=camera;const h=ray.intersectObject(rig,true).find(h=>h.object.isMesh&&h.object.visible);
+  let o=h&&h.object;while(o&&o.userData.cell==null)o=o.parent;return o?o.userData.cell:-1}
+function pickScreen(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return pick()}
+// the ring on the floor is the handle: whoever grabs it (and not the bed itself) moves the bed
+const canDrag=()=>(G.mode==='cam'||G.mode==='8w'||G.mode==='xr')&&!G.moving&&G.phase==='water';
+function onBase(){ray.camera=camera;const h=ray.intersectObjects([rig,base],true).find(h=>h.object.isMesh&&h.object.visible);return !!h&&h.object===base}
+
+let pd=null,kbd=false; // kbd: the player uses the keyboard
+// two fingers turn the chest: the angle between them on screen, clockwise on screen is clockwise seen from above
+const twistAngle=m=>{const [a,b]=[...m.values()];return Math.atan2(b.y-a.y,b.x-a.x)};
+const wrapPI=d=>Math.atan2(Math.sin(d),Math.cos(d));
+function bindPointer(el){
+const pts=new Map();let twist=null;
+const endTwist=()=>{twist=null;G.twisting=false;pd=null};
+el.addEventListener('pointerdown',e=>{
+  if(!G.mode||G.mode==='xr')return;ac();try{el.setPointerCapture(e.pointerId)}catch(_){}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&!G.moving){G.dragging=false;pd=null;G.spin=0;twist={a:twistAngle(pts)};G.twisting=true;return}
+  if(pts.size>1)return;
+  pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false,move:false};
+  if(canDrag()){pickScreen(e);if(onBase()){pd.move=true;G.dragging=true;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}}});
+el.addEventListener('pointermove',e=>{
+  if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(twist){if(pts.size>=2){const a=twistAngle(pts);G.userYaw-=wrapPI(a-twist.a);twist.a=a}return}
+  if(!pd)return;if(pd.move){slideTo(e);return}const dx=e.clientX-pd.lx;pd.lx=e.clientX;
+  if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>8)pd.moved=true;
+  if(!pd.hold&&pd.moved&&G.mode!=='8w'){G.userYaw+=dx*.009;G.spin=dx*.009}});
+const up=e=>{pts.delete(e.pointerId);if(twist){if(pts.size<2)endTwist();return}if(!pd)return;if(pd.move){pd=null;G.dragging=false;buzz(12);return}
+  if(G.moving&&G.mode==='8w'){if(!pd.moved)G.drop=true;pd=null;return}
+  if(!pd.moved&&now()-pd.t<.5){G.spin=0;const c=pickScreen(e);if(c>=0)water(c)}
+  pd=null};
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(twist&&pts.size<2)endTwist();pd=null;G.dragging=false})}
+bindPointer(canvas);
+
+// moving the bed across its own floor height, never closer than 0.6 m or farther than 4.5 m
+const grab=new V(),fp=new V(),floorPlane=new THREE.Plane(new V(0,1,0),0);
+function floorPoint(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);floorPlane.constant=-chest.position.y;return ray.ray.intersectPlane(floorPlane,fp)?fp:null}
+function slideTo(e){const h=floorPoint(e);if(h)slideXZ(h.x+grab.x,h.z+grab.z)}
+function slideXZ(x,z){const c=camera.position,d=Math.hypot(x-c.x,z-c.z);if(d<.6||d>4.5)return false;chest.position.x=x;chest.position.z=z;return true}
+
+/* ---------- WebXR: robust floor placement ---------- */
+/*FLOOR*/
+// Floor model from many noisy hit-test samples: 2 cm height histogram with slow decay.
+// Floor = the LOWEST height cluster with enough support that is clearly below the phone.
+// Single stray points cannot win (they lack support); tables lose because the floor is lower.
+function makeFloor(){return{bins:new Map(),y:null,hist:[],stable:false,
+  reset(){this.bins.clear();this.hist.length=0;this.y=null;this.stable=false},
+  add(y){const k=Math.round(y/.02);this.bins.set(k,(this.bins.get(k)||0)+1)},
+  decay(f){for(const [k,v] of this.bins){const n=v*f;if(n<.2)this.bins.delete(k);else this.bins.set(k,n)}},
+  solve(camY,t,planeY){
+    let found=planeY??null;const ks=planeY==null?[...this.bins.keys()].sort((x,y)=>x-y):[];
+    for(const k of ks){let sw=0,sy=0;for(let j=k-1;j<=k+1;j++){const v=this.bins.get(j)||0;sw+=v;sy+=v*j*.02}
+      if(sw<20)continue;const y=sy/sw;if(camY-y>=.85)found=y;break}
+    this.y=found;
+    if(found==null){this.hist.length=0;this.stable=false;return null}
+    this.hist.push([t,found]);while(t-this.hist[0][0]>.6)this.hist.shift();
+    let lo=Infinity,hi=-Infinity;for(const h of this.hist){lo=Math.min(lo,h[1]);hi=Math.max(hi,h[1])}
+    this.stable=t-this.hist[0][0]>.35&&hi-lo<.015;return found}}}
+/*END FLOOR*/
+const Floor=makeFloor();
+let hitSrcs=[],lightProbe=null,lux=null,bigPlane=null,nPlanes=0,anchor=null,hasCand=false,dwell=0,lostT=0,forceT=-9,camRef=0;
+const cand=new V(),candS=new V(),tgt=new V(),anchorOff=new V();
+function faceViewer(p){G.baseYaw=Math.atan2(p.x-chest.position.x,p.z-chest.position.z);G.userYaw=0}
+function setStatus(m){if(m!==G.floorMsg){G.floorMsg=m;hint(m)}}
+function setMeter(v){const m=$('meter');m.style.display=v>0?'block':'none';m.firstChild.style.width=(v*100)+'%'}
+const DWELL=1.1; // seconds of holding still before the chest sets itself down
+
+function xrFrame(frame,dt){
+  const ref=renderer.xr.getReferenceSpace(),vp=frame.getViewerPose(ref);if(!vp)return;
+  const cp=vp.transform.position,t=now(),lost=!!vp.emulatedPosition;
+  camRef=Math.max(cp.y,camRef-dt*.05); // phone height, falls slowly when crouching
+  // 1. sample the floor with every ray (first result per ray = nearest surface)
+  let center=null,cPose=null,tilt=false,nh=0;
+  hitSrcs.forEach((src,i)=>{const h=frame.getHitTestResults(src)[0];if(!h)return;const p=h.getPose(ref);if(!p)return;
+    if(p.transform.matrix[5]<.95){if(i===0)tilt=true;return}
+    if(!lost)Floor.add(p.transform.matrix[13]);nh++;if(i===0){center=h;cPose=p}});lastHits=nh;
+  Floor.decay(Math.pow(.5,dt/30));
+  if(lightProbe){try{const le=frame.getLightEstimate(lightProbe);if(le){const i=le.primaryLightIntensity;lux=(i.x+i.y+i.z)/3}}catch(e){}}
+  if(G.planesOn&&!lost)bigPlane=scanPlanes(frame,ref);
+  const fy=lost?Floor.y:Floor.solve(camRef,t,bigPlane?bigPlane.y:null);
+  // 2. tracking lost: hide the bed instead of letting it slide
+  if(lost){lostT+=dt;if(lostT>.25){chest.visible=false;reticle.visible=false;setMeter(0);setStatus('Tracking unterbrochen. Halte das Handy kurz ruhig und richte es auf den Boden.')}return}
+  if(lostT>.25)setStatus('');lostT=0;
+  if(G.moving&&G.manual&&fy!=null&&Floor.stable){G.manual=false;hasCand=false} // ARCore found the floor after all: back to automatic
+  if(G.moving&&G.manual)placingManual(frame,ref,dt,vp,cp);
+  else if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else{if(xrTwist)xrTwistStep();else if(xrDrag)xrDragStep();holdInPlace(frame,ref,dt,fy)}}
+
+
+// ARCore plane detection (if the phone offers it): the floor is the lowest LARGE horizontal plane.
+// Coffee tables and sofas stay below ~1 m², a visible floor quickly grows beyond that.
+function polyArea(poly){let a=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];a+=p.x*q.z-q.x*p.z}return Math.abs(a)/2}
+function scanPlanes(frame,ref){
+  const ps=frame.detectedPlanes;if(!ps)return null;let best=null;nPlanes=0;
+  ps.forEach(pl=>{if(pl.orientation!=='horizontal')return;const pp=frame.getPose(pl.planeSpace,ref);if(!pp)return;nPlanes++;
+    const a=polyArea(pl.polygon),y=pp.transform.position.y;
+    if(a>=1&&camRef-y>=.5&&(!best||y<best.y-.05||(Math.abs(y-best.y)<=.05&&a>best.a)))best={y,a}});
+  return best}
+function placing(dt,t,cp,center,cPose,tilt,fy,sure){
+  let msg,ok=false;
+  G.offerManual=fy==null&&now()-G.placeStart>6;
+  if(!cPose){msg=tilt?'Das ist eine Wand oder Schräge. Zeig auf den Fußboden.':G.offerManual?'ARCore findet hier keinen Boden. Tippe auf „Boden selbst einstellen“.':'Geh einen Schritt seitlich hin und her und zeig dabei auf den Fußboden.';reticle.visible=false}
+  else{
+    const q=cPose.transform.position,d=Math.hypot(q.x-cp.x,q.z-cp.z);
+    if(fy==null)msg=camRef-q.y<.85?'Das ist zu hoch für den Boden (Tisch, Sofa?). Zeig auf den Fußboden.':'Boden wird vermessen … langsam weiter schwenken.';
+    else if(q.y>fy+.06)msg='Das ist nicht der Boden, sondern höher (Tisch, Sofa?). Zeig auf den Fußboden.';
+    else if(d<.6)msg='Zu nah. Zeig etwas weiter vor dich auf den Boden.';
+    else if(d>3.2)msg='Zu weit weg. Zeig näher vor dich auf den Boden.';
+    else if(!Floor.stable)msg='Boden wird vermessen … fast fertig.';
+    else{ok=true;cand.set(q.x,fy,q.z)}
+    reticle.visible=true;reticle.matrix.fromArray(cPose.transform.matrix);if(ok)reticle.matrix.elements[13]=fy;
+    reticle.material.color.setHex(ok?0xf2b632:0x8a807a)}
+  if(ok){
+    if(!hasCand){candS.copy(cand);hasCand=true}
+    const jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-dt*10));
+    dwell=!sure?0:jump<.06?dwell+dt:Math.max(0,dwell-dt*2);
+    chest.visible=false;ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
+    msg=!sure?'Boden noch nicht sicher erkannt. Schwenk langsam über freien Boden (oder tippe, wenn der Umriss richtig steht).':dwell>.15?'Halte still … das Beet wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
+    setMeter(Math.min(1,dwell/DWELL));
+    if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);drop(center,cPose,false);return}}
+  else{
+    hasCand=false;dwell=0;chest.visible=false;ghost.visible=false;setMeter(0);
+    if(G.drop&&cPose&&!tilt){ // escape hatch: second tap forces placement on a horizontal surface
+      if(t-forceT<2.5){const q=cPose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(cp);drop(center,cPose,true);return}
+      forceT=t}
+    if(t-forceT<2.5)msg='Kein sicherer Boden. Noch mal tippen, um das Beet trotzdem hier abzustellen.'}
+  G.drop=false;setStatus(msg);manualUI()}
+
+function drop(hit,pose,forced){
+  G.forced=forced;
+  if(anchor){try{anchor.delete()}catch(e){}anchor=null}
+  const tok=++G.anchorTok,q=pose.transform.position;
+  anchorOff.set(chest.position.x-q.x,chest.position.y-q.y,chest.position.z-q.z);
+  if(hit&&hit.createAnchor)hit.createAnchor().then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{});
+  finishDrop()}
+function finishDrop(){
+  G.drop=false;dwell=0;hasCand=false;forceT=-9;setMeter(0);
+  G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
+  if(G.phase==='place'){G.phase='water';G.t0=now()}
+  setCard();progress();hint('Am Ring ziehen verschiebt das Beet, mit zwei Fingern drehst du es.');track('placed',{mode:G.mode})}
+
+// Manual floor: for phones whose ARCore finds no surfaces. Movement tracking still works,
+// so once the player sets the floor height by eye, the bed stays where it was put.
+const dirV=new V(),qT=new THREE.Quaternion();
+function manualUI(){
+  const on=G.mode==='xr'&&G.moving,b=$('manualB'),r=$('manualRow'),wb=on&&!G.manual&&!!G.offerManual,wr=on&&!!G.manual;
+  if(b.hidden===wb)b.hidden=!wb;if(r.hidden===wr)r.hidden=!wr}
+function placingManual(frame,ref,dt,vp,cp){
+  const o=vp.transform.orientation;dirV.set(0,0,-1).applyQuaternion(qT.set(o.x,o.y,o.z,o.w));
+  let msg='Stell mit „Tiefer“ und „Höher“ den Umriss genau auf den Boden. Prüfen: einen Schritt zur Seite gehen, der Umriss darf nicht über den Boden rutschen. Dann tippen.',ok=false;
+  if(dirV.y>-.12)msg='Zeig mit dem Handy schräg nach unten auf den Boden.';
+  else{const k=(G.manualY-cp.y)/dirV.y,x=cp.x+dirV.x*k,z=cp.z+dirV.z*k,d=Math.hypot(x-cp.x,z-cp.z);
+    if(d<.5)msg='Zeig etwas weiter vor dich auf den Boden.';else if(d>4)msg='Zeig näher vor dich auf den Boden.';
+    else{ok=true;cand.set(x,G.manualY,z);if(!hasCand){candS.copy(cand);hasCand=true}candS.lerp(cand,1-Math.exp(-dt*12))}}
+  chest.visible=false;
+  if(ok){ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);reticle.visible=true;reticle.matrix.makeTranslation(candS.x,candS.y,candS.z);reticle.material.color.setHex(0xf2b632)}
+  else{ghost.visible=false;reticle.visible=false;hasCand=false}
+  if(G.drop){G.drop=false;if(ok){chest.position.copy(candS);faceViewer(cp);dropFree(frame,ref);return}}
+  setStatus(msg);manualUI()}
+function dropFree(frame,ref){
+  G.forced=true;anchorOff.set(0,0,0);
+  if(anchor){try{anchor.delete()}catch(e){}anchor=null}
+  const tok=++G.anchorTok;
+  try{if(frame.createAnchor&&window.XRRigidTransform)frame.createAnchor(new XRRigidTransform({x:chest.position.x,y:chest.position.y,z:chest.position.z}),ref).then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{})}catch(e){}
+  finishDrop()}
+
+// After placement: follow the anchor (it moves with ARCore's refined floor), smoothed.
+// Small jitter is ignored, big jumps (relocalisation) are taken at once.
+function holdInPlace(frame,ref,dt,fy){
+  reticle.visible=false;ghost.visible=false;chest.visible=true;
+  if(anchor&&frame.trackedAnchors&&frame.trackedAnchors.has(anchor)){
+    const ap=frame.getPose(anchor.anchorSpace,ref);if(!ap)return;const q=ap.transform.position;
+    tgt.set(q.x,q.y,q.z).add(anchorOff);const d=tgt.distanceTo(chest.position);lastAnchorErr=d;
+    if(d>.25)chest.position.copy(tgt);else if(d>.004)chest.position.lerp(tgt,1-Math.exp(-dt*8))}
+  else if(!anchor&&fy!=null&&Floor.stable&&!G.forced){const e=fy-chest.position.y;if(Math.abs(e)<.08)chest.position.y+=e*(1-Math.exp(-dt*2))}}
+const ctrl=renderer.xr.getController(0);scene.add(ctrl);
+function ctrlRay(c=ctrl){tmpM.identity().extractRotation(c.matrixWorld);ray.ray.origin.setFromMatrixPosition(c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM)}
+function xrPick(){ctrlRay();return pick()}
+// WebXR has no pointer events: the screen touch arrives as a controller ray, so the drag runs per frame
+let xrDrag=null,xrTwist=null,twistEnd=-9;
+const ctrl1=renderer.xr.getController(1);scene.add(ctrl1);const xrSel=[false,false];
+function floorHit(c){ctrlRay(c);floorPlane.constant=-chest.position.y;return ray.ray.intersectPlane(floorPlane,new V())}
+function xrTwistStep(){const a=floorHit(ctrl),b=floorHit(ctrl1);if(!a||!b)return;const ang=Math.atan2(-(b.z-a.z),b.x-a.x);
+  if(xrTwist.a!=null)G.userYaw+=wrapPI(ang-xrTwist.a);xrTwist.a=ang}
+function xrSelStart(i){xrSel[i]=true;if(xrSel[0]&&xrSel[1]&&G.mode==='xr'&&!G.moving){xrDrag=null;G.dragging=false;xrTwist={a:null};G.twisting=true}}
+function xrSelEnd(i){xrSel[i]=false;if(xrTwist){xrTwist=null;G.twisting=false;twistEnd=now()}}
+ctrl1.addEventListener('selectstart',()=>xrSelStart(1));ctrl1.addEventListener('selectend',()=>xrSelEnd(1));
+function xrDragStep(){ctrlRay();floorPlane.constant=-chest.position.y;if(!ray.ray.intersectPlane(floorPlane,fp))return;
+  if(!xrDrag.off){xrDrag.off=new V(chest.position.x-fp.x,0,chest.position.z-fp.z);return}
+  const x0=chest.position.x,z0=chest.position.z;if(slideXZ(fp.x+xrDrag.off.x,fp.z+xrDrag.off.z)){anchorOff.x+=chest.position.x-x0;anchorOff.z+=chest.position.z-z0}}
+ctrl.addEventListener('selectstart',()=>{xrSelStart(0);if(G.mode!=='xr'||G.moving||xrTwist)return;
+  if(canDrag()){ctrlRay();if(onBase()){xrDrag={off:null};G.dragging=true;return}}});
+ctrl.addEventListener('selectend',()=>{xrSelEnd(0);if(xrDrag){buzz(12);setTimeout(()=>{xrDrag=null;G.dragging=false})}});
+ctrl.addEventListener('select',()=>{
+  if(G.mode!=='xr'||xrDrag||xrTwist||now()-twistEnd<.4)return;
+  if(G.moving){G.drop=true;return}
+  const c=xrPick();if(c>=0)water(c)});
+$('card').addEventListener('beforexrselect',e=>e.preventDefault());
+document.querySelector('.tools').addEventListener('beforexrselect',e=>e.preventDefault());
+
+
+// Diagnose (#diag): live readings so a test on a real phone gives numbers, not impressions
+let lastHits=0,lastAnchorErr=null;
+function diag(){
+  const L=[`Modus      ${G.mode||'-'}   Phase ${G.phase}${G.moving?' (platzieren)':''}`,`FPS        ${fps.toFixed(0)}`];
+  if(G.mode==='8w')L.push(`Engine     8th Wall ${window.XR8&&XR8.version?XR8.version():''}`,`Tracking   ${G.track} (${G.trackReason})`,`Handyhöhe  ${camera.position.y.toFixed(2)} (Start ${CAM_H8})`,`Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`);
+  if(G.mode==='xr'){
+    L.push(`Tracking   ${lostT>0?'VERLOREN':'ok'}`,`Strahlen   ${lastHits}/${hitSrcs.length} treffen waagerecht`,
+      `Boden      ${G.manual?'manuell '+(camRef-G.manualY).toFixed(2)+' m unter Handy':Floor.y==null?'noch unbekannt':(camRef-Floor.y).toFixed(2)+' m unter Handy'}${Floor.stable?' stabil':''}`,
+      `Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`,`Features   ${G.feat||'-'}`,
+      `Ebenen     ${G.planesOn?nPlanes+' waagerecht, Boden-Ebene '+(bigPlane?bigPlane.a.toFixed(1)+' m²':'noch keine (≥1 m²)'):'nicht unterstützt'}`,
+      `Licht      ${lux==null?'unbekannt':lux.toFixed(2)}`,
+      `Anker      ${!G.placed?'-':anchor?'aktiv':(G.feat||'').includes('anchors')?'wird erstellt':'nicht unterstützt'}`,
+      `Beet-Anker  ${lastAnchorErr==null?'-':(lastAnchorErr*1000).toFixed(0)+' mm'}`)}
+  $('diag').textContent=L.join('\n')}
+
+
+/* ---------- 8th Wall engine: own SLAM tracking in the browser, iPhone + Android, no ARCore/ARKit ---------- */
+// Engine world: the floor is the plane y=0 by construction and the phone starts CAM_H8 above it.
+// So no surface detection is needed: the bed can be placed on the floor right away.
+const CAM_H8=1.35,TRACK_DE={INITIALIZING:'Tracking startet … beweg das Handy langsam etwas hin und her.',TOO_MUCH_MOTION:'Zu schnell bewegt. Halte das Handy ruhiger.',NOT_ENOUGH_TEXTURE:'Zu wenig zu sehen. Richte die Kamera auf eine Stelle mit mehr Muster oder Licht.'};
+let xr8Load=null;
+function loadXR8(){
+  if(window.XR8)return Promise.resolve(window.XR8);
+  if(xr8Load)return xr8Load;
+  xr8Load=new Promise((res,rej)=>{
+    const sc=document.createElement('script');sc.src='external/xr/xr.js?v=8930e7db';sc.async=true;sc.crossOrigin='anonymous';sc.dataset.preloadChunks='slam';
+    sc.onerror=()=>{xr8Load=null;rej(new Error('load'))};
+    window.addEventListener('xrloaded',()=>res(window.XR8),{once:true});document.head.appendChild(sc)})
+    .then(X=>X.loadChunk('slam').then(()=>X));
+  return xr8Load}
+async function start8w(){
+  ac();
+  // iOS asks for motion access only inside the tap, so request it before anything is awaited
+  const asks=[];
+  for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&typeof E.requestPermission==='function')asks.push(E.requestPermission().catch(()=>'denied'));
+  note('AR-Engine wird geladen (ca. 6 MB, nur beim ersten Mal) …');$('bGo').disabled=true;
+  let X;
+  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('bGo').disabled=false;camMode='cam';arFail('8w','load');note('Die AR-Engine konnte nicht geladen werden. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.');return}
+  $('bGo').disabled=false;note('');
+  const cv=document.createElement('canvas');cv.id='xr8';$('stage').appendChild(cv);sizeXR(cv);$('stage').classList.add('live');
+  renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
+  G.cv=cv;G.track='LIMITED';G.trackReason='INITIALIZING';
+  X.XrController.configure({disableWorldTracking:false});
+  X.addCameraPipelineModules([X.GlTextureRenderer.pipelineModule(),X.Threejs.pipelineModule(),X.XrController.pipelineModule(),{
+    name:'blumenbeet',
+    onStart:()=>{
+      const {scene:s8,camera:c8,renderer:r8}=X.Threejs.xrScene();
+      r8.outputEncoding=THREE.sRGBEncoding;r8.shadowMap.enabled=true;r8.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+      s8.environment=makeEnv(r8);[hemi,sun,sun.target,chest,ghost,reticle].forEach(o=>s8.add(o));
+      c8.position.set(0,CAM_H8,0);X.XrController.updateCameraProjectionMatrix({origin:c8.position,facing:c8.quaternion});
+      scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
+    onUpdate:()=>{tick(performance.now()/1000,null)},
+    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e),dev=/device|supported|browser/i.test(m);setTimeout(toStart,0);camMode='cam';
+      arFail('8w',e&&e.type==='permission'?'permission':dev?'unsupported':'error');note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':dev?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.':'AR ist ausgefallen. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')},
+    onCameraStatusChange:st=>{if(st.status!=='failed')return;console.warn('XR8 camera',JSON.stringify(st));arFail('8w','camera');note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen und tippe noch einmal auf „Mit Kamera spielen“, oder spiel ohne Kamera.');setTimeout(toStart,0)},
+    listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
+  X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
+// the engine renders at the canvas' own pixel size, so keep it at full window size
+function sizeXR(cv){if(!cv)return;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+addEventListener('resize',()=>sizeXR(G.cv));addEventListener('orientationchange',()=>setTimeout(()=>sizeXR(G.cv),300));
+function stop8w(){
+  if(!G.cv)return;
+  try{XR8.stop();XR8.clearCameraPipelineModules()}catch(e){}
+  G.cv.remove();G.cv=null;scene=scene0;camera=camera0;[hemi,sun,sun.target,chest,ghost,reticle].forEach(o=>scene0.add(o));
+  sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+  canvas.style.display='';last=0;renderer.setAnimationLoop(ownLoop)}
+function w8Frame(dt){
+  const lim=G.track!=='NORMAL';
+  if(!G.moving){reticle.visible=false;ghost.visible=false;chest.visible=true;setStatus(lim?(TRACK_DE[G.trackReason]||''):'');return}
+  const cp=camera.position;dirV.set(0,0,-1).applyQuaternion(camera.quaternion);
+  let msg,ok=false;
+  if(lim)msg=TRACK_DE[G.trackReason]||'Tracking startet … beweg das Handy langsam.';
+  else if(dirV.y>-.12)msg='Zeig mit dem Handy schräg nach unten auf den Boden.';
+  else{const k=-cp.y/dirV.y,x=cp.x+dirV.x*k,z=cp.z+dirV.z*k,d=Math.hypot(x-cp.x,z-cp.z);
+    if(d<.5)msg='Zeig etwas weiter vor dich auf den Boden.';else if(d>4)msg='Zeig näher vor dich auf den Boden.';
+    else{ok=true;cand.set(x,0,z)}}
+  chest.visible=false;
+  if(ok){
+    if(!hasCand){candS.copy(cand);hasCand=true}
+    const rd=G.rawDt||dt,jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-rd*10));dwell=jump<.06?dwell+rd:Math.max(0,dwell-rd*2);
+    ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
+    reticle.visible=true;reticle.matrix.makeTranslation(candS.x,0,candS.z);reticle.material.color.setHex(0xf2b632);
+    msg=dwell>.15?'Halte still … das Beet wird abgestellt (oder tippen).':'Halte kurz still oder tippe, um das Beet hier abzustellen.';
+    setMeter(Math.min(1,dwell/DWELL));
+    if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);finishDrop();return}}
+  else{hasCand=false;dwell=0;ghost.visible=false;reticle.visible=false;setMeter(0)}
+  G.drop=false;setStatus(msg)}
+
+/* ---------- modes ---------- */
+let stream=null;
+function note(t){$('note').textContent=t}
+const arFail=(mode,reason)=>track('ar_fail',{mode,reason:String(reason||'error').slice(0,40)});
+function enterPlay(){camera.clearViewOffset();camOff=0;G.userYaw=0;G.spin=0;G.lastMode=G.mode;track('start',{mode:G.mode});$('start').hidden=true;$('outro').hidden=true;showSheet(null);$('hud').classList.add('play');resize();newGame()}
+function toStart(){resetToIdle();showStart();resumeLoop()}
+function showStart(){$('outro').hidden=true;$('start').hidden=false;$('hud').classList.remove('play')}
+function resetToIdle(){
+  stop8w();
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  window.removeEventListener('deviceorientation',onOri);
+  ghost.visible=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  $('cam').style.display='none';const st=$('stage');st.className='';
+  if(anchor){try{anchor.delete()}catch(e){}anchor=null}Floor.reset();hasCand=false;dwell=0;
+  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,moving:false,drop:false,manual:false,offerManual:false});manualUI();
+  chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
+  clearBed();plantShow();
+  canvas.removeAttribute('tabindex');canvas.removeAttribute('role');canvas.removeAttribute('aria-label');say('');
+  showSheet(null);$('hud').classList.remove('play');resize()}
+
+async function startXR(){
+  ac();let s=null;
+  try{
+    s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors','plane-detection','light-estimation'],domOverlay:{root:$('hud')}});
+    renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
+    G.feat=s.enabledFeatures?[...s.enabledFeatures].join(', '):'unbekannt';G.planesOn=G.feat.includes('plane-detection');
+    lightProbe=null;lux=null;if(G.feat.includes('light-estimation')&&s.requestLightProbe)s.requestLightProbe().then(l=>{lightProbe=l}).catch(()=>{});
+    // lighter shadows in AR: phones must hold 60 fps or the bed seems to lag behind the camera image
+    renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+    G.mode='xr';G.placed=false;G.manual=false;G.offerManual=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
+    s.addEventListener('end',()=>{hitSrcs.forEach(h=>{try{h.cancel()}catch(e){}});hitSrcs=[];renderer.xr.enabled=false;if(G.ending){G.ending=false;resetToIdle();if(!$('outro').hidden){last=0;ownLoop(performance.now(),null)}}else toStart()});
+    // five rays (centre + a cross) sample the floor five times faster than one
+    const vs=await s.requestReferenceSpace('viewer');
+    for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
+  }catch(e){camMode='cam';arFail('xr',e&&e.name);if(s)try{s.end().catch(()=>{})}catch(_){} // a half-started session (no floor rays) would leave the player stuck
+    note('AR konnte nicht starten. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')}}
+
+async function startCam(){
+  ac();
+  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')await DeviceOrientationEvent.requestPermission()}catch(e){}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    const v=$('cam');v.srcObject=st;stream=st;await v.play();v.style.display='block';
+  }catch(e){const n=e&&e.name||'';arFail('cam',framed?'framed':n);
+    note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder spiel ohne Kamera.':/NotFound|Overconstrained/.test(n)?'Keine Kamera gefunden. Spiel ohne Kamera, das Beet steht dann in 3D vor dir.':'Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen oder spiel ohne Kamera.');if(stream)toStart();return}
+  G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
+  camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
+  window.addEventListener('deviceorientation',onOri);enterPlay();
+  hint('Ohne AR-Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Steht das Beet falsch: am Ring darunter ziehen.')}
+function placeCam(f){const h=new V(f.x,0,f.z);if(h.lengthSq()<1e-4)h.set(0,0,-1);h.normalize();let d=1.6;if(f.y<-.15)d=Math.min(3,Math.max(.8,CAM_H*Math.hypot(f.x,f.z)/-f.y));chest.position.copy(h).multiplyScalar(d);chest.position.y=-CAM_H;G.baseYaw=Math.atan2(-h.x,-h.z)}
+const eul=new THREE.Euler(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),zee=new V(0,0,1),d2r=THREE.MathUtils.degToRad;
+function onOri(e){
+  if(e.alpha==null||G.mode!=='cam')return;
+  eul.set(d2r(e.beta),d2r(e.alpha),-d2r(e.gamma),'YXZ');camera.quaternion.setFromEuler(eul).multiply(q1);
+  const so=d2r((screen.orientation&&screen.orientation.angle)||window.orientation||0);camera.quaternion.multiply(q0.setFromAxisAngle(zee,-so));
+  if(!G.gyro){G.gyro=true;placeCam(new V(0,0,-1).applyQuaternion(camera.quaternion))}}
+
+function start3D(){
+  ac();G.mode='3d';chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=true;
+  canvas.tabIndex=0;canvas.setAttribute('role','application');canvas.setAttribute('aria-label','Blumenbeet mit neun Feldern. Pfeiltasten wählen ein Feld, Enter oder Leertaste gießt, Escape beendet.');
+  enterPlay();if(kbd)canvas.focus({preventScroll:true})}
+
+$('b3D').onclick=()=>start3D();
+$('bGo').onclick=()=>({'8w':start8w,xr:startXR,cam:startCam})[camMode]();
+$('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.floorMsg='';manualUI()};
+$('lowerB').onclick=()=>{G.manualY-=.05};
+$('higherB').onclick=()=>{G.manualY+=.05};
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(!muted))};
+
+/* ---------- loop ---------- */
+function resize(){
+  if(renderer.xr.isPresenting||G.mode==='8w')return;
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+if(location.hash==='#debug')window.__dbg={G,start8w,water,cells,chest,Floor,xrFrame,manual:()=>$('manualB').click(),lower:()=>$('lowerB').click(),setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
+
+let camTy=.0,camOff=0,camDist=0;
+// 3D framing. On the start and end screens the bed sits in the free space above the text panel,
+// however tall the campaign's texts make that panel.
+function frame3D(dt){
+  const hf=2*Math.atan(Math.tan(d2r(camera.fov/2))*camera.aspect),H=innerHeight;
+  let dist=Math.max(1.1,.36/Math.tan(hf/2)),off=0,ty=G.mode?(camera.aspect<.8?.04:.08):.1;
+  const scr=!G.mode&&[$('start'),$('outro')].find(e=>!e.hidden),sh=G.mode&&document.body.classList.contains('sheet')&&SHEETS.map($).find(e=>!e.hidden);
+  const pane=scr?scr.querySelector('.panel'):sh?sh.querySelector('.in'):null;
+  if(pane){const top=pane.getBoundingClientRect().top,head=scr?70:150,avail=Math.max(140,top-head-10);
+    off=H/2-(head+avail/2);dist=Math.max(dist,(scr?.5:.62)/(2*Math.tan(d2r(camera.fov)/2)*Math.min(.85,avail/H)))}
+  const k=camDist?Math.min(1,dt*3):1;camTy+=(ty-camTy)*k;camOff+=(off-camOff)*k;camDist+=(dist-camDist)*k;
+  camera.position.set(0,camDist*.62,camDist);camera.lookAt(0,camTy,0);
+  if(Math.abs(camOff)>.5)camera.setViewOffset(innerWidth,H,0,camOff,innerWidth,H);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
+
+let last=0,fps=60,diagT=0;const DIAG=location.hash==='#diag';if(DIAG)$('diag').style.display='block';
+const ownLoop=(ms,frame)=>{tick(ms/1000,frame);renderer.render(scene,camera)};
+renderer.setAnimationLoop(ownLoop);
+function tick(t,frame){
+  const raw=last?t-last:.016,dt=Math.min(.05,Math.max(0,raw));last=t;G.rawDt=Math.min(.12,Math.max(0,raw));fps=fps*.95+(raw>0?1/raw:60)*.05;
+  if(G.mode==='xr'&&frame)xrFrame(frame,dt);
+  if(G.mode==='8w')w8Frame(dt);
+  if(!G.mode||G.mode==='3d')frame3D(dt);
+  if(!G.mode)G.userYaw+=dt*.3;
+  if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}
+  chest.rotation.y=G.baseYaw+G.userYaw;
+  base.visible=canDrag()&&chest.visible;base.material.opacity+=((G.dragging||G.twisting?1:.7)-base.material.opacity)*Math.min(1,dt*10);
+  G.appear=Math.min(1,(G.appear??1)+dt/.3);rig.scale.setScalar(.82+.18*(1-(1-G.appear)**3));
+  bedTick(dt,t);hints(now());
+  if(dust.visible)dust.rotation.y+=dt*.03;
+  sun.target.position.copy(chest.position);sun.position.copy(chest.position).add(new V(.8,1.6,1.1));
+  if(DIAG&&(diagT-=dt)<=0){diagT=.25;diag()}
+}
+
+/* ---------- campaign: branding, reward, draw, share, analytics ---------- */
+const STAT='beet-stats:';
+// where the visit came from (link parameters) and a random id for this page load; neither is stored
+function visitInfo(search,sid){const q=new URLSearchParams(search),o={};
+  for(const k of['utm_source','utm_medium','utm_campaign','utm_content'])o[k]=(q.get(k)||'').slice(0,100);
+  if(!o.utm_source)o.utm_source=(q.get('src')||'').slice(0,100);o.session=sid;return o}
+function newSid(c){try{if(c.randomUUID)return c.randomUUID();return Array.from(c.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}}
+const VISIT=visitInfo(location.search,newSid(window.crypto||{}));
+function track(ev,props={}){
+  const data={event:'beet_'+ev,campaign:CFG.id,...VISIT,...props};
+  // demo mode sends nothing out; the local counter and the studio message below still run
+  if(!CFG.demo){
+    try{if(CFG.analytics.dataLayer)(window.dataLayer=window.dataLayer||[]).push(data)}catch(e){}
+    const ep=safeURL(CFG.analytics.endpoint);if(/^https:/.test(ep)){try{navigator.sendBeacon(ep,JSON.stringify({...data,t:Date.now()}))}catch(e){}}}
+  if(CFG.demo){try{const k=STAT+CFG.id,o=JSON.parse(localStorage.getItem(k)||'{}');o[ev]=(o[ev]||0)+1;localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+  if(framed){try{parent.postMessage({type:'truhe-event',ev,props},location.origin)}catch(e){}}}
+
+let logoImg=null,logoFor='';
+function renderLogo(el){
+  const b=CFG.brand,u=safeURL(b.logo,true);el.textContent='';el.className='logo';
+  if(u){const i=new Image();i.alt=b.name;i.src=u;el.append(i)}
+  else if(b.placeholder){el.classList.add('ph');el.append('Ihr Logo')}
+  else el.textContent=b.name;
+  if(CFG.demo&&!b.placeholder){const f=document.createElement('span');f.className='fake';f.textContent='fiktive Marke';el.append(f)}}
+function loadLogo(){
+  const u=safeURL(CFG.brand.logo,true);if(u===logoFor)return;logoFor=u;logoImg=null;drawEmblem();if(!u)return;
+  const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{if(logoFor===u){logoImg=i;drawEmblem()}};i.src=u}
+
+// the brand on the bed: a name plate on the front board
+const embCv=document.createElement('canvas');embCv.width=656;embCv.height=160;
+const embTex=tex(embCv),mEmb=new THREE.MeshStandardMaterial({map:embTex,roughness:.5});
+const emblem=new THREE.Mesh(new THREE.PlaneGeometry(.164,.04),mEmb);emblem.position.set(0,.0225,BED/2+.0305);emblem.receiveShadow=true;rig.add(emblem);
+function drawEmblem(){
+  const x=embCv.getContext('2d'),w=embCv.width,h=embCv.height;
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f7f3ea');g.addColorStop(1,'#e4ddcd');x.fillStyle=g;x.fillRect(0,0,w,h);
+  if(logoImg&&logoImg.naturalWidth){const bw=w-90,bh=h-44,k=Math.min(bw/logoImg.naturalWidth,bh/logoImg.naturalHeight);const iw=logoImg.naturalWidth*k,ih=logoImg.naturalHeight*k;try{x.drawImage(logoImg,(w-iw)/2,(h-ih)/2,iw,ih)}catch(e){}}
+  else{const t=CFG.brand.placeholder?'IHR LOGO':CFG.brand.name,fam=(FONTS[CFG.brand.display]||FONTS.Archivo);let s=72;x.font=`800 ${s}px ${fam}`;while(x.measureText(t).width>w-90&&s>22){s-=2;x.font=`800 ${s}px ${fam}`}
+    x.fillStyle='#2a2118';x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h/2+3)}
+  embTex.needsUpdate=true;
+  // keep the data out of a tainted canvas: if the logo host forbids CORS, fall back to the wordmark
+  try{embCv.getContext('2d').getImageData(0,0,1,1)}catch(e){logoImg=null;drawEmblem()}}
+
+/* ---------- the models (modelle/, exported to assets/beet): GLB reader with skins and animation clips ---------- */
+// One parse per file. Geometry, materials and clips are shared; make() builds a fresh skeleton for every field.
+function glbAsset(buf){
+  const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)throw new Error('kein GLB');
+  let o=12,json=null,bin=null;
+  while(o+8<=buf.byteLength){const len=dv.getUint32(o,true),type=dv.getUint32(o+4,true);
+    if(type===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,o+8,len)));else if(type===0x004E4942)bin=buf.slice(o+8,o+8+len);o+=8+len}
+  if(!json||!bin)throw new Error('GLB unvollständig');
+  const TA={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
+  const acc=i=>{const a=json.accessors[i],v=json.bufferViews[a.bufferView];return new TA[a.componentType](bin,(v.byteOffset||0)+(a.byteOffset||0),a.count*NC[a.type])};
+  const attr=(i,n)=>new THREE.BufferAttribute(acc(i),n,!!json.accessors[i].normalized);
+  const texs=(json.images||[]).map(im=>new Promise((res,rej)=>{const v=json.bufferViews[im.bufferView],u=URL.createObjectURL(new Blob([new Uint8Array(bin,v.byteOffset||0,v.byteLength)],{type:im.mimeType}));
+    const i=new Image();i.onload=()=>{URL.revokeObjectURL(u);const t=new THREE.Texture(i);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.needsUpdate=true;res(t)};i.onerror=rej;i.src=u}));
+  const skinned=!!(json.skins&&json.skins.length);
+  const mats=(json.materials||[]).map(m=>{const p=m.pbrMetallicRoughness||{},mt=new THREE.MeshStandardMaterial({roughness:p.roughnessFactor??1,metalness:p.metallicFactor??1,side:m.doubleSided?THREE.DoubleSide:THREE.FrontSide,skinning:skinned});
+    mt.name=m.name||'';if(p.baseColorTexture)texs[json.textures[p.baseColorTexture.index].source].then(t=>{mt.map=t;mt.needsUpdate=true});return mt});
+  const geo=json.meshes.map(m=>m.primitives.map(p=>{const at=p.attributes,g=new THREE.BufferGeometry();
+    g.setAttribute('position',attr(at.POSITION,3));if(at.NORMAL!=null)g.setAttribute('normal',attr(at.NORMAL,3));if(at.TEXCOORD_0!=null)g.setAttribute('uv',attr(at.TEXCOORD_0,2));
+    if(at.JOINTS_0!=null)g.setAttribute('skinIndex',attr(at.JOINTS_0,4));if(at.WEIGHTS_0!=null)g.setAttribute('skinWeight',attr(at.WEIGHTS_0,4));
+    if(p.indices!=null)g.setIndex(new THREE.BufferAttribute(acc(p.indices),1));return{g,m:p.material}}));
+  const PATH={rotation:'quaternion',translation:'position',scale:'scale'};
+  const clips=(json.animations||[]).map(a=>new THREE.AnimationClip(a.name,-1,a.channels.filter(c=>PATH[c.target.path]).map(c=>{const s=a.samplers[c.sampler],T=c.target.path==='rotation'?THREE.QuaternionKeyframeTrack:THREE.VectorKeyframeTrack;
+    return new T(`${json.nodes[c.target.node].name}.${PATH[c.target.path]}`,acc(s.input),acc(s.output),s.interpolation==='STEP'?THREE.InterpolateDiscrete:THREE.InterpolateLinear)})));
+  const joints=new Set();(json.skins||[]).forEach(s=>s.joints.forEach(j=>joints.add(j)));
+  function make(){
+    const bones=new Map(),binds=[];
+    const node=i=>{const n=json.nodes[i];let ob;
+      if(joints.has(i)){ob=new THREE.Bone();bones.set(i,ob)}
+      else ob=new THREE.Group();
+      if(n.mesh!=null)geo[n.mesh].forEach(({g,m})=>{const me=n.skin!=null?new THREE.SkinnedMesh(g,mats[m]):new THREE.Mesh(g,mats[m]);me.castShadow=me.receiveShadow=true;ob.add(me);if(n.skin!=null)binds.push([me,n.skin])});
+      ob.name=n.name||'';if(n.translation)ob.position.fromArray(n.translation);if(n.rotation)ob.quaternion.fromArray(n.rotation);if(n.scale)ob.scale.fromArray(n.scale);
+      (n.children||[]).forEach(c=>ob.add(node(c)));return ob};
+    const root=new THREE.Group();json.scenes[json.scene||0].nodes.forEach(i=>root.add(node(i)));root.updateMatrixWorld(true);
+    binds.forEach(([me,si])=>{const s=json.skins[si],ib=acc(s.inverseBindMatrices);me.frustumCulled=false;
+      me.bind(new THREE.Skeleton(s.joints.map(j=>bones.get(j)),s.joints.map((_,k)=>new THREE.Matrix4().fromArray(ib,k*16))),me.matrixWorld)});
+    return root}
+  return{make,clips,ready:Promise.all(texs)}}
+
+const FLWT=[];let SOILT=null;
+function installSoil(){
+  cells.forEach(c=>{let s;
+    if(SOILT){s=SOILT.make();s.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.envMapIntensity=.25;c.sm.push(o.material)}})}
+    else{const m=new THREE.MeshStandardMaterial({color:0x6b4a33,roughness:.75});s=box(GRID-.004,.03,GRID-.004,m,0,-.015,0,c.g);c.sm.push(m)}
+    c.g.add(s);c.base=c.sm.map(m=>m.color.clone())})}
+// a flower on a field; show = already grown (start screen, studio preview)
+function plant(c,type,show){
+  const T=FLWT[type];if(!T)return;const root=T.make();
+  root.traverse(o=>{if(o.isMesh){o.material=o.material.clone();c.mats.push(o.material)}});
+  c.g.add(root);c.flower=root;
+  const mx=new THREE.AnimationMixer(root),A={};for(const k of['Grow','Idle','Win']){const cl=T.clips.find(x=>x.name===k);if(cl)A[k]=mx.clipAction(cl)}
+  for(const k of['Grow','Win'])if(A[k]){A[k].setLoop(THREE.LoopOnce,1);A[k].clampWhenFinished=true}
+  mx.addEventListener('finished',e=>{if(e.action===A.Idle)return;e.action.stop();if(A.Idle)A.Idle.reset().play()});
+  c.mixer=mx;c.act=A;
+  if(show||RM||!A.Grow){if(A.Idle){A.Idle.reset().play();if(show)A.Idle.time=rnd()*A.Idle.getClip().duration}if(RM&&!show){c.pop=0;root.scale.setScalar(.01)}}
+  else A.Grow.reset().play();
+  mx.update(0)}
+function clearBed(){
+  cells.forEach(c=>{if(c.flower){c.mixer.stopAllAction();c.g.remove(c.flower);c.mats.forEach(m=>m.dispose())}
+    Object.assign(c,{flower:null,mats:[],type:null,pour:null,wet:0,flash:0,nod:0,dim:0,pop:null,bloomed:false,won:false,last:false,mixer:null,act:null});c.fr.material.opacity=0});
+  hideFx()}
+// start screen: four grown flowers in a diamond, the soil under them watered
+function plantShow(){if(G.mode||FLWT.length<4)return;[[1,0],[3,1],[5,2],[7,3]].forEach(([i,t])=>{plant(cells[i],t,true);cells[i].type=t;cells[i].wet=1})}
+
+// per frame: watering timeline of every field, the result, drops and petals
+const FRAME_ON=0xfff6d8,FRAME_WIN=0xffe08a;
+function bedTick(dt,t){
+  for(const c of cells){
+    if(c.pour!=null){c.pour+=dt;
+      if(c.pour>=.3)c.wet=Math.min(1,c.wet+dt/.3);
+      if(c.pour>=.6&&!c.flower)plant(c,c.type,false);
+      if(!c.bloomed&&c.pour>=(RM?.9:2)){c.bloomed=true;bloomed(c)}
+      if(c.last&&c.pour>=(RM?.9:2.6)){c.last=false;startResult()}}
+    c.flash=Math.max(0,c.flash-dt/.35);c.nod=Math.max(0,c.nod-dt/.3);
+    c.g.position.y=SOIL_Y+.01*c.flash;
+    if(c.flower){c.flower.rotation.x=-.18*Math.sin(PI*(1-c.nod))*(c.nod>0?1:0);
+      if(c.pop!=null){c.pop=Math.min(1,c.pop+dt/.3);c.flower.scale.setScalar(.01+.99*c.pop)}
+      c.mixer.update(dt);const k=1-c.dim;c.mats.forEach(m=>m.color.setScalar(k))}
+    // wet soil: darker, warmer and a little glossier (factors from assets/beet/ASSET_SPEC.md)
+    const w=c.wet;c.sm.forEach((m,j)=>{const b=c.base[j];m.color.setRGB(b.r*(1-.58*w),b.g*(1-.63*w),b.b*(1-.68*w));m.roughness=.75*(1-.35*w)});
+    // the light frame: touch feedback, keyboard focus, a slow 1 Hz pulse on the middle field before the first tap, the winners
+    let op=c.flash*.9,colr=FRAME_ON;
+    if(G.phase==='water'&&!G.moving){if(G.mode==='3d'&&kbd&&c.i===G.sel)op=Math.max(op,.9);if(G.k===0&&c.i===4)op=Math.max(op,.25+.2*Math.sin(t*2*PI))}
+    if((G.phase==='result'||G.phase==='won')&&c.won){colr=FRAME_WIN;op=Math.min(1,G.resT/.4)*(.8+.2*Math.sin(t*2*PI))}
+    c.fr.material.opacity=op;c.fr.material.color.setHex(colr)}
+  if(G.phase==='result'||G.phase==='won'){
+    const r=G.resT+=dt,k=Math.min(1,r/.4);
+    cells.forEach(c=>{if(c.flower)c.dim=c.type===G.tier?0:.2*k});
+    G.win.forEach((c,j)=>{if(!c.won&&r>=j*.15){c.won=true}if(c.won&&!c.cheer&&r>=.4+j*.15){c.cheer=true;if(!RM&&c.act&&c.act.Win){if(c.act.Idle)c.act.Idle.fadeOut(.2);c.act.Win.reset().fadeIn(.2).play()}}});
+    if(!G.petalsOn&&r>=.4){G.petalsOn=true;if(!RM)spawnPetals()}
+    if(!G.barLit&&r>=2){G.barLit=true;renderBar();if(CFG.reward.enabled)$('cardP').textContent=`Dein Gewinn: ${fill(prize().title)}.`}
+    if(G.phase==='result'&&r>=3){G.phase='won';G.wonCode=CFG.reward.enabled?prize().code:'';setCard();showWin()}}
+  let dn=false;DR.forEach((d,i)=>{if(!d.on)return;if(d.d>0){d.d-=dt;return}dn=true;d.v.y-=2.6*dt;d.p.addScaledVector(d.v,dt);
+    if(d.p.y<SOIL_Y-.005){d.on=false;drops.setMatrixAt(i,hideAt());return}dm.position.copy(d.p);dm.scale.set(1,1.4,1);dm.rotation.set(0,0,0);dm.updateMatrix();drops.setMatrixAt(i,dm.matrix)});
+  if(dn||DR.some(d=>!d.on))drops.instanceMatrix.needsUpdate=true;
+  let pn=false;PT.forEach((p,i)=>{if(!p.on)return;p.t+=dt;if(p.t<0)return;pn=true;p.p.y-=.16*dt;p.p.x+=Math.sin(p.t*3+p.ph)*.05*dt;p.r.addScaledVector(p.w,dt);
+    if(p.p.y<SOIL_Y-.01||p.t>2.4){p.on=false;petals.setMatrixAt(i,hideAt());return}dm.position.copy(p.p);dm.rotation.set(p.r.x,p.r.y,p.r.z);dm.scale.setScalar(1);dm.updateMatrix();petals.setMatrixAt(i,dm.matrix)});
+  if(pn||G.petalsOn)petals.instanceMatrix.needsUpdate=true;
+  // AR: far from the bed, fields are hard to hit
+  if((G.mode==='xr'||G.mode==='8w')&&!G.moving&&G.phase==='water'){const cam=renderer.xr.isPresenting?renderer.xr.getCamera(camera):camera;cw.setFromMatrixPosition(cam.matrixWorld);
+    const far=Math.hypot(cw.x-chest.position.x,cw.z-chest.position.z)>2.5;if(far!==!!G.far){G.far=far;hint(far?'Geh näher ans Beet.':'')}}}
+const cw=new V();
+
+const GLB=['assets/beet/FLW_Sunflower.glb?v=1ef25645','assets/beet/FLW_Tulip.glb?v=7ee80cf3','assets/beet/FLW_Bellflower.glb?v=c5789038','assets/beet/FLW_Daisy.glb?v=200551ba','assets/beet/SOIL_Cell.glb?v=13c28fec'];
+const modelReady=Promise.all(GLB.map(u=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject(new Error(r.status))).then(glbAsset)))
+  .then(as=>Promise.all(as.map(a=>a.ready)).then(()=>as))
+  .then(as=>{as.slice(0,4).forEach((a,i)=>FLWT[i]=a);SOILT=as[4];installSoil();plantShow()})
+  .catch(e=>{console.warn('Beet-Modelle',e);if(!cells[0].sm.length)installSoil()});
+
+let xrOK=false,camMode='';
+// one camera button: 8th Wall where configured, else WebXR, else the plain camera image
+function updateModes(){
+  const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),e=CFG.ar.engine;
+  camMode=framed||!MOBILE?'':e==='8thwall'&&gum?'8w':e!=='none'&&xrOK?'xr':gum?'cam':'';
+  $('bGo').hidden=!camMode;$('b3D').className=camMode?'ghost':'primary';
+  const qr=!framed&&!MOBILE;$('handNote').hidden=qr;$('qrBox').hidden=!qr;if(qr)drawQR()}
+// QR code to this very page (with its link parameters), drawn in ink on paper; the generator is only loaded on laptops
+let qrLoad=null;
+function drawQR(){
+  qrLoad=qrLoad||new Promise((res,rej)=>{if(window.qrcode)return res();const sc=document.createElement('script');sc.src='external/qrcode/qrcode.js?v=55427af1';sc.onload=res;sc.onerror=()=>{qrLoad=null;rej(new Error('load'))};document.head.appendChild(sc)});
+  qrLoad.then(()=>{
+    const q=qrcode(0,'L');q.addData(location.href);q.make();
+    const m=q.getModuleCount(),n=m+8,k=Math.max(2,Math.ceil(88*Math.min(devicePixelRatio||1,2)/n)),c=$('qrC'),x=c.getContext('2d'),R=document.documentElement,css=v=>getComputedStyle(R).getPropertyValue(v).trim(),dark=R.dataset.theme==='dark';
+    c.width=c.height=n*k;x.fillStyle=dark?'#eeede7':css('--paper');x.fillRect(0,0,n*k,n*k);x.fillStyle=dark?'#1f1d1b':css('--ink');
+    for(let r=0;r<m;r++)for(let i=0;i<m;i++)if(q.isDark(r,i))x.fillRect((i+4)*k,(r+4)*k,k,k);c.hidden=false})
+  .catch(()=>{$('qrC').hidden=true})}
+
+function applyCfg(){
+  const b=CFG.brand,R=document.documentElement,st=R.style;
+  // risograph inks: paper, ink, spot-1 (brand main), spot-2 (brand second), yellow; every text pair checked for contrast
+  const paper=col(b.bg,DEF.brand.bg),dark=lum(paper)<.4,hand=Math.max(0,Math.min(2,Math.round(+b.hand||0)));let ink=col(b.ink,DEF.brand.ink);
+  if(contrast(ink,paper)<7)ink=dark?'#efece4':'#1f1d1b';
+  const sunk=mixHex(paper,ink,dark?.09:.06);let t=.32,soft=mixHex(ink,paper,t);while(contrast(soft,sunk)<4.6&&t>0){t-=.04;soft=mixHex(ink,paper,t)}
+  const s1=col(b.color,DEF.brand.color),s2=col(b.color2,dark?'#7b98e6':DEF.brand.color2),s2ok=contrast(s2,paper)>=4.5&&contrast(s2,sunk)>=4.5;
+  const fe=dark?'#ff8a8f':'#b42a2f';
+  const vars={'--paper':paper,'--paper-sunk':sunk,'--ink':ink,'--ink-soft':soft,'--spot-1':s1,'--on-spot-1':onColor(s1),'--spot-2':s2,'--on-spot-2':onColor(s2),'--spot-2-text':s2ok?s2:ink,
+    '--spot-3':hand?(dark?'#ffe24a':'#ffe800'):mixHex(paper,s1,dark?.22:.14),'--on-spot-3':hand?'#1f1d1b':ink,'--fehler':contrast(fe,sunk)>=4.5?fe:ink,'--focus':contrast(s2,paper)>=3?s2:ink,
+    '--font':FONTS[b.font]||FONTS.Archivo,'--display':FONTS[b.display]||FONTS.Archivo,'--display-stretch':(b.display||'Archivo')==='Archivo'?'75%':'100%'};
+  for(const k in vars)st.setProperty(k,vars[k]);
+  R.dataset.theme=dark?'dark':'light';R.dataset.hand=String(hand);
+  document.querySelector('meta[name=theme-color]').content=paper;$('credit').hidden=CFG.whiteLabel;
+  const title=fill(CFG.copy.title);
+  document.title=`${title} · ${b.name}`;
+  document.querySelectorAll('[data-logo]').forEach(renderLogo);
+  $('title').textContent=title;$('title').dataset.text=title;$('intro').textContent=fill(CFG.copy.intro);
+  const r=CFG.reward,d=CFG.draw,pb=$('prizeBox'),pk=pb.querySelector('.pk'),ts=tiersOf(r);
+  pb.hidden=!d.enabled&&!r.enabled;
+  if(d.enabled&&drawOpen()){pk.textContent='Zu gewinnen';$('prizeT').textContent=d.prize.charAt(0).toUpperCase()+d.prize.slice(1);$('prizeS').textContent=r.enabled?`Sofort für alle: ${ts?'ein Gutschein, je nach Blume':fill(r.title)}`:''}
+  else if(r.enabled){pk.textContent='Im Beet wächst';$('prizeT').textContent=ts?'ein Gutschein, je nach Blume':fill(r.title);$('prizeS').textContent=d.enabled?'Die Verlosung ist vorbei. Der Gutschein gilt weiter.':ts?'':fill(r.text)}
+  else{pk.textContent='';$('prizeT').textContent='Die Verlosung ist vorbei.';$('prizeS').textContent=''}
+  // with tiers: which flower wins what
+  const tl=$('tierList');tl.textContent='';tl.hidden=!(r.enabled&&ts);
+  if(r.enabled&&ts)ts.forEach((t,i)=>{const li=document.createElement('li'),ic=document.createElement('span');ic.className='ic';ic.style.setProperty('--ic',`url(${iconURL[i]})`);ic.setAttribute('aria-hidden','true');li.append(ic,`${FLW_DE[i]}: ${fill(t.title)}`);tl.append(li)});
+  // the demo runs on our own site, so our pages apply unless the config names others
+  const L=CFG.demo?{...CFG.legal,privacy:CFG.legal.privacy||'./datenschutz.html',imprint:CFG.legal.imprint||'./impressum.html'}:CFG.legal,legal=[];
+  if(d.enabled){if(endDate())legal.push(`Teilnahme bis ${endText()}`);if(d.minAge)legal.push(`ab ${d.minAge} Jahren`);legal.push('Teilnahme kostenlos')}
+  if(L.organizer)legal.push(`Veranstalter: ${L.organizer}`);
+  if(d.enabled)legal.push({t:'Teilnahmebedingungen',url:L.terms});
+  if(safeURL(L.privacy))legal.push({t:'Datenschutz',url:L.privacy});
+  if(safeURL(L.imprint))legal.push({t:'Impressum',url:L.imprint});
+  // start screen: links in one line, dates, organizer and licence behind „Mehr Infos“
+  linkLine($('legal'),legal.filter(p=>typeof p!=='string'));const more=legal.filter(p=>typeof p==='string');linkLine($('legalMore'),more);$('legalMore').hidden=!more.length;linkLine($('legal2'),legal.filter(p=>typeof p==='string'?p.startsWith('Veranstalter'):p.t!=='Teilnahmebedingungen'));
+  const outroTitle=fill(CFG.copy.outroTitle),ctaText=fill(CFG.copy.ctaText);
+  $('outroH').textContent=outroTitle;$('outroH').dataset.text=outroTitle;
+  const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=ctaText;
+  if(!PREVIEW&&framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera.');
+  if(PREVIEW)note('');
+  updateModes();drawEmblem();loadLogo();
+  document.fonts&&document.fonts.load(`800 40px ${FONTS[b.display]||FONTS.Archivo}`).then(drawEmblem).catch(()=>{})}
+
+/* sheets */
+const SHEETS=['win','form','thanks','exit'];
+function showSheet(id){SHEETS.forEach(k=>{$(k).hidden=k!==id});document.body.classList.toggle('sheet',!!id);
+  // keyboard players: focus moves into the sheet (the safe choice first) and back to the chest when it closes
+  if(kbd)setTimeout(()=>{if(id){const el=$(id),vis=b=>b.offsetParent!==null;if(el.hidden||el.contains(document.activeElement))return;
+      const b=id==='exit'?$('exitNo'):[...el.querySelectorAll('.primary')].find(vis)||[...el.querySelectorAll('button,a[href]')].find(vis);if(b)b.focus({preventScroll:true})}
+    else if(G.mode==='3d'&&!document.body.classList.contains('sheet'))canvas.focus({preventScroll:true})},60)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function showWin(){
+  const r=CFG.reward,p=prize();
+  $('winH').textContent=fill(CFG.copy.winTitle);$('winP').textContent=`Drei ${FLW_PL[G.tier]}. `+(r.enabled?fill(CFG.copy.winText):`Deine Zeit: ${fmt(G.time)}.`);
+  $('ticket').hidden=!r.enabled;$('rwT').textContent=fill(p.title);$('rwS').textContent=fill(p.text);$('codeRow').hidden=!p.code;$('rwCode').textContent=p.code;
+  const ctaU=safeURL(r.ctaUrl);$('ctaB').hidden=!r.enabled||!ctaU;$('ctaB').href=ctaU||'#';$('ctaB').textContent=fill(r.ctaText);
+  $('enterB').hidden=!drawOpen()||G.entered;
+  showSheet('win');track('reward_view')}
+function openForm(){
+  const d=CFG.draw,L=CFG.legal;
+  $('formP').textContent=fill(d.text);
+  $('ageRow').hidden=!d.minAge;$('ageT').textContent=`Ich bin mindestens ${d.minAge} Jahre alt.`;
+  const t=$('termsT');t.textContent='';const lk=(u,txt)=>{const s=safeURL(u);if(!s)return txt;const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener';a.textContent=txt;return a};
+  t.append('Ich akzeptiere die ',lk(L.terms,'Teilnahmebedingungen'),' und habe die ',lk(L.privacy,'Datenschutzhinweise'),' gelesen.');
+  $('nlRow').hidden=$('nlNote').hidden=!d.newsletter;$('nlT').textContent=fill(d.newsletterText);
+  const live=!CFG.demo&&/^https:/.test(safeURL(d.endpoint));$('demoNote').hidden=live;
+  $('demoNote').textContent=CFG.demo?'Demo-Modus: Es werden keine Daten gesendet.':'Kein Empfänger eingestellt: Es werden keine Daten gesendet.';
+  $('fErr').textContent='';showSheet('form');track('form_open');setTimeout(()=>{try{$('fName').focus({preventScroll:true})}catch(e){}},350)}
+function showThanks(){
+  const live=!CFG.demo&&/^https:/.test(safeURL(CFG.draw.endpoint)),code=G.wonCode?` Dein Gutscheincode ${G.wonCode} gilt schon jetzt.`:'';
+  $('thxH').textContent=live?'Du bist dabei.':CFG.demo?'Demo: Deine Teilnahme wurde nicht gesendet.':'Deine Teilnahme wurde nicht gesendet.';
+  $('thxP').textContent=((live?`Wir drücken dir die Daumen. Wer gewinnt, bekommt ${endDate()?`nach dem ${endText()}`:'nach Teilnahmeschluss'} eine E-Mail.`:CFG.demo?'':'Für diese Kampagne ist kein Empfänger eingestellt.')+code).trim();
+  showSheet('thanks')}
+$('entry').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('fName').value.trim(),m=$('fMail').value.trim(),er=$('fErr'),d=CFG.draw;
+  ['fName','fMail'].forEach(k=>$(k).removeAttribute('aria-invalid'));
+  const bad=(msg,el)=>{er.textContent='Fehler: '+msg;if(el){if(el.type!=='checkbox')el.setAttribute('aria-invalid','true');el.focus()}};
+  if(!n)return bad('Bitte gib deinen Vornamen an.',$('fName'));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return bad('Die E-Mail-Adresse ist unvollständig.',$('fMail'));
+  if(d.minAge&&!$('fAge').checked)return bad(`Bitte bestätige, dass du mindestens ${d.minAge} Jahre alt bist.`,$('fAge'));
+  if(!$('fTerms').checked)return bad('Bitte stimme den Teilnahmebedingungen zu.',$('fTerms'));
+  const nl=!!d.newsletter&&$('fNews').checked;
+  // the consent texts travel with the entry, as proof of what the person agreed to
+  const payload={campaign:CFG.id,firstName:n,email:m,newsletter:nl,newsletterText:nl?fill(d.newsletterText):'',ageConfirmed:d.minAge?d.minAge:null,termsAccepted:true,termsUrl:safeURL(CFG.legal.terms),
+    reward:G.wonCode||'',flower:FLW_DE[G.tier],playSeconds:Math.round(G.time),mode:G.lastMode||'',submittedAt:new Date().toISOString(),page:location.origin+location.pathname,...VISIT};
+  const ep=safeURL(d.endpoint),btn=$('sendB');
+  if(!CFG.demo&&/^https:/.test(ep)){
+    btn.disabled=true;btn.textContent='Wird gesendet …';
+    try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(r.status)}
+    catch(_){btn.disabled=false;btn.textContent='Teilnehmen';return bad('Das Senden ging nicht. Versuch es noch einmal.')}
+    btn.disabled=false;btn.textContent='Teilnehmen'}
+  G.entered=true;$('entry').reset();track('lead',{newsletter:nl});showThanks()});
+
+const shareText=()=>fill(CFG.share.text)+(CFG.share.hashtag?' '+CFG.share.hashtag:'');
+async function shareLink(){
+  const url=safeURL(CFG.share.url)||location.href;
+  if(navigator.share){try{await navigator.share({title:document.title,text:shareText(),url});track('share',{kind:'link'})}catch(e){}return}
+  try{await navigator.clipboard.writeText(shareText()+' '+url);toast('Link kopiert');track('share',{kind:'copy'})}catch(e){toast('Teilen geht in diesem Browser nicht.')}}
+
+/* ending: always a full stop (camera, AR engine, render loop), then a branded outro */
+function inRound(){return !!G.mode&&G.phase!=='won'&&G.phase!=='idle'}
+function stopCams(){(window.__camStreams||[]).forEach(s=>s.getTracks().forEach(t=>{try{t.stop()}catch(e){}}));if(window.__camStreams)window.__camStreams.length=0}
+function teardown(){
+  const s=renderer.xr.getSession&&renderer.xr.getSession();
+  if(s){G.ending=true;try{s.end().catch(()=>{})}catch(e){}}
+  resetToIdle();stopCams()}
+function quitGame(){track('quit',{phase:G.phase,mode:G.mode||''});teardown();showOutro()}
+function showOutro(){
+  showSheet(null);$('start').hidden=true;$('hud').classList.remove('play');
+  const code=G.wonCode;$('outroP').textContent=fill(CFG.copy.outroText)+(code?` Dein Gutscheincode ${code} ist gespeichert, solange diese Seite offen ist.`:'');
+  $('outro').hidden=false;track('outro');
+  last=0;camDist=0;ownLoop(performance.now(),null);renderer.setAnimationLoop(null)} // one still frame of the bed, then the loop rests
+function resumeLoop(){renderer.setAnimationLoop(ownLoop)}
+function goto(s){ // used by the campaign studio preview
+  if(s==='start'){teardown();showStart();resumeLoop();return}
+  if(s==='outro'){teardown();showOutro();return}
+  if(G.mode!=='3d'){teardown();start3D()}resumeLoop();
+  if(s==='play'){showSheet(null);newGame();return}
+  if(G.phase!=='won'){newGame();G.moving=false;[3,4,5].forEach(i=>{const c=cells[i];c.type=G.tier;c.wet=1;plant(c,G.tier,true);c.won=true;c.cheer=true});
+    G.win=[3,4,5].map(i=>cells[i]);G.count[G.tier]=3;G.k=G.n=3;G.time=42;G.resT=3;G.barLit=true;renderBar()}
+  G.phase='won';G.wonCode=CFG.reward.enabled?prize().code:'';setCard();
+  if(s==='win')showWin();else if(s==='form')openForm();else if(s==='thanks')showThanks()}
+
+$('quit').onclick=()=>{if(!inRound())return quitGame();
+  $('exitP').textContent=(G.mode==='xr'||G.mode==='8w'?'Kamera und AR werden ausgeschaltet. ':G.mode==='cam'?'Die Kamera wird ausgeschaltet. ':'')+'Dein Fortschritt in dieser Runde geht verloren.';showSheet('exit')};
+$('exitNo').onclick=()=>showSheet(null);
+$('exitYes').onclick=quitGame;
+$('endB').onclick=$('endB2').onclick=quitGame;
+$('outroAgain').onclick=()=>{$('outro').hidden=true;showStart();resumeLoop();track('restart')};
+$('again').onclick=showWin;
+$('againB').onclick=$('againB2').onclick=()=>{ac();showSheet(null);newGame();track('replay')};
+$('enterB').onclick=openForm;
+$('formBack').onclick=showWin;
+$('peekB').onclick=()=>showSheet(null); // look at the bed; the card's button brings the prize back
+$('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(G.wonCode);toast('Gutscheincode kopiert')}catch(e){toast(`Dein Gutscheincode: ${G.wonCode}`)}track('code_copy')};
+$('ctaB').onclick=()=>track('cta',{where:'reward'});$('ctaB2').onclick=()=>track('cta',{where:'thanks'});$('outroCta').onclick=()=>track('cta',{where:'outro'});
+$('shareB').onclick=$('shareB2').onclick=shareLink;
+// „Mehr Infos“ on the start screen: a tap, or scrolling to the end of the panel, shows the rest
+function openMore(){if(!$('moreT').hidden)return;$('moreT').hidden=false;$('moreB').setAttribute('aria-expanded','true');$('moreB').hidden=true}
+$('moreB').onclick=()=>{openMore();$('moreT').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('start').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop>0&&t.scrollTop+t.clientHeight>=t.scrollHeight-4)openMore()},{passive:true});
+
+/* keyboard: Escape goes back or ends; in 3D the arrows choose a field, Space or Enter waters it */
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const KEYS={water:'Tastatur: Pfeiltasten wählen ein Feld, Enter gießt.'};
+function keysLine(){const t=G.mode==='3d'&&(kbd||finePointer)&&!G.moving&&KEYS[G.phase]||'',k=$('keys');if(k.textContent!==t)k.textContent=t;k.hidden=!t}
+function say(t){$('say').textContent=t}
+addEventListener('keydown',e=>{
+  if(!kbd&&!/^(Shift|Control|Alt|Meta)$/.test(e.key)){kbd=true;keysLine()}
+  if(e.key==='Escape'){
+    const sh=SHEETS.find(k=>!$(k).hidden);
+    if(sh==='exit')$('exitNo').click();else if(sh==='form')$('formBack').click();
+    else if(!sh&&G.mode)$('quit').click();else return;
+    e.preventDefault();return}
+  if(G.mode!=='3d'||document.body.classList.contains('sheet')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const ctl=e.target&&e.target.closest&&e.target.closest('button,a,input,textarea,select');
+  const AR={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(AR){const x=Math.max(0,Math.min(2,G.sel%3+AR[0])),z=Math.max(0,Math.min(2,(G.sel/3|0)+AR[1]));G.sel=z*3+x;const c=cells[G.sel];
+    say(`Reihe ${z+1}, Feld ${x+1}${c.type!=null&&c.bloomed?': '+FLW_DE[c.type]:c.type!=null?': wächst':''}`)}
+  else if((e.key===' '||e.key==='Enter')&&!ctl){if(e.repeat)return;ac();water(G.sel)}
+  else return;
+  e.preventDefault()});
+addEventListener('pointerdown',()=>{kbd=false});
+
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||!isObj(e.data))return;
+  if(e.data.type==='truhe-cfg'){CFG=merge(DEF,e.data.cfg);applyCfg()}
+  if(e.data.type==='truhe-goto')goto(String(e.data.screen))});
+
+// The browser may hold this page from an earlier visit (GitHub Pages lets it keep files for 10 minutes).
+// If the site is newer, load the current page before anything shows, so no old look flashes up.
+let leaving=false;
+function checkFresh(){
+  const have=+(($('verNo').textContent.match(/\d+/)||[0])[0]);
+  return fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    const now=j&&+j.version,u=new URL(location.href);
+    if(!(now>have)||u.searchParams.get('v')===String(now))return; // never twice in a row
+    u.searchParams.set('v',now);leaving=true;location.replace(u.href)}).catch(()=>{})}
+(async function boot(){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),fresh=checkFresh();
+  const q=new URLSearchParams(location.search),c=q.get('c');let file={},hash={};
+  if(c&&/^[a-z0-9-]{1,40}$/.test(c)){try{const r=await fetch(`campaigns/${c}.json`,{cache:'no-cache'});if(r.ok)file=await r.json()}catch(e){}}
+  await Promise.race([fresh,wait(1500)]);if(leaving)return;
+  if(q.has('v')){q.delete('v');const s=q.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}
+  const h=/cfg=([\w-]+)/.exec(location.hash);if(h){try{hash=JSON.parse(b64dec(h[1]))}catch(e){}}
+  CFG=cfgFromHash(merge(DEF,file),hash);applyCfg();track('view');
+  if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{xrOK=ok;updateModes()}).catch(()=>{});
+  if(framed)try{parent.postMessage({type:'truhe-ready',def:DEF,cfg:CFG},location.origin)}catch(e){}
+  // nothing shows until brand, fonts and bed are ready
+  await Promise.race([Promise.all([modelReady,document.fonts?document.fonts.ready:0]),wait(3000)]);
+  if(!leaving)requestAnimationFrame(()=>document.documentElement.classList.remove('boot'));
+})();
+
+}
+</script>
+</body>
+</html>
