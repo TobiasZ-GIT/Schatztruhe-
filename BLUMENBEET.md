@@ -1,6 +1,6 @@
 # Das Blumenbeet: Konzept der zweiten Vorlage
 
-Stand: Konzept, noch nicht gebaut. Quelle sind zwei Prompts von Tobias (Game Design und Blender, 12. Dezember 2026). Übernommen ist nur, was eine zweite Vorlage in Admersive braucht. Was wir bewusst anders machen, steht unter „Abweichungen von den Prompts“.
+Stand: Modelle fertig und exportiert (`assets/beet/`), die Spielseite ist noch nicht gebaut. Quelle sind zwei Prompts von Tobias (Game Design und Blender, 12. Dezember 2026). Übernommen ist nur, was eine zweite Vorlage in Admersive braucht. Was wir bewusst anders machen, steht unter „Abweichungen von den Prompts“.
 
 ## Spielidee
 
@@ -119,6 +119,8 @@ Jede Blume steht für eine Stufe. Die Kampagne legt je Stufe Titel, Text, Gutsch
 
 ## Assets (Vorgabe für Blender)
 
+Fertig in `assets/beet/`, Maße, Clips und Hinweise für den Einbau stehen in [assets/beet/ASSET_SPEC.md](assets/beet/ASSET_SPEC.md). Ein Test (`tests/beet.test.mjs`) prüft Budget, Clips und Material jeder Datei.
+
 | Asset | Clips (30 fps) | Loop | Grenzen |
 | --- | --- | --- | --- |
 | `FLW_Sunflower`, `FLW_Tulip`, `FLW_Bellflower`, `FLW_Daisy` | Grow 60 Frames, Idle 90/102/111/120 Frames, Win 45–60 Frames | nur Idle | ≤ 6.000 Dreiecke (hart 8.000), 1 Mesh, ≤ 2 Materialien, Atlas 1024², ≤ 50 Knochen, ≤ 2 MB |
@@ -152,4 +154,4 @@ Mit Lesen, Zögern und Schauen ergibt das erfahrungsgemäß etwa 25 bis 50 Sekun
 1. **Entschieden:** eigene Seite je Vorlage (`blumenbeet.html`).
 2. **Entschieden:** Gewinnstufen zieht der Browser, ein Server ist die Ausbaustufe.
 3. **Offen:** Beispielmarke für die Demo (eine erfundene Gärtnerei) und wann die Vorlage auf Marken-Seite und Vertrieb erscheint. Vorschlag: erst wenn sie spielbar ist, bis dahin „In Arbeit“ wie heute.
-4. **Offen:** Stil der Blumen. Die Stilprobe (Sonnenblume und Erdfeld) braucht deine Freigabe, bevor die anderen drei Blumen entstehen.
+4. **Entschieden:** Stil, Größen und Animationen der vier Blumen und des Erdfelds sind freigegeben (13. Dezember 2026).

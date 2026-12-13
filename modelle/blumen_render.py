@@ -381,16 +381,16 @@ CLIPS = (('Grow', 'Sunflower_Grow', (0, 3, 8, 15, 22, 30, 38, 45, 52, 60), 5),
          ('Win', 'Sunflower_Win', (0, 7, 12, 16, 22, 30, 38, 54), 4))
 
 
-def play(act, f):
-    adt = bpy.data.objects['FLW_Sunflower_Rig'].animation_data
+def play(act, f, rig='FLW_Sunflower_Rig'):
+    adt = bpy.data.objects[rig].animation_data
     adt.use_nla = False
     adt.action = act
     adt.action_slot = act.slots[0]
     sc.frame_set(f)
 
 
-def stop_play():
-    adt = bpy.data.objects['FLW_Sunflower_Rig'].animation_data
+def stop_play(rig='FLW_Sunflower_Rig'):
+    adt = bpy.data.objects[rig].animation_data
     adt.action = None
     adt.use_nla = True
     sc.frame_set(0)
@@ -466,7 +466,8 @@ if want('grow_nah'):
         play(bpy.data.actions['Sunflower_Grow'], f)
         sc.render.filepath = os.path.join(d, f'f{f:03d}.png')
         bpy.ops.render.render(write_still=True)
-    contact_sheet([os.path.join(d, f'f{f:03d}.png') for f in picks], 4, os.path.join(out, os.environ.get('NAH_NAME', 'grow_nah_kontakt') + '.png'))
+    contact_sheet([os.path.join(d, f'f{f:03d}.png') for f in picks], int(os.environ.get('NAH_COLS', 4)),
+                  os.path.join(out, os.environ.get('NAH_NAME', 'grow_nah_kontakt') + '.png'))
     stop_play()
     reset()
 
@@ -481,6 +482,136 @@ if want('anim_extrem'):
         camera('review_extrem', cam[0], cam[1], 50)
         render(f'extrem_{clip.split("_")[1].lower()}_{f:03d}')
     stop_play()
+    reset()
+
+# ---------- phase 4: tulip / bellflower / daisy clips, bed finale (needs Flowers_Master_v009.blend) ----------
+FLOWER_ANIM = {'tulpe': 'Tulip', 'glocke': 'Bellflower', 'margerite': 'Daisy'}
+GROW_PICKS = (0, 3, 8, 15, 22, 30, 38, 45, 52, 60)
+WIN_PICKS = (0, 7, 12, 16, 22, 30, 38, 54)
+
+
+def gif_from(d, dst, fps=30):
+    import shutil, subprocess
+    ff = shutil.which('ffmpeg')
+    if not ff:
+        print('NO_FFMPEG frames in', d)
+        return
+    subprocess.run([ff, '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(d, 'f%03d.png'),
+                    '-vf', 'split[a][b];[a]palettegen=max_colors=192[p];[b][p]paletteuse=dither=bayer:bayer_scale=3',
+                    '-loop', '0', dst], check=True)
+    print('RENDER', dst)
+
+
+# views: anim_tulpe / anim_glocke / anim_margerite -> grow_kontakt_<n>.png, win_kontakt_<n>.png, grow_<n>.gif
+for nick, key in FLOWER_ANIM.items():
+    if not want('anim_' + nick):
+        continue
+    anim_setup(540, 24)
+    flower.hide_render = True
+    fl = bpy.data.objects[f'FLW_{key}_Mesh']
+    fl.hide_render = False
+    ar_cam(0.56, (0, -0.01, 0.10), lens=50)
+    rig_name = f'FLW_{key}_Rig'
+    for clip, picks, cols in (('Grow', GROW_PICKS, 5), ('Win', WIN_PICKS, 4)):
+        act = bpy.data.actions[f'{key}_{clip}']
+        n = int(round(act.frame_range[1]))
+        d = os.path.join(out, 'anim', f'{nick}_{clip.lower()}')
+        os.makedirs(d, exist_ok=True)
+        frames = range(n + 1) if clip == 'Grow' else picks
+        for f in frames:
+            play(act, f, rig_name)
+            sc.render.filepath = os.path.join(d, f'f{f:03d}.png')
+            bpy.ops.render.render(write_still=True)
+        contact_sheet([os.path.join(d, f'f{f:03d}.png') for f in picks], cols, os.path.join(out, f'{clip.lower()}_kontakt_{nick}.png'))
+        if clip == 'Grow':
+            gif_from(d, os.path.join(out, f'grow_{nick}.gif'))
+    stop_play(rig_name)
+    fl.hide_render = True
+    reset()
+
+
+class Poser:
+    """Copy of a flower (rig + mesh) at a cell; pose set per frame straight from the baked actions."""
+
+    def __init__(self, key, loc):
+        src_rig, src_mesh = bpy.data.objects[f'FLW_{key}_Rig'], bpy.data.objects[f'FLW_{key}_Mesh']
+        self.rig = src_rig.copy()
+        self.rig.animation_data_clear()
+        self.rig.location = loc
+        sc.collection.objects.link(self.rig)
+        temp.append(self.rig)
+        m = src_mesh.copy()
+        m.parent = self.rig
+        m.matrix_parent_inverse.identity()
+        m.location = (0, 0, 0)
+        m.modifiers['Armature'].object = self.rig
+        m.hide_render = False
+        sc.collection.objects.link(m)
+        temp.append(m)
+        self.chans = {}
+        for clip in ('Grow', 'Idle', 'Win'):
+            act = bpy.data.actions[f'{key}_{clip}']
+            cb = act.layers[0].strips[0].channelbag(act.slots[0])
+            lst = []
+            for fc in cb.fcurves:
+                bname = fc.data_path.split('"')[1]
+                attr = fc.data_path.rsplit('.', 1)[1]
+                lst.append((fc, self.rig.pose.bones[bname], attr, fc.array_index))
+            self.chans[clip] = (lst, int(round(act.frame_range[1])))
+
+    def values(self, clip, t):
+        lst, n = self.chans[clip]
+        t = min(max(t, 0), n)
+        return [fc.evaluate(t) for fc, pb, attr, i in lst]
+
+    def pose(self, clip, t, blend=None):
+        # blend = (clip_b, t_b, w): short cross-fade like the engine would do (channel lerp, then renormalise)
+        v = self.values(clip, t)
+        if blend:
+            vb = self.values(blend[0], blend[1])
+            v = [x + (y - x) * blend[2] for x, y in zip(v, vb)]
+        for (fc, pb, attr, i), x in zip(self.chans[clip][0], v):
+            getattr(pb, attr)[i] = x
+        if blend:
+            for pb in self.rig.pose.bones:
+                pb.rotation_quaternion.normalize()
+
+
+# view beet_finale: all nine grow slightly staggered, then the three sunflowers of the middle row play Win
+if want('beet_finale'):
+    anim_setup(540, 20)
+    flower.hide_render = True
+    for o in temp[:]:
+        if o.name.startswith('SOIL'):
+            bpy.data.objects.remove(o, do_unlink=True)
+            temp.remove(o)
+    FINAL = {(-1, 0): 'Sunflower', (0, 0): 'Sunflower', (1, 0): 'Sunflower',
+             (-1, 1): 'Tulip', (0, 1): 'Daisy', (1, 1): 'Bellflower',
+             (-1, -1): 'Daisy', (0, -1): 'Bellflower', (1, -1): 'Tulip'}
+    START = {(-1, -1): 0, (1, 1): 4, (0, 0): 8, (1, -1): 12, (-1, 1): 16, (0, -1): 20, (1, 0): 24, (-1, 0): 28, (0, 1): 32}
+    WIN_AT, TOTAL = 100, 156
+    bed(tuple(FINAL), with_flower=False)
+    posers = {c: Poser(k, (c[0] * .2, c[1] * .2, 0)) for c, k in FINAL.items()}
+    ar_cam(0.9, (0, 0, .06), lens=34)
+    d = os.path.join(out, 'anim', 'beet_finale')
+    os.makedirs(d, exist_ok=True)
+    for f in range(TOTAL):
+        for c, P in posers.items():
+            t = f - START[c]
+            if t < 60:
+                P.pose('Grow', t)
+            elif FINAL[c] == 'Sunflower' and c[1] == 0 and WIN_AT <= f < WIN_AT + 54:
+                w = min((f - WIN_AT + 1) / 6, 1.0)            # 6-frame cross-fade from the running idle into Win
+                ti = (WIN_AT - START[c] - 60) % P.chans['Idle'][1]
+                P.pose('Idle', ti, ('Win', f - WIN_AT, w)) if w < 1 else P.pose('Win', f - WIN_AT)
+            else:
+                ti = (t - 60) if f < WIN_AT or FINAL[c] != 'Sunflower' or c[1] != 0 else f - WIN_AT - 54
+                P.pose('Idle', ti % P.chans['Idle'][1])
+        sc.frame_set(0)
+        bpy.context.view_layer.update()
+        sc.render.filepath = os.path.join(d, f'f{f:03d}.png')
+        bpy.ops.render.render(write_still=True)
+    gif_from(d, os.path.join(out, 'beet_finale.gif'))
     reset()
 
 for m in [m for m in bpy.data.materials if m.name.startswith('preview_soil_wet')]:
