@@ -1,18 +1,20 @@
 # Builds the flowers of "Das Blumenbeet": FLW_Sunflower/Tulip/Bellflower/Daisy_Mesh and soil cell SOIL_Cell.
 # blender -b --python modelle/blumen_bauen.py   (or exec(open(...).read()) via --python-expr)
 # Metres, Z up, front faces -Y. Rebuilds everything from zero (fixed seeds), bakes the painted look
-# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v004.blend (v001-v003 = earlier rounds).
+# into T_*_BaseColor.png and saves modelle/blumen/Flowers_Master_v005.blend (v001-v004 = earlier rounds).
 import bpy, bmesh, math, os, random, json
 import numpy as np
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 random.seed(11)
-HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else r'C:/Claude/Schatztruhe-/modelle'
+# __file__ is unreliable when run via exec(); only trust it if it really is this script
+_f = globals().get('__file__', '')
+HERE = os.path.dirname(os.path.abspath(_f)) if _f.endswith('blumen_bauen.py') else r'C:/Claude/Schatztruhe-/modelle'
 OUT = os.path.join(HERE, 'blumen')
 TEX = os.path.join(OUT, 'textures')
 os.makedirs(TEX, exist_ok=True)
-BLEND = os.path.join(OUT, 'Flowers_Master_v004.blend')
+BLEND = os.path.join(OUT, 'Flowers_Master_v005.blend')
 ATLAS = 1024
 UV_MARGIN = 0.0085          # fraction of the atlas: 8.7 px at 1024
 CELL, FOOT = 0.20, 0.19
@@ -525,17 +527,18 @@ def build_tulip(mats):
     A = Vector((math.sin(math.radians(4)), -math.sin(math.radians(TULIP_TILT)), math.cos(math.radians(TULIP_TILT)))).normalized()
     ex = (Vector((1, 0, 0)) - A * A.x).normalized()
     ey = A.cross(ex)
-    Q = Vector((0.004, -0.010, 0.124))        # cup base
-    HC = 0.060                                # cup height
+    Q = Vector((0.004, -0.010, 0.126))        # cup base
+    HC = 0.073                                # cup height (round 3: cup 22 % larger)
+    CS = 1.22
     SP = [Vector((0, 0, 0)), Vector((0, 0, 0.05)), Q - A * 0.045, Q + A * 0.003]
     ts = [i / 17 for i in range(18)]
     tube(acc, [bezier(*SP, t) for t in ts],
-         [0.0036 - 0.0008 * u + 0.0034 * smoothstep(.86, 1, u) + 0.0010 * (1 - smoothstep(0, .06, u)) for u in ts], 8, 0, 1, .5)
+         [0.0046 - 0.0010 * u + 0.0042 * smoothstep(.86, 1, u) + 0.0013 * (1 - smoothstep(0, .06, u)) for u in ts], 8, 0, 1, .5)
 
     def cup_r(s):                             # egg profile
         if s < .45:                           # narrow base sits inside the stem bulb
-            return .0040 + .0166 * math.sin(math.pi / 2 * s / .45) ** .75
-        return .0206 - .0092 * smoothstep(.45, 1.0, s) ** 1.25
+            return CS * (.0040 + .0166 * math.sin(math.pi / 2 * s / .45) ** .75)
+        return CS * (.0206 - .0066 * smoothstep(.45, 1.0, s) ** 1.25)   # top a little more open
 
     def radial(p):
         d = p - Q
@@ -549,7 +552,7 @@ def build_tulip(mats):
         HW = math.radians(55 if inner else 58) * rng.uniform(.95, 1.05)
         k = .905 if inner else 1.0
         phi += math.radians(rng.uniform(-3, 3))
-        flare = (.0004 if inner else .0016) * rng.uniform(.8, 1.2)
+        flare = (.0010 if inner else .0032) * rng.uniform(.8, 1.2)
         lean = rng.uniform(-.05, .05)
         rnd = rng.random()
 
@@ -578,8 +581,8 @@ def build_tulip(mats):
     for i in range(3):
         petal(2 * math.pi * i / 3 + .3, False)
     # pistil with a fat stigma, just visible through the opening
-    tube(acc, [Q + A * (0.002 + 0.02 * x) for x in (0, .25, .5, .75, .9, 1.0)],
-         [.0017, .0015, .0013, .0014, .0024, .0018], 6, 1, 5, .5, seam=ex)
+    tube(acc, [Q + A * (0.002 + 0.024 * x) for x in (0, .25, .5, .75, .9, 1.0)],
+         [.0020, .0018, .0016, .0017, .0029, .0022], 6, 1, 5, .5, seam=ex)
 
     # two long, broad leaves clasping the stem base, arching out, slightly wavy
     def leaf(az, L, W, lean0, lean1, wave):
@@ -608,8 +611,8 @@ def build_tulip(mats):
             return p + nad * (wave * math.sin(2 * math.pi * 3.2 * s) * t * t * smoothstep(.1, .3, s) + twist * x * s)
         open_sheet(acc, (0, .04, .09, .15, .22, .3, .38, .46, .54, .62, .7, .78, .85, .91, .96), 6, fn, 0, 8, rnd,
                    lambda p: UP - dh)
-    leaf(160, .118, .0135, math.radians(10), math.radians(78), .0012)
-    leaf(-28, .100, .0125, math.radians(8), math.radians(70), .0010)
+    leaf(160, .118, .0160, math.radians(10), math.radians(78), .0012)
+    leaf(-28, .100, .0150, math.radians(8), math.radians(70), .0010)
     clamp_ground(acc)
     return make_object('FLW_Tulip_Mesh', acc, mats, COLL['FLW_Tulip'])
 
@@ -753,8 +756,8 @@ def build_daisy(mats):
     return make_object('FLW_Daisy_Mesh', acc, mats, COLL['FLW_Daisy'])
 
 
-TULIP_TILT = 14                               # cup axis, deg towards the viewer (see report)
-BELLS = ((.40, 1.0, -135, 40, .012), (.65, .74, -80, 45, .010), (.88, .62, -65, 50, .009), (.99, .45, -95, 70, .007))
+TULIP_TILT = 18                               # cup axis, deg towards the viewer (see report)
+BELLS = ((.40, 1.0, -135, 40, .012), (.65, .82, -80, 45, .010), (.88, .72, -65, 50, .009), (.99, .58, -95, 70, .007))
 MATS2 = {k: (new_material(f'MAT_{k}_Plant'), new_material(f'MAT_{k}_Bloom')) for k in ('Tulip', 'Bellflower', 'Daisy')}
 tulip = build_tulip(list(MATS2['Tulip']))
 bellflower = build_bellflower(list(MATS2['Bellflower']))
@@ -975,20 +978,20 @@ def paint_tulip(PA, PB):
     put(col, part == 1, g * (1 - .05 * (0.5 + 0.5 * np.cos(2 * np.pi * 4 * tt)) ** 4)[..., None])
     # glaucous blue-green leaves: lighter than the red cup in grey, cool against warm
     k = np.clip(.6 * s + .4 * at, 0, 1)
-    g = lerp(hexc('#355a3a'), hexc('#557d55'), sstep(0, .6, k))
-    g = lerp(g, hexc('#7a9a70'), sstep(.6, 1.05, k) * .55)
-    g = lerp(g, hexc('#8aab80'), np.exp(-(tt / .07) ** 2) * (1 - .5 * s) * .45)
+    g = lerp(hexc('#2a4a32'), hexc('#456a48'), sstep(0, .6, k))
+    g = lerp(g, hexc('#62845a'), sstep(.6, 1.05, k) * .55)
+    g = lerp(g, hexc('#76986c'), np.exp(-(tt / .07) ** 2) * (1 - .5 * s) * .45)
     g = g * (1 - .045 * (0.5 + 0.5 * np.cos(2 * np.pi * 4.5 * tt)) ** 6)[..., None] * (.96 + .08 * rnd)[..., None]
     put(col, part == 8, g)
-    for pid, dark in ((3, 1.0), (6, .88)):
-        g = lerp(hexc('#5a0a17'), hexc('#b8141f'), sstep(0, .3, s))
-        g = lerp(g, hexc('#d9222a'), sstep(.25, .6, s))
-        g = lerp(g, hexc('#ee4a33'), sstep(.6, 1, s))
-        g = lerp(g, hexc('#f4673f'), sstep(.7, 1, at) * sstep(.45, .95, s) * .35)
+    for pid, dark in ((3, 1.0), (6, .93)):
+        g = lerp(hexc('#6a0c18'), hexc('#d61c24'), sstep(0, .18, s))   # dark red only at the base
+        g = lerp(g, hexc('#f0302b'), sstep(.18, .55, s))
+        g = lerp(g, hexc('#ff5638'), sstep(.6, 1, s))
+        g = lerp(g, hexc('#ff7a48'), sstep(.7, 1, at) * sstep(.45, .95, s) * .35)
         g = g * (1 - .06 * (0.5 + 0.5 * np.cos(2 * np.pi * 5 * tt)) ** 6 * sstep(.05, .3, s))[..., None]
         put(col, part == pid, g * (dark * (.96 + .08 * rnd))[..., None])
-    g = lerp(hexc('#f2c33c'), hexc('#e3642a'), sstep(.1, .3, s))           # a hint of yellow deep inside
-    put(col, part == 4, lerp(g, hexc('#c41c27'), sstep(.26, .55, s)))
+    g = lerp(hexc('#f7cc3e'), hexc('#ee6a2c'), sstep(.14, .36, s))         # yellow inside, seen from above
+    put(col, part == 4, lerp(g, hexc('#d62228'), sstep(.32, .6, s)))
     put(col, part == 5, lerp(hexc('#b9b56a'), hexc('#e8e29a'), sstep(.3, 1, s)))
     return col
 
