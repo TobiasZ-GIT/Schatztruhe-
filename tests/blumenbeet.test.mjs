@@ -141,3 +141,9 @@ test('Marken-Seite führt das Blumenbeet als verfügbare Vorlage', () => {
   assert.match(m, /<a href="blumenbeet\.html"[^>]*><b>Das Blumenbeet<\/b><\/a><span class="tag yes">Verfügbar<\/span>/);
   assert.match(m, /<li class="next"><b>Weitere Vorlagen<\/b><span class="tag next">In Arbeit<\/span>/);
 });
+
+test('Vertrieb nennt das Blumenbeet als zweite Vorlage', () => {
+  for (const f of ['vertrieb/onepager.html', 'vertrieb/angebot.html']) assert.match(read(f), /Schatztruhe oder Blumenbeet/, f);
+  assert.match(read('vertrieb/index.html'), /Das Blumenbeet ist die zweite Vorlage/);
+  assert.match(read('vertrieb/leitfaden.html'), /Passt eine Truhe zu uns\?“<\/td><td>[^<]*Blumenbeet[\s\S]*?blumenbeet\.html/);
+});
