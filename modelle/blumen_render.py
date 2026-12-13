@@ -461,12 +461,12 @@ if want('grow_nah'):
     ar_cam(0.30, (0.0, -0.02, 0.20), lens=50)
     d = os.path.join(out, 'anim', 'grow_nah')
     os.makedirs(d, exist_ok=True)
-    picks = list(range(26, 55, 4))
+    picks = [int(x) for x in os.environ['NAH_FRAMES'].split(',')] if os.environ.get('NAH_FRAMES') else list(range(26, 55, 4))
     for f in picks:
         play(bpy.data.actions['Sunflower_Grow'], f)
         sc.render.filepath = os.path.join(d, f'f{f:03d}.png')
         bpy.ops.render.render(write_still=True)
-    contact_sheet([os.path.join(d, f'f{f:03d}.png') for f in picks], 4, os.path.join(out, 'grow_nah_kontakt.png'))
+    contact_sheet([os.path.join(d, f'f{f:03d}.png') for f in picks], 4, os.path.join(out, os.environ.get('NAH_NAME', 'grow_nah_kontakt') + '.png'))
     stop_play()
     reset()
 

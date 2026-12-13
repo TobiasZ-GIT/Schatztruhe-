@@ -2,7 +2,7 @@
 # blender -b modelle/blumen/Flowers_Master_v005.blend --python modelle/blumen_rig.py [-- GLB_TEST_PATH]
 # Geometry, UVs and textures stay untouched: only vertex groups, one Armature modifier and the parent are added.
 # Clips (30 fps): Sunflower_Grow 0-60, Sunflower_Idle 0-90 (loop), Sunflower_Win 0-54, as NLA tracks Grow / Idle / Win.
-# Saves modelle/blumen/Flowers_Master_v007.blend (v006 = first rig round) and writes vorschau/blumen/rig_check.json.
+# Saves modelle/blumen/Flowers_Master_v008.blend (v006/v007 = earlier rig rounds) and writes vorschau/blumen/rig_check.json.
 import bpy, math, os, sys, json
 import numpy as np
 from mathutils import Vector, Quaternion
@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() els
 if not os.path.isfile(os.path.join(HERE, 'blumen_bauen.py')):
     HERE = r'C:/Claude/Schatztruhe-/modelle'
 OUT = os.path.join(HERE, 'blumen')
-BLEND = os.path.join(OUT, 'Flowers_Master_v007.blend')
+BLEND = os.path.join(OUT, 'Flowers_Master_v008.blend')
 CHK = os.path.join(HERE, 'vorschau', 'blumen')
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 GLB_TEST = args[0] if args else None
@@ -214,12 +214,9 @@ for L in leaves:
         f = smoothstep(.0015, .008, (co[v] - L['S']).length)
         W[v] = {n: x * (1 - f) for n, x in sw.items()}
         W[v][L['name']] = W[v].get(L['name'], 0) + f
-for p in petals:
-    d = p['tip'] - p['base']
+for p in petals:                                   # rigid: in the bud the petal bases move off the disc
     for v in p['v']:
-        t = (co[v] - p['base']).dot(d) / d.length_squared
-        f = smoothstep(0.0, .15, t)
-        W[v] = {'head': 1 - f, p['name']: f}
+        W[v] = {p['name']: 1.0}
 groups = {n: mesh_ob.vertex_groups.new(name=n) for n in BONES}
 for v, w in enumerate(W):
     w = {n: x for n, x in w.items() if x > 1e-4}
@@ -246,20 +243,47 @@ for L in leaves:
 petal_phase = {p['name']: i / 18 for i, p in enumerate(petals)}
 petal_front = {p['name']: p['front'] for p in petals}
 bract_axis = {p['name']: (p['tip'] - p['base']).normalized().cross(n_h).normalized() for p in bracts}  # + closes
-# bud: bract pivots move just outside the disc rim (RMAX .0292), so the closed bracts wrap around it
-bract_shift = {}
-for p in bracts:
-    rad = p['base'] - C
-    rad = (rad - n_h * rad.dot(n_h)).normalized()
-    bract_shift[p['name']] = rad * 0.0048 + n_h * 0.0015
+
+
+# ---------- bud pose (head-local radius r / height h along n_h, relative to the head centre C) ----------
+# petals: small, bases moved in front of the disc, folded into a closed cone; back ring = outer layer
+# bracts: pivots moved just outside the disc rim, folded tight over the cone base, tips leave a yellow point free
+BUD_PETAL = {False: ((.0160, .0062), (0.0, .0185)), True: ((.0145, .0068), (0.0, .0175))}   # base', apex per ring
+BUD_BRACT = ((.031, -.0015), (.0145, .0105), .0045)                                          # pivot', aim, tip radius
+bud = {}
+
+
+def rad_h(p):
+    q = p - C
+    h = q.dot(n_h)
+    rv = q - n_h * h
+    return rv.normalized(), rv.length, h
+
+
+for p in petals + bracts:
+    rv, r0, h0 = rad_h(p['base'])
+    dvec = p['tip'] - p['base']
+    L = dvec.length
+    phi0 = math.atan2(dvec.dot(n_h), dvec.dot(rv))
+    if p in petals:
+        (rb, hb), (ra, ha) = BUD_PETAL[p['front']]
+        phi1 = math.atan2(ha - hb, ra - rb)
+        scale = .95 * math.hypot(ra - rb, ha - hb) / L
+    else:
+        (rb, hb), (ra, ha), rtip = BUD_BRACT
+        phi1 = math.atan2(ha - hb, ra - rb)
+        scale = (rb - rtip) / -math.cos(phi1) / L
+    shift = rv * (rb - r0) + n_h * (hb - h0)
+    bud[p['name']] = (phi1 - phi0, scale, rest_q[p['name']].inverted() @ shift)
 
 
 def rot(b, axis, ang):
     return Quaternion(rest_q[b].inverted() @ axis, ang)
 
 
-def curve(f, keys):
-    """Cubic Hermite through (frame, value) keys, Catmull-Rom tangents, flat at the ends."""
+def curve(f, keys, hold=False):
+    """Cubic Hermite through (frame, value) keys, Catmull-Rom tangents, flat at the ends.
+    hold=True: two equal neighbouring keys give a flat hold (no overshoot into the hold)."""
     if f <= keys[0][0]:
         return keys[0][1]
     if f >= keys[-1][0]:
@@ -271,6 +295,13 @@ def curve(f, keys):
     h = f1 - f0
     m0 = 0.0 if i == 0 else (v1 - keys[i - 1][1]) / (f1 - keys[i - 1][0]) * h
     m1 = 0.0 if i + 2 >= len(keys) else (keys[i + 2][1] - v0) / (keys[i + 2][0] - f0) * h
+    if hold:
+        if v0 == v1:
+            m0 = m1 = 0.0
+        if i > 0 and keys[i - 1][1] == v0:
+            m0 = 0.0
+        if i + 2 < len(keys) and keys[i + 2][1] == v1:
+            m1 = 0.0
     t = (f - f0) / h
     return (2 * t ** 3 - 3 * t * t + 1) * v0 + (t ** 3 - 2 * t * t + t) * m0 + (-2 * t ** 3 + 3 * t * t) * v1 + (t ** 3 - t * t) * m1
 
@@ -321,10 +352,10 @@ def grow(f):
     hook = curve(f, [(0, 1), (12, 1), (26, .3), (33, 0), (38, -.15), (45, .03), (50, 0), (60, 0)])
     for k, b in enumerate(stem_names):          # crook neck carries the nodding bud, straightens with overshoot
         add_rot(d, b, X, DEG((1, 2, 4, 7, 10)[k] * hook))
-    # bud nods ~70 deg below its final direction and only lifts once the petals are mostly open
-    nod = curve(f, [(0, 70), (32, 70), (38, 42), (44, -4), (49, 1), (53, 0), (60, 0)])
+    # no nodding: the head keeps roughly its final direction (<= 10 deg), starts small and grows with the bloom
+    nod = curve(f, [(0, 10), (25, 10), (36, -3), (42, 1), (47, 0), (60, 0)], hold=True)
     add_rot(d, 'head', X, DEG(nod - 24 * hook))
-    d['head'][1] = curve(f, [(0, .55), (26, .6), (32, .75), (40, 1.05), (46, .99), (52, 1.0), (60, 1.0)])
+    d['head'][1] = curve(f, [(0, .45), (22, .5), (28, .68), (36, 1.04), (42, .99), (48, 1.0), (60, 1.0)], hold=True)
     for i, b in enumerate(leaf_names):
         if i < 2:                                # first two leaves are the seed leaves of the sprout
             d[b][1] = curve(f, [(0, 1.5), (6, 1.5), (18, 1.08), (24, .97), (30, 1.0), (60, 1.0)])
@@ -332,20 +363,20 @@ def grow(f):
         else:
             d[b][1] = curve(f, [(0, .02), (16, .05), (28, 1.08), (34, .97), (40, 1.0), (60, 1.0)])
             add_rot(d, b, leaf_axis[b], DEG(curve(f, [(0, 75), (16, 75), (30, -6), (36, 2), (42, 0), (60, 0)])))
-    # green bud: bracts closed around the disc, then they open first (frames 25-32)
-    for b in bract_names:
-        a = curve(f, [(0, 160), (25, 160), (32, -8), (36, 3), (40, 0), (60, 0)])
-        add_rot(d, b, bract_axis[b], DEG(a))
-        d[b][1] = 1 + 1.4 * min(max(a, 0) / 160, 1)
-        d[b][2] = rest_q[b].inverted() @ (bract_shift[b] * smoothstep(0, 50, a))
-    # petals folded inside the bud; outer (back) ring opens first, then the inner (front) ring, each running round
-    for b in petal_names:
-        if petal_front[b]:
-            s0, fold, over = 31 + 3 * petal_phase[b], 112, -5
-        else:
-            s0, fold, over = 28 + 3 * petal_phase[b], 97, -8
-        d[b][1] = curve(f, [(0, .4), (s0, .45), (s0 + 7, 1.04), (s0 + 11, .99), (s0 + 14, 1.0), (60, 1.0)])
-        add_rot(d, b, petal_axis[b], DEG(curve(f, [(0, fold), (s0, fold), (s0 + 7, over), (s0 + 11, 1.5), (s0 + 15, 0), (60, 0)])))
+    # u = share of the bud pose (1 bud, 0 rest, < 0 overshoot past rest)
+    ub = curve(f, [(0, 1), (22, 1), (25, .7), (31, -.04), (35, .015), (39, 0), (60, 0)], hold=True)
+    for b in bract_names:                       # bracts fold back a bit first, then together with the petals
+        ang, sc_b, loc = bud[b]
+        add_rot(d, b, bract_axis[b], ang * ub)
+        d[b][1] = 1 + (sc_b - 1) * max(ub, 0)
+        d[b][2] = loc * smoothstep(0, .3, ub)
+    for b in petal_names:                       # petals grow and fold out at once, back ring slightly ahead, running round
+        s0 = (26 if petal_front[b] else 24) + 2 * petal_phase[b]
+        up = curve(f, [(0, 1), (s0, 1), (s0 + 8, -.06), (s0 + 12, .015), (s0 + 15, 0), (60, 0)], hold=True)
+        ang, sc_p, loc = bud[b]
+        add_rot(d, b, petal_axis[b], ang * up)
+        d[b][1] = 1 + (sc_p - 1) * up
+        d[b][2] = loc * max(up, 0)
     return on_idle0(d)
 
 
@@ -378,12 +409,13 @@ def make_action(name, fn, nframes):
     for b in BONES:
         prev = None
         qs = []
-        for p in poses:
+        for p in reversed(poses):                # chained from the last frame: clip ends keep the idle sign
             q = p[b][0].copy()
             if prev is not None:
                 q.make_compatible(prev)
             prev = q
             qs.append(q)
+        qs.reverse()
         chans = [('rotation_quaternion', i, [q[i] for q in qs]) for i in range(4)]
         chans += [('scale', i, [p[b][1] for p in poses]) for i in range(3)]
         chans += [('location', i, [p[b][2][i] for p in poses]) for i in range(3)]
