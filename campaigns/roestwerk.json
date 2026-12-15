@@ -1,5 +1,6 @@
 {
   "id": "roestwerk",
+  "vorlage": "schatztruhe",
   "demo": true,
   "brand": {
     "name": "Röstwerk Kaffee",

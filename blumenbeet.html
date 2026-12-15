@@ -82,8 +82,8 @@ a{color:inherit}
 .fl.two i.f{animation:pop .3s ease-out}
 /* flower silhouettes as masks, so they take the text colour of every theme */
 .ic{display:block;width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-.tiers{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:14px;font-weight:600}
-.tiers li{display:flex;align-items:center;gap:8px}
+.tiers{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px;font-weight:600;line-height:1.25}
+.tiers li{display:flex;align-items:center;gap:6px}
 .card{align-self:center;width:100%;max-width:540px;background:var(--paper);color:var(--ink);padding:16px 20px 18px;pointer-events:auto}
 .card h2{font:800 26px/1.05 var(--display);font-stretch:85%;margin:0 0 4px;color:var(--ink)}
 .card p{margin:0;color:var(--ink-soft)}
@@ -246,7 +246,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <p id="note" role="status"></p>
     <div class="fine"><p class="legal" id="legal"></p><button class="link more" id="moreB" type="button" aria-expanded="false" aria-controls="moreT">Mehr Infos</button></div>
     <div id="moreT" hidden><p class="legal" id="legalMore"></p>
-    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 21</span></p></div>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 22</span></p></div>
   </div>
 </section>
 
@@ -330,7 +330,7 @@ const MOBILE=location.hash==='#debug'||isMobile(navigator,matchMedia('(pointer:c
 
 /* ---------- campaign config: everything a brand changes lives here ---------- */
 const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
-const DEF={id:'neutral',demo:true,whiteLabel:false,
+const DEF={id:'neutral',vorlage:'blumenbeet',demo:true,whiteLabel:false,
   brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#1f2328',color2:'#3d5a80',bg:'#f4f4f2',ink:'#1f2328',font:'Inter',display:'Inter',hand:0},
   copy:{title:'Das Blumenbeet',intro:'Gieß die Erde, Feld für Feld. Drei gleiche Blumen bestimmen deinen Gewinn.',winTitle:'Drei gleiche Blumen!',winText:'Dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du mitgegossen hast.',ctaText:'Zu {brand}'},
   // tiers: four entries {title,text,code,weight}, one per flower (Sonnenblume, Tulpe, Glockenblume, Margerite); empty = one voucher for every flower
@@ -1136,7 +1136,7 @@ function applyCfg(){
   else{pk.textContent='';$('prizeT').textContent='Die Verlosung ist vorbei.';$('prizeS').textContent=''}
   // with tiers: which flower wins what
   const tl=$('tierList');tl.textContent='';tl.hidden=!(r.enabled&&ts);
-  if(r.enabled&&ts)ts.forEach((t,i)=>{const li=document.createElement('li'),ic=document.createElement('span');ic.className='ic';ic.style.setProperty('--ic',`url(${iconURL[i]})`);ic.setAttribute('aria-hidden','true');li.append(ic,`${FLW_DE[i]}: ${fill(t.title)}`);tl.append(li)});
+  if(r.enabled&&ts)ts.forEach((t,i)=>{const li=document.createElement('li'),ic=document.createElement('span');ic.className='ic';ic.style.setProperty('--ic',`url(${iconURL[i]})`);ic.setAttribute('aria-hidden','true');const n=document.createElement('span');n.className='sr';n.textContent=FLW_DE[i]+': ';li.title=FLW_DE[i];li.append(ic,n,fill(t.title));tl.append(li)});
   // the demo runs on our own site, so our pages apply unless the config names others
   const L=CFG.demo?{...CFG.legal,privacy:CFG.legal.privacy||'./datenschutz.html',imprint:CFG.legal.imprint||'./impressum.html'}:CFG.legal,legal=[];
   if(d.enabled){if(endDate())legal.push(`Teilnahme bis ${endText()}`);if(d.minAge)legal.push(`ab ${d.minAge} Jahren`);legal.push('Teilnahme kostenlos')}
@@ -1294,6 +1294,9 @@ function checkFresh(){
   const q=new URLSearchParams(location.search),c=q.get('c');let file={},hash={};
   if(c&&/^[a-z0-9-]{1,40}$/.test(c)){try{const r=await fetch(`campaigns/${c}.json`,{cache:'no-cache'});if(r.ok)file=await r.json()}catch(e){}}
   await Promise.race([fresh,wait(1500)]);if(leaving)return;
+  // a campaign of another template: open the page of that template (vorlagen.json lists them)
+  if(typeof file.vorlage==='string'&&file.vorlage!==DEF.vorlage){try{const v=(await(await fetch('vorlagen.json',{cache:'no-cache'})).json()).find(x=>x.id===file.vorlage);
+    if(v){leaving=true;location.replace(v.seite+location.search+location.hash);return}}catch(e){}}
   if(q.has('v')){q.delete('v');const s=q.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}
   const h=/cfg=([\w-]+)/.exec(location.hash);if(h){try{hash=JSON.parse(b64dec(h[1]))}catch(e){}}
   CFG=cfgFromHash(merge(DEF,file),hash);applyCfg();track('view');

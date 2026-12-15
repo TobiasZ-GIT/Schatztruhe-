@@ -1,0 +1,32 @@
+[
+  {
+    "id": "schatztruhe",
+    "name": "Die Schatztruhe",
+    "seite": "index.html",
+    "status": "verfuegbar",
+    "kurz": "Zeichen finden, Schloss einstellen, Deckel heben. Mit Gutschein, Verlosung und Link zum Teilen.",
+    "bild": "assets/shots/neutral-play.webp?v=34a15e52",
+    "statistik": "truhe-stats:",
+    "ziel": ["opened", "Truhe offen"],
+    "beispiele": [
+      ["neutral", "Neutral (Platzhalter)"],
+      ["roestwerk", "Röstwerk Kaffee (fiktiv)"],
+      ["sprintwerk", "Sprintwerk (fiktiv)"],
+      ["lunea", "Lunea Naturkosmetik (fiktiv)"]
+    ]
+  },
+  {
+    "id": "blumenbeet",
+    "name": "Das Blumenbeet",
+    "seite": "blumenbeet.html",
+    "status": "verfuegbar",
+    "kurz": "Felder gießen, Blumen wachsen lassen, drei gleiche gewinnen. Jede Blume kann ein eigener Gutschein sein.",
+    "bild": "assets/shots/gaertnerei-play.webp?v=fb52c41a",
+    "statistik": "beet-stats:",
+    "ziel": ["result", "Drei gleiche"],
+    "beispiele": [
+      ["neutral", "Neutral (Platzhalter)"],
+      ["gaertnerei", "Gärtnerei Grünfink (fiktiv)"]
+    ]
+  }
+]

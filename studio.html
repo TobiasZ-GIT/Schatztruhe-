@@ -151,6 +151,8 @@ button.karte,a.karte{cursor:pointer}
 .karte .tag.yes{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .karte .tag.next{color:var(--spot-2)}
 .wahl .zurueck{justify-self:start;margin-top:8px;font-weight:650;font-size:15px;padding:10px 0}
+.tier{display:grid;gap:8px;padding:12px;background:var(--paper-sunk)}
+.tier b{font-size:15px}
 .vorlageTag{display:inline-block;font:700 12px/1 var(--mono);padding:4px 6px 3px;border:var(--fein) solid var(--spot-2);color:var(--spot-2);border-radius:2px;margin-left:8px;vertical-align:4px}
 body.waehlt{overflow:hidden}
 [hidden]{display:none!important}
@@ -166,11 +168,8 @@ body.waehlt{overflow:hidden}
     <h2 id="wahlT" tabindex="-1" style="outline:0">Welche Vorlage soll es werden?</h2>
     <p>Wählen Sie eine Vorlage. Marke, Texte und Gewinne stellen Sie danach ein.</p>
     <div class="karten">
-      <button type="button" class="karte frei" data-vorlage="schatztruhe">
-        <span class="bild"><img src="assets/shots/neutral-play.webp?v=34a15e52" alt="" width="780" height="1688"></span>
-        <span class="txt"><span class="tag yes">Verfügbar</span><b>Die Schatztruhe</b><span>Zeichen finden, Schloss einstellen, Deckel heben. Mit Gutschein, Verlosung und Link zum Teilen.</span><span class="los"><span>Schatztruhe wählen</span></span></span>
-      </button>
-      <div class="karte zu" aria-disabled="true">
+      <!-- one card per template from vorlagen.json -->
+      <div class="karte zu" aria-disabled="true" id="naechste">
         <span class="bild" aria-hidden="true"><span class="raster"></span></span>
         <span class="txt"><span class="tag next">In Arbeit</span><b>Die nächste Vorlage</b><span>Eine neue Spielmechanik entsteht gerade. Weitere folgen.</span></span>
       </div>
@@ -184,16 +183,11 @@ body.waehlt{overflow:hidden}
 </div>
 <header>
   <div class="mark"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><rect x="0" y="0" width="22" height="22" fill="var(--spot-2)"/><rect class="ov" x="11" y="6" width="22" height="22" fill="var(--spot-1)"/></svg>
-    <div><h1>Admersive · Baukasten<span class="vorlageTag">Vorlage Schatztruhe</span></h1><p>Marke einstellen, live prüfen, als Link oder Datei weitergeben.</p></div></div>
+    <div><h1>Admersive · Baukasten<span class="vorlageTag" id="vorlageTag"></span></h1><p>Marke einstellen, live prüfen, als Link oder Datei weitergeben.</p></div></div>
   <div class="bar">
     <button type="button" id="wechseln">Vorlage wechseln</button>
     <label for="preset" class="l">Beispielmarke</label>
-    <select id="preset" style="width:auto">
-      <option value="neutral">Neutral (Platzhalter)</option>
-      <option value="roestwerk">Röstwerk Kaffee (fiktiv)</option>
-      <option value="sprintwerk">Sprintwerk (fiktiv)</option>
-      <option value="lunea">Lunea Naturkosmetik (fiktiv)</option>
-    </select>
+    <select id="preset" style="width:auto"></select>
     <label class="btn" for="loadJ">JSON laden<input type="file" id="loadJ" accept="application/json,.json"></label>
     <button id="saveJ" type="button" class="main">JSON speichern</button>
     <a class="btn" href="marken.html">Zur Marken-Seite</a>
@@ -225,7 +219,7 @@ body.waehlt{overflow:hidden}
       <small>Wie sichtbar der Druck ist. Für Premium-Marken eher ruhig, für junge Marken gern Zine.</small></div>
   </div></details>
 
-  <details open><summary>Truhe</summary><div class="fields">
+  <details open data-vorlage="schatztruhe"><summary>Truhe</summary><div class="fields">
     <div class="two">
       <div class="f"><label for="chest.wood">Holz</label><select id="chest.wood"><option value="eiche">Eiche</option><option value="nacht">Nachtschwarz</option><option value="hell">Birke hell</option><option value="weiss">Weiß lackiert</option></select></div>
       <div class="f"><label for="chest.metal">Beschläge</label><select id="chest.metal"><option value="gold">Gold</option><option value="silber">Silber</option><option value="kupfer">Kupfer</option><option value="schwarz">Schwarz</option><option value="marke">Markenfarbe</option></select></div>
@@ -243,10 +237,15 @@ body.waehlt{overflow:hidden}
   </div></details>
 
   <details><summary>Gutschein</summary><div class="fields">
-    <label class="chk"><input type="checkbox" id="reward.enabled">Gutschein in der Truhe</label>
-    <div class="two"><div class="f"><label for="reward.title">Gewinn</label><input type="text" id="reward.title" maxlength="40"></div><div class="f"><label for="reward.code">Gutscheincode</label><input type="text" id="reward.code" maxlength="24"></div></div>
-    <div class="f"><label for="reward.text">Bedingung</label><input type="text" id="reward.text" maxlength="80"></div>
+    <label class="chk"><input type="checkbox" id="reward.enabled">Gutschein am Ende des Spiels</label>
+    <div class="einzel"><div class="two"><div class="f"><label for="reward.title">Gewinn</label><input type="text" id="reward.title" maxlength="40"></div><div class="f"><label for="reward.code">Gutscheincode</label><input type="text" id="reward.code" maxlength="24"></div></div>
+    <div class="f"><label for="reward.text">Bedingung</label><input type="text" id="reward.text" maxlength="80"></div></div>
     <div class="two"><div class="f"><label for="reward.ctaText">Button</label><input type="text" id="reward.ctaText" maxlength="30"></div><div class="f"><label for="reward.ctaUrl">Button-Link</label><input type="url" id="reward.ctaUrl" placeholder="https://"></div></div>
+  </div></details>
+
+  <details open data-vorlage="blumenbeet"><summary>Gewinnstufen</summary><div class="fields">
+    <label class="chk"><input type="checkbox" id="tiersOn">Jede Blume gewinnt einen eigenen Gutschein</label>
+    <div id="tiers"></div>
   </div></details>
 
   <details><summary>Verlosung</summary><div class="fields">
@@ -273,7 +272,7 @@ body.waehlt{overflow:hidden}
 
   <details><summary>Technik</summary><div class="fields">
     <div class="two"><div class="f"><label for="id">Kampagnen-ID</label><input type="text" id="id" maxlength="40" pattern="[a-z0-9-]+"></div>
-    <div class="f"><label for="ar.engine">AR-Technik</label><select id="ar.engine"><option value="8thwall">8th Wall (iPhone + Android)</option><option value="webxr">Nur WebXR (Android)</option><option value="none">Ohne AR (Kamera, 3D, Foto)</option></select></div></div>
+    <div class="f"><label for="ar.engine">AR-Technik</label><select id="ar.engine"><option value="8thwall">8th Wall (iPhone + Android)</option><option value="webxr">Nur WebXR (Android)</option><option value="none">Ohne AR (Kamera oder 3D)</option></select></div></div>
     <label class="chk"><input type="checkbox" id="demo">Demo-Modus (sendet nichts, zählt nur in diesem Browser)</label>
     <label class="chk"><input type="checkbox" id="whiteLabel">Ohne Admersive-Hinweis (White Label)</label>
     <label class="chk"><input type="checkbox" id="analytics.dataLayer">Ereignisse an den Tag Manager (dataLayer)</label>
@@ -285,7 +284,7 @@ body.waehlt{overflow:hidden}
   <div class="chips" id="chips">
     <button type="button" data-go="start" aria-pressed="true">Start</button><button type="button" data-go="play" aria-pressed="false">Spiel</button><button type="button" data-go="win" aria-pressed="false">Gewinn</button><button type="button" data-go="form" aria-pressed="false">Formular</button><button type="button" data-go="thanks" aria-pressed="false">Danke</button><button type="button" data-go="outro" aria-pressed="false">Ende</button>
   </div>
-  <div class="phone"><div class="screen" id="screen"><iframe id="pv" title="Vorschau der Kampagne" src="index.html?preview=1"></iframe></div></div>
+  <div class="phone"><div class="screen" id="screen"><iframe id="pv" title="Vorschau der Kampagne"></iframe></div></div>
 </section>
 
 <aside class="side">
@@ -298,7 +297,7 @@ body.waehlt{overflow:hidden}
   </section>
   <section class="grain">
     <h2>Demo-Funnel</h2>
-    <p id="fnNote">Spiele in diesem Browser für die Kampagne „neutral“. Spielen Sie in der Vorschau, die Zahlen laufen mit.</p>
+    <p id="fnNote"></p>
     <div class="funnel" id="funnel"></div>
     <p style="margin-top:10px"><button type="button" id="resetS">Zahlen zurücksetzen</button></p>
   </section>
@@ -316,7 +315,10 @@ function merge(a,b){const o={...a};if(!isObj(b))return o;for(const k of Object.k
 function diff(a,b){const o={};for(const k of Object.keys(b)){if(isObj(b[k])){const d=diff(a[k]||{},b[k]);if(Object.keys(d).length)o[k]=d}else if(b[k]!==a[k])o[k]=b[k]}return o}
 const get=(o,p)=>p.split('.').reduce((v,k)=>v&&v[k],o);
 const set=(o,p,v)=>{const ks=p.split('.'),last=ks.pop();ks.reduce((x,k)=>x[k],o)[last]=v};
-const fields=[...document.querySelectorAll('#form [id]')].filter(e=>/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&e.id!=='logoFile');
+let fields=[];
+const NOFIELD=new Set(['logoFile','tiersOn']);
+// only the fields of the chosen template take part (sections marked data-vorlage belong to one template)
+function collect(){fields=[...document.querySelectorAll('#form [id]')].filter(e=>/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&!NOFIELD.has(e.id)&&!e.closest('[data-vorlage][hidden]'))}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
 
 /* contrast, the check a brand team forgets until the print proof */
@@ -343,6 +345,21 @@ function checks(){
   const lc=$('legalCheck');lc.textContent='';const st=document.createElement('span');st.className=`stempel ${miss.length?'bad':'ok'}`;st.textContent=miss.length?'fehlt':'komplett';
   const t=document.createElement('span');t.textContent=miss.length?`Vor dem Start nötig: ${miss.join(', ')}.`:'Alle Pflichtangaben sind eingetragen.';lc.append(st,t)}
 
+// prize tiers of the flower bed: four rows, one per flower, shown when the switch is on
+const FLOWERS=['Sonnenblume','Tulpe','Glockenblume','Margerite'];
+function tierRows(){
+  const box=$('tiers'),on=Array.isArray(cfg.reward.tiers)&&cfg.reward.tiers.length===4;
+  $('tiersOn').checked=on;document.querySelectorAll('.einzel').forEach(e=>e.hidden=on);box.textContent='';
+  if(on)FLOWERS.forEach((n,i)=>{const d=document.createElement('div');d.className='tier';
+    d.innerHTML=`<b>${n}</b><div class="two"><div class="f"><label for="reward.tiers.${i}.title">Gewinn</label><input type="text" id="reward.tiers.${i}.title" maxlength="40"></div><div class="f"><label for="reward.tiers.${i}.code">Gutscheincode</label><input type="text" id="reward.tiers.${i}.code" maxlength="24"></div></div>
+      <div class="two"><div class="f"><label for="reward.tiers.${i}.text">Bedingung</label><input type="text" id="reward.tiers.${i}.text" maxlength="80"></div><div class="f"><label for="reward.tiers.${i}.weight">Anteil</label><input type="number" id="reward.tiers.${i}.weight" min="0" max="100"></div></div>`;box.append(d)});
+  if(on){const h=document.createElement('small');h.className='hint';h.id='tierSum';box.append(h);tierSum()}
+  collect()}
+function tierSum(){const h=$('tierSum');if(!h)return;const t=cfg.reward.tiers,sum=t.reduce((a,x)=>a+(+x.weight||0),0);
+  h.textContent=sum>0?'So oft gewinnt jede Blume: '+t.map((x,i)=>`${FLOWERS[i]} ${Math.round((+x.weight||0)/sum*100)} %`).join(', ')+'.':'Alle Anteile sind 0: Jede Blume gewinnt gleich oft.'}
+collect();
+$('tiersOn').onchange=e=>{const r=cfg.reward;r.tiers=e.target.checked?FLOWERS.map(()=>({title:r.title,text:r.text,code:r.code,weight:25})):[];tierRows();toForm();push()};
+
 function toForm(){
   for(const e of fields){const v=get(cfg,e.id);if(e.type==='checkbox')e.checked=!!v;else e.value=v??''}
   document.querySelectorAll('input[type=color]').forEach(c=>{const v=get(cfg,c.dataset.for);if(HEX.test(v))c.value=v});
@@ -357,7 +374,8 @@ function onField(e){
   if(el.id==='id')v=String(v).toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'kampagne';
   if(/^brand\.(color2?|ink|bg)$/.test(el.id)&&!HEX.test(v))return;
   if(el.id==='brand.logo'&&!v&&cfg.brand.logo.startsWith('data:'))return;
-  set(cfg,el.id,v);
+  try{set(cfg,el.id,v)}catch(_){return}
+  if(/^reward\.tiers\.\d\.weight$/.test(el.id))tierSum();
   if(el.id==='brand.name'||el.id==='brand.logo')cfg.brand.placeholder=false;
   const cp=document.querySelector(`input[type=color][data-for="${el.id}"]`);if(cp)cp.value=v;
   if(el.id==='brand.logo'){$('logoPrev').hidden=$('logoClear').hidden=!v;if(v)$('logoPrev').src=v}
@@ -384,7 +402,7 @@ const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/
 function linkOut(){
   const d=diff(DEF,cfg);let note='Mit dem Handy scannen und direkt in AR testen.';
   if(d.brand&&String(d.brand.logo||'').startsWith('data:')){delete d.brand.logo;note='Das hochgeladene Logo fehlt im Link: Logo-Adresse eintragen oder JSON nutzen.'}
-  const base=new URL('index.html',location.href).href,url=Object.keys(d).length?`${base}#cfg=${b64(JSON.stringify(d))}`:base;
+  const base=new URL(V.seite,location.href).href,url=Object.keys(d).length?`${base}#cfg=${b64(JSON.stringify(d))}`:base;
   $('link').value=url;
   const c=$('qr'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,180,180);
   try{const q=qrcode(0,'L');q.addData(url);q.make();const n=q.getModuleCount(),s=180/n;x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(Math.floor(k*s),Math.floor(r*s),Math.ceil(s),Math.ceil(s));c.hidden=false}
@@ -392,8 +410,11 @@ function linkOut(){
   $('qrNote').textContent=note}
 $('copyL').onclick=async()=>{try{await navigator.clipboard.writeText($('link').value);toast('Link kopiert')}catch(e){$('link').select();toast('Link markiert. Mit Strg+C kopieren.')}};
 $('saveJ').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));a.download=`${cfg.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(`${cfg.id}.json gespeichert`)};
-$('loadJ').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{cfg=merge(DEF,JSON.parse(t));toForm();push();toast('Kampagne geladen')}).catch(()=>toast('Die Datei ist kein gültiges JSON.'));e.target.value=''};
-async function preset(n){let o={};try{const r=await fetch(`campaigns/${n}.json`,{cache:'no-cache'});if(r.ok)o=await r.json()}catch(e){}cfg=merge(DEF,o);toForm();push()}
+// a campaign file of another template switches the builder to that template first
+let wartet=null;
+$('loadJ').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t),w=VORLAGEN.find(x=>x.id===o.vorlage);
+  if(w&&w!==V){wartet=o;waehle(w.id);return}cfg=merge(DEF,o);toForm();push();toast('Kampagne geladen')}).catch(()=>toast('Die Datei ist kein gültiges JSON.'));e.target.value=''};
+async function preset(n){let o={};try{const r=await fetch(`campaigns/${n}.json`,{cache:'no-cache'});if(r.ok)o=await r.json()}catch(e){}cfg=merge(DEF,o);tierRows();toForm();push()}
 $('preset').onchange=e=>preset(e.target.value);
 
 /* preview: phone scaling and screen chips */
@@ -401,30 +422,45 @@ const fit=()=>{const w=$('screen').clientWidth;pv.style.transform=`scale(${w/390
 const ro=new ResizeObserver(fit);ro.observe($('screen'));
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ready)return;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pv.contentWindow.postMessage({type:'truhe-goto',screen:b.dataset.go},location.origin)});
 
-/* template choice before the builder; ?vorlage=schatztruhe skips it */
-const wahl=$('wahl');
+/* template choice before the builder, from vorlagen.json; ?vorlage=ID skips it */
+const wahl=$('wahl');let VORLAGEN=[],V=null;
 function zeigeWahl(){wahl.hidden=false;document.body.classList.add('waehlt');setTimeout(()=>$('wahlT').focus(),30)}
-function waehle(v){wahl.hidden=true;document.body.classList.remove('waehlt');const u=new URL(location.href);u.searchParams.set('vorlage',v);history.replaceState(null,'',u)}
-wahl.querySelectorAll('[data-vorlage]').forEach(b=>b.onclick=()=>waehle(b.dataset.vorlage));
+function waehle(id){
+  const w=VORLAGEN.find(x=>x.id===id&&x.status==='verfuegbar');if(!w)return zeigeWahl();
+  wahl.hidden=true;document.body.classList.remove('waehlt');const u=new URL(location.href);u.searchParams.set('vorlage',id);history.replaceState(null,'',u);
+  if(w===V)return;V=w;
+  $('vorlageTag').textContent='Vorlage '+w.name.replace(/^(Die|Das|Der) /,'');
+  document.querySelectorAll('#form [data-vorlage]').forEach(d=>d.hidden=d.dataset.vorlage!==w.id);document.querySelectorAll('.einzel').forEach(e=>e.hidden=false);$('tiers').textContent='';collect();
+  const ps=$('preset');ps.textContent='';w.beispiele.forEach(([v,n])=>ps.append(new Option(n,v)));
+  document.querySelectorAll('#chips button').forEach((x,i)=>x.setAttribute('aria-pressed',String(i===0)));
+  DEF=null;ready=false;pv.src=`${w.seite}?preview=1`}
+function karten(){
+  const box=wahl.querySelector('.karten'),vor=$('naechste');
+  for(const w of VORLAGEN.filter(x=>x.status==='verfuegbar')){const b=document.createElement('button');b.type='button';b.className='karte frei';b.dataset.vorlage=w.id;
+    b.innerHTML=`<span class="bild"><img src="${w.bild}" alt="" width="780" height="1688"></span><span class="txt"><span class="tag yes">Verfügbar</span><b></b><span class="kurz"></span><span class="los"><span></span></span></span>`;
+    b.querySelector('b').textContent=w.name;b.querySelector('.kurz').textContent=w.kurz;b.querySelector('.los span').textContent=w.name.replace(/^(Die|Das|Der) /,'')+' wählen';
+    b.onclick=()=>waehle(w.id);box.insertBefore(b,vor)}}
 $('wechseln').onclick=zeigeWahl;
-wahl.addEventListener('keydown',e=>{if(e.key!=='Escape')return;e.preventDefault();wahl.hidden=true;document.body.classList.remove('waehlt');$('wechseln').focus()});
-if(new URLSearchParams(location.search).get('vorlage')!=='schatztruhe')zeigeWahl();
+wahl.addEventListener('keydown',e=>{if(e.key!=='Escape'||!V)return;e.preventDefault();wahl.hidden=true;document.body.classList.remove('waehlt');$('wechseln').focus()});
+fetch('vorlagen.json',{cache:'no-cache'}).then(r=>r.json()).then(l=>{VORLAGEN=l;karten();waehle(new URLSearchParams(location.search).get('vorlage'))}).catch(()=>toast('Die Liste der Vorlagen fehlt.'));
 
 /* funnel from the demo counters in this browser */
-const STEPS=[['view','Aufrufe'],['start','Spielstarts'],['opened','Truhe offen'],['reward_view','Gewinn gesehen'],['lead','Teilnahmen'],['share','Geteilt']];
 function funnel(){
-  let o={};try{o=JSON.parse(localStorage.getItem('truhe-stats:'+cfg.id)||'{}')}catch(e){}
+  if(!V||!cfg)return;
+  const STEPS=[['view','Aufrufe'],['start','Spielstarts'],V.ziel,['reward_view','Gewinn gesehen'],['lead','Teilnahmen'],['share','Geteilt']];
+  let o={};try{o=JSON.parse(localStorage.getItem(V.statistik+cfg.id)||'{}')}catch(e){}
   const top=Math.max(1,o.view||0,o.start||0);$('fnNote').textContent=`Spiele in diesem Browser für die Kampagne „${cfg.id}“ (nur im Demo-Modus gezählt). Spielen Sie in der Vorschau, die Zahlen laufen mit.`;
   const f=$('funnel');f.textContent='';
   for(const [k,l] of STEPS){const n=o[k]||0,row=document.createElement('div');row.className='fr';row.title=`${l}: ${n}`;
     const a=document.createElement('span');a.textContent=l;const t=document.createElement('span');t.className='track';const i=document.createElement('i');i.style.width=`${Math.min(100,n/top*100)}%`;t.append(i);
     const nn=document.createElement('span');nn.className='n';nn.textContent=n;const p=document.createElement('span');p.className='p';p.textContent=k==='view'?'':`${Math.round(n/top*100)} %`;row.append(a,t,nn,p);f.append(row)}}
-$('resetS').onclick=()=>{try{localStorage.removeItem('truhe-stats:'+cfg.id)}catch(e){}funnel()};
+$('resetS').onclick=()=>{try{localStorage.removeItem(V.statistik+cfg.id)}catch(e){}funnel()};
 addEventListener('storage',funnel);
 
 addEventListener('message',e=>{
   if(e.origin!==location.origin||e.source!==pv.contentWindow||!isObj(e.data))return;
-  if(e.data.type==='truhe-ready'){const first=!DEF;DEF=e.data.def;ready=true;if(first){cfg=merge(DEF,{});preset($('preset').value)}else push()}
+  if(e.data.type==='truhe-ready'){const first=!DEF;DEF=e.data.def;ready=true;
+    if(wartet){cfg=merge(DEF,wartet);wartet=null;tierRows();toForm();push();toast('Kampagne geladen')}else if(first){cfg=merge(DEF,{});preset($('preset').value)}else push()}
   if(e.data.type==='truhe-event')setTimeout(funnel,50)});
 }
 </script>

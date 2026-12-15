@@ -244,7 +244,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <p id="note" role="status"></p>
     <div class="fine"><p class="legal" id="legal"></p><button class="link more" id="moreB" type="button" aria-expanded="false" aria-controls="moreT">Mehr Infos</button></div>
     <div id="moreT" hidden><p class="legal" id="legalMore"></p>
-    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 21</span></p></div>
+    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 22</span></p></div>
   </div>
 </section>
 
@@ -329,7 +329,7 @@ const MOBILE=location.hash==='#debug'||isMobile(navigator,matchMedia('(pointer:c
 
 /* ---------- campaign config: everything a brand changes lives here ---------- */
 const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
-const DEF={id:'neutral',demo:true,whiteLabel:false,
+const DEF={id:'neutral',vorlage:'schatztruhe',demo:true,whiteLabel:false,
   brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#1f2328',color2:'#3d5a80',bg:'#f4f4f2',ink:'#1f2328',font:'Inter',display:'Inter',hand:0},
   chest:{wood:'eiche',metal:'gold',emblem:true},
   copy:{title:'Die Schatztruhe',intro:'An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
@@ -1308,6 +1308,9 @@ function checkFresh(){
   const q=new URLSearchParams(location.search),c=q.get('c');let file={},hash={};
   if(c&&/^[a-z0-9-]{1,40}$/.test(c)){try{const r=await fetch(`campaigns/${c}.json`,{cache:'no-cache'});if(r.ok)file=await r.json()}catch(e){}}
   await Promise.race([fresh,wait(1500)]);if(leaving)return;
+  // a campaign of another template: open the page of that template (vorlagen.json lists them)
+  if(typeof file.vorlage==='string'&&file.vorlage!==DEF.vorlage){try{const v=(await(await fetch('vorlagen.json',{cache:'no-cache'})).json()).find(x=>x.id===file.vorlage);
+    if(v){leaving=true;location.replace(v.seite+location.search+location.hash);return}}catch(e){}}
   if(q.has('v')){q.delete('v');const s=q.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}
   const h=/cfg=([\w-]+)/.exec(location.hash);if(h){try{hash=JSON.parse(b64dec(h[1]))}catch(e){}}
   CFG=cfgFromHash(merge(DEF,file),hash);applyCfg();track('view');

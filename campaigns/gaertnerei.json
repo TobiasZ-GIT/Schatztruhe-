@@ -1,0 +1,56 @@
+{
+  "id": "gaertnerei",
+  "vorlage": "blumenbeet",
+  "demo": true,
+  "brand": {
+    "name": "Gärtnerei Grünfink",
+    "placeholder": false,
+    "logo": "",
+    "url": "",
+    "color": "#2f6b3a",
+    "bg": "#f3f0e4",
+    "ink": "#1d2a1f",
+    "font": "Nunito",
+    "display": "Fraunces",
+    "color2": "#c2563a",
+    "hand": 0
+  },
+  "copy": {
+    "title": "Grünfink-Beet",
+    "intro": "Unser Frühlingsbeet wartet auf dich. Gieß die Erde, Feld für Feld. Drei gleiche Blumen bestimmen deinen Gewinn.",
+    "winTitle": "Es blüht!",
+    "winText": "Dein Gewinn:",
+    "outroTitle": "Danke fürs Gießen.",
+    "outroText": "Bis bald in der Gärtnerei.",
+    "ctaText": "Zur Gärtnerei"
+  },
+  "reward": {
+    "enabled": true,
+    "title": "10 % Rabatt",
+    "text": "auf deinen nächsten Einkauf",
+    "code": "BEET10",
+    "ctaText": "Einlösen",
+    "ctaUrl": "",
+    "tiers": [
+      { "title": "Gratis Saatgut", "text": "bei deinem nächsten Besuch", "code": "GRUEN-SONNE", "weight": 10 },
+      { "title": "5 % Rabatt", "text": "auf alle Blumenzwiebeln", "code": "GRUEN-TULPE", "weight": 35 },
+      { "title": "10 % Rabatt", "text": "auf Stauden und Kräuter", "code": "GRUEN-GLOCKE", "weight": 35 },
+      { "title": "15 % Rabatt", "text": "auf deinen nächsten Einkauf", "code": "GRUEN-MARGERITE", "weight": 20 }
+    ]
+  },
+  "draw": {
+    "enabled": true,
+    "prize": "ein Hochbeet samt Pflanzen",
+    "text": "Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.",
+    "end": "2027-05-31",
+    "minAge": 18,
+    "newsletter": true,
+    "newsletterText": "Ja, {brand} darf mir per E-Mail Gartentipps und Angebote schicken. Abmeldung jederzeit möglich.",
+    "endpoint": ""
+  },
+  "share": {
+    "text": "Bei {brand} ist mein Beet aufgeblüht.",
+    "hashtag": "#GrünfinkBeet",
+    "url": ""
+  }
+}

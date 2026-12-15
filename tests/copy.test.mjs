@@ -12,7 +12,7 @@ const PAGES = [
   'vertrieb/index.html', 'vertrieb/onepager.html', 'vertrieb/leitfaden.html', 'vertrieb/angebot.html',
 ];
 const STYLES = [...PAGES, 'vertrieb/vertrieb.css'];
-const CAMPAIGNS = ['campaigns/lunea.json', 'campaigns/neutral.json', 'campaigns/roestwerk.json', 'campaigns/sprintwerk.json'];
+const CAMPAIGNS = ['campaigns/gaertnerei.json', 'campaigns/lunea.json', 'campaigns/neutral.json', 'campaigns/roestwerk.json', 'campaigns/sprintwerk.json'];
 const DOCS = ['README.md', 'MARKETING.md', 'GAME_DESIGN.md', 'LEITFADEN.md', 'BLUMENBEET.md'];
 
 function findAll(files, re) {

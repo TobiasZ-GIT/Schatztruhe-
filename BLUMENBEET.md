@@ -1,6 +1,6 @@
 # Das Blumenbeet: Konzept der zweiten Vorlage
 
-Stand: Spielseite `blumenbeet.html` gebaut, in 3D am Rechner geprüft und von Tobias am 13. Dezember 2026 auf dem Handy mit Kamera getestet: läuft. Auf der Marken-Seite und in den Vertriebsunterlagen als verfügbare Vorlage; noch nicht im Studio. Quelle sind zwei Prompts von Tobias (Game Design und Blender, 12. Dezember 2026). Übernommen ist nur, was eine zweite Vorlage in Admersive braucht. Was wir bewusst anders machen, steht unter „Abweichungen von den Prompts“.
+Stand: Spielseite `blumenbeet.html` gebaut, in 3D am Rechner geprüft und von Tobias am 13. Dezember 2026 auf dem Handy mit Kamera getestet: läuft. Verfügbar auf Marken-Seite, im Vertrieb und im Baukasten; Demo-Marke Gärtnerei Grünfink (`campaigns/gaertnerei.json`). Quelle sind zwei Prompts von Tobias (Game Design und Blender, 12. Dezember 2026). Übernommen ist nur, was eine zweite Vorlage in Admersive braucht. Was wir bewusst anders machen, steht unter „Abweichungen von den Prompts“.
 
 ## Spielidee
 
@@ -153,5 +153,5 @@ Mit Lesen, Zögern und Schauen ergibt das erfahrungsgemäß etwa 25 bis 50 Sekun
 
 1. **Entschieden:** eigene Seite je Vorlage (`blumenbeet.html`).
 2. **Entschieden:** Gewinnstufen zieht der Browser, ein Server ist die Ausbaustufe.
-3. **Offen:** Beispielmarke für die Demo (eine erfundene Gärtnerei) und wann die Vorlage auf Marken-Seite und Vertrieb erscheint. Vorschlag: erst wenn sie spielbar ist, bis dahin „In Arbeit“ wie heute.
+3. **Entschieden:** Beispielmarke Gärtnerei Grünfink (erfunden), Vorlage überall eingetragen nach dem Handy-Test am 13. Dezember 2026.
 4. **Entschieden:** Stil, Größen und Animationen der vier Blumen und des Erdfelds sind freigegeben (13. Dezember 2026).

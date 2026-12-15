@@ -1,4 +1,4 @@
-// Spielseite Blumenbeet: Ergebnislogik, Gewinnstufen und gleiche Bausteine wie die Schatztruhe. Start: node --test tests/
+// Spielseite Blumenbeet: Ergebnislogik und Gewinnstufen; was alle Vorlagen teilen, prüft vorlagen.test.mjs. Start: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -100,27 +100,6 @@ test('der gezeigte Gutscheincode ist der der gezogenen Stufe', () => {
   assert.doesNotMatch(beet.replace(extract(beet, 'function prize('), ''), /CFG\.reward\.code/);
 });
 
-// AR, Kamera, Bögen, Formular und Rechtliches sind bei beiden Vorlagen derselbe Code; nur der Name des Objekts darf abweichen
-const SHARED = ['merge', 'cfgFromHash', 'safeURL', 'linkLine', 'visitInfo', 'newSid', 'renderLogo', 'loadLogo', 'updateModes', 'drawQR',
-  'xrFrame', 'scanPlanes', 'placing', 'drop', 'placingManual', 'dropFree', 'holdInPlace', 'loadXR8', 'sizeXR', 'stop8w', 'w8Frame',
-  'startXR', 'startCam', 'onOri', 'placeCam', 'floorPoint', 'slideXZ', 'showSheet', 'toast', 'openForm', 'shareLink', 'teardown', 'quitGame', 'checkFresh'];
-for (const name of SHARED) {
-  test(`gleicher Baustein: ${name}`, () => {
-    const same = (s) => s.replace(/die Truhe|das Beet/g, 'OBJ').replace(/\b(chest|bed)\b/g, 'obj').replace(/am Ring unter ihr ziehen|am Ring darunter ziehen/, 'RING');
-    assert.equal(same(extract(beet, `function ${name}(`)), same(extract(truhe, `function ${name}(`)));
-  });
-}
-test('gleicher Baustein: fill', () => assert.equal(line(beet, 'const fill='), line(truhe, 'const fill=')));
-test('gleicher Baustein: Boden-Erkennung', () => {
-  const floor = (s) => s.slice(s.indexOf('/*FLOOR*/'), s.indexOf('/*END FLOOR*/'));
-  assert.equal(floor(beet), floor(truhe));
-});
-
-test('Versionsnummer wie die Schatztruhe', () => {
-  const v = JSON.parse(read('version.json')).version;
-  assert.match(beet, new RegExp(`<span id="verNo">Version ${v}</span>`));
-});
-
 test('alle Modelle der Seite liegen im Repo', () => {
   const urls = [...beet.matchAll(/'(assets\/beet\/[\w.]+\.glb)(?:\?v=[0-9a-f]{8})?'/g)].map((m) => m[1]);
   assert.equal(urls.length, 5);
@@ -130,20 +109,4 @@ test('alle Modelle der Seite liegen im Repo', () => {
 test('keine Reste der Truhe', () => {
   assert.doesNotMatch(beet, /Truhe|truhe\.glb|holz\.webp|turnDial|lidPivot|runes/);
   assert.match(beet, /<title>Das Blumenbeet<\/title>/);
-});
-
-test('Studio zeigt das Blumenbeet noch als „In Arbeit“', () => {
-  assert.match(read('studio.html'), /<span class="tag next">In Arbeit<\/span>/);
-});
-
-test('Marken-Seite führt das Blumenbeet als verfügbare Vorlage', () => {
-  const m = read('marken.html');
-  assert.match(m, /<a href="blumenbeet\.html"[^>]*><b>Das Blumenbeet<\/b><\/a><span class="tag yes">Verfügbar<\/span>/);
-  assert.match(m, /<li class="next"><b>Weitere Vorlagen<\/b><span class="tag next">In Arbeit<\/span>/);
-});
-
-test('Vertrieb nennt das Blumenbeet als zweite Vorlage', () => {
-  for (const f of ['vertrieb/onepager.html', 'vertrieb/angebot.html']) assert.match(read(f), /Schatztruhe oder Blumenbeet/, f);
-  assert.match(read('vertrieb/index.html'), /Das Blumenbeet ist die zweite Vorlage/);
-  assert.match(read('vertrieb/leitfaden.html'), /Passt eine Truhe zu uns\?“<\/td><td>[^<]*Blumenbeet[\s\S]*?blumenbeet\.html/);
 });
