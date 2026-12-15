@@ -15,13 +15,23 @@
 @font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2?v=f09844e1) format('woff2')}
 @font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2?v=5c7ae1cc) format('woff2')}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=125bb50c">
+<link rel="stylesheet" href="assets/site.css?v=2b4a7c80">
 </head>
 <body>
 <header class="bar"><div class="wrap">
   <a class="mark" href="index.html" aria-label="Admersive, zur Startseite"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
-  <nav class="nav" aria-label="Navigation"><a href="marken.html">Leistungen</a><a href="index.html#demos">Demos</a><a href="index.html#ueber">Über uns</a><a href="index.html#kontakt">Kontakt</a></nav>
+  <button class="btn papier klein menue-knopf" type="button" aria-haspopup="dialog" aria-controls="menue" aria-expanded="false">Menü</button>
 </div></header>
+<dialog class="menue" id="menue" aria-label="Menü">
+  <div class="menue-kopf"><span class="mark"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</span><button class="btn papier klein" type="button" data-zu>Schließen</button></div>
+  <nav aria-label="Navigation"><ul class="menue-liste">
+    <li><a href="marken.html">Leistungen</a></li>
+    <li><a href="index.html#demos">Demos</a></li>
+    <li><a href="index.html#ueber">Über uns</a></li>
+    <li><a href="index.html#kontakt">Kontakt</a></li>
+  </ul></nav>
+  <a class="btn haupt" href="schatztruhe.html" target="_blank" rel="noopener">Demo spielen</a>
+</dialog>
 
 <main>
 <section class="band b-papier recht"><div class="wrap">
@@ -64,6 +74,6 @@
   <p>Raumfotos: Robert Gutierrez und Max Vakhtbovych auf Pexels (<a href="https://www.pexels.com/photo/interior-design-of-living-room-in-house-15034529/">Wohnzimmer</a>, <a href="https://www.pexels.com/photo/interior-of-modern-apartment-with-kitchen-and-living-room-7031723/">Küche</a>). AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte in <code>external</code> und <code>assets/fonts</code>.</p>
 </div></footer>
 
-<script src="assets/site.js?v=d0d6ae1e"></script>
+<script src="assets/site.js?v=b26faefd"></script>
 </body>
 </html>

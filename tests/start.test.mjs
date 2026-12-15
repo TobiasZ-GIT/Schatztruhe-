@@ -25,10 +25,10 @@ test('alte Spiel-Links leiten zum Spiel weiter, die Startseite bleibt', () => {
   assert.equal(ziel('', '#demos'), null);
 });
 
-test('Startseite: Abschnitte über die Navigation in der Kopfleiste erreichbar', () => {
+test('Startseite: Abschnitte über das Menü erreichbar', () => {
   const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel=/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['leistungen', 'demos', 'ueber', 'kontakt']);
-  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
+  const nav = html.match(/<ul class="menue-liste">[\s\S]*?<\/ul>/)[0];
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]), ids);
 });
 

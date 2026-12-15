@@ -1,4 +1,4 @@
-// Admersive website: contact, current section, copy, swipe dots, step player. Used by index, marken, impressum, datenschutz.
+// Admersive website: menu, contact, current section, copy, swipe dots, step player. Used by index, marken, impressum, datenschutz.
 {
 // PLATZHALTER: echte Adresse eintragen; leer lässt die Kontaktknöpfe verschwinden
 const CONTACT = 'pilot@admersive.example';
@@ -27,8 +27,27 @@ document.querySelectorAll('.kopieren').forEach((b) => {
   });
 });
 
-// current section marked in the top bar (links to sections on this page only)
-const ziele = [...document.querySelectorAll('.nav a[href^="#"]')];
+// menu: slides in from the right; under the current page it lists that page's sections
+const menue = $('menue'), knopf = document.querySelector('.menue-knopf');
+if (menue && knopf) {
+  const hier = menue.querySelector('a[aria-current="page"]');
+  const teile = [...document.querySelectorAll('main section[data-titel]')].filter((t) => t.id !== 'kontakt');
+  if (hier && teile.length) {
+    const ul = document.createElement('ul');
+    ul.className = 'unter';
+    ul.innerHTML = teile.map((t) => `<li><a href="#${t.id}">${t.dataset.titel}</a></li>`).join('');
+    hier.after(ul);
+  }
+  knopf.onclick = () => { menue.showModal(); knopf.setAttribute('aria-expanded', 'true'); };
+  menue.addEventListener('close', () => { knopf.setAttribute('aria-expanded', 'false'); knopf.focus({ preventScroll: true }); });
+  menue.addEventListener('click', (e) => {
+    const r = menue.getBoundingClientRect();
+    if (e.clientX < r.left || e.target.closest('a,[data-zu]')) menue.close();
+  });
+}
+
+// current section marked in the menu
+const ziele = [...document.querySelectorAll('.menue a[href^="#"]')];
 if (ziele.length) {
   const setze = (sec) => ziele.forEach((a) => (a.getAttribute('href') === '#' + sec.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setze(e.target); }), { rootMargin: '-30% 0px -65% 0px' });
@@ -48,22 +67,13 @@ document.querySelectorAll('.punkte').forEach((p) => {
   row.addEventListener('scroll', mark, { passive: true }); mark();
 });
 
-// brand page, large screens: the real game in a frame, loaded only when shown, and a QR code to it
+// brand page, large screens: the real game in a frame, loaded only when shown
 const scr = $('scr'), live = $('live');
 if (scr && live) {
   const gross = matchMedia('(min-width:640px)');
   const fit = () => { if (scr.clientWidth) live.style.transform = `scale(${scr.clientWidth / 390})`; };
   const frame = () => { if (gross.matches && !live.getAttribute('src')) { live.src = live.dataset.src; fit(); } };
   new ResizeObserver(fit).observe(scr); gross.addEventListener('change', frame); frame();
-}
-const qrC = $('qr');
-if (qrC) {
-  try {
-    const q = qrcode(0, 'M'); q.addData(new URL('schatztruhe.html', location.href).href); q.make();
-    const x = qrC.getContext('2d'), n = q.getModuleCount(), s = qrC.width / n;
-    x.fillStyle = '#fff'; x.fillRect(0, 0, qrC.width, qrC.height); x.fillStyle = '#000';
-    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(Math.floor(k * s), Math.floor(r * s), Math.ceil(s), Math.ceil(s));
-  } catch { qrC.parentElement.hidden = true; }
 }
 
 // step player: the phone shows the chosen step; it moves on by itself only while in view
@@ -85,8 +95,4 @@ if (sp) {
     new IntersectionObserver(([e]) => { if (auto) sp.classList.toggle('laeuft', e.isIntersecting); }, { threshold: 0.5 }).observe(sp);
   }
 }
-
-// timeline draws once when it comes into view
-const zs = $('zeitstrahl');
-if (zs) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('sichtbar'); o.unobserve(e.target); } }), { threshold: 0.5 }).observe(zs);
 }

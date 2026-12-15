@@ -10,7 +10,7 @@ const SITE = ['index.html', 'marken.html', 'impressum.html', 'datenschutz.html']
 const part = (html, re) => (html.match(re) || [''])[0];
 const BAR = /<header class="bar">[\s\S]*?<\/header>/;
 const FOOT = /<footer>[\s\S]*?<\/footer>/;
-const NAV = /<nav class="nav"[\s\S]*?<\/nav>/;
+const MENUE = /<dialog class="menue" id="menue"[\s\S]*?<\/dialog>/;
 const labels = (nav) => [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
 const ohneZiel = (html) => html.replace(/ href="[^"]*"/g, '').replace(/ aria-current="page"/g, '');
 
@@ -36,15 +36,20 @@ test('Kopfleiste und Footer sind auf allen Seiten gleich', () => {
   for (const h of ['index.html', 'marken.html', 'impressum.html', 'datenschutz.html']) assert.match(foot, new RegExp(`href="${h}"`));
 });
 
-test('eine Navigation: vier Wörter in der Kopfleiste, ohne Icons, ohne Seitenleiste und Bottom-Bar', () => {
+test('eine Navigation: Menü-Knopf oben rechts, Menü mit vier Wörtern ohne Icons, auf jeder Seite gleich', () => {
+  const menue = part(read('index.html'), MENUE);
   for (const f of SITE) {
-    const h = read(f), nav = part(part(h, BAR), NAV);
-    assert.deepEqual(labels(nav), ['Leistungen', 'Demos', 'Über uns', 'Kontakt'], f);
-    assert.doesNotMatch(nav, /<svg/, `${f}: keine Icons in der Navigation`);
-    assert.doesNotMatch(h, /class="(seite|dock)"|id="zug"/, `${f}: keine Seitenleiste, keine Bottom-Bar`);
+    const h = read(f), m = part(h, MENUE);
+    assert.match(part(h, BAR), /<button class="btn papier klein menue-knopf" type="button" aria-haspopup="dialog" aria-controls="menue" aria-expanded="false">Menü<\/button>/, f);
+    assert.deepEqual(labels(part(m, /<ul class="menue-liste">[\s\S]*?<\/ul>/)), ['Leistungen', 'Demos', 'Über uns', 'Kontakt'], f);
+    assert.equal(ohneZiel(m), ohneZiel(menue), `${f}: Menü wie auf der Startseite`);
+    assert.doesNotMatch(m, /<use /, `${f}: keine Icons im Menü`);
+    assert.doesNotMatch(h, /class="(seite|dock|nav)"|id="zug"/, `${f}: keine Seitenleiste mit Push, keine Bottom-Bar`);
   }
-  assert.match(part(read('marken.html'), NAV), /<a href="marken\.html" aria-current="page">Leistungen/);
-  assert.doesNotMatch(read('assets/site.css'), /\.dock|\.seite|--schiene/);
+  assert.match(part(read('marken.html'), MENUE), /<a href="marken\.html" aria-current="page">Leistungen/);
+  const js = read('assets/site.js');
+  assert.match(js, /menue\.showModal\(\)/);
+  assert.match(js, /querySelectorAll\('main section\[data-titel\]'\)/, 'Abschnitte der Seite stehen unter ihrem Eintrag');
 });
 
 test('Kontakt: ein Band, eine Adresse, auf Start- und Marken-Seite gleich', () => {
@@ -80,7 +85,7 @@ test('der Baukasten bleibt intern', () => {
 // Regeln für die Bedienung (siehe DESIGN.md): wenig Auswahl, große Ziele, schnelle Antwort
 test('Bedienung: große Ziele, kurze Übergänge, Navigation ohne Gleiten', () => {
   const css = read('assets/site.css');
-  for (const sel of ['.nav a{', '.sprung a{', '.mark{', 'footer .links a{', '.kopieren{', '.vorlagen li{']) {
+  for (const sel of ['.menue-liste>li>a{', '.menue .unter a{', '.mark{', 'footer .links a{', '.kopieren{', '.vorlagen li{']) {
     const regel = css.slice(css.indexOf(sel), css.indexOf('}', css.indexOf(sel)));
     const h = Number((regel.match(/min-height:(\d+)px/) || [])[1]);
     assert.ok(h >= 44, `${sel} braucht mindestens 44px Höhe`);

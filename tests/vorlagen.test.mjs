@@ -101,10 +101,9 @@ test('Baukasten baut Auswahl, Vorschau und Funnel aus vorlagen.json', () => {
   for (const m of s.matchAll(/<details[^>]*data-vorlage="([\w-]+)"/g)) assert.ok(VORLAGEN.some((v) => v.id === m[1]), m[1]);
 });
 
-test('Marken-Seite: jede Sektion ist über die Sprungmarken im Kopf erreichbar', () => {
+test('Marken-Seite: wenige Abschnitte, jeder mit Namen fürs Menü', () => {
   const html = readFileSync(new URL('../marken.html', import.meta.url), 'utf8');
-  const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel=/g)].map(m => m[1]).filter((id) => id !== 'kontakt');
-  assert.ok(ids.length >= 6);
-  const sprung = html.match(/<ul class="sprung" aria-label="Auf dieser Seite">[\s\S]*?<\/ul>/)[0];
-  assert.deepEqual([...sprung.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids);
+  const teile = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(teile, ['ablauf', 'wege', 'zusammen', 'pakete', 'faq', 'kontakt']);
+  assert.ok((html.match(/<details>/g) || []).length <= 8, 'höchstens acht Fragen');
 });

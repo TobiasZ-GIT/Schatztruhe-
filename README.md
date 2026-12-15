@@ -24,8 +24,8 @@ Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 | `blumenbeet.html` | Vorlage Blumenbeet, genauso mit `?c=ID`. Gehört eine Kampagne zu einer anderen Vorlage, leitet jede Spielseite auf die richtige weiter. |
 | `vorlagen.json` | Liste aller Vorlagen: Name, Seite, Bild, Beispielmarken, Messpunkt. Der Baukasten baut daraus seine Auswahl. |
 | `studio.html` | Baukasten, **intern**. Admersive stellt damit Kampagnen ein. Nicht verlinkt, für Suchmaschinen gesperrt (`noindex`). |
-| `marken.html` | Seite „Für Marken“ (in der Navigation „Leistungen“): Ablauf, Vorlage oder eigenes Spiel, Zusammenarbeit, Daten, Pakete mit Pilot, Fragen. |
-| `assets/site.css`, `assets/site.js`, `assets/icons.svg` | Gemeinsame Bausteine der vier öffentlichen Seiten: Kopfleiste mit Textnavigation, Bänder, Kontakt, Footer. Die Kontaktadresse steht nur in `site.js` (`CONTACT`). |
+| `marken.html` | Seite „Für Marken“ (in der Navigation „Leistungen“): Ablauf, Vorlage oder eigenes Spiel, Zusammenarbeit, Pakete mit Pilot, Fragen. |
+| `assets/site.css`, `assets/site.js`, `assets/icons.svg` | Gemeinsame Bausteine der vier öffentlichen Seiten: Kopfleiste mit Menü-Knopf und Menü von rechts, Bänder, Kontakt, Footer. Die Kontaktadresse steht nur in `site.js` (`CONTACT`). |
 | `impressum.html` | Impressum nach österreichischem Recht, noch mit Platzhaltern. |
 | `datenschutz.html` | Datenschutzerklärung für die Seiten und die Demo, noch mit Platzhaltern. Die Demo verlinkt sie automatisch. |
 | `vertrieb/` | Vertriebsunterlagen zum Drucken: One-Pager, Leitfaden (intern), Angebotsvorlage. |
