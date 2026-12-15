@@ -99,7 +99,7 @@ test('Handy oder Laptop', () => {
 test('Laptop: QR-Code statt Kamera-Knopf, nur lokal geladen', () => {
   assert.match(html, /camMode=framed\|\|!MOBILE\?'':/);
   assert.match(html, /id="qrBox"[^>]*hidden/);
-  assert.ok(html.includes('Mit Kamera: auf dem Handy öffnen'));
+  assert.ok(html.includes('Am Handy scannen'));
   assert.match(html, /sc\.src='external\/qrcode\/qrcode\.js\?v=[0-9a-f]{8}'/);
   assert.doesNotMatch(html, /<script[^>]+src="https?:/);
 });

@@ -22,7 +22,7 @@
   },
   "copy": {
     "title": "Bereit für den Start?",
-    "intro": "An der Truhe sind drei Zeichen versteckt. Finde sie und stell das Schloss ein. In der Truhe liegt ein Rabatt auf Laufschuhe.",
+    "intro": "Finde drei Zeichen, stell das Schloss ein. Drinnen: Rabatt auf Laufschuhe.",
     "winTitle": "Die Truhe ist offen!",
     "winText": "Darin lag dein Rabatt:",
     "outroTitle": "Danke fürs Mitspielen.",

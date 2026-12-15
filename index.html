@@ -233,13 +233,13 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
   <div class="panel grain">
     <svg class="passer" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 0v14M0 7h14" stroke="currentColor" stroke-width="1.2"/></svg>
     <h1 id="title" data-text="Die Schatztruhe">Die Schatztruhe</h1>
-    <p class="lead" id="intro">An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.</p>
+    <p class="lead" id="intro">Finde drei Zeichen, stell das Schloss ein, öffne den Deckel.</p>
     <div class="prize" id="prizeBox"><span class="pk">Zu gewinnen</span><b id="prizeT"></b><span class="ps" id="prizeS"></span></div>
     <div class="btns">
       <button class="primary" id="bGo" type="button" hidden>Mit Kamera spielen</button>
       <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
       <span class="hand" id="handNote"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>klappt auch am Laptop</span>
-      <div class="qr" id="qrBox" hidden><canvas id="qrC" aria-hidden="true"></canvas><span>Mit Kamera: auf dem Handy öffnen</span></div>
+      <div class="qr" id="qrBox" hidden><canvas id="qrC" aria-hidden="true"></canvas><span>Am Handy scannen</span></div>
     </div>
     <p id="note" role="status"></p>
     <div class="fine"><p class="legal" id="legal"></p><button class="link more" id="moreB" type="button" aria-expanded="false" aria-controls="moreT">Mehr Infos</button></div>
@@ -284,7 +284,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
     <p class="small" id="nlNote">Die Teilnahme hängt nicht von der Newsletter-Anmeldung ab.</p>
     <p class="err" id="fErr" role="alert"></p>
     <div class="btns"><button class="primary" type="submit" id="sendB">Teilnehmen</button><button class="link" type="button" id="formBack">Zurück</button></div>
-    <p class="small" id="demoNote">Demo-Modus: Es werden keine Daten gesendet.</p>
+    <p class="small" id="demoNote">Demo: Es wird nichts gesendet.</p>
   </form>
 </div></div>
 
@@ -299,7 +299,7 @@ label.chk input:checked+.box svg{stroke-dashoffset:0}
 
 <div class="sheet" id="exit" hidden><div class="in grain">
   <h2>Spiel beenden?</h2>
-  <p id="exitP">Dein Fortschritt in dieser Runde geht verloren.</p>
+  <p id="exitP">Die Runde geht verloren.</p>
   <div class="row"><button class="ghost" id="exitNo" type="button">Weiterspielen</button><button class="primary" id="exitYes" type="button">Beenden</button></div>
 </div></div>
 
@@ -332,7 +332,7 @@ const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-
 const DEF={id:'neutral',vorlage:'schatztruhe',demo:true,whiteLabel:false,
   brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#1f2328',color2:'#3d5a80',bg:'#f4f4f2',ink:'#1f2328',font:'Inter',display:'Inter',hand:0},
   chest:{wood:'eiche',metal:'gold',emblem:true},
-  copy:{title:'Die Schatztruhe',intro:'An der Truhe sind drei Zeichen versteckt. Finde sie, stell das Schloss ein, dann öffnet sich der Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
+  copy:{title:'Die Schatztruhe',intro:'Finde drei Zeichen, stell das Schloss ein, öffne den Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
   reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'TRUHE10',ctaText:'Einlösen',ctaUrl:''},
   draw:{enabled:true,prize:'ein Wochenende für zwei',text:'Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.',end:'2027-06-30',minAge:18,newsletter:true,newsletterText:'Ja, {brand} darf mir per E-Mail Angebote und Neuigkeiten schicken. Abmeldung jederzeit möglich.',endpoint:''},
   legal:{organizer:'',terms:'',privacy:'',imprint:''},
@@ -514,12 +514,12 @@ const move=()=>G.mode==='xr'||G.mode==='8w'?'Geh um die Truhe herum':'Dreh die T
 function renderSlots(fresh){
   $('slots').innerHTML=[0,1,2].map(i=>{const r=G.found[i];return r?`<div class="slot on${fresh&&i===G.found.length-1?' new':''}"><img alt="${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}" src="${symURL[r.sym]}"><b>${'•'.repeat(r.ring+1)}</b></div>`:'<div class="slot">?</div>'}).join('')}
 function setCard(){
-  let P={place:['Platz auf dem Boden suchen',G.mode==='8w'?'Halte das Handy auf Brusthöhe und zeig auf eine freie Stelle am Boden. Halte kurz still oder tippe, dann steht die Truhe dort fest.':'Zeig auf den Fußboden und schwenk das Handy langsam hin und her. Sobald der Boden sicher erkannt ist, stellt sich die Truhe von selbst ab.'],
-    seek:['Drei Zeichen suchen',move()+'. An drei Seiten glimmen Zeichen, aber nur, wenn du direkt draufschaust.'],
-    lock:['Das Schloss einstellen','Tippe auf die Würfel am Schloss, bis jeder das richtige Zeichen zeigt. Achte auf die Punkte.'],
-    lift:['Das Schloss ist offen.','Der Deckel ist schwer. Halte den Finger auf der Truhe, bis er aufschwingt.'],
+  let P={place:['Platz auf dem Boden suchen',G.mode==='8w'?'Handy auf Brusthöhe, auf freien Boden zeigen. Stillhalten oder tippen.':'Auf den Fußboden zeigen und langsam schwenken.'],
+    seek:['Drei Zeichen suchen',move()+'. Die Zeichen glimmen nur von vorn.'],
+    lock:['Das Schloss einstellen','Würfel antippen, bis die Zeichen stimmen. Die Punkte zeigen die Reihenfolge.'],
+    lift:['Das Schloss ist offen.','Finger auf der Truhe halten.'],
     opening:['Der Deckel geht auf.',''],
-    won:[fill(CFG.copy.winTitle),`Die Truhe ist offen. Zeit: ${fmt(G.time)}.`]}[G.phase]||['',''];
+    won:[fill(CFG.copy.winTitle),`Zeit: ${fmt(G.time)}`]}[G.phase]||['',''];
   $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
   $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
   manualUI();keysLine();
@@ -561,7 +561,7 @@ function hints(t){
   if(G.phase==='seek'&&idle>20&&G.hint<1){G.hint=1;const miss=runes.filter(r=>!r.found).map(r=>SIDE_DE[r.side]);hint(`Tipp: Schau dir auch die ${miss.join(' und die ')} an, genau von vorn.`)}
   if(G.phase==='lock'&&idle>18&&G.hint<1){G.hint=1;hint('Tipp: Ein Punkt gehört zum linken Würfel, zwei zur Mitte, drei nach rechts.')}
   if(G.phase==='lock'&&idle>45&&G.hint<2){G.hint=2;hint(`Tipp: Der linke Würfel braucht ${['die','den','den','den'][G.sol[0]]} ${SYM_DE[G.sol[0]]}.`)}
-  if(G.phase==='lift'&&idle>6&&G.lift<.3&&G.hint<1){G.hint=1;hint('Nicht nur tippen: Finger auf der Truhe liegen lassen.')}
+  if(G.phase==='lift'&&idle>6&&G.lift<.3&&G.hint<1){G.hint=1;hint('Finger liegen lassen.')}
 }
 
 /* ---------- picking ---------- */
@@ -648,7 +648,7 @@ function xrFrame(frame,dt){
   if(G.planesOn&&!lost)bigPlane=scanPlanes(frame,ref);
   const fy=lost?Floor.y:Floor.solve(camRef,t,bigPlane?bigPlane.y:null);
   // 2. tracking lost: hide the chest instead of letting it slide
-  if(lost){lostT+=dt;if(lostT>.25){chest.visible=false;reticle.visible=false;setMeter(0);setStatus('Tracking unterbrochen. Halte das Handy kurz ruhig und richte es auf den Boden.')}return}
+  if(lost){lostT+=dt;if(lostT>.25){chest.visible=false;reticle.visible=false;setMeter(0);setStatus('Tracking weg. Handy ruhig auf den Boden richten.')}return}
   if(lostT>.25)setStatus('');lostT=0;
   if(G.moving&&G.manual&&fy!=null&&Floor.stable){G.manual=false;hasCand=false} // ARCore found the floor after all: back to automatic
   if(G.moving&&G.manual)placingManual(frame,ref,dt,vp,cp);
@@ -670,8 +670,8 @@ function placing(dt,t,cp,center,cPose,tilt,fy,sure){
   if(!cPose){msg=tilt?'Das ist eine Wand oder Schräge. Zeig auf den Fußboden.':G.offerManual?'ARCore findet hier keinen Boden. Tippe auf „Boden selbst einstellen“.':'Geh einen Schritt seitlich hin und her und zeig dabei auf den Fußboden.';reticle.visible=false}
   else{
     const q=cPose.transform.position,d=Math.hypot(q.x-cp.x,q.z-cp.z);
-    if(fy==null)msg=camRef-q.y<.85?'Das ist zu hoch für den Boden (Tisch, Sofa?). Zeig auf den Fußboden.':'Boden wird vermessen … langsam weiter schwenken.';
-    else if(q.y>fy+.06)msg='Das ist nicht der Boden, sondern höher (Tisch, Sofa?). Zeig auf den Fußboden.';
+    if(fy==null)msg=camRef-q.y<.85?'Zu hoch (Tisch, Sofa?). Zeig auf den Fußboden.':'Boden wird vermessen … langsam weiter schwenken.';
+    else if(q.y>fy+.06)msg='Zu hoch (Tisch, Sofa?). Zeig auf den Fußboden.';
     else if(d<.6)msg='Zu nah. Zeig etwas weiter vor dich auf den Boden.';
     else if(d>3.2)msg='Zu weit weg. Zeig näher vor dich auf den Boden.';
     else if(!Floor.stable)msg='Boden wird vermessen … fast fertig.';
@@ -683,7 +683,7 @@ function placing(dt,t,cp,center,cPose,tilt,fy,sure){
     const jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-dt*10));
     dwell=!sure?0:jump<.06?dwell+dt:Math.max(0,dwell-dt*2);
     chest.visible=false;ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
-    msg=!sure?'Boden noch nicht sicher erkannt. Schwenk langsam über freien Boden (oder tippe, wenn der Umriss richtig steht).':dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
+    msg=!sure?'Boden noch unsicher. Langsam schwenken oder tippen, wenn der Umriss passt.':dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
     setMeter(Math.min(1,dwell/DWELL));
     if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);drop(center,cPose,false);return}}
   else{
@@ -691,7 +691,7 @@ function placing(dt,t,cp,center,cPose,tilt,fy,sure){
     if(G.drop&&cPose&&!tilt){ // escape hatch: second tap forces placement on a horizontal surface
       if(t-forceT<2.5){const q=cPose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(cp);drop(center,cPose,true);return}
       forceT=t}
-    if(t-forceT<2.5)msg='Kein sicherer Boden. Noch mal tippen, um die Truhe trotzdem hier abzustellen.'}
+    if(t-forceT<2.5)msg='Kein sicherer Boden. Noch mal tippen zum Abstellen.'}
   G.drop=false;setStatus(msg);manualUI()}
 
 function drop(hit,pose,forced){
@@ -705,7 +705,7 @@ function finishDrop(){
   G.drop=false;dwell=0;hasCand=false;forceT=-9;setMeter(0);
   G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
   if(G.phase==='place'){G.phase='seek';G.t0=now()}
-  setCard();progress();hint('Am Ring ziehen verschiebt die Truhe, mit zwei Fingern drehst du sie.');track('placed',{mode:G.mode})}
+  setCard();progress();hint('Ring ziehen: verschieben. Zwei Finger: drehen.');track('placed',{mode:G.mode})}
 
 // Manual floor: for phones whose ARCore finds no surfaces. Movement tracking still works,
 // so once the player sets the floor height by eye, the chest stays where it was put.
@@ -715,7 +715,7 @@ function manualUI(){
   if(b.hidden===wb)b.hidden=!wb;if(r.hidden===wr)r.hidden=!wr}
 function placingManual(frame,ref,dt,vp,cp){
   const o=vp.transform.orientation;dirV.set(0,0,-1).applyQuaternion(qT.set(o.x,o.y,o.z,o.w));
-  let msg='Stell mit „Tiefer“ und „Höher“ den Umriss genau auf den Boden. Prüfen: einen Schritt zur Seite gehen, der Umriss darf nicht über den Boden rutschen. Dann tippen.',ok=false;
+  let msg='Mit „Tiefer“ und „Höher“ den Umriss auf den Boden setzen. Schritt zur Seite: rutscht er nicht, tippen.',ok=false;
   if(dirV.y>-.12)msg='Zeig mit dem Handy schräg nach unten auf den Boden.';
   else{const k=(G.manualY-cp.y)/dirV.y,x=cp.x+dirV.x*k,z=cp.z+dirV.z*k,d=Math.hypot(x-cp.x,z-cp.z);
     if(d<.5)msg='Zeig etwas weiter vor dich auf den Boden.';else if(d>4)msg='Zeig näher vor dich auf den Boden.';
@@ -803,9 +803,9 @@ async function start8w(){
   // iOS asks for motion access only inside the tap, so request it before anything is awaited
   const asks=[];
   for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&typeof E.requestPermission==='function')asks.push(E.requestPermission().catch(()=>'denied'));
-  note('AR-Engine wird geladen (ca. 6 MB, nur beim ersten Mal) …');$('bGo').disabled=true;
+  note('AR wird geladen (ca. 6 MB) …');$('bGo').disabled=true;
   let X;
-  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('bGo').disabled=false;camMode='cam';arFail('8w','load');note('Die AR-Engine konnte nicht geladen werden. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.');return}
+  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('bGo').disabled=false;camMode='cam';arFail('8w','load');note('AR lädt nicht. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.');return}
   $('bGo').disabled=false;note('');
   const cv=document.createElement('canvas');cv.id='xr8';$('stage').appendChild(cv);sizeXR(cv);$('stage').classList.add('live');
   renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
@@ -821,8 +821,8 @@ async function start8w(){
       scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
     onUpdate:()=>{tick(performance.now()/1000,null)},
     onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e),dev=/device|supported|browser/i.test(m);setTimeout(toStart,0);camMode='cam';
-      arFail('8w',e&&e.type==='permission'?'permission':dev?'unsupported':'error');note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' geht AR nicht. Erlaube ihn in den Browser-Einstellungen und lade die Seite neu.':dev?'Dieses Gerät oder dieser Browser wird von der AR-Engine nicht unterstützt. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.':'AR ist ausgefallen. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')},
-    onCameraStatusChange:st=>{if(st.status!=='failed')return;console.warn('XR8 camera',JSON.stringify(st));arFail('8w','camera');note('Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen und tippe noch einmal auf „Mit Kamera spielen“, oder spiel ohne Kamera.');setTimeout(toStart,0)},
+      arFail('8w',e&&e.type==='permission'?'permission':dev?'unsupported':'error');note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' kein AR. Im Browser erlauben, dann neu laden.':dev?'Dieses Gerät kann kein AR. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.':'AR ist ausgefallen. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.')},
+    onCameraStatusChange:st=>{if(st.status!=='failed')return;console.warn('XR8 camera',JSON.stringify(st));arFail('8w','camera');note('Kein Kamerazugriff. Kamera erlauben und noch mal tippen, oder ohne Kamera spielen.');setTimeout(toStart,0)},
     listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
   X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
 // the engine renders at the canvas' own pixel size, so keep it at full window size
@@ -850,7 +850,7 @@ function w8Frame(dt){
     const rd=G.rawDt||dt,jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-rd*10));dwell=jump<.06?dwell+rd:Math.max(0,dwell-rd*2);
     ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
     reticle.visible=true;reticle.matrix.makeTranslation(candS.x,0,candS.z);reticle.material.color.setHex(0xf2b632);
-    msg=dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Halte kurz still oder tippe, um die Truhe hier abzustellen.';
+    msg=dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Stillhalten oder tippen.';
     setMeter(Math.min(1,dwell/DWELL));
     if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);finishDrop();return}}
   else{hasCand=false;dwell=0;ghost.visible=false;reticle.visible=false;setMeter(0)}
@@ -891,7 +891,7 @@ async function startXR(){
     const vs=await s.requestReferenceSpace('viewer');
     for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
   }catch(e){camMode='cam';arFail('xr',e&&e.name);if(s)try{s.end().catch(()=>{})}catch(_){} // a half-started session (no floor rays) would leave the player stuck
-    note('AR konnte nicht starten. Tippe noch einmal auf „Mit Kamera spielen“, dann ohne Boden-Erkennung, oder spiel ohne Kamera.')}}
+    note('AR startet nicht. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.')}}
 
 async function startCam(){
   ac();
@@ -900,11 +900,11 @@ async function startCam(){
     const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
     const v=$('cam');v.srcObject=st;stream=st;await v.play();v.style.display='block';
   }catch(e){const n=e&&e.name||'';arFail('cam',framed?'framed':n);
-    note(framed?'In dieser Vorschau ist die Kamera gesperrt. Öffne die Seite direkt auf dem Handy oder spiel ohne Kamera.':/NotFound|Overconstrained/.test(n)?'Keine Kamera gefunden. Spiel ohne Kamera, die Truhe steht dann in 3D vor dir.':'Kein Kamerazugriff. Erlaube die Kamera in den Browser-Einstellungen oder spiel ohne Kamera.');if(stream)toStart();return}
+    note(framed?'Kamera in der Vorschau gesperrt. Am Handy öffnen oder ohne Kamera spielen.':/NotFound|Overconstrained/.test(n)?'Keine Kamera gefunden. Spiel ohne Kamera in 3D.':'Kein Kamerazugriff. Kamera erlauben oder ohne Kamera spielen.');if(stream)toStart();return}
   G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
   camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
   window.addEventListener('deviceorientation',onOri);enterPlay();
-  hint('Ohne AR-Tracking wird der Boden geschätzt (Handy ca. 1,30 m hoch). Steht die Truhe falsch: am Ring unter ihr ziehen.')}
+  hint('Boden geschätzt. Steht die Truhe falsch: am Ring ziehen.')}
 function placeCam(f){const h=new V(f.x,0,f.z);if(h.lengthSq()<1e-4)h.set(0,0,-1);h.normalize();let d=1.6;if(f.y<-.15)d=Math.min(3,Math.max(.8,CAM_H*Math.hypot(f.x,f.z)/-f.y));chest.position.copy(h).multiplyScalar(d);chest.position.y=-CAM_H;G.baseYaw=Math.atan2(-h.x,-h.z)}
 const eul=new THREE.Euler(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),zee=new V(0,0,1),d2r=THREE.MathUtils.degToRad;
 function onOri(e){
@@ -1161,7 +1161,7 @@ function applyCfg(){
   const outroTitle=fill(CFG.copy.outroTitle),ctaText=fill(CFG.copy.ctaText);
   $('outroH').textContent=outroTitle;$('outroH').dataset.text=outroTitle;
   const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=ctaText;
-  if(!PREVIEW&&framed)note('In dieser Vorschau sind Kamera und AR gesperrt. Für echtes AR die Seite direkt auf dem Handy öffnen. Hier geht: ohne Kamera.');
+  if(!PREVIEW&&framed)note('Kamera und AR nur direkt am Handy.');
   if(PREVIEW)note('');
   updateModes();restyleChest();loadLogo();
   document.fonts&&document.fonts.load(`800 40px ${FONTS[b.display]||FONTS.Archivo}`).then(drawEmblem).catch(()=>{})}
@@ -1189,7 +1189,7 @@ function openForm(){
   t.append('Ich akzeptiere die ',lk(L.terms,'Teilnahmebedingungen'),' und habe die ',lk(L.privacy,'Datenschutzhinweise'),' gelesen.');
   $('nlRow').hidden=$('nlNote').hidden=!d.newsletter;$('nlT').textContent=fill(d.newsletterText);
   const live=!CFG.demo&&/^https:/.test(safeURL(d.endpoint));$('demoNote').hidden=live;
-  $('demoNote').textContent=CFG.demo?'Demo-Modus: Es werden keine Daten gesendet.':'Kein Empfänger eingestellt: Es werden keine Daten gesendet.';
+  $('demoNote').textContent=CFG.demo?'Demo: Es wird nichts gesendet.':'Kein Empfänger eingestellt: Es werden keine Daten gesendet.';
   $('fErr').textContent='';showSheet('form');track('form_open');setTimeout(()=>{try{$('fName').focus({preventScroll:true})}catch(e){}},350)}
 function showThanks(){
   const live=!CFG.demo&&/^https:/.test(safeURL(CFG.draw.endpoint)),code=CFG.reward.enabled&&CFG.reward.code?` Dein Gutscheincode ${CFG.reward.code} gilt schon jetzt.`:'';
@@ -1248,7 +1248,7 @@ function goto(s){ // used by the campaign studio preview
   if(s==='win')showWin();else if(s==='form')openForm();else if(s==='thanks')showThanks()}
 
 $('quit').onclick=()=>{if(!inRound())return quitGame();
-  $('exitP').textContent=(G.mode==='xr'||G.mode==='8w'?'Kamera und AR werden ausgeschaltet. ':G.mode==='cam'?'Die Kamera wird ausgeschaltet. ':'')+'Dein Fortschritt in dieser Runde geht verloren.';showSheet('exit')};
+  $('exitP').textContent=(G.mode==='xr'||G.mode==='8w'?'Kamera und AR werden ausgeschaltet. ':G.mode==='cam'?'Die Kamera wird ausgeschaltet. ':'')+'Die Runde geht verloren.';showSheet('exit')};
 $('exitNo').onclick=()=>showSheet(null);
 $('exitYes').onclick=quitGame;
 $('endB').onclick=$('endB2').onclick=quitGame;
