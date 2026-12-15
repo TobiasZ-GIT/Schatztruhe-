@@ -23,12 +23,12 @@
 @font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2?v=f09844e1) format('woff2')}
 @font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2?v=5c7ae1cc) format('woff2')}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=398768ce">
+<link rel="stylesheet" href="assets/site.css?v=125bb50c">
 </head>
 <body>
 <header class="bar"><div class="wrap">
   <a class="mark" href="index.html" aria-label="Admersive, zur Startseite"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
-  <a class="btn tinte klein" href="schatztruhe.html" target="_blank" rel="noopener"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-play"/></svg>Demo spielen</a>
+  <nav class="nav" aria-label="Navigation"><a href="#leistungen">Leistungen</a><a href="#demos">Demos</a><a href="#ueber">Über uns</a><a href="#kontakt">Kontakt</a></nav>
 </div></header>
 
 <main>
@@ -51,7 +51,7 @@
 </div></section>
 
 <section class="band b-grau" id="leistungen" data-titel="Leistungen"><div class="wrap">
-  <div class="kopf"><h2>Was wir machen.</h2></div>
+  <div class="kopf"><h2>Leistungen</h2></div>
   <div class="zwei-k">
     <a class="t leist versatz" href="marken.html">
       <svg class="i gross"><use href="assets/icons.svg?v=052e10a3#i-vorlagen"/></svg>
@@ -64,7 +64,7 @@
       <svg class="i gross"><use href="assets/icons.svg?v=052e10a3#i-stift"/></svg>
       <h3>Eigenes Spiel</h3>
       <p>Ihr Produkt oder Maskottchen als Spielobjekt, nur für Ihre Marke.</p>
-      <span class="weiter">Zwei Wege<svg class="i"><use href="assets/icons.svg?v=052e10a3#i-pfeil"/></svg></span>
+      <span class="weiter">Für Marken<svg class="i"><use href="assets/icons.svg?v=052e10a3#i-pfeil"/></svg></span>
     </a>
   </div>
   <ul class="chips">
@@ -75,7 +75,7 @@
 </div></section>
 
 <section class="band b-papier" id="demos" data-titel="Demos"><div class="wrap">
-  <div class="kopf"><h2>Selbst spielen.</h2><p>Alle Beispielmarken sind erfunden.</p></div>
+  <div class="kopf"><h2>Demos</h2><p>Alle Beispielmarken sind erfunden.</p></div>
   <div class="demos">
     <a href="schatztruhe.html" target="_blank" rel="noopener"><span class="bild"><img src="assets/shots/neutral-start.webp?v=6e26f07e" alt="Die Schatztruhe ohne Marke, mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><span class="los" aria-hidden="true"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-play"/></svg></span></span><span><b>Schatztruhe</b><small>Neutral</small></span></a>
     <a href="schatztruhe.html?c=roestwerk" target="_blank" rel="noopener"><span class="bild"><img src="assets/shots/roestwerk-start.webp?v=d3a6057a" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><span class="los" aria-hidden="true"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-play"/></svg></span></span><span><b>Röstwerk Kaffee</b><small>Schatztruhe</small></span></a>
@@ -87,32 +87,18 @@
 
 <section class="band b-tinte ueber" id="ueber" data-titel="Über uns"><div class="wrap">
   <div class="kopf">
-    <h2>Wer dahinter steht.</h2>
+    <h2>Über uns</h2>
     <!-- PLATZHALTER: Name und einen Satz zum Hintergrund eintragen, Foto optional -->
     <p>Ein-Personen-Unternehmen aus Österreich. [Name]. [Ein Satz zum Hintergrund.]</p>
   </div>
 </div></section>
 
 <section class="band b-gelb kontakt" id="kontakt" data-titel="Kontakt"><div class="wrap">
-  <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
+  <h2>Kontakt</h2>
   <div class="cta"><a class="btn haupt" data-kontakt hidden><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-mail"/></svg>Schreiben Sie uns</a></div>
   <button class="kopieren" type="button" hidden><span class="adresse"></span><span class="tausch" aria-hidden="true"><svg class="i kopie"><use href="assets/icons.svg?v=052e10a3#i-kopie"/></svg><svg class="i ok"><use href="assets/icons.svg?v=052e10a3#i-ok"/></svg></span></button>
 </div></section>
 </main>
-
-<nav class="seite" aria-label="Navigation">
-  <div class="oben"><button type="button" id="zug" aria-expanded="false" aria-label="Seitenleiste"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-seite"/></svg></button></div>
-  <a href="#leistungen"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-leistung"/></svg><span>Leistungen</span></a>
-  <a href="#demos"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-handy"/></svg><span>Demos</span></a>
-  <a href="#ueber"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-person"/></svg><span>Über uns</span></a>
-  <a href="#kontakt"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-mail"/></svg><span>Kontakt</span></a>
-</nav>
-<nav class="dock" aria-label="Navigation">
-  <a href="#leistungen"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-leistung"/></svg><span>Leistungen</span></a>
-  <a href="#demos"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-handy"/></svg><span>Demos</span></a>
-  <a href="#ueber"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-person"/></svg><span>Über uns</span></a>
-  <a href="#kontakt"><svg class="i"><use href="assets/icons.svg?v=052e10a3#i-mail"/></svg><span>Kontakt</span></a>
-</nav>
 
 <footer><div class="wrap">
   <div class="marke"><a class="mark" href="index.html" aria-label="Admersive, zur Startseite"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a><span>Werbung, die im Raum steht.</span></div>
@@ -120,6 +106,6 @@
   <p>Raumfotos: Robert Gutierrez und Max Vakhtbovych auf Pexels (<a href="https://www.pexels.com/photo/interior-design-of-living-room-in-house-15034529/">Wohnzimmer</a>, <a href="https://www.pexels.com/photo/interior-of-modern-apartment-with-kitchen-and-living-room-7031723/">Küche</a>). AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte in <code>external</code> und <code>assets/fonts</code>.</p>
 </div></footer>
 
-<script src="assets/site.js?v=6b750d28"></script>
+<script src="assets/site.js?v=d0d6ae1e"></script>
 </body>
 </html>

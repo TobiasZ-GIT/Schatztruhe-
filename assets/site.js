@@ -1,4 +1,4 @@
-// Admersive website: contact, navigation, copy, swipe dots, step player. Used by index, marken, impressum, datenschutz.
+// Admersive website: contact, current section, copy, swipe dots, step player. Used by index, marken, impressum, datenschutz.
 {
 // PLATZHALTER: echte Adresse eintragen; leer lässt die Kontaktknöpfe verschwinden
 const CONTACT = 'pilot@admersive.example';
@@ -27,12 +27,8 @@ document.querySelectorAll('.kopieren').forEach((b) => {
   });
 });
 
-// large screens: the rail toggle pushes the page aside and shows the names
-const zug = $('zug');
-if (zug) zug.onclick = () => zug.setAttribute('aria-expanded', String(document.documentElement.classList.toggle('breit')));
-
-// current section marked in bar and rail (links to sections on this page only)
-const ziele = [...document.querySelectorAll('.dock a[href^="#"],.seite a[href^="#"]')];
+// current section marked in the top bar (links to sections on this page only)
+const ziele = [...document.querySelectorAll('.nav a[href^="#"]')];
 if (ziele.length) {
   const setze = (sec) => ziele.forEach((a) => (a.getAttribute('href') === '#' + sec.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setze(e.target); }), { rootMargin: '-30% 0px -65% 0px' });

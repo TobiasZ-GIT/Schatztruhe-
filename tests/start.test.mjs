@@ -25,14 +25,11 @@ test('alte Spiel-Links leiten zum Spiel weiter, die Startseite bleibt', () => {
   assert.equal(ziel('', '#demos'), null);
 });
 
-test('Startseite: Abschnitte über Bottom-Bar oder Seitenleiste erreichbar', () => {
+test('Startseite: Abschnitte über die Navigation in der Kopfleiste erreichbar', () => {
   const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel=/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['leistungen', 'demos', 'ueber', 'kontakt']);
-  const seite = html.match(/<nav class="seite"[\s\S]*?<\/nav>/)[0];
-  const dock = html.match(/<nav class="dock"[\s\S]*?<\/nav>/)[0];
-  for (const id of ids) assert.ok(seite.includes(`href="#${id}"`), `Seitenleiste ohne #${id}`);
-  for (const id of ids) assert.ok(dock.includes(`href="#${id}"`), `Bottom-Bar ohne #${id}`);
-  assert.match(html.match(/<header class="bar">[\s\S]*?<\/header>/)[0], /href="schatztruhe\.html"/);
+  const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]), ids);
 });
 
 test('Startseite: jede Demo zeigt auf eine Spielseite mit vorhandener Kampagne und Bild', () => {

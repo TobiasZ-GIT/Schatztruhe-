@@ -49,6 +49,12 @@ for (const [name, files, re] of rules) {
   });
 }
 
+// Überschriften sind Namen von Abschnitten, keine Schlagwort-Sätze mit Punkt („Pakete.“, „Selbst spielen.“)
+test('Überschriften der Website enden ohne Punkt, Frage- oder Ausrufezeichen', () => {
+  const site = ['index.html', 'marken.html', 'impressum.html', 'datenschutz.html'];
+  assert.deepEqual(findAll(site, /<h[1-6][^>]*>[^<]*[.?!]\s*<\/h[1-6]>|data-text="[^"]*[.?!]"/), []);
+});
+
 test('Marken-Seite verlinkt den internen Baukasten nicht', () => {
   assert.deepEqual(findAll(['marken.html', 'vertrieb/onepager.html', 'vertrieb/angebot.html'], /href="[^"]*studio\.html/), []);
 });

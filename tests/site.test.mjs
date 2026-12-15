@@ -10,9 +10,9 @@ const SITE = ['index.html', 'marken.html', 'impressum.html', 'datenschutz.html']
 const part = (html, re) => (html.match(re) || [''])[0];
 const BAR = /<header class="bar">[\s\S]*?<\/header>/;
 const FOOT = /<footer>[\s\S]*?<\/footer>/;
-const DOCK = /<nav class="dock"[\s\S]*?<\/nav>/;
-const RAIL = /<nav class="seite"[\s\S]*?<\/nav>/;
-const labels = (nav) => [...nav.matchAll(/<span>([^<]+)<\/span><\/a>/g)].map((m) => m[1]);
+const NAV = /<nav class="nav"[\s\S]*?<\/nav>/;
+const labels = (nav) => [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
+const ohneZiel = (html) => html.replace(/ href="[^"]*"/g, '').replace(/ aria-current="page"/g, '');
 
 test('jede Seite nutzt dasselbe Stylesheet, Skript und Icon-Sprite', () => {
   for (const f of SITE) {
@@ -29,21 +29,22 @@ test('Kopfleiste und Footer sind auf allen Seiten gleich', () => {
   const [bar, foot] = [BAR, FOOT].map((re) => part(read('index.html'), re));
   assert.ok(bar && foot);
   for (const f of SITE) {
-    assert.equal(part(read(f), BAR), bar, `${f}: Kopfleiste`);
+    assert.equal(ohneZiel(part(read(f), BAR)), ohneZiel(bar), `${f}: Kopfleiste`);
     assert.equal(part(read(f), FOOT), foot, `${f}: Footer`);
   }
   assert.match(foot, /Werbung, die im Raum steht\./);
   for (const h of ['index.html', 'marken.html', 'impressum.html', 'datenschutz.html']) assert.match(foot, new RegExp(`href="${h}"`));
 });
 
-test('eine Navigation: vier Ziele, überall gleich benannt, am Handy und am Desktop', () => {
+test('eine Navigation: vier Wörter in der Kopfleiste, ohne Icons, ohne Seitenleiste und Bottom-Bar', () => {
   for (const f of SITE) {
-    const h = read(f);
-    assert.deepEqual(labels(part(h, DOCK)), ['Leistungen', 'Demos', 'Über uns', 'Kontakt'], `${f}: Bottom-Bar`);
-    assert.deepEqual(labels(part(h, RAIL)), ['Leistungen', 'Demos', 'Über uns', 'Kontakt'], `${f}: Seitenleiste`);
-    assert.equal(part(h, DOCK).replace(/^<nav class="dock"/, ''), part(h, RAIL).replace(/^<nav class="seite"/, '').replace(/\n  <div class="oben">.*<\/div>/, ''), `${f}: Bottom-Bar und Seitenleiste zeigen dasselbe`);
+    const h = read(f), nav = part(part(h, BAR), NAV);
+    assert.deepEqual(labels(nav), ['Leistungen', 'Demos', 'Über uns', 'Kontakt'], f);
+    assert.doesNotMatch(nav, /<svg/, `${f}: keine Icons in der Navigation`);
+    assert.doesNotMatch(h, /class="(seite|dock)"|id="zug"/, `${f}: keine Seitenleiste, keine Bottom-Bar`);
   }
-  assert.match(part(read('marken.html'), DOCK), /<a href="marken\.html" aria-current="page">/);
+  assert.match(part(read('marken.html'), NAV), /<a href="marken\.html" aria-current="page">Leistungen/);
+  assert.doesNotMatch(read('assets/site.css'), /\.dock|\.seite|--schiene/);
 });
 
 test('Kontakt: ein Band, eine Adresse, auf Start- und Marken-Seite gleich', () => {
@@ -79,7 +80,7 @@ test('der Baukasten bleibt intern', () => {
 // Regeln für die Bedienung (siehe DESIGN.md): wenig Auswahl, große Ziele, schnelle Antwort
 test('Bedienung: große Ziele, kurze Übergänge, Navigation ohne Gleiten', () => {
   const css = read('assets/site.css');
-  for (const sel of ['.dock a{', '.mark{', 'footer .links a{', '.kopieren{', '.vorlagen li{']) {
+  for (const sel of ['.nav a{', '.sprung a{', '.mark{', 'footer .links a{', '.kopieren{', '.vorlagen li{']) {
     const regel = css.slice(css.indexOf(sel), css.indexOf('}', css.indexOf(sel)));
     const h = Number((regel.match(/min-height:(\d+)px/) || [])[1]);
     assert.ok(h >= 44, `${sel} braucht mindestens 44px Höhe`);

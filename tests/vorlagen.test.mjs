@@ -105,7 +105,6 @@ test('Marken-Seite: jede Sektion ist über die Sprungmarken im Kopf erreichbar',
   const html = readFileSync(new URL('../marken.html', import.meta.url), 'utf8');
   const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel=/g)].map(m => m[1]).filter((id) => id !== 'kontakt');
   assert.ok(ids.length >= 6);
-  const chips = html.match(/<ul class="chips" aria-label="Auf dieser Seite">[\s\S]*?<\/ul>/)[0];
-  assert.deepEqual([...chips.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids);
-  assert.match(html, /id="zug" aria-expanded="false"/);
+  const sprung = html.match(/<ul class="sprung" aria-label="Auf dieser Seite">[\s\S]*?<\/ul>/)[0];
+  assert.deepEqual([...sprung.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids);
 });
