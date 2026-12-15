@@ -88,9 +88,6 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .mark svg{flex:none}
 .mark .ov{mix-blend-mode:var(--mix)}
 .bar .mark{margin-right:auto}
-.bar ul{display:none;gap:20px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:620}
-.bar ul a{text-decoration:none;padding:8px 0}
-.bar ul a:hover,.bar ul a[aria-current]{text-decoration:underline;text-decoration-color:var(--spot-1);text-decoration-thickness:var(--strich);text-underline-offset:6px}
 .rund{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:3px;background:transparent;color:inherit;cursor:pointer;padding:0;margin-right:-8px}
 .rund .i{width:28px;height:28px}
 .bar .btn{min-height:44px;padding:0 14px;font-size:15px;box-shadow:2px 2px 0 0 var(--spot-2)}
@@ -115,6 +112,7 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 #mehrB .i{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .dock.offen #mehrB .i{transform:rotate(45deg)}
 #mehrB.hier{color:var(--ink);background:var(--paper-sunk)}
+.seite{display:none}
 .schleier{position:fixed;inset:0;z-index:14;background:rgba(20,18,16,.32);opacity:0;pointer-events:none;transition:opacity .3s}
 .schleier.an{opacity:1;pointer-events:auto}
 .leiste>a,.leiste>button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;text-decoration:none;font:700 11.5px/1 var(--font);font-stretch:90%;border-radius:3px;color:var(--ink-soft)}
@@ -312,7 +310,22 @@ footer a{color:var(--ink)}
 }
 @media(min-width:1000px){
   body{padding-bottom:0}
-  .bar ul{display:flex}.dock,.schleier{display:none}
+  .dock,.schleier{display:none}
+  :root{--schiene:76px}
+  :root.breit{--schiene:236px}
+  body{padding-left:var(--schiene);transition:padding-left .38s cubic-bezier(.2,.8,.2,1)}
+  .seite{position:fixed;top:0;left:0;bottom:0;z-index:25;width:var(--schiene);display:flex;flex-direction:column;gap:4px;padding:0 10px 14px;overflow:hidden;background:var(--paper);border-right:var(--strich) solid var(--ink);transition:width .38s cubic-bezier(.2,.8,.2,1)}
+  .seite .kopf{height:56px;margin:0 -10px 8px;padding:0 10px;display:flex;align-items:center;border-bottom:var(--strich) solid var(--ink)}
+  .seite a,.seite button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;height:48px;padding:0 16px;border-radius:3px;font:700 15px/1 var(--font);color:var(--ink-soft);white-space:nowrap}
+  .seite a:hover,.seite button:hover,.seite a[aria-current]{color:var(--ink);background:var(--paper-sunk)}
+  .seite a[aria-current] .i{color:var(--spot-2)}
+  .seite :focus-visible{outline:var(--strich) solid var(--spot-2);outline-offset:-2px}
+  .seite span{opacity:0;transition:opacity .15s}
+  .breit .seite span{opacity:1;transition:opacity .25s .12s}
+  .seite #zug .i{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+  .breit .seite #zug .i{transform:scaleX(-1)}
+  .seite .anfrage{margin-top:auto;background:var(--ink);color:var(--paper)}
+  .seite .anfrage:hover{background:var(--ink);color:var(--paper)}
   .band{scroll-margin-top:66px}
   .wisch{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0;padding:0}
   .shots{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -321,7 +334,7 @@ footer a{color:var(--ink)}
   .spieler{grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:center}
 }
 @media(min-width:640px) and (prefers-reduced-motion:no-preference){.js .zeitstrahl::before{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.handy img{transition:none}.btn,.dock,.punkte i,summary .i,.fach,.kacheln a,#mehrB .i,.schleier{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.handy img{transition:none}.btn,.dock,.punkte i,summary .i,.fach,.kacheln a,#mehrB .i,.schleier,body,.seite,.seite *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -334,13 +347,13 @@ footer a{color:var(--ink)}
   <symbol id="i-zusammen" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></symbol>
   <symbol id="i-daten" viewBox="0 0 24 24"><path d="M12 3.3l7.5 2.9v5.4c0 4.6-3.2 8.1-7.5 9.4-4.3-1.3-7.5-4.8-7.5-9.4V6.2z"/><path d="M8.8 12.1l2.3 2.3 4.2-4.4"/></symbol>
   <symbol id="i-fragen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8v.4"/><path d="M12 17.1v.1"/></symbol>
+  <symbol id="i-seite" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9.5 4.5v15M13.5 9.5l2.5 2.5-2.5 2.5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="M4 6.5l8 6.3 8-6.3"/></symbol>
   <symbol id="i-paket" viewBox="0 0 24 24"><path d="M3.5 12.3V4.5c0-.6.4-1 1-1h7.8l8.3 8.3c.6.6.6 1.4 0 2l-6.8 6.8c-.6.6-1.4.6-2 0z"/><circle cx="8" cy="8" r="1.5"/></symbol>
 </svg>
 
 <header class="bar"><div class="wrap">
   <a class="mark" href="#top" aria-label="Admersive, zum Anfang"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
-  <ul aria-label="Abschnitte"><li><a href="#ablauf">Ablauf</a></li><li><a href="#wege">Zwei Wege</a></li><li><a href="#wirkung">Wirkung</a></li><li><a href="#zusammen">Zusammenarbeit</a></li><li><a href="#sicher">Daten</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#faq">Fragen</a></li></ul>
   <a class="btn haupt nur-gross" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
 </div></header>
 
@@ -624,6 +637,17 @@ footer a{color:var(--ink)}
 </div></section>
 </main>
 
+<nav class="seite" aria-label="Abschnitte">
+  <div class="kopf"><button type="button" id="zug" aria-expanded="false" aria-label="Seitenleiste"><svg class="i"><use href="#i-seite"/></svg></button></div>
+  <a href="#ablauf"><svg class="i"><use href="#i-ablauf"/></svg><span>Ablauf</span></a>
+  <a href="#wege"><svg class="i"><use href="#i-vorlagen"/></svg><span>Zwei Wege</span></a>
+  <a href="#wirkung"><svg class="i"><use href="#i-wirkung"/></svg><span>Wirkung</span></a>
+  <a href="#zusammen"><svg class="i"><use href="#i-zusammen"/></svg><span>Zusammenarbeit</span></a>
+  <a href="#sicher"><svg class="i"><use href="#i-daten"/></svg><span>Daten</span></a>
+  <a href="#pakete"><svg class="i"><use href="#i-paket"/></svg><span>Pakete</span></a>
+  <a href="#faq"><svg class="i"><use href="#i-fragen"/></svg><span>Fragen</span></a>
+  <a class="anfrage" data-kontakt hidden><svg class="i"><use href="#i-mail"/></svg><span>Pilot anfragen</span></a>
+</nav>
 <div class="schleier" id="schleier"></div>
 <nav class="dock" id="dock" aria-label="Navigation">
   <div class="fach" id="fach"><div><ul class="kacheln">
@@ -682,7 +706,11 @@ dock.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a
   if(z&&a.closest('.kacheln')){e.preventDefault();z.scrollIntoView({behavior:'instant'});history.pushState(null,'',a.hash)}});
 
 // where am I: current section marked in the top bar and the ticket
-const ziele=[...document.querySelectorAll('.dock a[href^="#"],.bar ul a')];
+// large screens: the rail toggle pushes the page aside and shows the names
+const zug=$('zug');
+zug.onclick=()=>zug.setAttribute('aria-expanded',String(document.documentElement.classList.toggle('breit')));
+
+const ziele=[...document.querySelectorAll('.dock a[href^="#"],.seite a[href^="#"]')];
 const setze=sec=>{const id=sec&&sec.dataset.titel?'#'+sec.id:'';
   ziele.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
   mehrB.classList.toggle('hier',kacheln.some(a=>a.getAttribute('href')===id))};

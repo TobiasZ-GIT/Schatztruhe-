@@ -100,3 +100,17 @@ test('Baukasten baut Auswahl, Vorschau und Funnel aus vorlagen.json', () => {
   // eigene Felder einer Vorlage hängen an data-vorlage
   for (const m of s.matchAll(/<details[^>]*data-vorlage="([\w-]+)"/g)) assert.ok(VORLAGEN.some((v) => v.id === m[1]), m[1]);
 });
+
+test('Marken-Seite: jede Sektion ist über Bottom-Bar und Seitenleiste erreichbar', () => {
+  const html = readFileSync(new URL('../marken.html', import.meta.url), 'utf8');
+  const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel=/g)].map(m => m[1]);
+  assert.ok(ids.length >= 6);
+  const dock = html.match(/<nav class="dock"[\s\S]*?<\/nav>/)[0];
+  const seite = html.match(/<nav class="seite"[\s\S]*?<\/nav>/)[0];
+  for (const id of ids) {
+    assert.ok(dock.includes(`href="#${id}"`), `Bottom-Bar ohne #${id}`);
+    assert.ok(seite.includes(`href="#${id}"`), `Seitenleiste ohne #${id}`);
+  }
+  assert.match(dock, /id="mehrB" aria-expanded="false"/);
+  assert.match(seite, /id="zug" aria-expanded="false"/);
+});
