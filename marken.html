@@ -175,8 +175,9 @@ h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
 .mech td:first-child{font-weight:720;padding-right:12px}
 .mech td:last-child{text-align:right;padding-left:12px}
 
-.einsatz{font-size:17px;max-width:60ch}
-.src{font-size:13px;color:var(--ink-soft);margin-top:18px;max-width:70ch}
+.orte{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.orte li{display:flex;align-items:center;gap:9px;padding:9px 15px 9px 11px;border:var(--strich) solid var(--ink);border-radius:3px;background:var(--paper);font-weight:700;font-size:15px}
+.orte .i{color:var(--spot-2)}
 
 .zwei{display:grid;gap:44px}
 .zwei h3{font-size:clamp(26px,6.6vw,34px);font-stretch:76%;line-height:1;margin-bottom:10px}
@@ -348,6 +349,12 @@ footer a{color:var(--ink)}
   <symbol id="i-daten" viewBox="0 0 24 24"><path d="M12 3.3l7.5 2.9v5.4c0 4.6-3.2 8.1-7.5 9.4-4.3-1.3-7.5-4.8-7.5-9.4V6.2z"/><path d="M8.8 12.1l2.3 2.3 4.2-4.4"/></symbol>
   <symbol id="i-fragen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8v.4"/><path d="M12 17.1v.1"/></symbol>
   <symbol id="i-seite" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9.5 4.5v15M13.5 9.5l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="i-plakat" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="12" rx="1"/><path d="M9 15.5l-2 5M15 15.5l2 5"/></symbol>
+  <symbol id="i-packung" viewBox="0 0 24 24"><path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></symbol>
+  <symbol id="i-laden" viewBox="0 0 24 24"><path d="M4 9.5h16l-1.5-5h-13z"/><path d="M5.5 9.5v10h13v-10M10 19.5v-5h4v5"/></symbol>
+  <symbol id="i-spot" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="1.5"/><path d="M10.5 8.5v4.5l3.8-2.25z"/><path d="M8.5 20h7"/></symbol>
+  <symbol id="i-social" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.3-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.3-7.5 9.6-7.5 9.6z"/></symbol>
+  <symbol id="i-messe" viewBox="0 0 24 24"><path d="M6 20.5v-17M6 4.5h11l-2.5 4 2.5 4H6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="M4 6.5l8 6.3 8-6.3"/></symbol>
   <symbol id="i-paket" viewBox="0 0 24 24"><path d="M3.5 12.3V4.5c0-.6.4-1 1-1h7.8l8.3 8.3c.6.6.6 1.4 0 2l-6.8 6.8c-.6.6-1.4.6-2 0z"/><circle cx="8" cy="8" r="1.5"/></symbol>
 </svg>
@@ -362,12 +369,12 @@ footer a{color:var(--ink)}
 <section class="band b-papier hero" id="top"><div class="wrap">
   <div class="text">
     <h1 data-text="Werbung, die im Raum steht.">Werbung, die im Raum steht.</h1>
-    <p class="lead">Admersive ergänzt Ihre Kampagne um ein AR-Werbespiel. Ein QR-Code auf Plakat, Packung oder Post stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft. Wer es löst, bekommt einen Gutschein. Im Browser, ohne App.</p>
+    <p class="lead">Ein QR-Code auf Ihrer Kampagne stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft. Wer es löst, bekommt einen Gutschein. Ohne App.</p>
     <div class="cta" id="heroCta">
       <a class="btn haupt" href="index.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
       <a class="btn papier" data-kontakt hidden>Pilot anfragen</a>
     </div>
-    <div class="qr nur-gross"><canvas id="qr" width="84" height="84" role="img" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen und die Schatztruhe in echtem AR auf den eigenen Boden stellen.</p></div>
+    <div class="qr nur-gross"><canvas id="qr" width="84" height="84" role="img" aria-label="QR-Code zur Demo"></canvas><p>Mit dem Handy scannen.</p></div>
   </div>
   <a class="poster nur-klein" href="index.html">
     <img src="assets/ablauf/raum-neutral.webp?v=366b48e3" alt="Die Schatztruhe mit Platzhalter-Logo steht auf einem Teppich im Wohnzimmer" width="780" height="1688">
@@ -379,7 +386,7 @@ footer a{color:var(--ink)}
 <section class="band b-grau" id="ablauf" data-titel="Ablauf"><div class="wrap">
   <div class="kopf">
     <h2>So spielt Ihre Kundschaft.</h2>
-    <p>Vier Schritte, am Beispiel unserer ersten Vorlage, der Schatztruhe, für eine erfundene Kaffeemarke.</p>
+    <p>Am Beispiel der Schatztruhe.</p>
   </div>
   <div class="spieler" id="spieler">
     <div class="handy">
@@ -390,10 +397,10 @@ footer a{color:var(--ink)}
     </div>
     <div class="schrittwahl">
       <ol>
-        <li><button class="schritt" type="button" aria-current="step"><span class="nr">1</span><b>QR-Code scannen</b><span class="was">Der QR-Code steht auf Packung, Plakat oder Post. Das Spiel öffnet im Browser, ohne App.</span><i class="lauf" aria-hidden="true"></i></button></li>
-        <li><button class="schritt" type="button"><span class="nr">2</span><b>Truhe aufstellen</b><span class="was">Das Handy auf den Boden richten, schon steht die Truhe im Raum. An ihren Seiten sind drei Zeichen versteckt.</span><i class="lauf" aria-hidden="true"></i></button></li>
-        <li><button class="schritt" type="button"><span class="nr">3</span><b>Truhe öffnen</b><span class="was">Mit den drei Zeichen das Schloss einstellen, dann geht der Deckel auf.</span><i class="lauf" aria-hidden="true"></i></button></li>
-        <li><button class="schritt" type="button"><span class="nr">4</span><b>Gutschein bekommen</b><span class="was">In der Truhe liegt Ihr Gutschein. Von hier geht es zur Verlosung und zum Teilen.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button" aria-current="step"><span class="nr">1</span><b>QR-Code scannen</b><span class="was">Auf Packung, Plakat oder Post. Öffnet im Browser.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">2</span><b>Truhe aufstellen</b><span class="was">Handy auf den Boden richten. Drei Zeichen sind versteckt.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">3</span><b>Truhe öffnen</b><span class="was">Drei Zeichen ins Schloss, der Deckel geht auf.</span><i class="lauf" aria-hidden="true"></i></button></li>
+        <li><button class="schritt" type="button"><span class="nr">4</span><b>Gutschein bekommen</b><span class="was">Dazu Verlosung und Teilen.</span><i class="lauf" aria-hidden="true"></i></button></li>
       </ol>
       <button class="pause" id="pause" type="button" hidden>Anhalten</button>
     </div>
@@ -403,13 +410,12 @@ footer a{color:var(--ink)}
 <section class="band b-papier" id="wege" data-titel="Zwei Wege"><div class="wrap">
   <div class="kopf">
     <h2>Zwei Wege zu Ihrem Spiel.</h2>
-    <p>Mit einer Vorlage sind Sie in etwa drei Wochen live. Ein eigenes Spiel entwickeln wir von Grund auf für Ihre Marke.</p>
   </div>
   <div class="wege">
     <article class="t pfad versatz">
       <span class="tag yes">Vorlage</span>
       <h3>Eine Vorlage in Ihrem Branding</h3>
-      <p>Ein fertiges Spiel, das wir auf Ihre Marke einstellen. Heute gibt es zwei, weitere Vorlagen folgen.</p>
+      <p>Fertiges Spiel, auf Ihre Marke eingestellt.</p>
       <ul class="vorlagen">
         <li><a href="index.html" target="_blank" rel="noopener"><b>Die Schatztruhe</b></a><span class="tag yes">Verfügbar</span></li>
         <li><a href="blumenbeet.html" target="_blank" rel="noopener"><b>Das Blumenbeet</b></a><span class="tag yes">Verfügbar</span></li>
@@ -417,7 +423,7 @@ footer a{color:var(--ink)}
       </ul>
       <dl class="fakten">
         <div><dt>Sie liefern</dt><dd>Logo, Farben, Texte und den Gewinn</dd></div>
-        <div><dt>Wir</dt><dd>stellen die Vorlage auf Ihre Marke ein und betreiben das Spiel während der Laufzeit</dd></div>
+        <div><dt>Wir</dt><dd>stellen ein und betreiben</dd></div>
         <div><dt>Live</dt><dd>etwa drei Wochen ab vollständigem Material</dd></div>
         <div><dt>Pakete</dt><dd>Basis oder Plus</dd></div>
       </dl>
@@ -426,11 +432,10 @@ footer a{color:var(--ink)}
     <article class="t pfad dunkel">
       <span class="tag">Eigenes Spiel</span>
       <h3>Ein Spiel nur für Ihre Marke</h3>
-      <p>Ihr Produkt, Ihre Verpackung oder Ihr Maskottchen steht im Raum, und die Spielidee passt zu Ihrer Botschaft.</p>
+      <p>Ihr Produkt oder Maskottchen als Spielobjekt im Raum.</p>
       <dl class="fakten">
-        <div><dt>Sie liefern</dt><dd>Ziel und Zielgruppe. Eine Idee hilft, ist aber kein Muss.</dd></div>
-        <div><dt>Wir</dt><dd>entwickeln Objekt und Spielidee als Projekt, danach läuft es wie eine Vorlage</dd></div>
-        <div><dt>Paket</dt><dd>Eigenes Spiel</dd></div>
+        <div><dt>Sie liefern</dt><dd>Ziel und Zielgruppe</dd></div>
+        <div><dt>Wir</dt><dd>entwickeln Objekt und Spielidee</dd></div>
       </dl>
       <ol class="zeitstrahl" id="zeitstrahl" aria-label="So entsteht Ihr Spiel">
         <li><b>Briefing</b><span>Ziel, Zielgruppe, Zeitraum</span></li>
@@ -444,7 +449,7 @@ footer a{color:var(--ink)}
   </div>
 
   <h3 class="zwischen">Zwei Vorlagen, viele Marken.</h3>
-  <p class="notiz">Die Schatztruhe für vier Beispielmarken, das Blumenbeet für eine Gärtnerei. Röstwerk, Sprintwerk, Lunea und Grünfink sind erfunden.</p>
+  <p class="notiz">Alle Beispielmarken sind erfunden.</p>
   <div class="wisch shots" id="shotsWisch">
     <figure><img src="assets/shots/neutral-start.webp?v=6e26f07e" alt="Vorlage ohne Marke: schlicht und neutral, mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><figcaption><b>Neutral</b>Schlicht, Eiche, Gold</figcaption></figure>
     <figure><img src="assets/shots/roestwerk-start.webp?v=d3a6057a" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><figcaption><b>Röstwerk Kaffee</b>Orange, Waldgrün</figcaption></figure>
@@ -456,17 +461,17 @@ footer a{color:var(--ink)}
 
   <div class="mehr">
     <details><summary>Was wir an der Schatztruhe anpassen<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><ul class="conf">
-      <li><b>Logo und Farben</b>Logo als Bild oder Schriftzug, Haupt- und Zweitfarbe, Hintergrund. Wir prüfen den Kontrast.</li>
-      <li><b>Schrift</b>Überschrift und Fließtext aus sechs freien Schriften, Flächen schlicht und ruhig.</li>
-      <li><b>Die Truhe selbst</b>Eiche, Nachtschwarz, Birke oder weiß lackiert; Beschläge in Gold, Silber, Kupfer, Schwarz oder Markenfarbe.</li>
-      <li><b>Logo-Schild</b>Ihr Logo auf einem Schild im Metallrahmen auf dem Deckel, sichtbar in jedem Foto.</li>
-      <li><b>Texte</b>Titel, Einleitung, Gewinn- und Abschlusstexte, Beschriftung der Knöpfe.</li>
-      <li><b>Gutschein, Verlosung, Teilen</b>Gutscheincode und Shop-Link; Hauptpreis, Teilnahmeschluss, Mindestalter; Hashtag und Teilen-Text.</li>
+      <li><b>Logo und Farben</b>Bild oder Schriftzug, zwei Farben, Hintergrund.</li>
+      <li><b>Schrift</b>Sechs freie Schriften zur Wahl.</li>
+      <li><b>Die Truhe</b>Eiche, Nachtschwarz, Birke, weiß. Beschläge Gold, Silber, Kupfer, Schwarz oder Markenfarbe.</li>
+      <li><b>Logo-Schild</b>Auf dem Deckel, im Metallrahmen.</li>
+      <li><b>Texte</b>Titel, Einleitung, Gewinn, Abschluss, Knöpfe.</li>
+      <li><b>Gutschein, Verlosung, Teilen</b>Gutscheincode, Shop-Link, Hauptpreis, Teilnahmeschluss, Mindestalter, Hashtag.</li>
     </ul></div></details>
     <details><summary>Was wir am Blumenbeet anpassen<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><ul class="conf">
-      <li><b>Logo, Farben, Schrift, Texte</b>Wie bei der Schatztruhe; das Logo steht auf einem Schild am Beetrand.</li>
-      <li><b>Gewinn je Blume</b>Vier Blumen, vier Gutscheine: jede mit eigenem Gewinn, Gutscheincode und Anteil, wie oft sie gewinnt. Oder ein Gutschein für alle.</li>
-      <li><b>Verlosung und Teilen</b>Hauptpreis, Teilnahmeschluss, Mindestalter; Hashtag und Teilen-Text.</li>
+      <li><b>Logo, Farben, Schrift, Texte</b>Wie bei der Truhe, Logo-Schild am Beetrand.</li>
+      <li><b>Gewinn je Blume</b>Vier Blumen, vier Gutscheine mit eigenem Code und Anteil. Oder einer für alle.</li>
+      <li><b>Verlosung und Teilen</b>Hauptpreis, Teilnahmeschluss, Mindestalter, Hashtag.</li>
     </ul></div></details>
     <details><summary>Enthalten und Ausbaustufen<svg class="i"><use href="#i-plus"/></svg></summary><div class="innen"><table class="mech"><tbody>
       <tr><td>Gutschein mit Shop-Link</td><td><span class="tag yes">Enthalten</span></td></tr>
@@ -479,14 +484,13 @@ footer a{color:var(--ink)}
       <tr><td>Eigenes 3D-Objekt in der Vorlage</td><td><span class="tag next">Ausbaustufe</span></td></tr>
       <tr><td>Mehrsprachigkeit</td><td><span class="tag next">Ausbaustufe</span></td></tr>
       <tr><td>Sammeln der Teilnahmen durch uns</td><td><span class="tag next">Ausbaustufe</span></td></tr>
-    </tbody></table><p class="klein">Ausbaustufen sind in keinem Paket enthalten. Wir bauen sie nach Absprache.</p></div></details>
+    </tbody></table><p class="klein">Ausbaustufen nach Absprache, in keinem Paket enthalten.</p></div></details>
   </div>
 </div></section>
 
 <section class="band b-grau" id="wirkung" data-titel="Wirkung"><div class="wrap">
   <div class="kopf">
     <h2>Eine Ebene mehr für Ihre Kampagne.</h2>
-    <p>Ihre Kampagne läuft wie geplant. Ein QR-Code darauf führt in das Spiel und damit in den Raum Ihrer Kundschaft.</p>
   </div>
   <div class="ebenen">
     <div class="ebene e1"><span class="tag">Ihre Kampagne</span><b>Plakat, Packung, Spot, Post</b><span>trägt den QR-Code zum Spiel</span></div>
@@ -494,19 +498,25 @@ footer a{color:var(--ink)}
     <div class="ebene e2"><span class="tag">Dazu von Admersive</span><b>Das Spiel im Raum</b><span>mit Gutschein, Teilnahme und Link zum Teilen</span></div>
   </div>
   <ul class="liste drei">
-    <li><b>Ihre Marke im eigenen Raum</b><span class="soft">Ihr Logo steht auf dem echten Boden der Kundschaft.</span></li>
-    <li><b>Zeit mit Ihrer Marke</b><span class="soft">Wer das Rätsel löst, beschäftigt sich selbst mit Ihrer Marke. Was man selbst geschafft hat, ist einem mehr wert.</span></li>
-    <li><b>Belohnen und teilen</b><span class="soft">Gutschein, wenn das Rätsel gelöst ist, Link zum Teilen.</span></li>
+    <li><b>Ihre Marke im eigenen Raum</b><span class="soft">Ihr Logo auf dem echten Boden.</span></li>
+    <li><b>Zeit mit Ihrer Marke</b><span class="soft">Wer das Rätsel löst, beschäftigt sich mit Ihrer Marke.</span></li>
+    <li><b>Belohnen und teilen</b><span class="soft">Gutschein und Link zum Teilen.</span></li>
   </ul>
   <h3 class="zwischen" style="margin-top:40px">Wo der QR-Code hinkommt</h3>
-  <p class="einsatz">Auf alles, was Ihre Kampagne ohnehin zeigt: Plakat und Verpackung, Aufsteller am POS, TV- und Online-Spots, Newsletter, Social Media, Messestand und Event.</p>
-  <p class="src">Quelle zum zweiten Punkt: der IKEA-Effekt (Norton, Mochon und Ariely, Journal of Consumer Psychology, 2012). Die Studie zeigt, dass Menschen selbst Geschaffenes höher bewerten. Über Markenerinnerung sagt sie nichts. Wie Ihre Kampagne wirkt, messen Sie mit den eingebauten Ereignissen.</p>
+  <ul class="orte">
+    <li><svg class="i"><use href="#i-plakat"/></svg>Plakat</li>
+    <li><svg class="i"><use href="#i-packung"/></svg>Verpackung</li>
+    <li><svg class="i"><use href="#i-laden"/></svg>POS</li>
+    <li><svg class="i"><use href="#i-spot"/></svg>TV und Online</li>
+    <li><svg class="i"><use href="#i-mail"/></svg>Newsletter</li>
+    <li><svg class="i"><use href="#i-social"/></svg>Social Media</li>
+    <li><svg class="i"><use href="#i-messe"/></svg>Messe und Event</li>
+  </ul>
 </div></section>
 
 <section class="band b-tinte" id="zusammen" data-titel="Zusammenarbeit"><div class="wrap">
   <div class="kopf">
     <h2>Ihre Kampagne, unser Spiel.</h2>
-    <p class="soft">Sie behalten Ihre Kampagne in der Hand. Wir liefern das Spiel, betreiben es und helfen beim Einsatz.</p>
   </div>
   <div class="zwei">
     <div>
@@ -515,37 +525,34 @@ footer a{color:var(--ink)}
         <li>planen und führen Ihre Kampagne</li>
         <li>entscheiden, wo der QR-Code hinkommt</li>
         <li>liefern Logo, Farben, Texte und den Gewinn</li>
-        <li>ziehen als Veranstalter die Gewinner und benachrichtigen sie</li>
+        <li>ziehen als Veranstalter die Gewinner</li>
       </ul>
     </div>
     <div>
       <h3>Wir</h3>
       <ul class="checks">
-        <li>stellen eine Vorlage auf Ihre Marke ein oder entwickeln ein eigenes Spiel</li>
+        <li>stellen eine Vorlage ein oder entwickeln ein eigenes Spiel</li>
         <li>betreiben das Spiel während der Laufzeit, auf Wunsch unter Ihrer Domain</li>
         <li>geben die Teilnahmen an Ihr System weiter</li>
-        <li>beraten beim Einsatz: Startgespräch, Leitfaden, QR-Codes und Texte für den Druck</li>
+        <li>liefern Leitfaden, QR-Codes und Drucktexte</li>
         <li>werten am Ende der Laufzeit aus</li>
       </ul>
     </div>
   </div>
-  <p class="klein soft" style="margin-top:28px">Lieber selbst hosten? Dann bekommen Sie die Dateien für Ihren eigenen Server.</p>
   <div class="zwei mehr">
     <div>
       <h3>Für Agenturen</h3>
       <ul class="checks">
-        <li>White Label: Der Admersive-Hinweis im Spiel lässt sich abschalten</li>
-        <li>Sie bleiben Ansprechpartner Ihrer Kunden</li>
-        <li>Wir sprechen Ihre Kunden nicht direkt an</li>
-        <li>Als Pilotpartner sind Sie selbst die Referenz</li>
+        <li>White Label: Admersive-Hinweis abschaltbar</li>
+        <li>Sie bleiben Ansprechpartner, wir sprechen Ihre Kunden nicht an</li>
+        <li>Als Pilotpartner selbst die Referenz</li>
         <li>Agenturkonditionen auf Anfrage</li>
       </ul>
     </div>
     <div>
       <h3>Ihr Ansprechpartner</h3>
       <!-- PLATZHALTER: Name und einen Satz zum Hintergrund eintragen, Foto optional -->
-      <p>Admersive ist ein Ein-Personen-Unternehmen aus Österreich. Vom Startgespräch bis zur Auswertung sprechen Sie mit [Name]. [Ein Satz zum Hintergrund.]</p>
-      <p>Während der Laufzeit ist [Name] direkt per E-Mail erreichbar.</p>
+      <p>Ein-Personen-Unternehmen aus Österreich. Vom Startgespräch bis zur Auswertung: [Name], direkt per E-Mail. [Ein Satz zum Hintergrund.]</p>
     </div>
   </div>
 </div></section>
@@ -557,7 +564,7 @@ footer a{color:var(--ink)}
   <div class="zwei">
     <div>
       <h3>Was gemessen wird</h3>
-      <p>Jeder Schritt geht als Ereignis an Ihren Tag Manager oder einen eigenen Empfänger. Das Spiel selbst setzt keine Cookies. Jedes Ereignis trägt die Quelle aus dem Link, so vergleichen Sie Packung, Plakat und Social. Beispiel Schatztruhe:</p>
+      <p>Jeder Schritt als Ereignis an Ihren Tag Manager, mit der Quelle aus dem Link. Keine Cookies. Beispiel Schatztruhe:</p>
       <ol class="flow">
         <li><b>Aufruf</b><code>truhe_view</code></li>
         <li><b>Spielstart</b><code>truhe_start</code></li>
@@ -571,7 +578,7 @@ footer a{color:var(--ink)}
     </div>
     <div>
       <h3>Die Daten bleiben bei Ihnen</h3>
-      <p>Gebaut in Österreich, für Kampagnen in Österreich und Deutschland.</p>
+      <p>Aus Österreich, für Österreich und Deutschland.</p>
       <ul class="checks">
         <li>Keine Drittanbieter beim Laden</li>
         <li>Das Kamerabild bleibt auf dem Handy</li>
@@ -579,9 +586,9 @@ footer a{color:var(--ink)}
         <li>Newsletter getrennt und freiwillig</li>
         <li>Pflichtangaben werden vor dem Start geprüft</li>
         <li>Demo-Modus, der nichts sendet</li>
-        <li>Fällt AR aus, läuft das Spiel mit Kamerabild oder in 3D weiter</li>
+        <li>Ohne AR mit Kamerabild oder in 3D</li>
       </ul>
-      <p class="klein">Keine Rechtsberatung. Teilnahmebedingungen und Datenschutzhinweise prüft Ihre Rechtsabteilung.</p>
+      <p class="klein">Keine Rechtsberatung: Teilnahmebedingungen und Datenschutz prüft Ihre Rechtsabteilung.</p>
     </div>
   </div>
 </div></section>
@@ -589,18 +596,18 @@ footer a{color:var(--ink)}
 <section class="band b-grau" id="pakete" data-titel="Pakete"><div class="wrap">
   <div class="kopf">
     <h2>Pakete.</h2>
-    <p>Sie buchen das Spiel für eine Laufzeit. Wir betreiben es und beraten beim Einsatz. Live in etwa drei Wochen ab vollständigem Material.</p>
+    <p>Gebucht je Laufzeit. Live in etwa drei Wochen.</p>
   </div>
   <div class="wisch" id="paketeWisch">
-    <div class="t plan"><h3>Basis</h3><ul><li>Eine Vorlage in Ihrem Branding, heute Schatztruhe oder Blumenbeet</li><li>Gutschein und Verlosung</li><li>Link und QR-Code</li><li>Kurzer Gerätetest</li><li>Betrieb während der Laufzeit</li><li>Beratung und Auswertung</li></ul><p class="price">ab 500 € netto</p></div>
+    <div class="t plan"><h3>Basis</h3><ul><li>Schatztruhe oder Blumenbeet in Ihrem Branding</li><li>Gutschein und Verlosung</li><li>Link und QR-Code</li><li>Kurzer Gerätetest</li><li>Betrieb während der Laufzeit</li><li>Beratung und Auswertung</li></ul><p class="price">ab 500 € netto</p></div>
     <div class="t plan"><h3>Plus</h3><ul><li>Alles aus Basis</li><li>Anbindung an Ihr CRM oder einen Formular-Dienst</li><li>Tag Manager und Funnel-Report</li><li>Eigene Domain</li><li>Gerätetest auf Geräten Ihrer Zielgruppe</li></ul><p class="price">Preis auf Anfrage</p></div>
-    <div class="t plan pink versatz"><h3>Eigenes Spiel</h3><ul><li>Ein Spiel nur für Ihre Marke, mit eigenem Objekt und eigener Mechanik</li><li>Konzept, Prototyp und Entwicklung als Projekt</li><li>Danach Laufzeit mit Basis oder Plus</li></ul><p class="price">Preis nach Briefing</p></div>
+    <div class="t plan pink versatz"><h3>Eigenes Spiel</h3><ul><li>Eigenes Objekt, eigene Mechanik</li><li>Konzept, Prototyp, Entwicklung</li><li>Danach Laufzeit mit Basis oder Plus</li></ul><p class="price">Preis nach Briefing</p></div>
   </div>
   <div class="punkte" data-fuer="paketeWisch" aria-hidden="true"></div>
-  <p class="klein">Preise je Laufzeit. Ausbaustufen, in keinem Paket enthalten, nach Absprache: Sofortgewinn mit Kontingent, Gutscheincodes je Person oder von der Verpackung, eigene Rätselzeichen und eigener Ton, eigenes 3D-Objekt in der Vorlage, Mehrsprachigkeit, Sammeln der Teilnahmen durch uns.</p>
+  <p class="klein">Preise je Laufzeit. Ausbaustufen nach Absprache.</p>
   <div class="t pilot versatz">
     <h3>Pilotpartner gesucht.</h3>
-    <p>Die ersten Marken und Agenturen zahlen den halben Paketpreis. Im Gegenzug werten wir die Zahlen gemeinsam aus. Wir teilen nur zusammengefasste Zahlen, nie Daten von Teilnehmenden, und nennen Sie nur mit Ihrer Freigabe als Referenz.</p>
+    <p>Halber Paketpreis für die ersten Marken und Agenturen. Dafür werten wir gemeinsam aus: nur zusammengefasste Zahlen, Referenz nur mit Ihrer Freigabe.</p>
     <div class="cta"><a class="btn haupt klein" data-kontakt hidden>Pilot anfragen</a></div>
   </div>
 </div></section>
@@ -610,26 +617,26 @@ footer a{color:var(--ink)}
     <h2>Häufige Fragen.</h2>
   </div>
   <div class="faq">
-    <details><summary>Plant Admersive unsere Kampagne?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Ihre Kampagne planen und führen Sie oder Ihre Agentur. Wir liefern das Spiel, betreiben es während der Laufzeit und beraten beim Einsatz.</p></details>
-    <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Heute die Schatztruhe, bei der man drei Zeichen findet und das Schloss öffnet, und das Blumenbeet, bei dem drei gleiche Blumen den Gewinn bestimmen. Weitere Vorlagen sind in Arbeit und kommen nach und nach dazu. Wenn keine passt, entwickeln wir ein eigenes Spiel.</p></details>
-    <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Jedes Spiel ist eine Webseite. Link oder QR-Code öffnen, Kamera erlauben, spielen.</p></details>
-    <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>AR läuft im Browser auf iPhone (Safari) und Android (Chrome). Am Laptop zeigt das Spiel einen QR-Code fürs Handy oder läuft ohne Kamera in 3D, auch mit der Tastatur.</p></details>
-    <details><summary>Was, wenn AR auf einem Handy nicht klappt?<svg class="i"><use href="#i-plus"/></svg></summary><p>Dann läuft das Spiel trotzdem. Fällt AR aus, spielt man mit dem Kamerabild weiter. Wird die Kamera abgelehnt, geht es in 3D weiter. Gutschein und Verlosung funktionieren in jedem Fall.</p></details>
-    <details><summary>Wie schnell sind wir live?<svg class="i"><use href="#i-plus"/></svg></summary><p>Mit einer Vorlage in etwa drei Wochen ab vollständigem Material. Link und QR-Code stehen schon nach dem Startgespräch fest, der Druck kann also früher los.</p></details>
-    <details><summary>Was kostet die Vorlage?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Paket Basis kostet ab 500 € netto je Laufzeit, Plus nennen wir im Angebot. Die ersten Pilotpartner zahlen die Hälfte.</p></details>
-    <details><summary>Was kostet ein eigenes Spiel?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das hängt von Objekt, Mechanik und Umfang ab. Nach dem Briefing erhalten Sie ein Angebot für die Entwicklung und die Laufzeit.</p></details>
-    <details><summary>Wer zieht die Gewinner?<svg class="i"><use href="#i-plus"/></svg></summary><p>Sie als Veranstalter. Wir geben die Teilnahmen an Sie weiter, Sie ziehen und benachrichtigen die Gewinner.</p></details>
-    <details><summary>Bekommt jede Person einen eigenen Gutscheincode?<svg class="i"><use href="#i-plus"/></svg></summary><p>Standard ist ein Gutscheincode für alle, wie bei einem üblichen Rabattcode. Gutscheincodes je Person oder von der Verpackung gibt es als Ausbaustufe. Tipp: Mit einem eigenen Gutscheincode je Kanal sehen Sie bei der Einlösung, woher die Kundschaft kam.</p></details>
-    <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Das Formular sendet jede Teilnahme als JSON an eine Adresse Ihrer Wahl: Ihr CRM, einen Formular-Dienst oder einen eigenen Server, mit den Zustimmungen samt Wortlaut und Zeitpunkt. Ohne eigenes System sammeln wir die Teilnahmen auf Anfrage für Sie.</p></details>
-    <details><summary>Läuft das Spiel unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Mit dem Paket Plus ja, etwa unter aktion.ihre-marke.at. Sonst betreiben wir es unter unserer Adresse. Auf Wunsch bekommen Sie die Dateien für Ihren eigenen Server.</p></details>
-    <details><summary>Was passiert nach der Laufzeit mit dem QR-Code?<svg class="i"><use href="#i-plus"/></svg></summary><p>Der Link zeigt dann eine Abschlussseite, der Gutschein kann weiter gelten. Wie lange sie online bleibt, steht im Angebot. Mit Plus läuft der Link über Ihre Domain, Sie bestimmen also auch später, wohin er führt. Und mit den Dateien für Ihren eigenen Server sind Sie nicht von uns abhängig. Wichtig für Packungen, die lange im Regal stehen.</p></details>
-    <details><summary>Können Agenturen das unter eigenem Namen anbieten?<svg class="i"><use href="#i-plus"/></svg></summary><p>Ja. Der Admersive-Hinweis im Spiel lässt sich abschalten. Sie bleiben Ansprechpartner Ihrer Kunden, wir sprechen sie nicht direkt an. Agenturkonditionen auf Anfrage.</p></details>
+    <details><summary>Plant Admersive unsere Kampagne?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. Die Kampagne führen Sie oder Ihre Agentur. Wir liefern und betreiben das Spiel.</p></details>
+    <details><summary>Welche Vorlagen gibt es?<svg class="i"><use href="#i-plus"/></svg></summary><p>Schatztruhe: drei Zeichen finden, Schloss öffnen. Blumenbeet: drei gleiche Blumen bestimmen den Gewinn. Weitere sind in Arbeit. Passt keine, entwickeln wir ein eigenes Spiel.</p></details>
+    <details><summary>Brauchen die Spielenden eine App?<svg class="i"><use href="#i-plus"/></svg></summary><p>Nein. QR-Code scannen, Kamera erlauben, spielen.</p></details>
+    <details><summary>Auf welchen Handys läuft das?<svg class="i"><use href="#i-plus"/></svg></summary><p>iPhone (Safari) und Android (Chrome). Am Laptop zeigt es einen QR-Code oder läuft in 3D.</p></details>
+    <details><summary>Was, wenn AR auf einem Handy nicht klappt?<svg class="i"><use href="#i-plus"/></svg></summary><p>Es läuft trotzdem: mit Kamerabild oder ohne Kamera in 3D. Gutschein und Verlosung immer.</p></details>
+    <details><summary>Wie schnell sind wir live?<svg class="i"><use href="#i-plus"/></svg></summary><p>In etwa drei Wochen ab vollständigem Material. Link und QR-Code stehen nach dem Startgespräch, der Druck kann früher los.</p></details>
+    <details><summary>Was kostet die Vorlage?<svg class="i"><use href="#i-plus"/></svg></summary><p>Basis ab 500 € netto je Laufzeit, Plus im Angebot. Pilotpartner zahlen die Hälfte.</p></details>
+    <details><summary>Was kostet ein eigenes Spiel?<svg class="i"><use href="#i-plus"/></svg></summary><p>Je nach Objekt, Mechanik und Umfang. Angebot nach dem Briefing.</p></details>
+    <details><summary>Wer zieht die Gewinner?<svg class="i"><use href="#i-plus"/></svg></summary><p>Sie als Veranstalter. Die Teilnahmen bekommen Sie von uns.</p></details>
+    <details><summary>Bekommt jede Person einen eigenen Gutscheincode?<svg class="i"><use href="#i-plus"/></svg></summary><p>Standard ist ein Gutscheincode für alle. Codes je Person oder von der Verpackung als Ausbaustufe. Tipp: ein Gutscheincode je Kanal zeigt bei der Einlösung, woher die Kundschaft kam.</p></details>
+    <details><summary>Wie kommen die Teilnahmen zu uns?<svg class="i"><use href="#i-plus"/></svg></summary><p>Als JSON an Ihr CRM, einen Formular-Dienst oder Ihren Server, mit Zustimmungen samt Wortlaut und Zeitpunkt. Ohne eigenes System sammeln wir sie auf Anfrage.</p></details>
+    <details><summary>Läuft das Spiel unter unserer Domain?<svg class="i"><use href="#i-plus"/></svg></summary><p>Mit Plus ja, etwa aktion.ihre-marke.at. Oder Sie hosten die Dateien selbst.</p></details>
+    <details><summary>Was passiert nach der Laufzeit mit dem QR-Code?<svg class="i"><use href="#i-plus"/></svg></summary><p>Er zeigt eine Abschlussseite, der Gutschein kann weiter gelten. Mit eigener Domain oder eigenen Dateien bestimmen Sie auch später, wohin er führt. Wichtig für Packungen mit langer Regalzeit.</p></details>
+    <details><summary>Können Agenturen das unter eigenem Namen anbieten?<svg class="i"><use href="#i-plus"/></svg></summary><p>Ja, der Admersive-Hinweis lässt sich abschalten. Konditionen auf Anfrage.</p></details>
   </div>
 </div></section>
 
 <section class="band b-gelb closing"><div class="wrap">
   <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
-  <p style="font-size:18px;max-width:40ch">Wir suchen die ersten Pilotpartner. Spielen Sie die Demo auf Ihrem Handy, dann schreiben Sie uns.</p>
+  <p style="font-size:18px;max-width:40ch">Erst die Demo spielen, dann schreiben Sie uns.</p>
   <div class="cta">
     <a class="btn haupt" data-kontakt hidden>Pilot anfragen</a>
     <a class="btn papier" href="index.html"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
@@ -671,7 +678,7 @@ footer a{color:var(--ink)}
     <div class="wort">Ad·mer·sive</div>
     <p>aus engl. ad und immersive: Werbung, die man im eigenen Raum spielt.</p>
   </div>
-  <div><p>Admersive · Immersive Ad Experience. Schatztruhe und Blumenbeet sind die ersten Vorlagen, weitere sind in Arbeit. Röstwerk Kaffee, Sprintwerk und Lunea sind erfundene Beispielmarken. Die Truhe in den Ablaufbildern stammt aus dem Spiel, die Räume sind Fotos von Robert Gutierrez und Max Vakhtbovych auf Pexels (<a href="https://www.pexels.com/photo/interior-design-of-living-room-in-house-15034529/">Wohnzimmer</a>, <a href="https://www.pexels.com/photo/interior-of-modern-apartment-with-kitchen-and-living-room-7031723/">Küche</a>). <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+  <div><p>Admersive · Immersive Ad Experience. Röstwerk Kaffee, Sprintwerk, Lunea und Gärtnerei Grünfink sind erfundene Beispielmarken. Die Truhe in den Ablaufbildern stammt aus dem Spiel, die Räume sind Fotos von Robert Gutierrez und Max Vakhtbovych auf Pexels (<a href="https://www.pexels.com/photo/interior-design-of-living-room-in-house-15034529/">Wohnzimmer</a>, <a href="https://www.pexels.com/photo/interior-of-modern-apartment-with-kitchen-and-living-room-7031723/">Küche</a>). <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
   <p style="margin-top:10px">AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung. three.js (MIT), qrcode-generator von Kazuhiko Arase (MIT). Schriften Archivo, Gochi Hand und Courier Prime, als Markenschriften Inter, Fraunces, Montserrat, Nunito und Pirata One (alle SIL Open Font License). Lizenztexte im Ordner <code>external</code> und <code>assets/fonts</code>.</p></div>
 </div></footer>
 
