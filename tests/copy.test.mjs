@@ -8,10 +8,10 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + f, 'utf8');
 
 const PAGES = [
-  'index.html', 'schatztruhe.html', 'blumenbeet.html', 'marken.html', 'studio.html',
+  'index.html', 'schatztruhe.html', 'blumenbeet.html', 'marken.html', 'impressum.html', 'datenschutz.html', 'studio.html',
   'vertrieb/index.html', 'vertrieb/onepager.html', 'vertrieb/leitfaden.html', 'vertrieb/angebot.html',
 ];
-const STYLES = [...PAGES, 'vertrieb/vertrieb.css'];
+const STYLES = [...PAGES, 'vertrieb/vertrieb.css', 'assets/site.css'];
 const CAMPAIGNS = ['campaigns/gaertnerei.json', 'campaigns/lunea.json', 'campaigns/neutral.json', 'campaigns/roestwerk.json', 'campaigns/sprintwerk.json'];
 const DOCS = ['README.md', 'MARKETING.md', 'GAME_DESIGN.md', 'LEITFADEN.md', 'BLUMENBEET.md'];
 

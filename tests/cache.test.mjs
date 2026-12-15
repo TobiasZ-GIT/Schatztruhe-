@@ -11,7 +11,7 @@ test('Jeder Datei-Link trägt die Kennung seines Inhalts (tools/stempel.mjs)', (
   for (const p of PAGES) {
     const t = read(p);
     assert.equal(stamp(t), t, `${p}: veraltete oder fehlende ?v= – node tools/stempel.mjs ausführen`);
-    const bare = t.match(/(?:assets|external)\/[\w/.-]+\.(?:webp|jpe?g|png|svg|gif|glb|woff2|js)(?!\?v=)/g);
+    const bare = t.match(/(?:assets|external)\/[\w/.-]+\.(?:webp|jpe?g|png|svg|gif|glb|woff2|js|css)(?!\?v=)/g);
     assert.equal(bare, null, `${p}: Link ohne Kennung`);
   }
   assert.ok(html.includes(`'assets/truhe/truhe.glb?v=${hash('assets/truhe/truhe.glb')}'`), 'Modell mit Kennung geladen');

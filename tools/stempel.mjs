@@ -12,7 +12,7 @@ export const PAGES = [
   ...readdirSync(join(ROOT, 'vertrieb')).filter((f) => f.endsWith('.html')).map((f) => 'vertrieb/' + f),
   'vorlagen.json', // the studio shows the template pictures from here
 ];
-const LINK = /((?:\.\.\/)?)((?:assets|external)\/[\w/.-]+\.(?:webp|jpe?g|png|svg|gif|glb|woff2|js))(?:\?v=[0-9a-f]{8})?/g;
+const LINK = /((?:\.\.\/)?)((?:assets|external)\/[\w/.-]+\.(?:webp|jpe?g|png|svg|gif|glb|woff2|js|css))(?:\?v=[0-9a-f]{8})?/g;
 
 export const hash = (rel) => createHash('sha256').update(readFileSync(join(ROOT, rel))).digest('hex').slice(0, 8);
 export const stamp = (text) => text.replace(LINK, (m, up, rel) => `${up}${rel}?v=${hash(rel)}`);

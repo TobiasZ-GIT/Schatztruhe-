@@ -101,16 +101,11 @@ test('Baukasten baut Auswahl, Vorschau und Funnel aus vorlagen.json', () => {
   for (const m of s.matchAll(/<details[^>]*data-vorlage="([\w-]+)"/g)) assert.ok(VORLAGEN.some((v) => v.id === m[1]), m[1]);
 });
 
-test('Marken-Seite: jede Sektion ist über Bottom-Bar und Seitenleiste erreichbar', () => {
+test('Marken-Seite: jede Sektion ist über die Sprungmarken im Kopf erreichbar', () => {
   const html = readFileSync(new URL('../marken.html', import.meta.url), 'utf8');
-  const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel=/g)].map(m => m[1]);
+  const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"[^>]*data-titel=/g)].map(m => m[1]).filter((id) => id !== 'kontakt');
   assert.ok(ids.length >= 6);
-  const dock = html.match(/<nav class="dock"[\s\S]*?<\/nav>/)[0];
-  const seite = html.match(/<nav class="seite"[\s\S]*?<\/nav>/)[0];
-  for (const id of ids) {
-    assert.ok(dock.includes(`href="#${id}"`), `Bottom-Bar ohne #${id}`);
-    assert.ok(seite.includes(`href="#${id}"`), `Seitenleiste ohne #${id}`);
-  }
-  assert.match(dock, /id="mehrB" aria-expanded="false"/);
-  assert.match(seite, /id="zug" aria-expanded="false"/);
+  const chips = html.match(/<ul class="chips" aria-label="Auf dieser Seite">[\s\S]*?<\/ul>/)[0];
+  assert.deepEqual([...chips.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids);
+  assert.match(html, /id="zug" aria-expanded="false"/);
 });

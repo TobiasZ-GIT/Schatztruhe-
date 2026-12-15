@@ -31,7 +31,8 @@ test('Startseite: Abschnitte über Bottom-Bar oder Seitenleiste erreichbar', () 
   const seite = html.match(/<nav class="seite"[\s\S]*?<\/nav>/)[0];
   const dock = html.match(/<nav class="dock"[\s\S]*?<\/nav>/)[0];
   for (const id of ids) assert.ok(seite.includes(`href="#${id}"`), `Seitenleiste ohne #${id}`);
-  assert.match(dock, /href="schatztruhe\.html"/);
+  for (const id of ids) assert.ok(dock.includes(`href="#${id}"`), `Bottom-Bar ohne #${id}`);
+  assert.match(html.match(/<header class="bar">[\s\S]*?<\/header>/)[0], /href="schatztruhe\.html"/);
 });
 
 test('Startseite: jede Demo zeigt auf eine Spielseite mit vorhandener Kampagne und Bild', () => {
@@ -42,6 +43,11 @@ test('Startseite: jede Demo zeigt auf eine Spielseite mit vorhandener Kampagne u
     if (c) assert.ok(existsSync(root + `campaigns/${c}.json`), c);
     assert.ok(existsSync(root + bild), bild);
   }
+});
+
+test('Startseite: der Name steht groß, der Claim darunter', () => {
+  assert.match(html, /<h1 class="name" data-text="Ad·mer·sive" aria-label="Admersive">Ad·mer·sive<\/h1>/);
+  assert.match(html, /<p class="claim">Werbung, die im Raum steht\.<\/p>/);
 });
 
 test('Startseite verlinkt Marken-Seite, Impressum und Datenschutz', () => {

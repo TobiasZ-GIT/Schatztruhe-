@@ -19,12 +19,13 @@ Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 
 | Seite | Wofür |
 |---|---|
-| `index.html` | Startseite des Unternehmens. Alte Links mit `?c=ID` oder `#cfg=` leiten zum Spiel weiter. |
+| `index.html` | Startseite des Unternehmens: Name, Leistungen, Demos, Über uns, Kontakt. Alte Links mit `?c=ID` oder `#cfg=` leiten zum Spiel weiter. |
 | `schatztruhe.html` | Vorlage Schatztruhe. `?c=ID` lädt `campaigns/ID.json`. |
 | `blumenbeet.html` | Vorlage Blumenbeet, genauso mit `?c=ID`. Gehört eine Kampagne zu einer anderen Vorlage, leitet jede Spielseite auf die richtige weiter. |
 | `vorlagen.json` | Liste aller Vorlagen: Name, Seite, Bild, Beispielmarken, Messpunkt. Der Baukasten baut daraus seine Auswahl. |
 | `studio.html` | Baukasten, **intern**. Admersive stellt damit Kampagnen ein. Nicht verlinkt, für Suchmaschinen gesperrt (`noindex`). |
-| `marken.html` | Marken-Seite von Admersive: Ablauf, zwei Wege, Zusammenarbeit, spielbare Demo, Pakete, Pilot. |
+| `marken.html` | Seite „Für Marken“ (in der Navigation „Leistungen“): Ablauf, zwei Wege, Zusammenarbeit, Daten, Pakete mit Pilot, Fragen. |
+| `assets/site.css`, `assets/site.js`, `assets/icons.svg` | Gemeinsame Bausteine der vier öffentlichen Seiten: Kopfleiste, Navigation, Bänder, Kontakt, Footer. Die Kontaktadresse steht nur in `site.js` (`CONTACT`). |
 | `impressum.html` | Impressum nach österreichischem Recht, noch mit Platzhaltern. |
 | `datenschutz.html` | Datenschutzerklärung für die Seiten und die Demo, noch mit Platzhaltern. Die Demo verlinkt sie automatisch. |
 | `vertrieb/` | Vertriebsunterlagen zum Drucken: One-Pager, Leitfaden (intern), Angebotsvorlage. |

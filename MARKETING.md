@@ -73,7 +73,7 @@ Gilt gleich für One-Pager, Angebot und Verkaufsleitfaden.
 |---|---|
 | `schatztruhe.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
 | `studio.html` | Baukasten, intern. Vorlage wählen, einstellen, live im Handy prüfen, Link, QR-Code oder JSON erzeugen, Demo-Funnel ansehen. Nicht verlinkt, `noindex`. |
-| `marken.html` | Marken-Seite von Admersive: Ablauf, zwei Wege (Vorlage oder eigenes Spiel), Zusammenarbeit, spielbare Demo, Pakete, Pilot. Die Knöpfe „Pilot anfragen“ erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
+| `marken.html` | Seite „Für Marken“: Ablauf, zwei Wege (Vorlage oder eigenes Spiel), Zusammenarbeit, Daten, Pakete mit Pilot, Fragen. Die Kontaktknöpfe erscheinen, sobald `CONTACT` in `assets/site.js` gesetzt ist. |
 | `campaigns/*.json` | Eine Datei je Kampagne. Aufruf mit `schatztruhe.html?c=ID`. Dazu die Beispielmarken Neutral, Röstwerk Kaffee, Sprintwerk und Lunea (alle fiktiv). |
 | `vertrieb/` | Vertriebsunterlagen, siehe „Vertrieb“. |
 | `assets/` | Schriften (lokal), Screenshots und das Vorschaubild für Social Media. |
