@@ -5,7 +5,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const html = readFileSync(root + 'index.html', 'utf8');
+const html = readFileSync(root + 'schatztruhe.html', 'utf8');
 const glb = readFileSync(root + 'assets/truhe/truhe.glb');
 
 // gerade so viel three.js, wie readGLB braucht

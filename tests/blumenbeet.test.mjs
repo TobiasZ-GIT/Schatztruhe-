@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + f, 'utf8');
 const beet = read('blumenbeet.html');
-const truhe = read('index.html');
+const truhe = read('schatztruhe.html');
 
 // Quelltext einer Funktion oder Konstante bis zur passenden schließenden Klammer (Strings werden übersprungen)
 function extract(src, start) {

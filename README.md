@@ -2,7 +2,7 @@
 
 AR-Werbespiele im Browser für Marken, gebaut aus Vorlagen. Heute gibt es zwei:
 
-- **Die Schatztruhe** (`index.html`): Man stellt eine Truhe mit dem Logo der Marke auf den Boden, findet drei Zeichen, stellt das Würfelschloss ein und stemmt den Deckel hoch. In der Truhe liegt ein Gutschein.
+- **Die Schatztruhe** (`schatztruhe.html`): Man stellt eine Truhe mit dem Logo der Marke auf den Boden, findet drei Zeichen, stellt das Würfelschloss ein und stemmt den Deckel hoch. In der Truhe liegt ein Gutschein.
 - **Das Blumenbeet** (`blumenbeet.html`): Man gießt ein Beet mit neun Feldern, auf jedem wächst eine Blume. Drei gleiche Blumen bestimmen den Gewinn, jede Blume kann ein eigener Gutschein sein.
 
 Nach dem Spiel folgen bei beiden eine Verlosung und ein Abschluss-Bildschirm.
@@ -19,7 +19,8 @@ Ohne Einstellungen zeigt das Spiel ein neutrales Platzhalter-Branding.
 
 | Seite | Wofür |
 |---|---|
-| `index.html` | Vorlage Schatztruhe. `?c=ID` lädt `campaigns/ID.json`. |
+| `index.html` | Startseite des Unternehmens. Alte Links mit `?c=ID` oder `#cfg=` leiten zum Spiel weiter. |
+| `schatztruhe.html` | Vorlage Schatztruhe. `?c=ID` lädt `campaigns/ID.json`. |
 | `blumenbeet.html` | Vorlage Blumenbeet, genauso mit `?c=ID`. Gehört eine Kampagne zu einer anderen Vorlage, leitet jede Spielseite auf die richtige weiter. |
 | `vorlagen.json` | Liste aller Vorlagen: Name, Seite, Bild, Beispielmarken, Messpunkt. Der Baukasten baut daraus seine Auswahl. |
 | `studio.html` | Baukasten, **intern**. Admersive stellt damit Kampagnen ein. Nicht verlinkt, für Suchmaschinen gesperrt (`noindex`). |
@@ -44,7 +45,7 @@ Mehr Knöpfe gibt es auf dem Start nicht. In einer eingebetteten Vorschau ist di
 python -m http.server 8000
 ```
 
-Dann `http://localhost:8000/index.html` oder `blumenbeet.html` öffnen. Am Rechner reicht das. Auf dem Handy brauchen Kamera und AR **HTTPS**, also die Seiten über einen HTTPS-Server oder einen Tunnel aufrufen.
+Dann `http://localhost:8000/schatztruhe.html` oder `blumenbeet.html` öffnen. Am Rechner reicht das. Auf dem Handy brauchen Kamera und AR **HTTPS**, also die Seiten über einen HTTPS-Server oder einen Tunnel aufrufen.
 
 ## Neue Version veröffentlichen
 

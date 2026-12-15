@@ -71,10 +71,10 @@ Gilt gleich für One-Pager, Angebot und Verkaufsleitfaden.
 
 | Datei | Wofür |
 |---|---|
-| `index.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
+| `schatztruhe.html` | Das Spiel. Ohne Einstellungen erscheint ein neutrales Platzhalter-Branding. |
 | `studio.html` | Baukasten, intern. Vorlage wählen, einstellen, live im Handy prüfen, Link, QR-Code oder JSON erzeugen, Demo-Funnel ansehen. Nicht verlinkt, `noindex`. |
 | `marken.html` | Marken-Seite von Admersive: Ablauf, zwei Wege (Vorlage oder eigenes Spiel), Zusammenarbeit, spielbare Demo, Pakete, Pilot. Die Knöpfe „Pilot anfragen“ erscheinen, sobald `CONTACT` im Skript gesetzt ist. |
-| `campaigns/*.json` | Eine Datei je Kampagne. Aufruf mit `index.html?c=ID`. Dazu die Beispielmarken Neutral, Röstwerk Kaffee, Sprintwerk und Lunea (alle fiktiv). |
+| `campaigns/*.json` | Eine Datei je Kampagne. Aufruf mit `schatztruhe.html?c=ID`. Dazu die Beispielmarken Neutral, Röstwerk Kaffee, Sprintwerk und Lunea (alle fiktiv). |
 | `vertrieb/` | Vertriebsunterlagen, siehe „Vertrieb“. |
 | `assets/` | Schriften (lokal), Screenshots und das Vorschaubild für Social Media. |
 | `external/` | three.js, AR-Engine und QR-Code-Bibliothek, jeweils mit Lizenztext. |
@@ -89,7 +89,7 @@ Gilt gleich für One-Pager, Angebot und Verkaufsleitfaden.
 4. **Live schalten:**
    - „JSON speichern“, die Datei als `campaigns/ID.json` ablegen und den Demo-Modus ausschalten (`"demo": false`).
    - Den Empfänger für Teilnahmen eintragen.
-   - Aufruf: `index.html?c=ID&utm_source=packung`. Die Quelle taucht in den Ereignissen auf, so lassen sich Packung, Plakat und Newsletter vergleichen.
+   - Aufruf: `schatztruhe.html?c=ID&utm_source=packung`. Die Quelle taucht in den Ereignissen auf, so lassen sich Packung, Plakat und Newsletter vergleichen.
 5. **Hosting:** Alles sind statische Dateien. Wir betreiben sie. Im Paket Plus laufen sie unter der Domain der Marke, etwa `aktion.marke.at`. HTTPS ist Pflicht für Kamera und AR.
 
 ## Einstellungen (Auszug)
@@ -133,7 +133,7 @@ Das Formular sendet je Teilnahme ein `POST` mit `Content-Type: text/plain`. Der 
   "playSeconds": 74,
   "mode": "8w",
   "submittedAt": "2026-12-11T09:30:00.000Z",
-  "page": "https://aktion.marke.at/index.html"
+  "page": "https://aktion.marke.at/schatztruhe.html"
 }
 ```
 

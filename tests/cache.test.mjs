@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { ROOT, PAGES, stamp, hash } from '../tools/stempel.mjs';
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-const html = read('index.html');
+const html = read('schatztruhe.html');
 
 test('Jeder Datei-Link trägt die Kennung seines Inhalts (tools/stempel.mjs)', () => {
   for (const p of PAGES) {
@@ -45,7 +45,7 @@ async function fresh(pageVer, serverVer, url) {
 }
 
 test('Alte Seite aus dem Cache lädt die neue, bevor etwas sichtbar wird', async () => {
-  const B = 'https://x.github.io/S/index.html?c=roestwerk';
+  const B = 'https://x.github.io/S/schatztruhe.html?c=roestwerk';
   assert.deepEqual(await fresh(19, 20, B), { leaving: true, went: B + '&v=20' });
   assert.deepEqual(await fresh(20, 20, B), { leaving: false, went: null }, 'aktuell: nichts tun');
   assert.deepEqual(await fresh(20, 19, B), { leaving: false, went: null }, 'Server älter (CDN): nicht zurückspringen');

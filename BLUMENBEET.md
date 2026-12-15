@@ -10,7 +10,7 @@ Regel in einem Satz (6 Wörter): „Drei gleiche Blumen bestimmen deinen Gewinn.
 
 ## Was die Vorlage mit der Schatztruhe teilt
 
-Die Vorlage bekommt eine eigene Seite, `blumenbeet.html?c=ID`, so wie die Schatztruhe `index.html?c=ID` hat (Entscheidung vom 12. Dezember 2026). Start, Modi, Bögen, Formular, Messung und Cache-Schutz sind dort dieselben Bausteine. Eine Verbesserung an diesen Bausteinen muss deshalb in beiden Seiten landen; `tests/blumenbeet.test.mjs` prüft, dass sie gleich bleiben.
+Die Vorlage bekommt eine eigene Seite, `blumenbeet.html?c=ID`, so wie die Schatztruhe `schatztruhe.html?c=ID` hat (Entscheidung vom 12. Dezember 2026). Start, Modi, Bögen, Formular, Messung und Cache-Schutz sind dort dieselben Bausteine. Eine Verbesserung an diesen Bausteinen muss deshalb in beiden Seiten landen; `tests/blumenbeet.test.mjs` prüft, dass sie gleich bleiben.
 
 Laut [DESIGN.md](DESIGN.md) nutzt jede Vorlage Bogen, Knopf, Eingabefeld, Gewinnschein, Meldung und Kleingedrucktes unverändert und bringt höchstens ein eigenes HUD-Element mit. Für das Blumenbeet heißt das:
 

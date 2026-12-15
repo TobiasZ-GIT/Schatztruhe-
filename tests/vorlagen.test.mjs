@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + f, 'utf8');
 const VORLAGEN = JSON.parse(read('vorlagen.json'));
-const truhe = read('index.html');
+const truhe = read('schatztruhe.html');
 
 function extract(src, start) {
   const i = src.indexOf(start);

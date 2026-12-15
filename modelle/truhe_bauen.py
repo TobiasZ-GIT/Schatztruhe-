@@ -1,6 +1,6 @@
 # Builds the treasure chest for the template "Die Schatztruhe".
 # Run inside Blender (background is fine). Units: metres, Blender Z up, front faces -Y.
-# Sizes match the game (index.html): W .44, D .30, body height .22, lid hinge at the back top edge.
+# Sizes match the game (schatztruhe.html): W .44, D .30, body height .22, lid hinge at the back top edge.
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix, Euler
 

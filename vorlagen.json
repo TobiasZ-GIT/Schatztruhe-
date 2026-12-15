@@ -2,7 +2,7 @@
   {
     "id": "schatztruhe",
     "name": "Die Schatztruhe",
-    "seite": "index.html",
+    "seite": "schatztruhe.html",
     "status": "verfuegbar",
     "kurz": "Zeichen finden, Schloss einstellen, Deckel heben. Mit Gutschein, Verlosung und Link zum Teilen.",
     "bild": "assets/shots/neutral-play.webp?v=34a15e52",

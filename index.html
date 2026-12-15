@@ -1,1326 +1,342 @@
 <!DOCTYPE html>
-<html lang="de" class="boot" data-hand="0">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Die Schatztruhe</title>
-<meta name="claude:search" content="Ein AR-Werbespiel als Vorlage für Marken: Eine Schatztruhe steht auf dem echten Fußboden, man sucht drei leuchtende Zeichen, stellt das Würfelschloss ein und öffnet den Deckel. Darin liegt ein Gutscheincode, danach folgt die Teilnahme an einer Verlosung mit Einwilligungen und ein Abschluss-Bildschirm. Logo, Farben, Schrift, Holz und Metall der Truhe, Texte und Preise kommen aus einer Kampagnen-Konfiguration; ohne Konfiguration zeigt die Seite ein neutrales Platzhalter-Branding.">
-<meta name="theme-color" content="#eeede7">
+<title>Admersive · Werbung, die im Raum steht</title>
+<script>
+// old campaign links (index.html?c=…, #cfg=…) still open the game
+{const q=new URLSearchParams(location.search);if(q.has('c')||q.has('preview')||/^#(cfg=|debug)/.test(location.hash))location.replace('schatztruhe.html'+location.search+location.hash)}
+</script>
+<meta name="description" content="Admersive aus Österreich baut AR-Werbespiele für Marken und Agenturen. Ein QR-Code auf der Kampagne stellt ein Spiel mit Ihrem Logo in den Raum Ihrer Kundschaft.">
+<meta name="theme-color" content="#eeede7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1b20" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Admersive: Werbung, die im Raum steht">
+<meta property="og:description" content="AR-Werbespiele für Marken und Agenturen, im Browser, ohne App.">
+<meta property="og:image" content="assets/og-marken.jpg?v=957109a4">
+<meta property="og:type" content="website">
 <style>
-/* nothing shows until brand, fonts and chest are ready; CSS lets go after 10 s even if the script never runs */
-html.boot body>*{visibility:hidden;animation:unboot 0s 10s forwards}
-@keyframes unboot{to{visibility:visible}}
-/* VOICE occasion: a two-minute brand moment that ends with a prize; friendly, clear, never loud
-   IDEA risograph print: paper, two spot inks that slip out of register, grain, one handwritten note
-   PICTURE the live 3D chest on camera feed or plain paper
-   COLOUR paper + ink + spot-1 (brand main) + spot-2 (brand second) + yellow once; dark paper when the brand is dark
-   TYPE Archivo (condensed for the poster line, normal for text), Gochi Hand for one note, Courier Prime for codes; brands may swap the display face
-   LAYOUT full-bleed stage; logo top left; one cut paper sheet at the bottom at a time; no shadows, no blur */
+/* VOICE the company front door: who Admersive is, what it makes, where to play, how to reach it. Few words.
+   IDEA the same riso bands as the product page; the hero shows the two games as printed phones on the table */
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2?v=e3a28ead) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2?v=5717f370) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-ext-wdth-normal.woff2?v=5717f370) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Gochi Hand';font-weight:400;font-display:swap;src:url(assets/fonts/gochi-hand-latin-400-normal.woff2?v=8851738d) format('woff2')}
 @font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2?v=f09844e1) format('woff2')}
 @font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2?v=5c7ae1cc) format('woff2')}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2?v=8909904a) format('woff2')}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2?v=f9a06e79) format('woff2')}
-@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(assets/fonts/inter-latin-800-normal.woff2?v=a7d0a50f) format('woff2')}
-@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(assets/fonts/fraunces-latin-600-normal.woff2?v=3a1de771) format('woff2')}
-@font-face{font-family:Fraunces;font-weight:800;font-display:swap;src:url(assets/fonts/fraunces-latin-800-normal.woff2?v=daf58e75) format('woff2')}
-@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2?v=d857325c) format('woff2')}
-@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(assets/fonts/montserrat-latin-800-normal.woff2?v=ba826fb8) format('woff2')}
-@font-face{font-family:'Pirata One';font-weight:400;font-display:swap;src:url(assets/fonts/pirata-one-latin-400-normal.woff2?v=44b3b229) format('woff2')}
-@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(assets/fonts/nunito-latin-400-normal.woff2?v=a5906e15) format('woff2')}
-@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(assets/fonts/nunito-latin-800-normal.woff2?v=2363d3ed) format('woff2')}
-/* defaults are the neutral template, so a page that is slow to brand itself never shows another look */
-:root{color-scheme:light;--paper:#f4f4f2;--paper-sunk:#e7e7e6;--ink:#1f2328;--ink-soft:#636669;--spot-1:#1f2328;--on-spot-1:#ffffff;--spot-2:#3d5a80;--on-spot-2:#ffffff;--spot-2-text:#3d5a80;--spot-3:#d6d7d6;--on-spot-3:#1f2328;--fehler:#b42a2f;--focus:#3d5a80;
-  --font:Inter,system-ui,sans-serif;--display:Inter,system-ui,sans-serif;--display-stretch:100%;--hand:'Gochi Hand','Segoe Print',cursive;--mono:'Courier Prime','Courier New',monospace;
-  --mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--r:0px;--rb:3px;
+:root{color-scheme:light;--paper:#eeede7;--paper-sunk:#e0ded5;--ink:#1f1d1b;--ink-soft:#57534d;--spot-1:#ff48b0;--on-spot-1:#1f1d1b;--spot-2:#3255a4;--on-spot-2:#eeede7;--spot-3:#ffe800;--on-spot-3:#1f1d1b;--mix:multiply;--versatz:2px;--korn:.14;--strich:2px;--rand:max(5vw,18px);--linie:color-mix(in srgb,currentColor 22%,transparent);
+  --font:Archivo,system-ui,sans-serif;--mono:'Courier Prime','Courier New',monospace;--hand:'Gochi Hand','Segoe Print',cursive;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-[data-theme=dark]{color-scheme:dark;--mix:screen}
-[data-hand="0"]{--versatz:0px;--korn:0;--r:18px;--rb:12px}
-[data-hand="2"]{--versatz:4px;--korn:.22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#1c1b20;--paper-sunk:#28272d;--ink:#efece4;--ink-soft:#b4afa6;--spot-1:#ff5cba;--on-spot-1:#1c1b20;--spot-2:#7b98e6;--on-spot-2:#1c1b20;--spot-3:#ffe24a;--on-spot-3:#1c1b20;--mix:screen}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1c1b20;--paper-sunk:#28272d;--ink:#efece4;--ink-soft:#b4afa6;--spot-1:#ff5cba;--on-spot-1:#1c1b20;--spot-2:#7b98e6;--on-spot-2:#1c1b20;--spot-3:#ffe24a;--on-spot-3:#1c1b20;--mix:screen}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:var(--paper);color:var(--ink);font:17px/1.5 var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
-input,textarea{-webkit-user-select:text;user-select:text}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+img{max-width:100%;display:block;height:auto}
 a{color:inherit}
-#stage{position:fixed;inset:0;background-color:var(--paper);background-image:radial-gradient(circle,var(--paper-sunk) 30%,transparent 33%);background-size:9px 9px;background-position:center}
-#stage.live{background:#000}
-#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-#gl,#xr8{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
-.grain{position:relative;isolation:isolate}
-.grain::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:3}
-[data-theme=dark] .grain::after{filter:invert(1)}
-.passer{position:absolute;top:8px;right:8px;width:14px;height:14px;color:var(--ink-soft)}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--font);font-weight:850;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(52px,14vw,100px);line-height:.88;font-stretch:72%;max-width:10ch;position:relative;isolation:isolate}
+h1::before{content:attr(data-text) / "";position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
+h2{font-size:clamp(36px,9.4vw,58px);line-height:.92;font-stretch:76%;max-width:15ch}
+h3{font-size:21px;line-height:1.1;font-weight:800;font-stretch:88%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--rand)}
+.soft{color:var(--ink-soft)}
+.versatz{box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* logo: image, wordmark or the neutral placeholder stamp */
-.logo{display:inline-flex;align-items:center;min-height:36px;max-width:min(52vw,220px);font:850 22px/1 var(--display);font-stretch:var(--display-stretch);color:var(--ink)}
-.logo img{display:block;height:40px;width:auto;max-width:min(52vw,220px);object-fit:contain;object-position:left center}
-.logo.ph{border:var(--strich) solid var(--spot-2);border-radius:3px;padding:6px 12px;font:760 14px/1 var(--font);color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);min-height:0}
-#start>.logo,#outro>.logo,#hud .logo{background:var(--paper);padding:6px 10px;border-radius:var(--rb)}
-#start>.logo.ph,#outro>.logo.ph,#hud .logo.ph{padding:6px 12px}
-.logo .fake{flex:none;margin-left:10px;border:var(--strich) solid var(--spot-2);border-radius:3px;padding:4px 8px;font:760 14px/1 var(--font);font-stretch:100%;color:var(--spot-2-text);transform:rotate(-3deg);mix-blend-mode:var(--mix);white-space:nowrap}
+/* bands: one per section, full width, alternating ink */
+.band{position:relative;isolation:isolate;padding:56px 0 64px;border-top:var(--strich) solid var(--ink);scroll-margin-top:58px}
+.band::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:-1}
+.b-papier{background:var(--paper)}
+.b-grau{background:var(--paper-sunk)}
+.b-tinte{background:var(--ink);color:var(--paper);border-top-color:var(--ink)}
+.b-tinte .soft,.b-tinte .zwei>div>p{color:color-mix(in srgb,var(--paper) 76%,var(--ink))}
+.b-gelb{background:var(--spot-3);color:var(--on-spot-3)}
+:root[data-theme=dark] :is(.band,.t)::after{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.band,.t)::after{filter:invert(1)}}
+.kopf{display:grid;gap:14px;margin-bottom:30px}
+.kopf p{font-size:17px;max-width:50ch}
+.b-papier .kopf p,.b-grau .kopf p{color:var(--ink-soft)}
 
-/* in-game HUD */
-#hud{position:fixed;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#hud.play{display:flex}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
-.top>.logo{justify-self:start}
-.tools{grid-column:2;grid-row:1;display:flex;gap:8px;pointer-events:auto}
-.tools button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--paper);background:color-mix(in srgb,var(--paper) 86%,transparent);color:var(--ink);box-shadow:0 1px 6px #0003;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.tools svg{width:22px;height:22px;display:block}
-#mute .off,#mute[aria-pressed=false] .on{display:none}
-#mute[aria-pressed=false] .off{display:block}
-#slots{grid-column:1/-1;justify-self:center;display:flex;gap:6px;background:var(--paper);padding:6px;border-radius:var(--r);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
-.slot{width:44px;height:54px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--ink-soft);font:700 18px var(--mono);
-  background-image:linear-gradient(90deg,var(--ink-soft) 50%,transparent 50%),linear-gradient(90deg,var(--ink-soft) 50%,transparent 50%),linear-gradient(0deg,var(--ink-soft) 50%,transparent 50%),linear-gradient(0deg,var(--ink-soft) 50%,transparent 50%);
-  background-size:8px 2px,8px 2px,2px 8px,2px 8px;background-position:0 0,0 100%,0 0,100% 0;background-repeat:repeat-x,repeat-x,repeat-y,repeat-y}
-.slot img{width:30px;height:30px;display:block}
-.slot b{color:inherit;font:700 13px/1 var(--mono);letter-spacing:1px}
-.slot.on{background:var(--spot-3);color:var(--on-spot-3)}
-[data-hand="0"] .slot{background-image:none}
-.slot.new{animation:pop .3s ease-out}
-.card{align-self:center;width:100%;max-width:540px;background:var(--paper);color:var(--ink);padding:16px 20px 18px;pointer-events:auto}
-.card h2{font:800 26px/1.05 var(--display);font-stretch:85%;margin:0 0 4px;color:var(--ink)}
-.card p{margin:0;color:var(--ink-soft)}
-body.sheet #card{display:none}
-#diag{position:fixed;left:max(16px,env(safe-area-inset-left));top:42%;background:#000b;color:#9f9;font:12px/1.35 ui-monospace,Menlo,monospace;padding:8px 10px;white-space:pre;pointer-events:none;display:none}
-#hint{margin-top:8px;color:var(--spot-2-text);font-weight:650;font-size:16px;display:none}
-#meter{height:12px;background:var(--paper-sunk);box-shadow:inset 0 0 0 var(--strich) var(--ink);margin-top:12px;overflow:hidden;display:none}
-#meter i{display:block;height:100%;width:0;background:var(--spot-1)}
-#again,#manualB,#manualRow{margin-top:12px;width:100%}
-#card #keys{margin-top:8px;font-size:14px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#gl:focus-visible{outline:3px solid var(--focus);outline-offset:-8px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:3px;font:740 17px/1 var(--font);font-stretch:90%;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.btn .i{width:21px;height:21px;stroke-width:2.3}
+.btn.haupt{background:var(--spot-1);color:var(--on-spot-1);box-shadow:3px 3px 0 0 var(--spot-2)}
+.btn.papier{background:transparent;color:inherit;box-shadow:inset 0 0 0 var(--strich) currentColor}
+.btn.tinte{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translate(2px,2px)}
+.btn.haupt:active{box-shadow:1px 1px 0 0 var(--spot-2)}
+.btn.klein{min-height:44px;padding:0 14px;font-size:15px}
+:is(a,button,summary):focus-visible{outline:3px solid var(--spot-2);outline-offset:3px}
+.b-tinte :focus-visible{outline-color:var(--paper)}
+.pink :focus-visible{outline-color:var(--on-spot-1)}
+.b-gelb :focus-visible{outline-color:var(--on-spot-3)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{flex:1 1 auto}
+.stempel{align-self:flex-start;justify-self:start;display:inline-flex;border:var(--strich) solid currentColor;border-radius:3px;padding:4px 10px;font:760 14px/1.2 var(--font);font-stretch:85%;transform:rotate(-3deg)}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;font:760 13px/1.2 var(--font);font-stretch:85%;padding:3px 8px;border-radius:3px;white-space:nowrap;border:var(--strich) solid}
+.tag.yes{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.tag.next{border-color:var(--spot-2);color:var(--spot-2)}
+.hand{display:inline-block;font:400 21px/1.1 var(--hand);color:var(--spot-2);transform:rotate(-3deg);transform-origin:left bottom}
+.b-tinte .hand{color:inherit}
 
-/* buttons: Knopf */
-button,.btn{font:720 17px/1 var(--font);font-stretch:92%;min-height:50px;border-radius:var(--rb);border:0;cursor:pointer;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s;position:relative}
-.primary{background:var(--spot-1);color:var(--on-spot-1);box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-2)}
-.primary:active{transform:translate(var(--versatz),var(--versatz));box-shadow:0 0 0 0 var(--spot-2)}
-[data-hand="0"] .primary{box-shadow:none}
-[data-hand="0"] .ghost,[data-hand="0"] .peek{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
-[data-hand="0"] .card{border-radius:var(--r);box-shadow:0 8px 28px #0000002e}
-[data-hand="0"] .screen>.panel,[data-hand="0"] .sheet>.in{border-radius:var(--r)}
-[data-hand="0"] .prize,[data-hand="0"] .ticket
-[data-hand="0"] .ticket{box-shadow:inset 0 0 0 1.5px var(--ink-soft)}
-[data-hand="0"] .code{border-top-width:1.5px}
-[data-hand="0"] .code span,[data-hand="0"] #meter,[data-hand="0"] #meter i,[data-hand="0"] #toast{border-radius:8px}
-[data-hand="0"] #meter{box-shadow:none}
-[data-hand="0"] .slot{background:var(--paper-sunk);border-radius:10px}
-[data-hand="0"] .slot.on{background:var(--spot-3)}
-[data-hand="0"] .passer,[data-hand="0"] #handNote{display:none}
-[data-hand="0"] #stage:not(.live){background-image:none}
-[data-hand="0"] .logo.ph,[data-hand="0"] .logo .fake{transform:none;border-width:1.5px;border-style:dashed;mix-blend-mode:normal}
-[data-hand="0"] .screen h1,[data-hand="0"] .sheet h2,[data-hand="0"] .card h2{letter-spacing:-.02em}
-.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 var(--strich) var(--ink)}
-.ghost:active{background:var(--paper-sunk)}
-.link{background:none;color:var(--ink);min-height:44px;font-size:16px;text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:5px;padding:0 4px}
-button:focus-visible,.btn:focus-visible,input:focus-visible,label.chk input:focus-visible+.box{outline:3px solid var(--focus);outline-offset:2px}
-button:disabled{background:var(--paper-sunk);color:var(--ink-soft);box-shadow:none;cursor:default;transform:none}
-.btns{display:grid;gap:12px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-
-/* start + outro screens: one paper sheet at the bottom */
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-y:auto}
-.screen>.logo{align-self:flex-start}
-.screen>.panel{width:100%;max-width:520px;align-self:center;background:var(--paper);padding:22px 22px 18px}
-.screen h1{position:relative;isolation:isolate;font:850 clamp(40px,12vw,62px)/.92 var(--display);font-stretch:var(--display-stretch);letter-spacing:-.01em;margin:0;color:var(--ink)}
-.screen h1::before{content:attr(data-text);content:attr(data-text) / "";position:absolute;inset:0;color:var(--spot-1);transform:translate(calc(var(--versatz)*2),var(--versatz));mix-blend-mode:var(--mix);pointer-events:none;z-index:1}
-[data-hand="0"] .screen h1::before{content:none}
-.screen .lead{margin:12px 0 16px;max-width:44ch;color:var(--ink)}
-.prize{display:grid;gap:2px;padding:12px 16px 14px;margin:0 0 18px;background:var(--spot-3);color:var(--on-spot-3)}
-.prize .pk{font:640 13px/1.3 var(--font)}
-.prize b{font:800 22px/1.1 var(--display);font-stretch:85%}
-.prize .ps{font-size:15px;font-weight:600}
-.hand{display:inline-flex;align-items:flex-end;gap:4px;font:400 21px/1.1 var(--hand);color:var(--spot-2-text);transform:rotate(-3deg);transform-origin:left bottom;margin:2px 0 0 6px;pointer-events:none}
-.hand svg{width:40px;height:30px;flex:none}
-[data-hand="0"] .hand{font:600 14px/1.4 var(--font);color:var(--ink-soft);transform:none;margin:0}
-[data-hand="0"] .hand svg{display:none}
-.qr{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink)}
-.qr canvas{width:88px;height:88px;flex:none;image-rendering:pixelated}
-#note{font-size:15px;color:var(--ink-soft);margin:10px 0 0;min-height:1em}
-#note:empty{margin:0}
-.fine{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:10px}
-.fine .legal{margin:0}
-.more{min-height:32px;font-size:13px;padding:0 2px;color:var(--ink-soft)}
-#moreT .legal{margin-top:4px}
-.legal,.ver{font-size:14px;color:var(--ink-soft);margin:10px 0 0;line-height:1.45}
-.legal a,.ver a{color:var(--ink);text-decoration-color:var(--spot-2);text-decoration-thickness:1.5px;text-underline-offset:3px}
-.ver{font-size:13px}
-
-/* bottom sheets: Bogen */
-.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;display:flex;justify-content:center;padding:0 max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));animation:up .2s ease-out}
-.sheet>.in{width:100%;max-width:520px;background:var(--paper);color:var(--ink);padding:22px 22px 18px}
-.sheet h2{font:800 32px/1 var(--display);font-stretch:85%;margin:0 0 8px}
-.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.peek{min-height:36px;font:640 14px/1 var(--font);padding:0 12px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 var(--strich) var(--ink);flex:none}
-.sheet p{margin:0 0 14px;color:var(--ink)}
-.sheet .btns{margin-top:4px}
-/* Gewinnschein */
-.ticket{margin:0 0 16px;box-shadow:inset 0 0 0 var(--strich) var(--ink);overflow:hidden}
-.ticket .tp{position:relative;background:var(--spot-3);color:var(--on-spot-3);padding:16px 18px 14px;overflow:hidden}
-.ticket .tp::before{content:'';position:absolute;inset:0 0 0 64%;background:radial-gradient(circle,var(--spot-1) 30%,transparent 32%) 0 0/6px 6px;mix-blend-mode:var(--mix);opacity:.9}
-[data-hand="0"] .ticket .tp::before{display:none}
-.ticket .tk{position:relative;font:640 13px/1.3 var(--font)}
-.ticket .tt{position:relative;font:850 44px/.95 var(--display);font-stretch:var(--display-stretch);margin:6px 0 4px}
-.ticket .ts{position:relative;font-size:16px;font-weight:600}
-.code{display:flex;align-items:center;gap:10px;margin:0;padding:12px 18px 14px;border-top:var(--strich) dashed var(--ink);background:var(--paper)}
-.code span{flex:1;font:700 24px/1.2 var(--mono);letter-spacing:.04em;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;background:var(--paper-sunk);padding:8px 12px}
-.code button{min-height:44px;font-size:16px;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--spot-2);text-decoration-thickness:var(--strich);text-underline-offset:5px;padding:0 4px}
-/* Formular */
-form label{display:block;font:640 13px/1.3 var(--font);margin:14px 0 6px}
-form input[type=text],form input[type=email]{width:100%;font:400 17px var(--font);min-height:48px;padding:0 12px;border:0;border-bottom:var(--strich) solid var(--ink);border-radius:3px 3px 0 0;background:var(--paper-sunk);color:var(--ink)}
-form input[aria-invalid=true]{border-bottom:3px solid var(--fehler)}
-form label.chk{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;font:400 15px/1.4 var(--font);margin:14px 0 0;color:var(--ink);cursor:pointer}
-label.chk input{position:absolute;opacity:0;width:1px;height:1px}
-label.chk .box{position:relative;width:22px;height:22px;margin-top:1px;box-shadow:inset 0 0 0 var(--strich) var(--ink);border-radius:2px;background:var(--paper)}
-label.chk .box svg{pointer-events:none;position:absolute;left:-2px;top:-9px;width:32px;height:32px;color:var(--spot-2);stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .25s ease-out}
-label.chk input:checked+.box svg{stroke-dashoffset:0}
-.small{font-size:14px;color:var(--ink-soft);margin:10px 0 0!important}
-.small a{color:var(--ink)}
-.err{color:var(--fehler);font-weight:600;font-size:15px;margin:12px 0 0!important;min-height:0}
-#form .btns{margin-top:16px}
-/* win and thanks stay below the HUD (logo, sound, quit, symbols) */
-#win,#thanks{max-height:calc(100% - 150px - env(safe-area-inset-top))}
-#win .in,#thanks .in{padding:16px 18px 12px}
-#win h2,#thanks h2{font-size:28px}
-#win .ticket{margin-bottom:12px}
-#win .ticket .tp{padding:12px 16px 10px}
-#win .ticket .tt{font-size:32px;margin:4px 0 2px}
-#win .code{padding:8px 14px 10px}
-#win .code span{font-size:20px;padding:6px 10px}
-#win .btns,#thanks .btns{gap:10px}
-.duo{display:flex;flex-wrap:wrap;gap:10px 12px}
-.duo>*{flex:1 1 auto} /* side by side while both labels fit, else one per row */
-.duo .link{min-height:40px}
-/* Meldung */
-#toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 40px));background:var(--ink);color:var(--paper);font:640 15px/1.3 var(--font);padding:12px 16px;box-shadow:var(--versatz) var(--versatz) 0 0 var(--spot-1);transition:transform .12s ease-out;z-index:9;pointer-events:none;max-width:calc(100% - 32px)}
-#toast.on{transform:translate(-50%,0)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--strich) solid var(--ink);padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.mark{display:flex;align-items:center;gap:9px;font:850 25px/1 var(--font);font-stretch:72%;text-decoration:none;white-space:nowrap}
+.mark svg{flex:none}
+.mark .ov{mix-blend-mode:var(--mix)}
+.bar .mark{margin-right:auto}
+.bar .btn{min-height:44px;padding:0 14px;font-size:15px;box-shadow:2px 2px 0 0 var(--spot-2)}
+/* cards (only where a card means "one thing") */
+.t{position:relative;isolation:isolate;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+.t::after{content:'';position:absolute;inset:0;background:var(--grain);opacity:var(--korn);mix-blend-mode:var(--mix);pointer-events:none;z-index:2}
+.closing h2{max-width:13ch}
+.closing .wrap{display:grid;gap:22px}
+.closing .cta{flex-direction:column}
+footer{background:var(--paper-sunk);border-top:var(--strich) solid var(--ink);padding:40px 0 30px;font-size:14px;color:var(--ink-soft)}
+footer .wrap{display:grid;gap:24px}
+footer a{color:var(--ink)}
+.lexikon{padding:22px;gap:6px;max-width:400px}
+.lexikon .wort{font:850 46px/.9 var(--font);font-stretch:72%;letter-spacing:-.01em}
+.lexikon p:last-child{font-size:15px;margin-top:6px}
 [hidden]{display:none!important}
-@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
-@keyframes up{from{transform:translateY(24px)}to{transform:none}}
-@media(max-width:400px){.slot{width:40px;height:50px}.slot img{width:26px;height:26px}.row{grid-template-columns:1fr}.ticket .tt{font-size:38px}.screen>.panel,.sheet>.in{padding:18px 18px 16px}}
-@media(min-width:700px){.screen>.panel,.sheet>.in{padding:28px 32px 24px}}
-@media(max-height:900px){#start .panel{padding-top:18px;padding-bottom:14px}#start .lead{font-size:16px;margin:8px 0 12px}#start .prize{padding:10px 14px 11px;margin-bottom:14px}#start .prize b{font-size:20px}#start .prize .ps{font-size:14px}#start .btns{gap:10px}#start button{min-height:46px}#start .legal{font-size:13px;margin-top:8px}#start .ver{font-size:12px;margin-top:4px;line-height:1.35}#start .hand{font-size:19px;margin-top:-2px}}
-@media(prefers-reduced-motion:reduce){.slot.new,.sheet{animation:none}button,#toast,label.chk .box svg{transition:none}}
+
+/* hero: claim left, two phones right */
+.hero{border-top:0;padding-top:34px}
+.hero .wrap{display:grid;gap:34px}
+.hero .text{display:grid;gap:20px;align-content:start}
+.hero .lead{font-size:19px;max-width:30ch}
+.buehne{position:relative;height:470px;max-width:420px;width:100%;justify-self:center}
+.buehne a{position:absolute;top:0;width:54%;aspect-ratio:390/844;overflow:hidden;background:var(--paper);box-shadow:0 0 0 var(--strich) var(--ink),5px 5px 0 var(--strich) var(--spot-2);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.buehne img{width:100%;height:100%;object-fit:cover}
+.buehne a:first-child{left:0;transform:rotate(-5deg)}
+.buehne a+a{left:auto;right:0;top:36px;transform:rotate(4deg)}
+.buehne a:hover{transform:rotate(0) translateY(-6px);z-index:2}
+.buehne .hand{position:absolute;bottom:-6px;left:4%;z-index:3}
+
+/* services: two cards and icon chips */
+.zwei-k{display:grid;gap:18px}
+.leist{padding:24px;gap:12px;border:var(--strich) solid var(--ink);text-decoration:none}
+.leist .i.gross{width:40px;height:40px;color:var(--spot-2)}
+.leist p{color:var(--ink-soft);max-width:34ch}
+.leist .tags{display:flex;gap:6px;flex-wrap:wrap}
+.leist .weiter{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:760}
+.leist .weiter .i{transition:transform .2s}
+.leist:hover .weiter .i{transform:translateX(4px)}
+.leist.dunkel{background:var(--ink);color:var(--paper)}
+.leist.dunkel p{color:color-mix(in srgb,var(--paper) 76%,var(--ink))}
+.leist.dunkel .i.gross{color:var(--spot-1)}
+.chips{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:9px;padding:9px 15px 9px 11px;border:var(--strich) solid var(--ink);border-radius:3px;background:var(--paper);font-weight:700;font-size:15px}
+.chips .i{color:var(--spot-2)}
+
+/* demos: a swipe row of playable phones */
+.demos{display:grid;grid-auto-flow:column;grid-auto-columns:44%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--rand));padding:4px var(--rand) 14px;scrollbar-width:none}
+.demos::-webkit-scrollbar{display:none}
+.demos a{scroll-snap-align:start;display:grid;gap:10px;text-decoration:none}
+.demos .bild{position:relative;aspect-ratio:390/844;overflow:hidden;box-shadow:0 0 0 var(--strich) var(--ink);background:var(--paper-sunk)}
+.demos img{width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.demos a:hover img{transform:scale(1.03)}
+.demos .los{position:absolute;right:8px;bottom:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--spot-1);color:var(--on-spot-1);box-shadow:2px 2px 0 0 var(--spot-2)}
+.demos .los .i{width:20px;height:20px;stroke-width:2.4}
+.demos b{display:block;font-size:16px;line-height:1.2}
+.demos small{color:var(--ink-soft);font-size:14px}
+.notiz{font-size:14px;color:var(--ink-soft);margin-top:10px}
+
+/* about */
+.ueber .wrap{display:grid;gap:30px}
+.ueber p{font-size:19px;max-width:36ch}
+.ueber .lexikon{transform:rotate(-1.5deg)}
+
+.closing h2{max-width:13ch}
+.closing .wrap{display:grid;gap:22px}
+.closing .cta{flex-direction:column}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+footer .rechts{margin-left:auto}
+
+/* bottom bar on phones, side rail on large screens */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:4px;padding:5px;background:var(--paper);color:var(--ink);border:var(--strich) solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 0 var(--spot-2);max-width:520px;margin:0 auto}
+.dock a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;text-decoration:none;font:700 11.5px/1 var(--font);font-stretch:90%;border-radius:3px;color:var(--ink-soft)}
+.dock .i{width:22px;height:22px}
+.dock a[aria-current]{color:var(--ink);background:var(--paper-sunk)}
+.dock a[aria-current] .i{color:var(--spot-2)}
+.dock .los{flex:1.5 1 0;flex-direction:row;gap:8px;font-size:16px;background:var(--spot-1);color:var(--on-spot-1)}
+.dock .los .i{width:20px;height:20px;stroke-width:2.4}
+.seite{display:none}
+.nur-gross{display:none!important}
+
+@media(min-width:640px){
+  body{font-size:17px}
+  .nur-gross{display:flex!important}
+  .band{padding:80px 0 88px}
+  .hero{padding-top:64px}
+  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+  .buehne{height:520px}
+  .zwei-k{grid-template-columns:1fr 1fr}
+  .demos{grid-auto-columns:30%}
+  .ueber .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+  .closing .cta{flex-direction:row}.closing .cta .btn{flex:0 0 auto}
+}
+@media(min-width:1000px){
+  body{padding-bottom:0}
+  .dock{display:none}
+  .band{scroll-margin-top:66px}
+  .demos{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;margin:0;padding:4px 0 0}
+  :root{--schiene:76px}
+  :root.breit{--schiene:236px}
+  body{padding-left:var(--schiene);transition:padding-left .38s cubic-bezier(.2,.8,.2,1)}
+  .seite{position:fixed;top:0;left:0;bottom:0;z-index:25;width:var(--schiene);display:flex;flex-direction:column;gap:4px;padding:0 10px 14px;overflow:hidden;background:var(--paper);border-right:var(--strich) solid var(--ink);transition:width .38s cubic-bezier(.2,.8,.2,1)}
+  .seite .kopf{height:56px;margin:0 -10px 8px;padding:0 10px;display:flex;align-items:center;border-bottom:var(--strich) solid var(--ink)}
+  .seite a,.seite button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;height:48px;padding:0 16px;border-radius:3px;font:700 15px/1 var(--font);color:var(--ink-soft);white-space:nowrap}
+  .seite a:hover,.seite button:hover,.seite a[aria-current]{color:var(--ink);background:var(--paper-sunk)}
+  .seite a[aria-current] .i{color:var(--spot-2)}
+  .seite :focus-visible{outline:var(--strich) solid var(--spot-2);outline-offset:-2px}
+  .seite span{opacity:0;transition:opacity .15s}
+  .breit .seite span{opacity:1;transition:opacity .25s .12s}
+  .seite #zug .i{transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+  .breit .seite #zug .i{transform:scaleX(-1)}
+  .seite .unten{margin-top:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.buehne a,.demos img,.leist .i,body,.seite,.seite *{transition:none!important}}
 </style>
 </head>
 <body>
-<div id="stage"><video id="cam" playsinline muted></video><canvas id="gl"></canvas></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l10.8 6.4c.7.4.7 1.4 0 1.8L8.6 18.6c-.7.4-1.6-.1-1.6-.9z"/></symbol>
+  <symbol id="i-vorlagen" viewBox="0 0 24 24"><rect x="3.5" y="7.2" width="12.5" height="13.3" rx="1"/><path d="M8 3.8h11.4c.6 0 1.1.5 1.1 1.1v11.8"/></symbol>
+  <symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.8 4.7a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-leistung" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.6-8.5 4.6-8.5-4.6z"/><path d="M3.5 12.3l8.5 4.6 8.5-4.6M3.5 16.4l8.5 4.6 8.5-4.6"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2"/><path d="M10.8 18h2.4"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="M4 6.5l8 6.3 8-6.3"/></symbol>
+  <symbol id="i-seite" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9.5 4.5v15M13.5 9.5l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="i-daten" viewBox="0 0 24 24"><path d="M12 3.3l7.5 2.9v5.4c0 4.6-3.2 8.1-7.5 9.4-4.3-1.3-7.5-4.8-7.5-9.4V6.2z"/><path d="M8.8 12.1l2.3 2.3 4.2-4.4"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 7.5h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14 7.5v10" stroke-dasharray="1.6 2"/></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+</svg>
 
-<div id="hud">
-  <div class="top">
-    <div class="logo" data-logo></div>
-    <div id="slots" aria-label="Gefundene Zeichen"></div>
-    <div class="tools"><button id="mute" type="button" aria-pressed="true" aria-label="Ton"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="quit" type="button" aria-label="Beenden"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
-  </div>
-  <div id="diag"></div>
-  <div class="card grain" id="card" aria-live="polite">
-    <h2 id="cardH">Drei Zeichen suchen</h2>
-    <p id="cardP"></p>
-    <div id="hint"></div>
-    <p id="keys" hidden></p>
-    <span class="sr" id="say"></span>
-    <div id="meter"><i></i></div>
-    <button class="primary" id="manualB" type="button" hidden>Boden selbst einstellen</button>
-    <div class="row" id="manualRow" hidden><button class="ghost" id="lowerB" type="button">Tiefer</button><button class="ghost" id="higherB" type="button">Höher</button></div>
-    <button class="primary" id="again" type="button" hidden>Gewinn ansehen</button>
-  </div>
-</div>
+<header class="bar"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Admersive, zum Anfang"><svg width="28" height="24" viewBox="0 0 30 26" aria-hidden="true"><rect x="0" y="0" width="18" height="18" fill="var(--spot-1)"/><rect class="ov" x="10" y="8" width="18" height="18" fill="var(--spot-2)"/></svg>Admersive</a>
+  <a class="btn haupt nur-gross" href="schatztruhe.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Demo spielen</a>
+</div></header>
 
-<section id="start" class="screen">
-  <div class="logo" data-logo></div>
-  <div class="panel grain">
-    <svg class="passer" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 0v14M0 7h14" stroke="currentColor" stroke-width="1.2"/></svg>
-    <h1 id="title" data-text="Die Schatztruhe">Die Schatztruhe</h1>
-    <p class="lead" id="intro">Finde drei Zeichen, stell das Schloss ein, öffne den Deckel.</p>
-    <div class="prize" id="prizeBox"><span class="pk">Zu gewinnen</span><b id="prizeT"></b><span class="ps" id="prizeS"></span></div>
-    <div class="btns">
-      <button class="primary" id="bGo" type="button" hidden>Mit Kamera spielen</button>
-      <button class="ghost" id="b3D" type="button">Ohne Kamera spielen</button>
-      <span class="hand" id="handNote"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 30C30 32 14 26 8 8"/><path d="M3 15l5-9 8 5"/></svg>klappt auch am Laptop</span>
-      <div class="qr" id="qrBox" hidden><canvas id="qrC" aria-hidden="true"></canvas><span>Am Handy scannen</span></div>
+<main>
+<section class="band b-papier hero" id="top"><div class="wrap">
+  <div class="text">
+    <h1 data-text="Werbung, die im Raum steht.">Werbung, die im Raum steht.</h1>
+    <p class="lead">Wir bauen AR-Werbespiele für Marken und Agenturen. Im Browser, ohne App.</p>
+    <div class="cta">
+      <a class="btn haupt" href="#demos"><svg class="i"><use href="#i-play"/></svg>Demos ansehen</a>
+      <a class="btn papier" href="marken.html">Für Marken</a>
     </div>
-    <p id="note" role="status"></p>
-    <div class="fine"><p class="legal" id="legal"></p><button class="link more" id="moreB" type="button" aria-expanded="false" aria-controls="moreT">Mehr Infos</button></div>
-    <div id="moreT" hidden><p class="legal" id="legalMore"></p>
-    <p class="ver"><span id="credit">Admersive · Immersive Ad Experience<br></span>AR-Tracking: 8th Wall Engine, © 2026 Niantic Spatial, Inc., genutzt unter dem <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, ohne Gewährleistung (Lizenz, Abschnitt 4). <span id="verNo">Version 22</span></p></div>
   </div>
-</section>
-
-<section id="outro" class="screen" hidden>
-  <div class="logo" data-logo></div>
-  <div class="panel grain">
-    <h1 id="outroH" data-text="Danke fürs Mitspielen.">Danke fürs Mitspielen.</h1>
-    <p class="lead" id="outroP"></p>
-    <div class="btns">
-      <a class="primary btn" id="outroCta" target="_blank" rel="noopener">Zu Musterfirma</a>
-      <button class="ghost" id="outroAgain" type="button">Zurück zum Start</button>
-    </div>
-    <p class="legal" id="legal2"></p>
+  <div class="buehne">
+    <a href="schatztruhe.html" target="_blank" rel="noopener" aria-label="Schatztruhe spielen"><img src="assets/ablauf/raum-neutral.webp?v=366b48e3" alt="Die Schatztruhe steht im Wohnzimmer auf dem Teppich" width="780" height="1688"></a>
+    <a href="blumenbeet.html?c=gaertnerei" target="_blank" rel="noopener" aria-label="Blumenbeet spielen"><img src="assets/shots/gaertnerei-start.webp?v=678d238c" alt="Das Blumenbeet einer Gärtnerei mit vier Blumen" width="780" height="1688"></a>
+    <span class="hand">zum Ausprobieren</span>
   </div>
-</section>
+</div></section>
 
-<div class="sheet" id="win" hidden><div class="in grain">
-  <div class="sh"><h2 id="winH">Die Truhe ist offen!</h2><button class="peek" id="peekB" type="button">Truhe ansehen</button></div>
-  <p id="winP"></p>
-  <div class="ticket" id="ticket"><div class="tp"><div class="tk">Dein Gutschein</div><div class="tt" id="rwT"></div><div class="ts" id="rwS"></div></div><div class="code" id="codeRow"><span id="rwCode"></span><button type="button" id="copyB">Kopieren</button></div></div>
-  <div class="btns">
-    <button class="primary" id="enterB" type="button">An Verlosung teilnehmen</button>
-    <div class="duo"><a class="ghost btn" id="ctaB" target="_blank" rel="noopener">Einlösen</a><button class="ghost" id="shareB" type="button">Link teilen</button></div>
-    <div class="duo"><button class="link" id="againB" type="button">Noch mal spielen</button><button class="link" id="endB" type="button">Beenden</button></div>
+<section class="band b-grau" id="leistungen" data-titel="Leistungen"><div class="wrap">
+  <div class="kopf"><h2>Was wir machen.</h2></div>
+  <div class="zwei-k">
+    <a class="t leist versatz" href="marken.html">
+      <svg class="i gross"><use href="#i-vorlagen"/></svg>
+      <h3>Vorlagen</h3>
+      <p>Fertige Spiele in Ihrem Branding. Live in etwa drei Wochen.</p>
+      <span class="tags"><span class="tag yes">Schatztruhe</span><span class="tag yes">Blumenbeet</span></span>
+      <span class="weiter">Mehr<svg class="i"><use href="#i-pfeil"/></svg></span>
+    </a>
+    <a class="t leist dunkel" href="marken.html#wege">
+      <svg class="i gross"><use href="#i-stift"/></svg>
+      <h3>Eigenes Spiel</h3>
+      <p>Ihr Produkt oder Maskottchen als Spielobjekt, nur für Ihre Marke.</p>
+      <span class="weiter">Mehr<svg class="i"><use href="#i-pfeil"/></svg></span>
+    </a>
   </div>
-</div></div>
+  <ul class="chips">
+    <li><svg class="i"><use href="#i-handy"/></svg>Ohne App</li>
+    <li><svg class="i"><use href="#i-ticket"/></svg>Gutschein am Ende</li>
+    <li><svg class="i"><use href="#i-daten"/></svg>Daten bei Ihnen</li>
+    <li><svg class="i"><use href="#i-ort"/></svg>Aus Österreich</li>
+  </ul>
+</div></section>
 
-<div class="sheet" id="form" hidden><div class="in grain">
-  <form id="entry" novalidate>
-    <h2>An der Verlosung teilnehmen</h2>
-    <p id="formP"></p>
-    <label for="fName">Vorname</label><input type="text" id="fName" autocomplete="given-name" maxlength="60" required>
-    <label for="fMail">E-Mail-Adresse</label><input type="email" id="fMail" autocomplete="email" maxlength="120" required>
-    <label class="chk" id="ageRow"><input type="checkbox" id="fAge"><span class="box"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l7 7L29 3"/></svg></span><span id="ageT"></span></label>
-    <label class="chk"><input type="checkbox" id="fTerms"><span class="box"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l7 7L29 3"/></svg></span><span id="termsT"></span></label>
-    <label class="chk" id="nlRow"><input type="checkbox" id="fNews"><span class="box"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l7 7L29 3"/></svg></span><span id="nlT"></span></label>
-    <p class="small" id="nlNote">Die Teilnahme hängt nicht von der Newsletter-Anmeldung ab.</p>
-    <p class="err" id="fErr" role="alert"></p>
-    <div class="btns"><button class="primary" type="submit" id="sendB">Teilnehmen</button><button class="link" type="button" id="formBack">Zurück</button></div>
-    <p class="small" id="demoNote">Demo: Es wird nichts gesendet.</p>
-  </form>
-</div></div>
-
-<div class="sheet" id="thanks" hidden><div class="in grain">
-  <h2 id="thxH">Du bist dabei.</h2>
-  <p id="thxP"></p>
-  <div class="btns">
-    <div class="duo"><a class="primary btn" id="ctaB2" target="_blank" rel="noopener">Zu Musterfirma</a><button class="ghost" id="shareB2" type="button">Link teilen</button></div>
-    <div class="duo"><button class="link" id="againB2" type="button">Noch mal spielen</button><button class="link" id="endB2" type="button">Beenden</button></div>
+<section class="band b-papier" id="demos" data-titel="Demos"><div class="wrap">
+  <div class="kopf"><h2>Selbst spielen.</h2></div>
+  <div class="demos">
+    <a href="schatztruhe.html" target="_blank" rel="noopener"><span class="bild"><img src="assets/shots/neutral-start.webp?v=6e26f07e" alt="Die Schatztruhe ohne Marke, mit Platzhalter fürs Logo" loading="lazy" width="780" height="1688"><span class="los" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></span><span><b>Schatztruhe</b><small>Neutral</small></span></a>
+    <a href="schatztruhe.html?c=roestwerk" target="_blank" rel="noopener"><span class="bild"><img src="assets/shots/roestwerk-start.webp?v=d3a6057a" alt="Kaffeemarke in Orange und Waldgrün" loading="lazy" width="780" height="1688"><span class="los" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></span><span><b>Röstwerk Kaffee</b><small>Schatztruhe</small></span></a>
+    <a href="schatztruhe.html?c=sprintwerk" target="_blank" rel="noopener"><span class="bild"><img src="assets/shots/sprintwerk-start.webp?v=c6dfc39a" alt="Sportmarke auf dunklem Grund mit schwarzer Truhe" loading="lazy" width="780" height="1688"><span class="los" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></span><span><b>Sprintwerk</b><small>Schatztruhe</small></span></a>
+    <a href="schatztruhe.html?c=lunea" target="_blank" rel="noopener"><span class="bild"><img src="assets/shots/lunea-start.webp?v=a68bf311" alt="Kosmetikmarke in Ton und Braun mit weißer Truhe" loading="lazy" width="780" height="1688"><span class="los" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></span><span><b>Lunea</b><small>Schatztruhe</small></span></a>
+    <a href="blumenbeet.html?c=gaertnerei" target="_blank" rel="noopener"><span class="bild"><img src="assets/shots/gaertnerei-start.webp?v=678d238c" alt="Blumenbeet einer Gärtnerei in Grün und Ziegelrot" loading="lazy" width="780" height="1688"><span class="los" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span></span><span><b>Gärtnerei Grünfink</b><small>Blumenbeet</small></span></a>
   </div>
-</div></div>
+  <p class="notiz">Alle Beispielmarken sind erfunden.</p>
+</div></section>
 
-<div class="sheet" id="exit" hidden><div class="in grain">
-  <h2>Spiel beenden?</h2>
-  <p id="exitP">Die Runde geht verloren.</p>
-  <div class="row"><button class="ghost" id="exitNo" type="button">Weiterspielen</button><button class="primary" id="exitYes" type="button">Beenden</button></div>
-</div></div>
+<section class="band b-tinte ueber" id="ueber" data-titel="Über uns"><div class="wrap">
+  <div class="kopf">
+    <h2>Wer dahinter steht.</h2>
+    <!-- PLATZHALTER: Name und einen Satz zum Hintergrund eintragen, Foto optional -->
+    <p>Ein-Personen-Unternehmen aus Österreich. [Name]. [Ein Satz zum Hintergrund.]</p>
+  </div>
+  <div class="t pink lexikon">
+    <div class="wort">Ad·mer·sive</div>
+    <p>aus engl. ad und immersive: Werbung, die man im eigenen Raum spielt.</p>
+  </div>
+</div></section>
 
-<div id="toast" role="status"></div>
+<section class="band b-gelb closing" id="kontakt" data-titel="Kontakt"><div class="wrap">
+  <h2>Was soll bei Ihrer Kundschaft im Raum stehen?</h2>
+  <div class="cta">
+    <a class="btn haupt" data-kontakt hidden><svg class="i"><use href="#i-mail"/></svg>Schreiben Sie uns</a>
+    <a class="btn papier" href="marken.html">Für Marken</a>
+  </div>
+</div></section>
+</main>
 
-<script>
-// keep every camera stream we (or the AR engine) open, so "Beenden" can always switch the camera off
-(()=>{const P=window.MediaDevices&&MediaDevices.prototype;window.__camStreams=[];if(!P||!P.getUserMedia)return;const g=P.getUserMedia;P.getUserMedia=function(c){return g.call(this,c).then(s=>{window.__camStreams.push(s);return s})}})();
-</script>
-<script src="external/three/three.min.js?v=7ae04663"></script>
+<nav class="seite" aria-label="Abschnitte">
+  <div class="kopf"><button type="button" id="zug" aria-expanded="false" aria-label="Seitenleiste"><svg class="i"><use href="#i-seite"/></svg></button></div>
+  <a href="#leistungen"><svg class="i"><use href="#i-leistung"/></svg><span>Leistungen</span></a>
+  <a href="#demos"><svg class="i"><use href="#i-handy"/></svg><span>Demos</span></a>
+  <a href="#ueber"><svg class="i"><use href="#i-person"/></svg><span>Über uns</span></a>
+  <a href="#kontakt"><svg class="i"><use href="#i-mail"/></svg><span>Kontakt</span></a>
+  <a class="unten" href="marken.html"><svg class="i"><use href="#i-vorlagen"/></svg><span>Für Marken</span></a>
+</nav>
+<nav class="dock" id="dock" aria-label="Navigation">
+  <a href="#leistungen"><svg class="i"><use href="#i-leistung"/></svg><span>Leistungen</span></a>
+  <a href="#demos"><svg class="i"><use href="#i-handy"/></svg><span>Demos</span></a>
+  <a href="#ueber"><svg class="i"><use href="#i-person"/></svg><span>Über uns</span></a>
+  <a class="los" href="schatztruhe.html" aria-label="Demo spielen"><svg class="i"><use href="#i-play"/></svg><span>Demo</span></a>
+</nav>
+
+<footer><div class="wrap">
+  <span>Admersive · Immersive Ad Experience</span>
+  <a href="marken.html">Für Marken</a>
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+  <span class="rechts">Raumfoto: Robert Gutierrez auf <a href="https://www.pexels.com/photo/interior-design-of-living-room-in-house-15034529/">Pexels</a>. Schriften Archivo, Gochi Hand, Courier Prime (SIL Open Font License).</span>
+</div></footer>
+
 <script>
 {
+// PLATZHALTER: echte Adresse eintragen (wie in marken.html)
+const CONTACT='pilot@admersive.example';
 const $=id=>document.getElementById(id);
-const PI=Math.PI,rnd=Math.random,V=THREE.Vector3;
-const now=()=>performance.now()/1000;
-const SYM=['sun','moon','star','anchor'];
-const SYM_DE=['Sonne','Mond','Stern','Anker'];
-const SIDE_DE=['linke Seite','Rückseite','rechte Seite'];
-const TREASURE=['den Kompass der Kapitänin','eine Krone aus Meergold','drei Rubine, groß wie Kirschen','die Karte zur nächsten Insel','ein singendes Muschelhorn','den Schlüssel zu einer zweiten Truhe'];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const framed=(()=>{try{return self!==top}catch(e){return true}})();
-const PREVIEW=new URLSearchParams(location.search).has('preview');
-// phones and tablets; a laptop gets a QR code instead of the camera button (the AR engine only runs on mobile devices). iPadOS says Macintosh
-function isMobile(n,touchOnly){const ua=n.userAgent||'';
-  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&n.maxTouchPoints>1)||!!(n.userAgentData&&n.userAgentData.mobile)||(!!touchOnly&&n.maxTouchPoints>0)}
-const MOBILE=location.hash==='#debug'||isMobile(navigator,matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches);
+if(CONTACT)document.querySelectorAll('[data-kontakt]').forEach(a=>{a.href=`mailto:${CONTACT}?subject=${encodeURIComponent('Anfrage an Admersive')}`;a.hidden=false});
 
-/* ---------- campaign config: everything a brand changes lives here ---------- */
-const FONTS={Archivo:"Archivo,system-ui,sans-serif",Inter:'Inter,system-ui,sans-serif',Fraunces:'Fraunces,Georgia,serif',Montserrat:'Montserrat,system-ui,sans-serif','Pirata One':"'Pirata One',Georgia,serif",Nunito:'Nunito,system-ui,sans-serif'};
-const DEF={id:'neutral',vorlage:'schatztruhe',demo:true,whiteLabel:false,
-  brand:{name:'Musterfirma',placeholder:true,logo:'',url:'',color:'#1f2328',color2:'#3d5a80',bg:'#f4f4f2',ink:'#1f2328',font:'Inter',display:'Inter',hand:0},
-  chest:{wood:'eiche',metal:'gold',emblem:true},
-  copy:{title:'Die Schatztruhe',intro:'Finde drei Zeichen, stell das Schloss ein, öffne den Deckel.',winTitle:'Die Truhe ist offen!',winText:'Darin lag dein Gewinn:',outroTitle:'Danke fürs Mitspielen.',outroText:'Schön, dass du die Truhe geöffnet hast.',ctaText:'Zu {brand}'},
-  reward:{enabled:true,title:'10 % Rabatt',text:'auf deinen nächsten Einkauf',code:'TRUHE10',ctaText:'Einlösen',ctaUrl:''},
-  draw:{enabled:true,prize:'ein Wochenende für zwei',text:'Unter allen Teilnahmen verlosen wir {prize}. Teilnahmeschluss: {end}.',end:'2027-06-30',minAge:18,newsletter:true,newsletterText:'Ja, {brand} darf mir per E-Mail Angebote und Neuigkeiten schicken. Abmeldung jederzeit möglich.',endpoint:''},
-  legal:{organizer:'',terms:'',privacy:'',imprint:''},
-  share:{text:'Ich habe die Schatztruhe von {brand} geöffnet.',hashtag:'#Schatztruhe',url:''},
-  ar:{engine:'8thwall'},
-  analytics:{dataLayer:true,endpoint:''}};
-const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
-// deep merge that only accepts known keys with the same type as the default (config may come from a link);
-// texts are capped at 600 characters, an uploaded logo (data URL) may be longer but is never cut: cut, it would decode as a sliver
-const MAXLOGO=600000;
-function merge(a,b){const o={...a};if(!isObj(b))return o;for(const k of Object.keys(a)){if(!(k in b))continue;const v=b[k];
-  if(isObj(a[k]))o[k]=merge(a[k],v);else if(typeof v===typeof a[k])o[k]=typeof v!=='string'?v:k==='logo'&&v.startsWith('data:')?(v.length<=MAXLOGO?v:''):v.slice(0,600)}return o}
-let CFG=merge(DEF,{});
-// a link (#cfg=) may only dress up a demo: a live campaign file ignores it, and a link can never switch the demo off (lead and tracking endpoints)
-function cfgFromHash(base,hash){return base.demo?{...merge(base,hash),demo:true}:base}
-const HEX=/^#[0-9a-f]{6}$/i,col=(v,d)=>HEX.test(v||'')?v:d;
-function safeURL(u,img){u=String(u||'').trim();if(!u)return'';
-  if(/^https:\/\//i.test(u)||(!img&&/^(http:\/\/|mailto:)/i.test(u)))return u;
-  if(img&&/^data:image\/(png|jpe?g|webp|gif);base64,[\w+/=]+$/i.test(u))return u;
-  // relative paths; an image may also be a bare file name like logo.png, a link only with ./ (www.marke.de is no path)
-  if((img?/^(\.\/)?[\w.-]+(\/[\w.-]+)*$/:/^(\.\/[\w.-]+|[\w-]+)(\/[\w.-]+)*$/).test(u)&&!u.includes('..'))return u;return''}
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
-const onColor=h=>contrast(h,'#1f1d1b')>=contrast(h,'#ffffff')?'#1f1d1b':'#ffffff';
-const mixHex=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
-const rgba=(h,a)=>`rgba(${rgb(h).join(',')},${a})`;
-const endDate=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(CFG.draw.end||'');return m?new Date(+m[1],m[2]-1,+m[3],23,59,59):null};
-const endText=()=>{const d=endDate();return d?d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):'siehe Teilnahmebedingungen'};
-const drawOpen=()=>{const d=endDate();return CFG.draw.enabled&&(!d||new Date()<=d)};
-const fill=s=>String(s||'').replace(/\{brand\}/g,CFG.brand.name).replace(/\{prize\}/g,CFG.draw.prize).replace(/\{end\}/g,endText());
-const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
-// small helper: text with optional links, built from DOM nodes (config text never becomes markup)
-function linkLine(el,parts){el.textContent='';parts.filter(Boolean).forEach((p,i)=>{if(i)el.append(' · ');if(typeof p==='string')el.append(p);else{const u=safeURL(p.url);if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=p.t;el.append(a)}else el.append(p.t)}})}
+// large screens: the rail toggle pushes the page aside and shows the names
+const zug=$('zug');
+zug.onclick=()=>zug.setAttribute('aria-expanded',String(document.documentElement.classList.toggle('breit')));
 
-/* ---------- drawing helpers ---------- */
-function makeSym(name,col,px){
-  const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');const s=px/2*.92;
-  x.translate(px/2,px/2);x.fillStyle=x.strokeStyle=col;x.lineCap=x.lineJoin='round';
-  if(name==='sun'){x.beginPath();x.arc(0,0,s*.4,0,PI*2);x.fill();x.lineWidth=s*.13;for(let i=0;i<8;i++){const a=i*PI/4;x.beginPath();x.moveTo(Math.cos(a)*s*.6,Math.sin(a)*s*.6);x.lineTo(Math.cos(a)*s*.9,Math.sin(a)*s*.9);x.stroke()}}
-  else if(name==='moon'){x.beginPath();x.arc(0,0,s*.84,0,PI*2);x.fill();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(s*.4,-s*.2,s*.68,0,PI*2);x.fill()}
-  else if(name==='star'){x.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.4:s*.94,a=-PI/2+i*PI/5;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}
-  else{x.lineWidth=s*.14;x.beginPath();x.arc(0,-s*.68,s*.15,0,PI*2);x.stroke();x.beginPath();x.moveTo(0,-s*.52);x.lineTo(0,s*.84);x.moveTo(-s*.38,-s*.28);x.lineTo(s*.38,-s*.28);x.stroke();x.beginPath();x.arc(0,s*.2,s*.62,PI*.12,PI*.88);x.stroke();
-    for(const d of[-1,1]){const ex=d*Math.cos(PI*.12)*s*.62,ey=s*.2+Math.sin(PI*.12)*s*.62;x.beginPath();x.moveTo(ex+d*s*.14,ey-s*.02);x.lineTo(ex-d*s*.02,ey-s*.26);x.lineTo(ex-d*s*.1,ey+s*.08);x.closePath();x.fill()}}
-  return c}
-function runeCanvas(sym,dots){
-  const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d');
-  x.shadowColor='#ffae2a';x.shadowBlur=24;x.drawImage(makeSym(SYM[sym],'#ffd877',200),28,12);
-  x.fillStyle='#ffd877';for(let k=0;k<dots;k++){x.beginPath();x.arc(128+(k-(dots-1)/2)*48,276,16,0,PI*2);x.fill()}
-  return c}
-function woodCanvas(tone=[22,46,27]){
-  const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
-  for(let p=0;p<4;p++){const y=p*64;x.fillStyle=`hsl(${tone[0]+rnd()*5},${tone[1]+rnd()*8}%,${tone[2]+rnd()*8}%)`;x.fillRect(0,y,512,64);
-    for(let i=0;i<26;i++){x.strokeStyle=`rgba(40,16,5,${.08+rnd()*.16})`;x.lineWidth=.6+rnd()*1.6;x.beginPath();const yy=y+rnd()*64;x.moveTo(0,yy);for(let xx=0;xx<=512;xx+=32)x.lineTo(xx,yy+Math.sin(xx*.02+i)*2.5+(rnd()-.5)*1.4);x.stroke()}
-    if(rnd()<.6){x.fillStyle='rgba(35,14,4,.4)';x.beginPath();x.ellipse(60+rnd()*390,y+20+rnd()*24,14,5,0,0,PI*2);x.fill()}
-    x.fillStyle='rgba(18,7,2,.8)';x.fillRect(0,y,512,3);x.fillStyle='rgba(255,220,170,.12)';x.fillRect(0,y+3,512,2)}
-  return c}
-function radialCanvas(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,225,150,1)');g.addColorStop(.35,'rgba(255,180,70,.45)');g.addColorStop(1,'rgba(255,150,40,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return c}
-const tex=c=>{const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
-const symURL=SYM.map(n=>makeSym(n,'#1f1d1b',96).toDataURL());
-
-/* ---------- renderer & scene ---------- */
-const canvas=$('gl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.setClearColor(0,0);
-const scene0=new THREE.Scene(),camera0=new THREE.PerspectiveCamera(42,1,.01,50);
-let scene=scene0,camera=camera0;
-function makeEnv(r){ // warm environment for metal reflections (built per renderer: GL textures are per context)
-  const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#fff4dc');g.addColorStop(.45,'#e0925a');g.addColorStop(1,'#2a120a');x.fillStyle=g;x.fillRect(0,0,4,128);
-  const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(5,32,16),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.BackSide})));
-  const lamp=new THREE.Mesh(new THREE.PlaneGeometry(3,1.5),new THREE.MeshBasicMaterial({color:0xffffff}));lamp.position.set(1.5,3,2);lamp.lookAt(0,0,0);es.add(lamp);
-  const pm=new THREE.PMREMGenerator(r),tx=pm.fromScene(es,.02).texture;pm.dispose();
-  r.getContext().useProgram(null);r.state.reset(); // never leave a deleted program bound (the AR engine restores GL state)
-  return tx}
-scene.environment=makeEnv(renderer);
-const hemi=new THREE.HemisphereLight(0xffe9c8,0x40200f,.55);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff0d6,1.25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
-{const sc=sun.shadow.camera;sc.left=sc.bottom=-.7;sc.right=sc.top=.7;sc.near=.1;sc.far=4}
-sun.shadow.bias=-.0008;scene.add(sun,sun.target);
-
-/* ---------- the chest ---------- */
-const chest=new THREE.Group();scene.add(chest);
-const rig=new THREE.Group();chest.add(rig);
-const W=.44,D=.30,H=.22,T=.022;
-const mWood=new THREE.MeshStandardMaterial({map:tex(woodCanvas()),roughness:.72});
-const mInner=new THREE.MeshStandardMaterial({color:0x2a1208,roughness:.95});
-const mIron=new THREE.MeshStandardMaterial({color:0x17120f,metalness:.35,roughness:.55});
-const mGold=new THREE.MeshStandardMaterial({color:0xe2a53a,metalness:.9,roughness:.28});
-const box=(w,h,d,m,x,y,z,p=rig)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
-box(W,T,D,mWood,0,T/2,0);
-box(W,H,T,mWood,0,H/2,D/2-T/2);box(W,H,T,mWood,0,H/2,-D/2+T/2);
-box(T,H,D-2*T,mWood,-W/2+T/2,H/2,0);box(T,H,D-2*T,mWood,W/2-T/2,H/2,0);
-box(W-2*T,.004,D-2*T,mInner,0,T+.002,0);
-const strap=(y,h)=>{const e=.006;box(W+e,h,e,mIron,0,y,D/2+e/2);box(W+e,h,e,mIron,0,y,-D/2-e/2);box(e,h,D+e,mIron,-W/2-e/2,y,0);box(e,h,D+e,mIron,W/2+e/2,y,0)};
-strap(.035,.026);strap(H-.022,.026);
-for(const sx of[-1,1])for(const sz of[-1,1])box(.034,H+.006,.034,mIron,sx*(W/2-.013),H/2,sz*(D/2-.013));
-
-// lid hinges at the back top edge
-const lidPivot=new THREE.Group();lidPivot.position.set(0,H,-D/2);rig.add(lidPivot);
-const lid=new THREE.Group();lid.position.z=D/2;lidPivot.add(lid);
-const half=(r,len,open=false)=>{const g=new THREE.CylinderGeometry(r,r,len,40,1,open,0,PI);g.rotateZ(PI/2);return g};
-const dome=new THREE.Mesh(half(D/2,W),new THREE.MeshStandardMaterial({map:mWood.map,roughness:.72,side:THREE.DoubleSide}));dome.scale.y=.72;dome.castShadow=dome.receiveShadow=true;lid.add(dome);
-box(W,.01,D,mInner,0,.005,0,lid);
-for(const x of[-W/2+.013,0,W/2-.013]){const b=new THREE.Mesh(half(D/2+.005,.028,true),new THREE.MeshStandardMaterial({color:0x17120f,metalness:.35,roughness:.55,side:THREE.DoubleSide}));b.position.x=x;b.scale.y=.72;b.castShadow=true;lid.add(b)}
-box(W+.006,.018,.006,mIron,0,.009,D/2+.003,lid);
-box(.05,.042,.008,mGold,0,-.017,D/2+.008,lid);
-
-// lock plate with three tumblers
-const plateY=H-.1;
-box(.2,.11,.01,mGold,0,plateY,D/2+.005);
-const dialMat=new THREE.MeshStandardMaterial({color:0x5a3a1c,metalness:.7,roughness:.35,emissive:0});
-const decalM=SYM.map(n=>new THREE.MeshBasicMaterial({map:tex(makeSym(n,'#ffe2a0',128)),transparent:true}));
-const dials=[0,1,2].map(r=>{
-  const g=new THREE.Group();g.position.set((r-1)*.058,plateY-.008,D/2+.032);rig.add(g);
-  const b=new THREE.Mesh(new THREE.BoxGeometry(.046,.044,.044),dialMat);b.castShadow=true;g.add(b);
-  SYM.forEach((n,i)=>{const th=i*PI/2,p=new THREE.Mesh(new THREE.PlaneGeometry(.034,.034),decalM[i]);p.position.set(0,.0225*Math.sin(th),.0225*Math.cos(th));p.rotation.x=-th;g.add(p)});
-  g.traverse(o=>o.userData.dial=r);
-  for(let k=0;k<=r;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(.0042,10,8),mIron);s.position.set((r-1)*.058+(k-r/2)*.011,plateY+.032,D/2+.011);rig.add(s)}
-  return g});
-
-// glowing side runes: left, back, right
-const SIDES=[{n:new V(-1,0,0),p:[-W/2-.0075,.118,0],ry:-PI/2},{n:new V(0,0,-1),p:[0,.118,-D/2-.0075],ry:PI},{n:new V(1,0,0),p:[W/2+.0075,.118,0],ry:PI/2}];
-const runes=SIDES.map((s,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.1,.125),new THREE.MeshBasicMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.15}));m.position.set(...s.p);m.rotation.y=s.ry;rig.add(m);return{...s,side:i,mesh:m,ring:0,sym:0,found:false,look:0,t:0}});
-
-// treasure inside
-const dm=new THREE.Object3D();
-const coinG=new THREE.CylinderGeometry(.016,.016,.004,20);
-const mCoin=new THREE.MeshStandardMaterial({color:0xe2a53a,metalness:.9,roughness:.28});
-const pile=new THREE.InstancedMesh(coinG,mCoin,70);
-for(let i=0;i<70;i++){const a=rnd()*PI*2,r=Math.sqrt(rnd());dm.position.set(Math.cos(a)*r*(W/2-T-.02),T+rnd()*(.03+.15*(1-r*r)),Math.sin(a)*r*(D/2-T-.02));dm.rotation.set((rnd()-.5)*.8,rnd()*3,(rnd()-.5)*.8);dm.updateMatrix();pile.setMatrixAt(i,dm.matrix)}
-rig.add(pile);
-const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.026),new THREE.MeshStandardMaterial({color:0xd0103a,emissive:0x600010,metalness:.2,roughness:.1}));gem.position.set(.04,T+.19,.02);rig.add(gem);
-const glowL=new THREE.PointLight(0xffc04a,0,1.4,2);glowL.position.set(0,H+.03,.02);rig.add(glowL);
-const glowS=new THREE.Sprite(new THREE.SpriteMaterial({map:tex(radialCanvas()),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));glowS.position.set(0,H+.06,0);glowS.scale.set(.46,.46,1);rig.add(glowS);
-
-// coin burst
-const NB=46,burst=new THREE.InstancedMesh(coinG,mCoin,NB);burst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);burst.castShadow=true;rig.add(burst);
-const B=Array.from({length:NB},()=>({p:new V(),v:new V(),r:new V(),w:new V(),on:false,d:0}));
-function hideBurst(){B.forEach(b=>b.on=false);dm.scale.setScalar(0);dm.position.set(0,-1,0);dm.updateMatrix();for(let i=0;i<NB;i++)burst.setMatrixAt(i,dm.matrix);burst.instanceMatrix.needsUpdate=true;dm.scale.setScalar(1)}
-function fireBurst(){B.forEach(b=>{b.on=true;b.d=rnd()*.3;b.p.set((rnd()-.5)*.2,H-.02,(rnd()-.5)*.1);const a=rnd()*PI*2,s=.2+rnd()*.5;b.v.set(Math.cos(a)*s,1.2+rnd()*1.1,Math.sin(a)*s*.6+.35);b.r.set(rnd()*6,rnd()*6,rnd()*6);b.w.set(rnd()*14-7,rnd()*14-7,rnd()*14-7)})}
-
-// ground shadow, AR reticle, dust
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.ShadowMaterial({opacity:.5}));ground.rotation.x=-PI/2;ground.receiveShadow=true;chest.add(ground);
-{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,10,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
-  const blob=new THREE.Mesh(new THREE.PlaneGeometry(W+.22,D+.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));blob.rotation.x=-PI/2;blob.position.y=.001;chest.add(blob)}
-const ghost=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W,H+.1,D).translate(0,(H+.1)/2,0)),new THREE.LineBasicMaterial({color:0xf2b632,transparent:true,opacity:.85}));ghost.visible=false;scene.add(ghost);
-const base=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:tex((()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.translate(128,128);
-  const ring=(w,s)=>{x.lineWidth=w;x.strokeStyle=s;x.beginPath();x.arc(0,0,104,0,2*PI);x.stroke()};ring(11,'rgba(0,0,0,.28)');ring(5,'#fff');
-  for(let k=0;k<4;k++){x.save();x.rotate(k*PI/2);x.beginPath();x.moveTo(0,-125);x.lineTo(-12,-111);x.lineTo(12,-111);x.closePath();x.fillStyle='rgba(0,0,0,.28)';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.28)';x.stroke();x.fillStyle='#fff';x.fill();x.restore()}return c})()),transparent:true,depthWrite:false,opacity:.7}));
-base.position.y=.004;base.renderOrder=2;base.visible=false;chest.add(base);
-const reticle=new THREE.Mesh(new THREE.RingGeometry(.13,.16,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({color:0xf2b632}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
-const dustP=new Float32Array(240*3);for(let i=0;i<240;i++){dustP[i*3]=(rnd()-.5)*2.4;dustP[i*3+1]=rnd()*1.2;dustP[i*3+2]=(rnd()-.5)*2}
-const dustG=new THREE.BufferGeometry();dustG.setAttribute('position',new THREE.BufferAttribute(dustP,3));
-const dust=new THREE.Points(dustG,new THREE.PointsMaterial({color:0xffd9a0,size:.006,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
-
-/* ---------- sound & haptics ---------- */
-let AC=null,muted=false;
-function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
-function tone(f,d,type,v,f2){const a=ac();if(!a||muted)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d)}
-function noise(d,v,f){const a=ac();if(!a||muted)return;const b=a.createBuffer(1,a.sampleRate*d|0,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(rnd()*2-1)*(1-i/ch.length);const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=f;const g=a.createGain();g.gain.value=v;s.connect(fl).connect(g).connect(a.destination);s.start()}
-const sfx={
-  click(){tone(1100,.04,'square',.05);setTimeout(()=>tone(700,.05,'square',.04),35)},
-  chime(){[784,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,.5,'sine',.12),i*90))},
-  clunk(){noise(.18,.35,500);tone(140,.25,'sine',.35,55)},
-  creak(){tone(55+rnd()*25,.28,'sawtooth',.035,80+rnd()*30)},
-  thump(){noise(.1,.25,300);tone(90,.15,'sine',.25,50)},
-  open(){noise(.4,.2,2500);[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,.6,'triangle',.1),i*80))}};
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-
-/* ---------- game state ---------- */
-const G={mode:null,phase:'idle',sol:[],dials:[0,0,0],ang:[0,0,0],found:[],unlocked:false,lift:0,opened:false,openT:0,t0:0,prog:0,hint:0,placed:false,userYaw:.6,baseYaw:0,spin:0,wig:0,lastWig:0,holding:false,creakT:0,gyro:false,time:0,treasure:'',moving:false,drop:false,floorMsg:'',anchorTok:0};
-const CAM_H=1.3; // Kamera-Modus: angenommene Handyhöhe über dem Boden in Metern
-const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-const move=()=>G.mode==='xr'||G.mode==='8w'?'Geh um die Truhe herum':'Dreh die Truhe mit dem Finger';
-
-function renderSlots(fresh){
-  $('slots').innerHTML=[0,1,2].map(i=>{const r=G.found[i];return r?`<div class="slot on${fresh&&i===G.found.length-1?' new':''}"><img alt="${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}" src="${symURL[r.sym]}"><b>${'•'.repeat(r.ring+1)}</b></div>`:'<div class="slot">?</div>'}).join('')}
-function setCard(){
-  let P={place:['Platz auf dem Boden suchen',G.mode==='8w'?'Handy auf Brusthöhe, auf freien Boden zeigen. Stillhalten oder tippen.':'Auf den Fußboden zeigen und langsam schwenken.'],
-    seek:['Drei Zeichen suchen',move()+'. Die Zeichen glimmen nur von vorn.'],
-    lock:['Das Schloss einstellen','Würfel antippen, bis die Zeichen stimmen. Die Punkte zeigen die Reihenfolge.'],
-    lift:['Das Schloss ist offen.','Finger auf der Truhe halten.'],
-    opening:['Der Deckel geht auf.',''],
-    won:[fill(CFG.copy.winTitle),`Zeit: ${fmt(G.time)}`]}[G.phase]||['',''];
-  $('cardH').textContent=P[0];$('cardP').textContent=P[1];hint('');G.floorMsg='';
-  $('meter').style.display=G.phase==='lift'&&!G.moving?'block':'none';$('again').hidden=G.phase!=='won'||G.moving;
-  manualUI();keysLine();
-}
-function hint(t){const h=$('hint');h.textContent=t;h.style.display=t?'block':'none'}
-function progress(){G.prog=now();G.hint=0;hint('')}
-
-function dealRunes(){
-  G.sol=shuffle([0,1,2,3]).slice(0,3);
-  const rings=shuffle([0,1,2]);
-  runes.forEach((r,i)=>{r.ring=rings[i];r.sym=G.sol[rings[i]];r.found=false;r.look=0;r.t=0;const m=r.mesh.material;if(m.map)m.map.dispose();m.map=tex(runeCanvas(r.sym,r.ring+1));m.needsUpdate=true})}
-function newGame(){
-  dealRunes();
-  do{G.dials=[0,1,2].map(()=>rnd()*4|0)}while(G.dials.some((d,i)=>d===G.sol[i]));
-  G.ang=G.dials.map(d=>d*PI/2);dials.forEach((g,i)=>g.rotation.x=G.ang[i]);
-  Object.assign(G,{found:[],unlocked:false,lift:0,opened:false,openT:0,holding:false,t0:now(),lastWig:now()});
-  lidPivot.rotation.x=0;dialMat.emissive.setHex(0);glowL.intensity=0;glowS.material.opacity=0;hideBurst();showSheet(null);G.wonCode='';
-  G.phase=(G.mode==='xr'||G.mode==='8w')&&!G.placed?'place':'seek';G.moving=G.phase==='place';G.placeStart=now();
-  renderSlots(false);setCard();progress();
-}
-function found(r){
-  r.found=true;G.found.push(r);sfx.chime();buzz(30);renderSlots(true);progress();track('rune',{n:G.found.length});
-  say(`Zeichen gefunden: ${SYM_DE[r.sym]}, ${r.ring+1} Punkt${r.ring?'e':''}.`);
-  if(G.found.length===3&&!G.unlocked){G.phase='lock';setCard()}}
-function turnDial(i){
-  if(G.unlocked||G.moving||G.phase==='place'||G.phase==='idle')return;
-  G.dials[i]=(G.dials[i]+1)%4;G.ang[i]+=PI/2;sfx.click();buzz(12);progress();
-  if(G.dials.every((d,k)=>d===G.sol[k])){G.unlocked=true;setTimeout(unlock,380)}}
-function unlock(){track('unlocked');G.phase='lift';sfx.clunk();buzz([30,40,60]);dialMat.emissive.setHex(0x7a5200);setCard();progress()}
-function openChest(){
-  G.opened=true;G.phase='opening';G.openT=0;G.holding=false;G.time=now()-G.t0;G.wonCode=CFG.reward.enabled?CFG.reward.code:'';
-  sfx.open();buzz([60,30,120]);fireBurst();setCard();track('opened',{seconds:Math.round(G.time),mode:G.mode});
-  // let the lid swing and the coins land before the prize sheet covers the lower half
-  setTimeout(()=>{if(G.opened&&G.phase==='opening'){G.phase='won';setCard();showWin()}},2100)}
-
-function hints(t){
-  if(G.moving)return;
-  const idle=t-G.prog;
-  if(G.phase==='seek'&&idle>20&&G.hint<1){G.hint=1;const miss=runes.filter(r=>!r.found).map(r=>SIDE_DE[r.side]);hint(`Tipp: Schau dir auch die ${miss.join(' und die ')} an, genau von vorn.`)}
-  if(G.phase==='lock'&&idle>18&&G.hint<1){G.hint=1;hint('Tipp: Ein Punkt gehört zum linken Würfel, zwei zur Mitte, drei nach rechts.')}
-  if(G.phase==='lock'&&idle>45&&G.hint<2){G.hint=2;hint(`Tipp: Der linke Würfel braucht ${['die','den','den','den'][G.sol[0]]} ${SYM_DE[G.sol[0]]}.`)}
-  if(G.phase==='lift'&&idle>6&&G.lift<.3&&G.hint<1){G.hint=1;hint('Finger liegen lassen.')}
-}
-
-/* ---------- picking ---------- */
-const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),tmpM=new THREE.Matrix4();
-function pick(){ray.camera=camera;return ray.intersectObject(rig,true).find(h=>h.object.isMesh&&h.object.visible)}
-function pickScreen(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return pick()}
-// the ring on the floor is the handle: whoever grabs it (and not the chest itself) moves the chest
-const canDrag=()=>(G.mode==='cam'||G.mode==='8w'||G.mode==='xr')&&!G.moving&&!G.opened&&G.phase!=='idle';
-function onBase(){ray.camera=camera;const h=ray.intersectObjects([rig,base],true).find(h=>h.object.isMesh&&h.object.visible);return !!h&&h.object===base}
-
-let pd=null,kbd=false,keyHold=false; // kbd: the player uses the keyboard
-// two fingers turn the chest: the angle between them on screen, clockwise on screen is clockwise seen from above
-const twistAngle=m=>{const [a,b]=[...m.values()];return Math.atan2(b.y-a.y,b.x-a.x)};
-const wrapPI=d=>Math.atan2(Math.sin(d),Math.cos(d));
-function bindPointer(el){
-const pts=new Map();let twist=null;
-const endTwist=()=>{twist=null;G.twisting=false;pd=null};
-el.addEventListener('pointerdown',e=>{
-  if(!G.mode||G.mode==='xr')return;ac();try{el.setPointerCapture(e.pointerId)}catch(_){}
-  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===2&&!G.moving){if(pd&&pd.hold)G.holding=false;G.dragging=false;pd=null;G.spin=0;twist={a:twistAngle(pts)};G.twisting=true;return}
-  if(pts.size>1)return;
-  pd={x:e.clientX,y:e.clientY,lx:e.clientX,t:now(),moved:false,hold:false,move:false};
-  if(canDrag()){pickScreen(e);if(onBase()){pd.move=true;G.dragging=true;G.holding=false;const h=floorPoint(e);grab.copy(chest.position);if(h)grab.sub(h);else grab.set(0,0,0);return}}
-  if(G.phase==='lift'&&pickScreen(e)){G.holding=true;pd.hold=true}});
-el.addEventListener('pointermove',e=>{
-  if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(twist){if(pts.size>=2){const a=twistAngle(pts);G.userYaw-=wrapPI(a-twist.a);twist.a=a}return}
-  if(!pd)return;if(pd.move){slideTo(e);return}const dx=e.clientX-pd.lx;pd.lx=e.clientX;
-  if(Math.abs(e.clientX-pd.x)+Math.abs(e.clientY-pd.y)>8)pd.moved=true;
-  if(!pd.hold&&pd.moved&&G.mode!=='8w'){G.userYaw+=dx*.009;G.spin=dx*.009}});
-const up=e=>{pts.delete(e.pointerId);if(twist){if(pts.size<2)endTwist();return}if(!pd)return;if(pd.move){pd=null;G.dragging=false;buzz(12);return}
-  if(G.moving&&G.mode==='8w'){if(!pd.moved)G.drop=true;pd=null;return}
-  if(pd.hold)G.holding=false;
-  else if(!pd.moved&&now()-pd.t<.5){G.spin=0;const h=pickScreen(e);if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)}
-  pd=null};
-el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(twist&&pts.size<2)endTwist();if(pd&&pd.hold)G.holding=false;pd=null;G.dragging=false})}
-bindPointer(canvas);
-
-// moving the chest across its own floor height, never closer than 0.6 m or farther than 4.5 m
-const grab=new V(),fp=new V(),floorPlane=new THREE.Plane(new V(0,1,0),0);
-function floorPoint(e){const r=(G.cv||canvas).getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);floorPlane.constant=-chest.position.y;return ray.ray.intersectPlane(floorPlane,fp)?fp:null}
-function slideTo(e){const h=floorPoint(e);if(h)slideXZ(h.x+grab.x,h.z+grab.z)}
-function slideXZ(x,z){const c=camera.position,d=Math.hypot(x-c.x,z-c.z);if(d<.6||d>4.5)return false;chest.position.x=x;chest.position.z=z;return true}
-
-/* ---------- WebXR: robust floor placement ---------- */
-/*FLOOR*/
-// Floor model from many noisy hit-test samples: 2 cm height histogram with slow decay.
-// Floor = the LOWEST height cluster with enough support that is clearly below the phone.
-// Single stray points cannot win (they lack support); tables lose because the floor is lower.
-function makeFloor(){return{bins:new Map(),y:null,hist:[],stable:false,
-  reset(){this.bins.clear();this.hist.length=0;this.y=null;this.stable=false},
-  add(y){const k=Math.round(y/.02);this.bins.set(k,(this.bins.get(k)||0)+1)},
-  decay(f){for(const [k,v] of this.bins){const n=v*f;if(n<.2)this.bins.delete(k);else this.bins.set(k,n)}},
-  solve(camY,t,planeY){
-    let found=planeY??null;const ks=planeY==null?[...this.bins.keys()].sort((x,y)=>x-y):[];
-    for(const k of ks){let sw=0,sy=0;for(let j=k-1;j<=k+1;j++){const v=this.bins.get(j)||0;sw+=v;sy+=v*j*.02}
-      if(sw<20)continue;const y=sy/sw;if(camY-y>=.85)found=y;break}
-    this.y=found;
-    if(found==null){this.hist.length=0;this.stable=false;return null}
-    this.hist.push([t,found]);while(t-this.hist[0][0]>.6)this.hist.shift();
-    let lo=Infinity,hi=-Infinity;for(const h of this.hist){lo=Math.min(lo,h[1]);hi=Math.max(hi,h[1])}
-    this.stable=t-this.hist[0][0]>.35&&hi-lo<.015;return found}}}
-/*END FLOOR*/
-const Floor=makeFloor();
-let hitSrcs=[],lightProbe=null,lux=null,bigPlane=null,nPlanes=0,anchor=null,hasCand=false,dwell=0,lostT=0,forceT=-9,camRef=0;
-const cand=new V(),candS=new V(),tgt=new V(),anchorOff=new V();
-function faceViewer(p){G.baseYaw=Math.atan2(p.x-chest.position.x,p.z-chest.position.z);G.userYaw=0}
-function setStatus(m){if(m!==G.floorMsg){G.floorMsg=m;hint(m)}}
-function setMeter(v){const m=$('meter');m.style.display=v>0?'block':'none';m.firstChild.style.width=(v*100)+'%'}
-const DWELL=1.1; // seconds of holding still before the chest sets itself down
-
-function xrFrame(frame,dt){
-  const ref=renderer.xr.getReferenceSpace(),vp=frame.getViewerPose(ref);if(!vp)return;
-  const cp=vp.transform.position,t=now(),lost=!!vp.emulatedPosition;
-  camRef=Math.max(cp.y,camRef-dt*.05); // phone height, falls slowly when crouching
-  // 1. sample the floor with every ray (first result per ray = nearest surface)
-  let center=null,cPose=null,tilt=false,nh=0;
-  hitSrcs.forEach((src,i)=>{const h=frame.getHitTestResults(src)[0];if(!h)return;const p=h.getPose(ref);if(!p)return;
-    if(p.transform.matrix[5]<.95){if(i===0)tilt=true;return}
-    if(!lost)Floor.add(p.transform.matrix[13]);nh++;if(i===0){center=h;cPose=p}});lastHits=nh;
-  Floor.decay(Math.pow(.5,dt/30));
-  if(lightProbe){try{const le=frame.getLightEstimate(lightProbe);if(le){const i=le.primaryLightIntensity;lux=(i.x+i.y+i.z)/3}}catch(e){}}
-  if(G.planesOn&&!lost)bigPlane=scanPlanes(frame,ref);
-  const fy=lost?Floor.y:Floor.solve(camRef,t,bigPlane?bigPlane.y:null);
-  // 2. tracking lost: hide the chest instead of letting it slide
-  if(lost){lostT+=dt;if(lostT>.25){chest.visible=false;reticle.visible=false;setMeter(0);setStatus('Tracking weg. Handy ruhig auf den Boden richten.')}return}
-  if(lostT>.25)setStatus('');lostT=0;
-  if(G.moving&&G.manual&&fy!=null&&Floor.stable){G.manual=false;hasCand=false} // ARCore found the floor after all: back to automatic
-  if(G.moving&&G.manual)placingManual(frame,ref,dt,vp,cp);
-  else if(G.moving)placing(dt,t,cp,center,cPose,tilt,fy,!G.planesOn||!!bigPlane);else{if(xrTwist)xrTwistStep();else if(xrDrag)xrDragStep();holdInPlace(frame,ref,dt,fy)}}
-
-
-// ARCore plane detection (if the phone offers it): the floor is the lowest LARGE horizontal plane.
-// Coffee tables and sofas stay below ~1 m², a visible floor quickly grows beyond that.
-function polyArea(poly){let a=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];a+=p.x*q.z-q.x*p.z}return Math.abs(a)/2}
-function scanPlanes(frame,ref){
-  const ps=frame.detectedPlanes;if(!ps)return null;let best=null;nPlanes=0;
-  ps.forEach(pl=>{if(pl.orientation!=='horizontal')return;const pp=frame.getPose(pl.planeSpace,ref);if(!pp)return;nPlanes++;
-    const a=polyArea(pl.polygon),y=pp.transform.position.y;
-    if(a>=1&&camRef-y>=.5&&(!best||y<best.y-.05||(Math.abs(y-best.y)<=.05&&a>best.a)))best={y,a}});
-  return best}
-function placing(dt,t,cp,center,cPose,tilt,fy,sure){
-  let msg,ok=false;
-  G.offerManual=fy==null&&now()-G.placeStart>6;
-  if(!cPose){msg=tilt?'Das ist eine Wand oder Schräge. Zeig auf den Fußboden.':G.offerManual?'ARCore findet hier keinen Boden. Tippe auf „Boden selbst einstellen“.':'Geh einen Schritt seitlich hin und her und zeig dabei auf den Fußboden.';reticle.visible=false}
-  else{
-    const q=cPose.transform.position,d=Math.hypot(q.x-cp.x,q.z-cp.z);
-    if(fy==null)msg=camRef-q.y<.85?'Zu hoch (Tisch, Sofa?). Zeig auf den Fußboden.':'Boden wird vermessen … langsam weiter schwenken.';
-    else if(q.y>fy+.06)msg='Zu hoch (Tisch, Sofa?). Zeig auf den Fußboden.';
-    else if(d<.6)msg='Zu nah. Zeig etwas weiter vor dich auf den Boden.';
-    else if(d>3.2)msg='Zu weit weg. Zeig näher vor dich auf den Boden.';
-    else if(!Floor.stable)msg='Boden wird vermessen … fast fertig.';
-    else{ok=true;cand.set(q.x,fy,q.z)}
-    reticle.visible=true;reticle.matrix.fromArray(cPose.transform.matrix);if(ok)reticle.matrix.elements[13]=fy;
-    reticle.material.color.setHex(ok?0xf2b632:0x8a807a)}
-  if(ok){
-    if(!hasCand){candS.copy(cand);hasCand=true}
-    const jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-dt*10));
-    dwell=!sure?0:jump<.06?dwell+dt:Math.max(0,dwell-dt*2);
-    chest.visible=false;ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
-    msg=!sure?'Boden noch unsicher. Langsam schwenken oder tippen, wenn der Umriss passt.':dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Boden erkannt. Halte kurz still oder tippe.';
-    setMeter(Math.min(1,dwell/DWELL));
-    if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);drop(center,cPose,false);return}}
-  else{
-    hasCand=false;dwell=0;chest.visible=false;ghost.visible=false;setMeter(0);
-    if(G.drop&&cPose&&!tilt){ // escape hatch: second tap forces placement on a horizontal surface
-      if(t-forceT<2.5){const q=cPose.transform.position;chest.position.set(q.x,q.y,q.z);faceViewer(cp);drop(center,cPose,true);return}
-      forceT=t}
-    if(t-forceT<2.5)msg='Kein sicherer Boden. Noch mal tippen zum Abstellen.'}
-  G.drop=false;setStatus(msg);manualUI()}
-
-function drop(hit,pose,forced){
-  G.forced=forced;
-  if(anchor){try{anchor.delete()}catch(e){}anchor=null}
-  const tok=++G.anchorTok,q=pose.transform.position;
-  anchorOff.set(chest.position.x-q.x,chest.position.y-q.y,chest.position.z-q.z);
-  if(hit&&hit.createAnchor)hit.createAnchor().then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{});
-  finishDrop()}
-function finishDrop(){
-  G.drop=false;dwell=0;hasCand=false;forceT=-9;setMeter(0);
-  G.moving=false;G.placed=true;chest.visible=true;ghost.visible=false;reticle.visible=false;sfx.thump();buzz(40);G.appear=0;
-  if(G.phase==='place'){G.phase='seek';G.t0=now()}
-  setCard();progress();hint('Ring ziehen: verschieben. Zwei Finger: drehen.');track('placed',{mode:G.mode})}
-
-// Manual floor: for phones whose ARCore finds no surfaces. Movement tracking still works,
-// so once the player sets the floor height by eye, the chest stays where it was put.
-const dirV=new V(),qT=new THREE.Quaternion();
-function manualUI(){
-  const on=G.mode==='xr'&&G.moving,b=$('manualB'),r=$('manualRow'),wb=on&&!G.manual&&!!G.offerManual,wr=on&&!!G.manual;
-  if(b.hidden===wb)b.hidden=!wb;if(r.hidden===wr)r.hidden=!wr}
-function placingManual(frame,ref,dt,vp,cp){
-  const o=vp.transform.orientation;dirV.set(0,0,-1).applyQuaternion(qT.set(o.x,o.y,o.z,o.w));
-  let msg='Mit „Tiefer“ und „Höher“ den Umriss auf den Boden setzen. Schritt zur Seite: rutscht er nicht, tippen.',ok=false;
-  if(dirV.y>-.12)msg='Zeig mit dem Handy schräg nach unten auf den Boden.';
-  else{const k=(G.manualY-cp.y)/dirV.y,x=cp.x+dirV.x*k,z=cp.z+dirV.z*k,d=Math.hypot(x-cp.x,z-cp.z);
-    if(d<.5)msg='Zeig etwas weiter vor dich auf den Boden.';else if(d>4)msg='Zeig näher vor dich auf den Boden.';
-    else{ok=true;cand.set(x,G.manualY,z);if(!hasCand){candS.copy(cand);hasCand=true}candS.lerp(cand,1-Math.exp(-dt*12))}}
-  chest.visible=false;
-  if(ok){ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);reticle.visible=true;reticle.matrix.makeTranslation(candS.x,candS.y,candS.z);reticle.material.color.setHex(0xf2b632)}
-  else{ghost.visible=false;reticle.visible=false;hasCand=false}
-  if(G.drop){G.drop=false;if(ok){chest.position.copy(candS);faceViewer(cp);dropFree(frame,ref);return}}
-  setStatus(msg);manualUI()}
-function dropFree(frame,ref){
-  G.forced=true;anchorOff.set(0,0,0);
-  if(anchor){try{anchor.delete()}catch(e){}anchor=null}
-  const tok=++G.anchorTok;
-  try{if(frame.createAnchor&&window.XRRigidTransform)frame.createAnchor(new XRRigidTransform({x:chest.position.x,y:chest.position.y,z:chest.position.z}),ref).then(a=>{if(tok===G.anchorTok)anchor=a;else a.delete()}).catch(()=>{})}catch(e){}
-  finishDrop()}
-
-// After placement: follow the anchor (it moves with ARCore's refined floor), smoothed.
-// Small jitter is ignored, big jumps (relocalisation) are taken at once.
-function holdInPlace(frame,ref,dt,fy){
-  reticle.visible=false;ghost.visible=false;chest.visible=true;
-  if(anchor&&frame.trackedAnchors&&frame.trackedAnchors.has(anchor)){
-    const ap=frame.getPose(anchor.anchorSpace,ref);if(!ap)return;const q=ap.transform.position;
-    tgt.set(q.x,q.y,q.z).add(anchorOff);const d=tgt.distanceTo(chest.position);lastAnchorErr=d;
-    if(d>.25)chest.position.copy(tgt);else if(d>.004)chest.position.lerp(tgt,1-Math.exp(-dt*8))}
-  else if(!anchor&&fy!=null&&Floor.stable&&!G.forced){const e=fy-chest.position.y;if(Math.abs(e)<.08)chest.position.y+=e*(1-Math.exp(-dt*2))}}
-const ctrl=renderer.xr.getController(0);scene.add(ctrl);
-function ctrlRay(c=ctrl){tmpM.identity().extractRotation(c.matrixWorld);ray.ray.origin.setFromMatrixPosition(c.matrixWorld);ray.ray.direction.set(0,0,-1).applyMatrix4(tmpM)}
-function xrPick(){ctrlRay();return pick()}
-// WebXR has no pointer events: the screen touch arrives as a controller ray, so the drag runs per frame
-let xrDrag=null,xrTwist=null,twistEnd=-9;
-const ctrl1=renderer.xr.getController(1);scene.add(ctrl1);const xrSel=[false,false];
-function floorHit(c){ctrlRay(c);floorPlane.constant=-chest.position.y;return ray.ray.intersectPlane(floorPlane,new V())}
-function xrTwistStep(){const a=floorHit(ctrl),b=floorHit(ctrl1);if(!a||!b)return;const ang=Math.atan2(-(b.z-a.z),b.x-a.x);
-  if(xrTwist.a!=null)G.userYaw+=wrapPI(ang-xrTwist.a);xrTwist.a=ang}
-function xrSelStart(i){xrSel[i]=true;if(xrSel[0]&&xrSel[1]&&G.mode==='xr'&&!G.moving){xrDrag=null;G.dragging=false;G.holding=false;xrTwist={a:null};G.twisting=true}}
-function xrSelEnd(i){xrSel[i]=false;if(xrTwist){xrTwist=null;G.twisting=false;twistEnd=now()}}
-ctrl1.addEventListener('selectstart',()=>xrSelStart(1));ctrl1.addEventListener('selectend',()=>xrSelEnd(1));
-function xrDragStep(){ctrlRay();floorPlane.constant=-chest.position.y;if(!ray.ray.intersectPlane(floorPlane,fp))return;
-  if(!xrDrag.off){xrDrag.off=new V(chest.position.x-fp.x,0,chest.position.z-fp.z);return}
-  const x0=chest.position.x,z0=chest.position.z;if(slideXZ(fp.x+xrDrag.off.x,fp.z+xrDrag.off.z)){anchorOff.x+=chest.position.x-x0;anchorOff.z+=chest.position.z-z0}}
-ctrl.addEventListener('selectstart',()=>{xrSelStart(0);if(G.mode!=='xr'||G.moving||xrTwist)return;
-  if(canDrag()){ctrlRay();if(onBase()){xrDrag={off:null};G.dragging=true;return}}
-  if(G.phase==='lift'&&xrPick())G.holding=true});
-ctrl.addEventListener('selectend',()=>{xrSelEnd(0);G.holding=false;if(xrDrag){buzz(12);setTimeout(()=>{xrDrag=null;G.dragging=false})}});
-ctrl.addEventListener('select',()=>{
-  if(G.mode!=='xr'||xrDrag||xrTwist||now()-twistEnd<.4)return;
-  if(G.moving){G.drop=true;return}
-  const h=xrPick();if(h&&h.object.userData.dial!==undefined)turnDial(h.object.userData.dial)});
-$('card').addEventListener('beforexrselect',e=>e.preventDefault());
-document.querySelector('.tools').addEventListener('beforexrselect',e=>e.preventDefault());
-
-
-// Diagnose (#diag): live readings so a test on a real phone gives numbers, not impressions
-let lastHits=0,lastAnchorErr=null;
-function diag(){
-  const L=[`Modus      ${G.mode||'-'}   Phase ${G.phase}${G.moving?' (platzieren)':''}`,`FPS        ${fps.toFixed(0)}`];
-  if(G.mode==='8w')L.push(`Engine     8th Wall ${window.XR8&&XR8.version?XR8.version():''}`,`Tracking   ${G.track} (${G.trackReason})`,`Handyhöhe  ${camera.position.y.toFixed(2)} (Start ${CAM_H8})`,`Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`);
-  if(G.mode==='xr'){
-    L.push(`Tracking   ${lostT>0?'VERLOREN':'ok'}`,`Strahlen   ${lastHits}/${hitSrcs.length} treffen waagerecht`,
-      `Boden      ${G.manual?'manuell '+(camRef-G.manualY).toFixed(2)+' m unter Handy':Floor.y==null?'noch unbekannt':(camRef-Floor.y).toFixed(2)+' m unter Handy'}${Floor.stable?' stabil':''}`,
-      `Stillhalten ${(dwell/DWELL*100).toFixed(0)} %`,`Features   ${G.feat||'-'}`,
-      `Ebenen     ${G.planesOn?nPlanes+' waagerecht, Boden-Ebene '+(bigPlane?bigPlane.a.toFixed(1)+' m²':'noch keine (≥1 m²)'):'nicht unterstützt'}`,
-      `Licht      ${lux==null?'unbekannt':lux.toFixed(2)}`,
-      `Anker      ${!G.placed?'-':anchor?'aktiv':(G.feat||'').includes('anchors')?'wird erstellt':'nicht unterstützt'}`,
-      `Truhe-Anker ${lastAnchorErr==null?'-':(lastAnchorErr*1000).toFixed(0)+' mm'}`)}
-  $('diag').textContent=L.join('\n')}
-
-
-/* ---------- 8th Wall engine: own SLAM tracking in the browser, iPhone + Android, no ARCore/ARKit ---------- */
-// Engine world: the floor is the plane y=0 by construction and the phone starts CAM_H8 above it.
-// So no surface detection is needed: the chest can be placed on the floor right away.
-const CAM_H8=1.35,TRACK_DE={INITIALIZING:'Tracking startet … beweg das Handy langsam etwas hin und her.',TOO_MUCH_MOTION:'Zu schnell bewegt. Halte das Handy ruhiger.',NOT_ENOUGH_TEXTURE:'Zu wenig zu sehen. Richte die Kamera auf eine Stelle mit mehr Muster oder Licht.'};
-let xr8Load=null;
-function loadXR8(){
-  if(window.XR8)return Promise.resolve(window.XR8);
-  if(xr8Load)return xr8Load;
-  xr8Load=new Promise((res,rej)=>{
-    const sc=document.createElement('script');sc.src='external/xr/xr.js?v=8930e7db';sc.async=true;sc.crossOrigin='anonymous';sc.dataset.preloadChunks='slam';
-    sc.onerror=()=>{xr8Load=null;rej(new Error('load'))};
-    window.addEventListener('xrloaded',()=>res(window.XR8),{once:true});document.head.appendChild(sc)})
-    .then(X=>X.loadChunk('slam').then(()=>X));
-  return xr8Load}
-async function start8w(){
-  ac();
-  // iOS asks for motion access only inside the tap, so request it before anything is awaited
-  const asks=[];
-  for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&typeof E.requestPermission==='function')asks.push(E.requestPermission().catch(()=>'denied'));
-  note('AR wird geladen (ca. 6 MB) …');$('bGo').disabled=true;
-  let X;
-  try{await Promise.all(asks);X=await loadXR8()}catch(e){$('bGo').disabled=false;camMode='cam';arFail('8w','load');note('AR lädt nicht. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.');return}
-  $('bGo').disabled=false;note('');
-  const cv=document.createElement('canvas');cv.id='xr8';$('stage').appendChild(cv);sizeXR(cv);$('stage').classList.add('live');
-  renderer.setAnimationLoop(null);canvas.style.display='none';dust.visible=false;
-  G.cv=cv;G.track='LIMITED';G.trackReason='INITIALIZING';
-  X.XrController.configure({disableWorldTracking:false});
-  X.addCameraPipelineModules([X.GlTextureRenderer.pipelineModule(),X.Threejs.pipelineModule(),X.XrController.pipelineModule(),{
-    name:'schatztruhe',
-    onStart:()=>{
-      const {scene:s8,camera:c8,renderer:r8}=X.Threejs.xrScene();
-      r8.outputEncoding=THREE.sRGBEncoding;r8.shadowMap.enabled=true;r8.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
-      s8.environment=makeEnv(r8);[hemi,sun,sun.target,chest,ghost,reticle].forEach(o=>s8.add(o));
-      c8.position.set(0,CAM_H8,0);X.XrController.updateCameraProjectionMatrix({origin:c8.position,facing:c8.quaternion});
-      scene=s8;camera=c8;bindPointer(cv);G.mode='8w';G.placed=false;chest.visible=false;enterPlay()},
-    onUpdate:()=>{tick(performance.now()/1000,null)},
-    onException:e=>{console.warn('XR8',e);const m=String(e&&(e.message||e.type&&(e.type+' '+(e.permission||e.status||'')))||e),dev=/device|supported|browser/i.test(m);setTimeout(toStart,0);camMode='cam';
-      arFail('8w',e&&e.type==='permission'?'permission':dev?'unsupported':'error');note(e&&e.type==='permission'?'Ohne Zugriff auf '+(e.permission==='camera'?'die Kamera':'die Bewegungssensoren')+' kein AR. Im Browser erlauben, dann neu laden.':dev?'Dieses Gerät kann kein AR. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.':'AR ist ausgefallen. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.')},
-    onCameraStatusChange:st=>{if(st.status!=='failed')return;console.warn('XR8 camera',JSON.stringify(st));arFail('8w','camera');note('Kein Kamerazugriff. Kamera erlauben und noch mal tippen, oder ohne Kamera spielen.');setTimeout(toStart,0)},
-    listeners:[{event:'reality.trackingstatus',process:({detail})=>{G.track=detail.status;G.trackReason=detail.reason}}]}]);
-  X.run({canvas:cv,allowedDevices:location.hash==='#debug'?X.XrConfig.device().ANY:X.XrConfig.device().MOBILE_AND_HEADSETS})}
-// the engine renders at the canvas' own pixel size, so keep it at full window size
-function sizeXR(cv){if(!cv)return;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
-addEventListener('resize',()=>sizeXR(G.cv));addEventListener('orientationchange',()=>setTimeout(()=>sizeXR(G.cv),300));
-function stop8w(){
-  if(!G.cv)return;
-  try{XR8.stop();XR8.clearCameraPipelineModules()}catch(e){}
-  G.cv.remove();G.cv=null;scene=scene0;camera=camera0;[hemi,sun,sun.target,chest,ghost,reticle].forEach(o=>scene0.add(o));
-  sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
-  canvas.style.display='';last=0;renderer.setAnimationLoop(ownLoop)}
-function w8Frame(dt){
-  const lim=G.track!=='NORMAL';
-  if(!G.moving){reticle.visible=false;ghost.visible=false;chest.visible=true;setStatus(lim?(TRACK_DE[G.trackReason]||''):'');return}
-  const cp=camera.position;dirV.set(0,0,-1).applyQuaternion(camera.quaternion);
-  let msg,ok=false;
-  if(lim)msg=TRACK_DE[G.trackReason]||'Tracking startet … beweg das Handy langsam.';
-  else if(dirV.y>-.12)msg='Zeig mit dem Handy schräg nach unten auf den Boden.';
-  else{const k=-cp.y/dirV.y,x=cp.x+dirV.x*k,z=cp.z+dirV.z*k,d=Math.hypot(x-cp.x,z-cp.z);
-    if(d<.5)msg='Zeig etwas weiter vor dich auf den Boden.';else if(d>4)msg='Zeig näher vor dich auf den Boden.';
-    else{ok=true;cand.set(x,0,z)}}
-  chest.visible=false;
-  if(ok){
-    if(!hasCand){candS.copy(cand);hasCand=true}
-    const rd=G.rawDt||dt,jump=candS.distanceTo(cand);candS.lerp(cand,1-Math.exp(-rd*10));dwell=jump<.06?dwell+rd:Math.max(0,dwell-rd*2);
-    ghost.visible=true;ghost.position.copy(candS);ghost.rotation.y=Math.atan2(cp.x-candS.x,cp.z-candS.z);
-    reticle.visible=true;reticle.matrix.makeTranslation(candS.x,0,candS.z);reticle.material.color.setHex(0xf2b632);
-    msg=dwell>.15?'Halte still … die Truhe wird abgestellt (oder tippen).':'Stillhalten oder tippen.';
-    setMeter(Math.min(1,dwell/DWELL));
-    if(dwell>=DWELL||G.drop){chest.position.copy(candS);faceViewer(cp);finishDrop();return}}
-  else{hasCand=false;dwell=0;ghost.visible=false;reticle.visible=false;setMeter(0)}
-  G.drop=false;setStatus(msg)}
-
-/* ---------- modes ---------- */
-let stream=null;
-function note(t){$('note').textContent=t}
-const arFail=(mode,reason)=>track('ar_fail',{mode,reason:String(reason||'error').slice(0,40)});
-function enterPlay(){camera.clearViewOffset();camOff=0;G.userYaw=.35;G.spin=0;G.lastMode=G.mode;track('start',{mode:G.mode});$('start').hidden=true;$('outro').hidden=true;showSheet(null);$('hud').classList.add('play');resize();newGame()}
-function toStart(){resetToIdle();showStart();resumeLoop()}
-function showStart(){$('outro').hidden=true;$('start').hidden=false;$('hud').classList.remove('play')}
-function resetToIdle(){
-  stop8w();
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  window.removeEventListener('deviceorientation',onOri);
-  ghost.visible=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  $('cam').style.display='none';const st=$('stage');st.className='';
-  if(anchor){try{anchor.delete()}catch(e){}anchor=null}Floor.reset();hasCand=false;dwell=0;
-  Object.assign(G,{mode:null,phase:'idle',placed:false,gyro:false,baseYaw:0,opened:false,holding:false,moving:false,drop:false,manual:false,offerManual:false});manualUI();
-  chest.position.set(0,0,0);chest.visible=true;dust.visible=true;reticle.visible=false;
-  lidPivot.rotation.x=0;glowL.intensity=0;glowS.material.opacity=0;hideBurst();
-  canvas.removeAttribute('tabindex');canvas.removeAttribute('role');canvas.removeAttribute('aria-label');say('');
-  showSheet(null);$('hud').classList.remove('play');resize()}
-
-async function startXR(){
-  ac();let s=null;
-  try{
-    s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','anchors','plane-detection','light-estimation'],domOverlay:{root:$('hud')}});
-    renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local');await renderer.xr.setSession(s);
-    G.feat=s.enabledFeatures?[...s.enabledFeatures].join(', '):'unbekannt';G.planesOn=G.feat.includes('plane-detection');
-    lightProbe=null;lux=null;if(G.feat.includes('light-estimation')&&s.requestLightProbe)s.requestLightProbe().then(l=>{lightProbe=l}).catch(()=>{});
-    // lighter shadows in AR: phones must hold 60 fps or the chest seems to lag behind the camera image
-    renderer.shadowMap.type=THREE.PCFShadowMap;sun.shadow.mapSize.set(512,512);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
-    G.mode='xr';G.placed=false;G.manual=false;G.offerManual=false;Floor.reset();camRef=0;chest.visible=false;dust.visible=false;enterPlay();
-    s.addEventListener('end',()=>{hitSrcs.forEach(h=>{try{h.cancel()}catch(e){}});hitSrcs=[];renderer.xr.enabled=false;if(G.ending){G.ending=false;resetToIdle();if(!$('outro').hidden){last=0;ownLoop(performance.now(),null)}}else toStart()});
-    // five rays (centre + a cross) sample the floor five times faster than one
-    const vs=await s.requestReferenceSpace('viewer');
-    for(const [x,y] of [[0,0],[.2,0],[-.2,0],[0,-.25],[0,.15]]){try{hitSrcs.push(await s.requestHitTestSource(x||y?{space:vs,offsetRay:new XRRay({x:0,y:0,z:0},{x,y,z:-1})}:{space:vs}))}catch(e){if(!hitSrcs.length)throw e}}
-  }catch(e){camMode='cam';arFail('xr',e&&e.name);if(s)try{s.end().catch(()=>{})}catch(_){} // a half-started session (no floor rays) would leave the player stuck
-    note('AR startet nicht. Noch mal „Mit Kamera spielen“ (ohne Boden-Erkennung) oder ohne Kamera spielen.')}}
-
-async function startCam(){
-  ac();
-  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')await DeviceOrientationEvent.requestPermission()}catch(e){}
-  try{
-    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
-    const v=$('cam');v.srcObject=st;stream=st;await v.play();v.style.display='block';
-  }catch(e){const n=e&&e.name||'';arFail('cam',framed?'framed':n);
-    note(framed?'Kamera in der Vorschau gesperrt. Am Handy öffnen oder ohne Kamera spielen.':/NotFound|Overconstrained/.test(n)?'Keine Kamera gefunden. Spiel ohne Kamera in 3D.':'Kein Kamerazugriff. Kamera erlauben oder ohne Kamera spielen.');if(stream)toStart();return}
-  G.mode='cam';G.gyro=false;$('stage').classList.add('live');dust.visible=false;
-  camera.position.set(0,0,0);placeCam(new V(0,0,-1));camera.lookAt(chest.position.x,chest.position.y+.12,chest.position.z);
-  window.addEventListener('deviceorientation',onOri);enterPlay();
-  hint('Boden geschätzt. Steht die Truhe falsch: am Ring ziehen.')}
-function placeCam(f){const h=new V(f.x,0,f.z);if(h.lengthSq()<1e-4)h.set(0,0,-1);h.normalize();let d=1.6;if(f.y<-.15)d=Math.min(3,Math.max(.8,CAM_H*Math.hypot(f.x,f.z)/-f.y));chest.position.copy(h).multiplyScalar(d);chest.position.y=-CAM_H;G.baseYaw=Math.atan2(-h.x,-h.z)}
-const eul=new THREE.Euler(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),zee=new V(0,0,1),d2r=THREE.MathUtils.degToRad;
-function onOri(e){
-  if(e.alpha==null||G.mode!=='cam')return;
-  eul.set(d2r(e.beta),d2r(e.alpha),-d2r(e.gamma),'YXZ');camera.quaternion.setFromEuler(eul).multiply(q1);
-  const so=d2r((screen.orientation&&screen.orientation.angle)||window.orientation||0);camera.quaternion.multiply(q0.setFromAxisAngle(zee,-so));
-  if(!G.gyro){G.gyro=true;placeCam(new V(0,0,-1).applyQuaternion(camera.quaternion))}}
-
-function start3D(){
-  ac();G.mode='3d';chest.position.set(0,0,0);G.baseYaw=0;chest.visible=true;dust.visible=true;
-  canvas.tabIndex=0;canvas.setAttribute('role','application');canvas.setAttribute('aria-label','Truhe. Pfeiltasten drehen sie, die Tasten 1 bis 3 drehen die Würfel am Schloss, Leertaste halten hebt den Deckel, Escape beendet.');
-  enterPlay();if(kbd)canvas.focus({preventScroll:true})}
-
-$('b3D').onclick=()=>start3D();
-$('bGo').onclick=()=>({'8w':start8w,xr:startXR,cam:startCam})[camMode]();
-$('manualB').onclick=()=>{G.manual=true;G.manualY=camRef-1.25;hasCand=false;G.floorMsg='';manualUI()};
-$('lowerB').onclick=()=>{G.manualY-=.05};
-$('higherB').onclick=()=>{G.manualY+=.05};
-$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(!muted))};
-
-/* ---------- loop ---------- */
-function resize(){
-  if(renderer.xr.isPresenting||G.mode==='8w')return;
-  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=G.mode==='cam'?62:42;camera.updateProjectionMatrix()}
-addEventListener('resize',resize);resize();dealRunes();
-if(location.hash==='#debug')window.__dbg={G,start8w,turnDial,chest,Floor,xrFrame,manual:()=>$('manualB').click(),lower:()=>$('lowerB').click(),setSrcs:a=>{hitSrcs=a},anchor:()=>anchor,big:()=>bigPlane};
-
-let camTy=.0,camOff=0,camDist=0;
-// 3D framing. On the start and end screens the chest sits in the free space above the text panel,
-// however tall the campaign's texts make that panel.
-function frame3D(dt){
-  const hf=2*Math.atan(Math.tan(d2r(camera.fov/2))*camera.aspect),H=innerHeight;
-  let dist=Math.max(1.05,.38/Math.tan(hf/2)),off=0,ty=G.mode?(camera.aspect<.8?.06:.1):.12;
-  const scr=!G.mode&&[$('start'),$('outro')].find(e=>!e.hidden),sh=G.mode&&document.body.classList.contains('sheet')&&SHEETS.map($).find(e=>!e.hidden);
-  const pane=scr?scr.querySelector('.panel'):sh?sh.querySelector('.in'):null;
-  if(pane){const top=pane.getBoundingClientRect().top,head=scr?70:150,avail=Math.max(140,top-head-10);
-    off=H/2-(head+avail/2);dist=Math.max(dist,(scr?.36:.52)/(2*Math.tan(d2r(camera.fov)/2)*Math.min(.85,avail/H)))} // an open lid needs more room
-  const k=camDist?Math.min(1,dt*3):1;camTy+=(ty-camTy)*k;camOff+=(off-camOff)*k;camDist+=(dist-camDist)*k;
-  camera.position.set(0,camDist*.42,camDist);camera.lookAt(0,camTy,0);
-  if(Math.abs(camOff)>.5)camera.setViewOffset(innerWidth,H,0,camOff,innerWidth,H);else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
-
-const cw=new V();
-function look(dt,t){
-  const cam=renderer.xr.isPresenting?renderer.xr.getCamera(camera):camera;
-  cw.setFromMatrixPosition(cam.matrixWorld);chest.worldToLocal(cw);cw.y=0;cw.normalize();
-  const active=G.phase==='seek'||G.phase==='lock'||G.phase==='lift';
-  for(const r of runes){
-    const d=cw.dot(r.n),f=Math.max(0,(d-.5)/.5);r.look+=(f-r.look)*Math.min(1,dt*6);
-    if(active&&!G.moving&&!r.found){if(d>.8){r.t+=dt;if(r.t>.45)found(r)}else r.t=0}
-    r.mesh.material.opacity=r.found?.8+.2*Math.sin(t*3+r.side):.14+.86*r.look*r.look}}
-
-let last=0,fps=60,diagT=0;const DIAG=location.hash==='#diag';if(DIAG)$('diag').style.display='block';
-const ownLoop=(ms,frame)=>{tick(ms/1000,frame);renderer.render(scene,camera)};
-renderer.setAnimationLoop(ownLoop);
-function tick(t,frame){
-  const raw=last?t-last:.016,dt=Math.min(.05,Math.max(0,raw));last=t;G.rawDt=Math.min(.12,Math.max(0,raw));fps=fps*.95+(raw>0?1/raw:60)*.05;
-  if(G.mode==='xr'&&frame)xrFrame(frame,dt);
-  if(G.mode==='8w')w8Frame(dt);
-  if(!G.mode||G.mode==='3d')frame3D(dt);
-  if(!G.mode)G.userYaw+=dt*.3;
-  if(!pd&&Math.abs(G.spin)>1e-4){G.userYaw+=G.spin;G.spin*=Math.pow(.03,dt)}
-  if(G.keyTurn){const k=G.mode!=='3d'?G.keyTurn:Math.sign(G.keyTurn)*Math.min(Math.abs(G.keyTurn),dt*2);G.userYaw+=k;G.keyTurn-=k} // arrow keys: a steady turn, whatever the frame rate
-  chest.rotation.y=G.baseYaw+G.userYaw;
-  dials.forEach((g,i)=>{g.rotation.x+=(G.ang[i]-g.rotation.x)*Math.min(1,dt*14)});
-  // attention: only the lid rattles. The chest body never moves by itself (in AR that would look like a tracking error)
-  if(G.phase==='seek'&&!G.moving&&now()-G.lastWig>7&&G.found.length===0){G.lastWig=now();G.wig=1;sfx.creak();setTimeout(sfx.creak,150)}
-  G.wig=Math.max(0,G.wig-dt*1.6);if((G.phase==='seek'||G.phase==='lock')&&!G.opened)lidPivot.rotation.x=-Math.abs(Math.sin(t*26))*.07*G.wig;
-  base.visible=canDrag()&&chest.visible&&G.phase!=='lift';base.material.opacity+=((G.dragging||G.twisting?1:.7)-base.material.opacity)*Math.min(1,dt*10);
-  G.appear=Math.min(1,(G.appear??1)+dt/.3);rig.scale.setScalar(.82+.18*(1-(1-G.appear)**3));
-  // heavy lid
-  if(G.phase==='lift'&&!G.moving){
-    G.lift=G.holding?Math.min(1,G.lift+dt*.5):Math.max(0,G.lift-dt*.7);
-    if(G.holding){G.creakT-=dt;if(G.creakT<=0){G.creakT=.26;sfx.creak();buzz(15)}if(G.prog<now()-1)G.prog=now()-1}
-    lidPivot.rotation.x=-G.lift*.26+(G.holding?Math.sin(t*38)*.012:0);
-    glowL.intensity=G.lift*.6;$('meter').firstChild.style.width=(G.lift*100)+'%';
-    if(G.lift>=1)openChest()}
-  if(G.opened){
-    G.openT+=dt;const k=Math.min(1,G.openT/.9),e=1+2.70158*(k-1)**3+1.70158*(k-1)**2;
-    lidPivot.rotation.x=-.26+(-1.85+.26)*e;glowL.intensity=Math.min(2.4,G.openT*3);glowS.material.opacity=Math.min(.7,G.openT);
-    gem.rotation.y+=dt*1.5;
-    B.forEach((b,i)=>{if(!b.on)return;
-      if(b.d>0){b.d-=dt;return}
-      b.v.y-=4.2*dt;b.p.addScaledVector(b.v,dt);b.r.addScaledVector(b.w,dt);
-      const inside=Math.abs(b.p.x)<W/2&&Math.abs(b.p.z)<D/2,fl=inside?.17:.004;
-      if(b.p.y<fl&&b.v.y<0){b.p.y=fl;b.v.y*=-.32;b.v.x*=.7;b.v.z*=.7;b.w.multiplyScalar(.5);if(Math.abs(b.v.y)<.15){b.v.set(0,0,0);b.w.set(0,0,0);b.r.x=b.r.z=0}}
-      dm.position.copy(b.p);dm.rotation.set(b.r.x,b.r.y,b.r.z);dm.updateMatrix();burst.setMatrixAt(i,dm.matrix)});
-    burst.instanceMatrix.needsUpdate=true}
-  look(dt,t);hints(now());
-  if(dust.visible)dust.rotation.y+=dt*.03;
-  sun.target.position.copy(chest.position);sun.position.copy(chest.position).add(new V(.8,1.6,1.1));
-  if(DIAG&&(diagT-=dt)<=0){diagT=.25;diag()}
-}
-
-/* ---------- campaign: branding, reward, draw, share, analytics ---------- */
-const STAT='truhe-stats:';
-// where the visit came from (link parameters) and a random id for this page load; neither is stored
-function visitInfo(search,sid){const q=new URLSearchParams(search),o={};
-  for(const k of['utm_source','utm_medium','utm_campaign','utm_content'])o[k]=(q.get(k)||'').slice(0,100);
-  if(!o.utm_source)o.utm_source=(q.get('src')||'').slice(0,100);o.session=sid;return o}
-function newSid(c){try{if(c.randomUUID)return c.randomUUID();return Array.from(c.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}}
-const VISIT=visitInfo(location.search,newSid(window.crypto||{}));
-function track(ev,props={}){
-  const data={event:'truhe_'+ev,campaign:CFG.id,...VISIT,...props};
-  // demo mode sends nothing out; the local counter and the studio message below still run
-  if(!CFG.demo){
-    try{if(CFG.analytics.dataLayer)(window.dataLayer=window.dataLayer||[]).push(data)}catch(e){}
-    const ep=safeURL(CFG.analytics.endpoint);if(/^https:/.test(ep)){try{navigator.sendBeacon(ep,JSON.stringify({...data,t:Date.now()}))}catch(e){}}}
-  if(CFG.demo){try{const k=STAT+CFG.id,o=JSON.parse(localStorage.getItem(k)||'{}');o[ev]=(o[ev]||0)+1;localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
-  if(framed){try{parent.postMessage({type:'truhe-event',ev,props},location.origin)}catch(e){}}}
-
-let logoImg=null,logoFor='';
-function renderLogo(el){
-  const b=CFG.brand,u=safeURL(b.logo,true);el.textContent='';el.className='logo';
-  if(u){const i=new Image();i.alt=b.name;i.src=u;el.append(i)}
-  else if(b.placeholder){el.classList.add('ph');el.append('Ihr Logo')}
-  else el.textContent=b.name;
-  if(CFG.demo&&!b.placeholder){const f=document.createElement('span');f.className='fake';f.textContent='fiktive Marke';el.append(f)}}
-function loadLogo(){
-  const u=safeURL(CFG.brand.logo,true);if(u===logoFor)return;logoFor=u;logoImg=null;drawEmblem();if(!u)return;
-  const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{if(logoFor===u){logoImg=i;drawEmblem()}};i.src=u}
-
-// the brand on the chest: a metal name plate on the lid, plus wood and metal finish
-const WOOD={eiche:[22,46,27],nacht:[16,16,11],hell:[33,40,58],weiss:[38,14,84]};
-const METAL={gold:'#e2a53a',silber:'#c9cdd3',kupfer:'#c2703f',schwarz:'#2c2c31'};
-const embCv=document.createElement('canvas');embCv.width=656;embCv.height=160;
-const embTex=tex(embCv),mEmb=new THREE.MeshStandardMaterial({map:embTex,roughness:.5});
-const emblem=new THREE.Mesh(new THREE.PlaneGeometry(.164,.04),mEmb);
-{const th=PI/6,a=D/2,bq=D/2*.72,ang=Math.atan2(Math.sin(th)/bq,Math.cos(th)/a);
-  emblem.position.set(0,bq*Math.sin(th)+Math.sin(ang)*.009,a*Math.cos(th)+Math.cos(ang)*.009);emblem.rotation.x=-ang;emblem.receiveShadow=true;lid.add(emblem)}
-function metalHex(){const m=CFG.chest.metal;return m==='marke'?col(CFG.brand.color,DEF.brand.color):METAL[m]||METAL.gold}
-function drawEmblem(){
-  const x=embCv.getContext('2d'),w=embCv.width,h=embCv.height;
-  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f7f3ea');g.addColorStop(1,'#e4ddcd');x.fillStyle=g;x.fillRect(0,0,w,h);
-  if(logoImg&&logoImg.naturalWidth){const bw=w-90,bh=h-44,k=Math.min(bw/logoImg.naturalWidth,bh/logoImg.naturalHeight);const iw=logoImg.naturalWidth*k,ih=logoImg.naturalHeight*k;try{x.drawImage(logoImg,(w-iw)/2,(h-ih)/2,iw,ih)}catch(e){}}
-  else{const t=CFG.brand.placeholder?'IHR LOGO':CFG.brand.name,fam=(FONTS[CFG.brand.display]||FONTS.Archivo);let s=72;x.font=`800 ${s}px ${fam}`;while(x.measureText(t).width>w-90&&s>22){s-=2;x.font=`800 ${s}px ${fam}`}
-    x.fillStyle='#2a2118';x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h/2+3)}
-  embTex.needsUpdate=true;
-  // keep the data out of a tainted canvas: if the logo host forbids CORS, fall back to the wordmark
-  try{embCv.getContext('2d').getImageData(0,0,1,1)}catch(e){logoImg=null;drawEmblem()}}
-let woodKey='';
-function restyleChest(){
-  const c=CFG.chest,wk=WOOD[c.wood]?c.wood:'eiche';
-  if(model&&wk!==model.wood){model.wood=wk;const old=mWoodM.map;mWoodM.map=woodTex(model.img,wk);mWoodM.needsUpdate=true;if(old)old.dispose()}
-  else if(!model&&wk!==woodKey){woodKey=wk;const old=mWood.map;mWood.map=tex(woodCanvas(WOOD[wk]));dome.material.map=mWood.map;mWood.needsUpdate=dome.material.needsUpdate=true;old.dispose()}
-  mGold.color.set(metalHex());mCoin.color.set(c.metal==='silber'?METAL.silber:METAL.gold);
-  emblem.visible=!!c.emblem;if(model)model.logo.forEach(o=>o.visible=!!c.emblem);drawEmblem()}
-
-/* ---------- the modelled chest (modelle/, exported to assets/truhe): replaces the simple one once loaded ---------- */
-// Minimal GLB reader for this one file: one primitive per mesh, position, normal, uv, indices, node transforms, material names
-function readGLB(buf){
-  const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)throw new Error('kein GLB');
-  let o=12,json=null,bin=null;
-  while(o+8<=buf.byteLength){const len=dv.getUint32(o,true),type=dv.getUint32(o+4,true);
-    if(type===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,o+8,len)));else if(type===0x004E4942)bin=buf.slice(o+8,o+8+len);o+=8+len}
-  if(!json||!bin)throw new Error('GLB unvollständig');
-  const TA={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
-  const acc=i=>{const a=json.accessors[i],v=json.bufferViews[a.bufferView];return new TA[a.componentType](bin,(v.byteOffset||0)+(a.byteOffset||0),a.count*NC[a.type])};
-  const node=i=>{const n=json.nodes[i];let ob;
-    if(n.mesh!=null){const p=json.meshes[n.mesh].primitives[0],at=p.attributes,g=new THREE.BufferGeometry();
-      g.setAttribute('position',new THREE.BufferAttribute(acc(at.POSITION),3));
-      if(at.NORMAL!=null)g.setAttribute('normal',new THREE.BufferAttribute(acc(at.NORMAL),3));
-      if(at.TEXCOORD_0!=null)g.setAttribute('uv',new THREE.BufferAttribute(acc(at.TEXCOORD_0),2));
-      if(p.indices!=null)g.setIndex(new THREE.BufferAttribute(acc(p.indices),1));
-      ob=new THREE.Mesh(g);ob.userData.mat=p.material!=null?json.materials[p.material].name:''}
-    else ob=new THREE.Group();
-    ob.name=n.name||'';if(n.translation)ob.position.fromArray(n.translation);if(n.rotation)ob.quaternion.fromArray(n.rotation);if(n.scale)ob.scale.fromArray(n.scale);
-    (n.children||[]).forEach(c=>ob.add(node(c)));return ob};
-  const root=new THREE.Group();json.scenes[json.scene||0].nodes.forEach(i=>root.add(node(i)));return root}
-// wood finishes from the baked oak: same grain and contact shadows, recoloured to the finish's hue and lightness
-function woodTex(img,wk){
-  const sz=img.naturalWidth||img.width;let src=img;
-  if(wk!=='eiche'){
-    const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,sz,sz),p=d.data;
-    const rgbOf=t=>{const q=document.createElement('canvas').getContext('2d');q.fillStyle=`hsl(${t[0]},${t[1]}%,${t[2]}%)`;q.fillRect(0,0,1,1);return q.getImageData(0,0,1,1).data},
-      to=rgbOf(WOOD[wk]),from=rgbOf(WOOD.eiche),l0=.3*from[0]+.59*from[1]+.11*from[2];
-    for(let i=0;i<p.length;i+=4){const k=(.3*p[i]+.59*p[i+1]+.11*p[i+2])/l0;p[i]=Math.min(255,to[0]*k);p[i+1]=Math.min(255,to[1]*k);p[i+2]=Math.min(255,to[2]*k)}
-    x.putImageData(d,0,0);src=c}
-  const t=new THREE.Texture(src);t.flipY=false;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;t.needsUpdate=true;return t}
-const lin=h=>new THREE.Color(h).convertSRGBToLinear();
-const mWoodM=new THREE.MeshStandardMaterial({roughness:.66});
-const gemMat=h=>new THREE.MeshStandardMaterial({color:lin(h),emissive:lin(h),emissiveIntensity:.3,metalness:.1,roughness:.06});
-const MODEL_MAT={Holz:mWoodM,Holz_innen:mWoodM,Eisen:new THREE.MeshStandardMaterial({color:lin('#34302c'),metalness:.75,roughness:.48}),
-  Messing:mGold,Bronze:dialMat,Gold:mCoin,Logo:mEmb,Samt:new THREE.MeshStandardMaterial({color:lin('#4a0b16'),roughness:.92}),
-  Rubin:gemMat('#d0103a'),Saphir:gemMat('#1f4fd0'),Smaragd:gemMat('#139a5a'),Perle:new THREE.MeshStandardMaterial({color:lin('#f1eadc'),roughness:.25})};
-let model=null;
-rig.visible=false; // the simple chest only shows if the model cannot load
-function installModel(root,img){
-  const keep=new Set([lidPivot,glowL,glowS,burst,...dials,...runes.map(r=>r.mesh)]);
-  [...rig.children].filter(o=>!keep.has(o)).forEach(o=>rig.remove(o));
-  lid.parent.remove(lid);dials.forEach(g=>g.remove(g.children[0]));
-  const logo=[],meshes=[];root.traverse(o=>{if(o.isMesh)meshes.push(o)});
-  meshes.forEach(o=>{o.material=MODEL_MAT[o.userData.mat]||mIron;o.castShadow=true;o.receiveShadow=!/Rubin|Saphir|Smaragd/.test(o.userData.mat);if(/^Logo/.test(o.name))logo.push(o)});
-  for(const o of [...root.children]){
-    const m=/^Wuerfel_(\d)$/.exec(o.name);
-    if(m){const g=dials[+m[1]];o.position.set(0,0,0);o.userData.dial=+m[1];g.add(o);g.children.forEach(c=>{if(c!==o)c.scale.setScalar(.82)})}
-    else if(o.name==='DeckelDrehpunkt')[...o.children].forEach(c=>lidPivot.add(c));
-    else rig.add(o)}
-  embTex.flipY=false;embTex.needsUpdate=true;
-  model={img,wood:'',logo};restyleChest();rig.visible=true}
-const modelReady=Promise.all([fetch('assets/truhe/truhe.glb?v=ce5eb645').then(r=>r.ok?r.arrayBuffer():Promise.reject(new Error(r.status))),
-  new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='assets/truhe/holz.webp?v=8f45a752'})])
-  .then(([buf,img])=>installModel(readGLB(buf),img)).catch(()=>{rig.visible=true});
-
-let xrOK=false,camMode='';
-// one camera button: 8th Wall where configured, else WebXR, else the plain camera image
-function updateModes(){
-  const gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),e=CFG.ar.engine;
-  camMode=framed||!MOBILE?'':e==='8thwall'&&gum?'8w':e!=='none'&&xrOK?'xr':gum?'cam':'';
-  $('bGo').hidden=!camMode;$('b3D').className=camMode?'ghost':'primary';
-  const qr=!framed&&!MOBILE;$('handNote').hidden=qr;$('qrBox').hidden=!qr;if(qr)drawQR()}
-// QR code to this very page (with its link parameters), drawn in ink on paper; the generator is only loaded on laptops
-let qrLoad=null;
-function drawQR(){
-  qrLoad=qrLoad||new Promise((res,rej)=>{if(window.qrcode)return res();const sc=document.createElement('script');sc.src='external/qrcode/qrcode.js?v=55427af1';sc.onload=res;sc.onerror=()=>{qrLoad=null;rej(new Error('load'))};document.head.appendChild(sc)});
-  qrLoad.then(()=>{
-    const q=qrcode(0,'L');q.addData(location.href);q.make();
-    const m=q.getModuleCount(),n=m+8,k=Math.max(2,Math.ceil(88*Math.min(devicePixelRatio||1,2)/n)),c=$('qrC'),x=c.getContext('2d'),R=document.documentElement,css=v=>getComputedStyle(R).getPropertyValue(v).trim(),dark=R.dataset.theme==='dark';
-    c.width=c.height=n*k;x.fillStyle=dark?'#eeede7':css('--paper');x.fillRect(0,0,n*k,n*k);x.fillStyle=dark?'#1f1d1b':css('--ink');
-    for(let r=0;r<m;r++)for(let i=0;i<m;i++)if(q.isDark(r,i))x.fillRect((i+4)*k,(r+4)*k,k,k);c.hidden=false})
-  .catch(()=>{$('qrC').hidden=true})}
-
-function applyCfg(){
-  const b=CFG.brand,R=document.documentElement,st=R.style;
-  // risograph inks: paper, ink, spot-1 (brand main), spot-2 (brand second), yellow; every text pair checked for contrast
-  const paper=col(b.bg,DEF.brand.bg),dark=lum(paper)<.4,hand=Math.max(0,Math.min(2,Math.round(+b.hand||0)));let ink=col(b.ink,DEF.brand.ink);
-  if(contrast(ink,paper)<7)ink=dark?'#efece4':'#1f1d1b';
-  const sunk=mixHex(paper,ink,dark?.09:.06);let t=.32,soft=mixHex(ink,paper,t);while(contrast(soft,sunk)<4.6&&t>0){t-=.04;soft=mixHex(ink,paper,t)}
-  const s1=col(b.color,DEF.brand.color),s2=col(b.color2,dark?'#7b98e6':DEF.brand.color2),s2ok=contrast(s2,paper)>=4.5&&contrast(s2,sunk)>=4.5;
-  const fe=dark?'#ff8a8f':'#b42a2f';
-  const vars={'--paper':paper,'--paper-sunk':sunk,'--ink':ink,'--ink-soft':soft,'--spot-1':s1,'--on-spot-1':onColor(s1),'--spot-2':s2,'--on-spot-2':onColor(s2),'--spot-2-text':s2ok?s2:ink,
-    '--spot-3':hand?(dark?'#ffe24a':'#ffe800'):mixHex(paper,s1,dark?.22:.14),'--on-spot-3':hand?'#1f1d1b':ink,'--fehler':contrast(fe,sunk)>=4.5?fe:ink,'--focus':contrast(s2,paper)>=3?s2:ink,
-    '--font':FONTS[b.font]||FONTS.Archivo,'--display':FONTS[b.display]||FONTS.Archivo,'--display-stretch':(b.display||'Archivo')==='Archivo'?'75%':'100%'};
-  for(const k in vars)st.setProperty(k,vars[k]);
-  R.dataset.theme=dark?'dark':'light';R.dataset.hand=String(hand);
-  document.querySelector('meta[name=theme-color]').content=paper;$('credit').hidden=CFG.whiteLabel;
-  const title=fill(CFG.copy.title);
-  document.title=`${title} · ${b.name}`;
-  document.querySelectorAll('[data-logo]').forEach(renderLogo);
-  $('title').textContent=title;$('title').dataset.text=title;$('intro').textContent=fill(CFG.copy.intro);
-  const r=CFG.reward,d=CFG.draw,pb=$('prizeBox'),pk=pb.querySelector('.pk');
-  pb.hidden=!d.enabled&&!r.enabled;
-  if(d.enabled&&drawOpen()){pk.textContent='Zu gewinnen';$('prizeT').textContent=d.prize.charAt(0).toUpperCase()+d.prize.slice(1);$('prizeS').textContent=r.enabled?`Sofort für alle, die die Truhe öffnen: ${fill(r.title)}`:''}
-  else if(r.enabled){pk.textContent='In der Truhe liegt';$('prizeT').textContent=fill(r.title);$('prizeS').textContent=d.enabled?'Die Verlosung ist vorbei. Der Gutschein in der Truhe gilt weiter.':fill(r.text)}
-  else{pk.textContent='';$('prizeT').textContent='Die Verlosung ist vorbei.';$('prizeS').textContent=''}
-  // the demo runs on our own site, so our pages apply unless the config names others
-  const L=CFG.demo?{...CFG.legal,privacy:CFG.legal.privacy||'./datenschutz.html',imprint:CFG.legal.imprint||'./impressum.html'}:CFG.legal,legal=[];
-  if(d.enabled){if(endDate())legal.push(`Teilnahme bis ${endText()}`);if(d.minAge)legal.push(`ab ${d.minAge} Jahren`);legal.push('Teilnahme kostenlos')}
-  if(L.organizer)legal.push(`Veranstalter: ${L.organizer}`);
-  if(d.enabled)legal.push({t:'Teilnahmebedingungen',url:L.terms});
-  if(safeURL(L.privacy))legal.push({t:'Datenschutz',url:L.privacy});
-  if(safeURL(L.imprint))legal.push({t:'Impressum',url:L.imprint});
-  // start screen: links in one line, dates, organizer and licence behind „Mehr Infos“
-  linkLine($('legal'),legal.filter(p=>typeof p!=='string'));const more=legal.filter(p=>typeof p==='string');linkLine($('legalMore'),more);$('legalMore').hidden=!more.length;linkLine($('legal2'),legal.filter(p=>typeof p==='string'?p.startsWith('Veranstalter'):p.t!=='Teilnahmebedingungen'));
-  const outroTitle=fill(CFG.copy.outroTitle),ctaText=fill(CFG.copy.ctaText);
-  $('outroH').textContent=outroTitle;$('outroH').dataset.text=outroTitle;
-  const cta=safeURL(b.url);$('outroCta').hidden=!cta;$('outroCta').href=cta||'#';$('outroCta').textContent=ctaText;$('ctaB2').hidden=!cta;$('ctaB2').href=cta||'#';$('ctaB2').textContent=ctaText;
-  if(!PREVIEW&&framed)note('Kamera und AR nur direkt am Handy.');
-  if(PREVIEW)note('');
-  updateModes();restyleChest();loadLogo();
-  document.fonts&&document.fonts.load(`800 40px ${FONTS[b.display]||FONTS.Archivo}`).then(drawEmblem).catch(()=>{})}
-
-/* sheets */
-const SHEETS=['win','form','thanks','exit'];
-function showSheet(id){SHEETS.forEach(k=>{$(k).hidden=k!==id});document.body.classList.toggle('sheet',!!id);
-  // keyboard players: focus moves into the sheet (the safe choice first) and back to the chest when it closes
-  if(kbd)setTimeout(()=>{if(id){const el=$(id),vis=b=>b.offsetParent!==null;if(el.hidden||el.contains(document.activeElement))return;
-      const b=id==='exit'?$('exitNo'):[...el.querySelectorAll('.primary')].find(vis)||[...el.querySelectorAll('button,a[href]')].find(vis);if(b)b.focus({preventScroll:true})}
-    else if(G.mode==='3d'&&!document.body.classList.contains('sheet'))canvas.focus({preventScroll:true})},60)}
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
-function showWin(){
-  const r=CFG.reward,d=CFG.draw;
-  $('winH').textContent=fill(CFG.copy.winTitle);$('winP').textContent=r.enabled?fill(CFG.copy.winText):`Deine Zeit: ${fmt(G.time)}.`;
-  $('ticket').hidden=!r.enabled;$('rwT').textContent=fill(r.title);$('rwS').textContent=fill(r.text);$('codeRow').hidden=!r.code;$('rwCode').textContent=r.code;
-  const ctaU=safeURL(r.ctaUrl);$('ctaB').hidden=!r.enabled||!ctaU;$('ctaB').href=ctaU||'#';$('ctaB').textContent=fill(r.ctaText);
-  $('enterB').hidden=!drawOpen()||G.entered;
-  showSheet('win');track('reward_view')}
-function openForm(){
-  const d=CFG.draw,L=CFG.legal;
-  $('formP').textContent=fill(d.text);
-  $('ageRow').hidden=!d.minAge;$('ageT').textContent=`Ich bin mindestens ${d.minAge} Jahre alt.`;
-  const t=$('termsT');t.textContent='';const lk=(u,txt)=>{const s=safeURL(u);if(!s)return txt;const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener';a.textContent=txt;return a};
-  t.append('Ich akzeptiere die ',lk(L.terms,'Teilnahmebedingungen'),' und habe die ',lk(L.privacy,'Datenschutzhinweise'),' gelesen.');
-  $('nlRow').hidden=$('nlNote').hidden=!d.newsletter;$('nlT').textContent=fill(d.newsletterText);
-  const live=!CFG.demo&&/^https:/.test(safeURL(d.endpoint));$('demoNote').hidden=live;
-  $('demoNote').textContent=CFG.demo?'Demo: Es wird nichts gesendet.':'Kein Empfänger eingestellt: Es werden keine Daten gesendet.';
-  $('fErr').textContent='';showSheet('form');track('form_open');setTimeout(()=>{try{$('fName').focus({preventScroll:true})}catch(e){}},350)}
-function showThanks(){
-  const live=!CFG.demo&&/^https:/.test(safeURL(CFG.draw.endpoint)),code=CFG.reward.enabled&&CFG.reward.code?` Dein Gutscheincode ${CFG.reward.code} gilt schon jetzt.`:'';
-  $('thxH').textContent=live?'Du bist dabei.':CFG.demo?'Demo: Deine Teilnahme wurde nicht gesendet.':'Deine Teilnahme wurde nicht gesendet.';
-  $('thxP').textContent=((live?`Wir drücken dir die Daumen. Wer gewinnt, bekommt ${endDate()?`nach dem ${endText()}`:'nach Teilnahmeschluss'} eine E-Mail.`:CFG.demo?'':'Für diese Kampagne ist kein Empfänger eingestellt.')+code).trim();
-  showSheet('thanks')}
-$('entry').addEventListener('submit',async e=>{
-  e.preventDefault();const n=$('fName').value.trim(),m=$('fMail').value.trim(),er=$('fErr'),d=CFG.draw;
-  ['fName','fMail'].forEach(k=>$(k).removeAttribute('aria-invalid'));
-  const bad=(msg,el)=>{er.textContent='Fehler: '+msg;if(el){if(el.type!=='checkbox')el.setAttribute('aria-invalid','true');el.focus()}};
-  if(!n)return bad('Bitte gib deinen Vornamen an.',$('fName'));
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return bad('Die E-Mail-Adresse ist unvollständig.',$('fMail'));
-  if(d.minAge&&!$('fAge').checked)return bad(`Bitte bestätige, dass du mindestens ${d.minAge} Jahre alt bist.`,$('fAge'));
-  if(!$('fTerms').checked)return bad('Bitte stimme den Teilnahmebedingungen zu.',$('fTerms'));
-  const nl=!!d.newsletter&&$('fNews').checked;
-  // the consent texts travel with the entry, as proof of what the person agreed to
-  const payload={campaign:CFG.id,firstName:n,email:m,newsletter:nl,newsletterText:nl?fill(d.newsletterText):'',ageConfirmed:d.minAge?d.minAge:null,termsAccepted:true,termsUrl:safeURL(CFG.legal.terms),
-    reward:CFG.reward.enabled?CFG.reward.code:'',playSeconds:Math.round(G.time),mode:G.lastMode||'',submittedAt:new Date().toISOString(),page:location.origin+location.pathname,...VISIT};
-  const ep=safeURL(d.endpoint),btn=$('sendB');
-  if(!CFG.demo&&/^https:/.test(ep)){
-    btn.disabled=true;btn.textContent='Wird gesendet …';
-    try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(r.status)}
-    catch(_){btn.disabled=false;btn.textContent='Teilnehmen';return bad('Das Senden ging nicht. Versuch es noch einmal.')}
-    btn.disabled=false;btn.textContent='Teilnehmen'}
-  G.entered=true;$('entry').reset();track('lead',{newsletter:nl});showThanks()});
-
-const shareText=()=>fill(CFG.share.text)+(CFG.share.hashtag?' '+CFG.share.hashtag:'');
-async function shareLink(){
-  const url=safeURL(CFG.share.url)||location.href;
-  if(navigator.share){try{await navigator.share({title:document.title,text:shareText(),url});track('share',{kind:'link'})}catch(e){}return}
-  try{await navigator.clipboard.writeText(shareText()+' '+url);toast('Link kopiert');track('share',{kind:'copy'})}catch(e){toast('Teilen geht in diesem Browser nicht.')}}
-
-/* ending: always a full stop (camera, AR engine, render loop), then a branded outro */
-function inRound(){return !!G.mode&&G.phase!=='won'&&G.phase!=='idle'}
-function stopCams(){(window.__camStreams||[]).forEach(s=>s.getTracks().forEach(t=>{try{t.stop()}catch(e){}}));if(window.__camStreams)window.__camStreams.length=0}
-function teardown(){
-  const s=renderer.xr.getSession&&renderer.xr.getSession();
-  if(s){G.ending=true;try{s.end().catch(()=>{})}catch(e){}}
-  resetToIdle();stopCams()}
-function quitGame(){track('quit',{phase:G.phase,mode:G.mode||''});teardown();showOutro()}
-function showOutro(){
-  showSheet(null);$('start').hidden=true;$('hud').classList.remove('play');
-  const code=G.wonCode;$('outroP').textContent=fill(CFG.copy.outroText)+(code?` Dein Gutscheincode ${code} ist gespeichert, solange diese Seite offen ist.`:'');
-  $('outro').hidden=false;track('outro');
-  last=0;camDist=0;ownLoop(performance.now(),null);renderer.setAnimationLoop(null)} // one still frame of the chest, then the loop rests
-function resumeLoop(){renderer.setAnimationLoop(ownLoop)}
-function goto(s){ // used by the campaign studio preview
-  if(s==='start'){teardown();showStart();resumeLoop();return}
-  if(s==='outro'){teardown();showOutro();return}
-  if(G.mode!=='3d'){teardown();start3D()}resumeLoop();
-  if(s==='play'){showSheet(null);newGame();return}
-  runes.forEach(r=>{if(!r.found){r.found=true;G.found.push(r)}});renderSlots(false);
-  G.dials=G.sol.slice();G.ang=G.dials.map(d=>d*PI/2);G.unlocked=true;dialMat.emissive.setHex(0x7a5200);
-  if(!G.opened){G.time=42;G.opened=true;G.openT=5;glowL.intensity=2.4;glowS.material.opacity=.7}
-  G.phase='won';G.wonCode=CFG.reward.enabled?CFG.reward.code:'';setCard();
-  if(s==='win')showWin();else if(s==='form')openForm();else if(s==='thanks')showThanks()}
-
-$('quit').onclick=()=>{if(!inRound())return quitGame();
-  $('exitP').textContent=(G.mode==='xr'||G.mode==='8w'?'Kamera und AR werden ausgeschaltet. ':G.mode==='cam'?'Die Kamera wird ausgeschaltet. ':'')+'Die Runde geht verloren.';showSheet('exit')};
-$('exitNo').onclick=()=>showSheet(null);
-$('exitYes').onclick=quitGame;
-$('endB').onclick=$('endB2').onclick=quitGame;
-$('outroAgain').onclick=()=>{$('outro').hidden=true;showStart();resumeLoop();track('restart')};
-$('again').onclick=showWin;
-$('againB').onclick=$('againB2').onclick=()=>{ac();showSheet(null);newGame();track('replay')};
-$('enterB').onclick=openForm;
-$('formBack').onclick=showWin;
-$('peekB').onclick=()=>showSheet(null); // look at the open chest; the card's button brings the prize back
-$('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(CFG.reward.code);toast('Gutscheincode kopiert')}catch(e){toast(`Dein Gutscheincode: ${CFG.reward.code}`)}track('code_copy')};
-$('ctaB').onclick=()=>track('cta',{where:'reward'});$('ctaB2').onclick=()=>track('cta',{where:'thanks'});$('outroCta').onclick=()=>track('cta',{where:'outro'});
-$('shareB').onclick=$('shareB2').onclick=shareLink;
-// „Mehr Infos“ on the start screen: a tap, or scrolling to the end of the panel, shows the rest
-function openMore(){if(!$('moreT').hidden)return;$('moreT').hidden=false;$('moreB').setAttribute('aria-expanded','true');$('moreB').hidden=true}
-$('moreB').onclick=()=>{openMore();$('moreT').scrollIntoView({block:'nearest',behavior:'smooth'})};
-$('start').addEventListener('scroll',e=>{const t=e.target;if(t.scrollTop>0&&t.scrollTop+t.clientHeight>=t.scrollHeight-4)openMore()},{passive:true});
-
-/* keyboard: Escape goes back or ends; in 3D the arrows turn the chest, 1 to 3 turn the dials, Space or Enter held lifts the lid */
-const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const KEYS={seek:'Tastatur: Pfeiltasten drehen die Truhe.',lock:'Tastatur: Die Tasten 1, 2 und 3 drehen die Würfel.',lift:'Tastatur: Leertaste gedrückt halten.'};
-function keysLine(){const t=G.mode==='3d'&&(kbd||finePointer)&&!G.moving&&KEYS[G.phase]||'',k=$('keys');if(k.textContent!==t)k.textContent=t;k.hidden=!t}
-function say(t){$('say').textContent=t}
-addEventListener('keydown',e=>{
-  if(!kbd&&!/^(Shift|Control|Alt|Meta)$/.test(e.key)){kbd=true;keysLine()}
-  if(e.key==='Escape'){
-    const sh=SHEETS.find(k=>!$(k).hidden);
-    if(sh==='exit')$('exitNo').click();else if(sh==='form')$('formBack').click();
-    else if(!sh&&G.mode)$('quit').click();else return;
-    e.preventDefault();return}
-  if(G.mode!=='3d'||document.body.classList.contains('sheet')||e.ctrlKey||e.metaKey||e.altKey)return;
-  const ctl=e.target&&e.target.closest&&e.target.closest('button,a,input,textarea,select');
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight')G.keyTurn=Math.max(-PI/6,Math.min(PI/6,(G.keyTurn||0)+(e.key==='ArrowLeft'?-1:1)*PI/8));
-  else if(/^[123]$/.test(e.key)){if(e.repeat)return;const i=+e.key-1,b=G.dials[i];turnDial(i);if(G.dials[i]!==b)say(`${['Linker','Mittlerer','Rechter'][i]} Würfel: ${SYM_DE[G.dials[i]]}`)}
-  else if((e.key===' '||e.key==='Enter')&&!ctl){if(G.phase==='lift'&&!G.moving){ac();G.holding=keyHold=true}}
-  else return;
-  e.preventDefault()});
-const keyUp=()=>{if(keyHold){G.holding=keyHold=false}};
-addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')keyUp()});addEventListener('blur',keyUp);
-addEventListener('pointerdown',()=>{kbd=false});
-
-addEventListener('message',e=>{
-  if(e.origin!==location.origin||!isObj(e.data))return;
-  if(e.data.type==='truhe-cfg'){CFG=merge(DEF,e.data.cfg);applyCfg()}
-  if(e.data.type==='truhe-goto')goto(String(e.data.screen))});
-
-// The browser may hold this page from an earlier visit (GitHub Pages lets it keep files for 10 minutes).
-// If the site is newer, load the current page before anything shows, so no old look flashes up.
-let leaving=false;
-function checkFresh(){
-  const have=+(($('verNo').textContent.match(/\d+/)||[0])[0]);
-  return fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
-    const now=j&&+j.version,u=new URL(location.href);
-    if(!(now>have)||u.searchParams.get('v')===String(now))return; // never twice in a row
-    u.searchParams.set('v',now);leaving=true;location.replace(u.href)}).catch(()=>{})}
-(async function boot(){
-  const wait=ms=>new Promise(r=>setTimeout(r,ms)),fresh=checkFresh();
-  const q=new URLSearchParams(location.search),c=q.get('c');let file={},hash={};
-  if(c&&/^[a-z0-9-]{1,40}$/.test(c)){try{const r=await fetch(`campaigns/${c}.json`,{cache:'no-cache'});if(r.ok)file=await r.json()}catch(e){}}
-  await Promise.race([fresh,wait(1500)]);if(leaving)return;
-  // a campaign of another template: open the page of that template (vorlagen.json lists them)
-  if(typeof file.vorlage==='string'&&file.vorlage!==DEF.vorlage){try{const v=(await(await fetch('vorlagen.json',{cache:'no-cache'})).json()).find(x=>x.id===file.vorlage);
-    if(v){leaving=true;location.replace(v.seite+location.search+location.hash);return}}catch(e){}}
-  if(q.has('v')){q.delete('v');const s=q.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}
-  const h=/cfg=([\w-]+)/.exec(location.hash);if(h){try{hash=JSON.parse(b64dec(h[1]))}catch(e){}}
-  CFG=cfgFromHash(merge(DEF,file),hash);applyCfg();track('view');
-  if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported('immersive-ar').then(ok=>{xrOK=ok;updateModes()}).catch(()=>{});
-  if(framed)try{parent.postMessage({type:'truhe-ready',def:DEF,cfg:CFG},location.origin)}catch(e){}
-  // nothing shows until brand, fonts and chest are ready
-  await Promise.race([Promise.all([modelReady,document.fonts?document.fonts.ready:0]),wait(3000)]);
-  if(!leaving)requestAnimationFrame(()=>document.documentElement.classList.remove('boot'));
-})();
-
+// current section marked in the bar and the rail
+const ziele=[...document.querySelectorAll('.dock a[href^="#"],.seite a[href^="#"]')];
+const setze=sec=>{const id=sec&&sec.dataset.titel?'#'+sec.id:'';
+  ziele.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setze(e.target)}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main .band').forEach(s=>spy.observe(s));
 }
 </script>
 </body>

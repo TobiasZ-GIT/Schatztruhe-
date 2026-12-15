@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + f, 'utf8');
 
 const PAGES = [
-  'index.html', 'blumenbeet.html', 'marken.html', 'studio.html',
+  'index.html', 'schatztruhe.html', 'blumenbeet.html', 'marken.html', 'studio.html',
   'vertrieb/index.html', 'vertrieb/onepager.html', 'vertrieb/leitfaden.html', 'vertrieb/angebot.html',
 ];
 const STYLES = [...PAGES, 'vertrieb/vertrieb.css'];
@@ -84,7 +84,7 @@ test('Schritt-Player: ein Bild pro Schritt, Schritt 1 ist aktiv', () => {
 });
 
 test('Spielstart hat genau zwei Knöpfe', () => {
-  const html = read('index.html');
+  const html = read('schatztruhe.html');
   const btns = html.slice(html.indexOf('<div class="btns">'), html.indexOf('<p id="note"'));
   assert.deepEqual([...btns.matchAll(/<button[^>]*>([^<]+)</g)].map((m) => m[1]), ['Mit Kamera spielen', 'Ohne Kamera spielen']);
 });
@@ -106,11 +106,11 @@ test('Datenschutzerklärung existiert und ist verlinkt', () => {
   assert.match(ds, /Datenschutzbehörde/);
   assert.match(read('marken.html'), /href="datenschutz\.html"/);
   assert.match(read('impressum.html'), /href="datenschutz\.html"/);
-  assert.match(read('index.html'), /privacy:CFG\.legal\.privacy\|\|'\.\/datenschutz\.html'/);
+  assert.match(read('schatztruhe.html'), /privacy:CFG\.legal\.privacy\|\|'\.\/datenschutz\.html'/);
 });
 
 test('safeURL: Pfade mit ./ gehen, bloße Domains nicht', () => {
-  const src = read('index.html').match(/function safeURL[\s\S]*?return''\}/)[0];
+  const src = read('schatztruhe.html').match(/function safeURL[\s\S]*?return''\}/)[0];
   const safeURL = new Function(`${src};return safeURL`)();
   assert.equal(safeURL('./datenschutz.html'), './datenschutz.html');
   assert.equal(safeURL('legal/agb.html'), 'legal/agb.html');

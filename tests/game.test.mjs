@@ -1,4 +1,4 @@
-// Spiellogik aus index.html: reine Funktionen herausgelöst und geprüft, dazu statische Checks. Start: node --test tests/
+// Spiellogik aus schatztruhe.html: reine Funktionen herausgelöst und geprüft, dazu statische Checks. Start: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (f) => readFileSync(root + f, 'utf8');
-const html = read('index.html');
+const html = read('schatztruhe.html');
 const studio = read('studio.html');
 
 // Quelltext einer Funktion oder Konstante bis zur passenden schließenden Klammer (Strings werden übersprungen)
@@ -127,7 +127,7 @@ test('Tastatur im 3D-Modus', () => {
 });
 
 test('Versionsnummer', () => {
-  assert.match(html, /<span id="verNo">Version 22<\/span>/);
+  assert.match(html, /<span id="verNo">Version 23<\/span>/);
 });
 
 test('HUD: Ton und Beenden als Icons mit Namen, kein Verschieben-Knopf', () => {

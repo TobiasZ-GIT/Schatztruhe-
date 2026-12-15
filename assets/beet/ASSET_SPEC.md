@@ -64,7 +64,7 @@ Alle Clips bleiben in jedem 5. Frame innerhalb ±9,5 cm, ≤ 0,30 m Höhe und �
 | Base Color × | (0,42; 0,37; 0,32) |
 | roughness × | 0,65 |
 
-Environment-Map: `index.html` setzt `scene.environment` global. Die Vorschauen ("Spiellicht") sind ohne Environment-Map gerendert; für `MAT_Soil` daher `envMapIntensity` deutlich senken, sonst wirkt die Erde speckig. Ein getesteter Wert existiert nicht.
+Environment-Map: `schatztruhe.html` setzt `scene.environment` global. Die Vorschauen ("Spiellicht") sind ohne Environment-Map gerendert; für `MAT_Soil` daher `envMapIntensity` deutlich senken, sonst wirkt die Erde speckig. Ein getesteter Wert existiert nicht.
 
 ## Engine-Hinweise
 
